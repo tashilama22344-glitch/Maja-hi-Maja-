@@ -3,36 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maja hi Maja - 18+ Live Streaming</title>
+  <title>Maja hi Maja - 18+ Live & 6-Seat Party</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-    body { margin: 0; background: #0f0f1a; color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
-    .card { width: 92%; max-width: 400px; background: #1a1a2e; padding: 24px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+    body { margin: 0; background: #0f0f1a; color: #fff; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px; }
+    .card { width: 100%; max-width: 410px; background: #1a1a2e; padding: 22px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
     h1 { margin: 0 0 6px; font-size: 24px; text-align: center; color: #ff4d8d; }
-    p.sub { margin: 0 0 20px; font-size: 13px; text-align: center; color: #b5b5c8; }
+    p.sub { margin: 0 0 16px; font-size: 13px; text-align: center; color: #b5b5c8; }
     label { display: block; font-size: 13px; margin: 12px 0 6px; color: #ddd; }
     input[type="text"], input[type="date"], input[type="file"], select {
       width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333355;
       background: #121224; color: #fff; font-size: 15px;
     }
-    .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; font-size: 13px; color: #ccc; }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 13px; color: #ccc; }
     .check-row input { margin-top: 3px; transform: scale(1.2); }
-    button {
+    button.main-btn {
       width: 100%; padding: 13px; border: none; border-radius: 10px;
       background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff;
       font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px;
     }
     .error { color: #ff6b6b; font-size: 13px; margin-top: 10px; text-align: center; }
     .hidden { display: none !important; }
-    #live-container { position: fixed; inset: 0; width: 100vw; height: 100vh; background: #000; z-index: 999; }
+
+    /* AD BANNER SLOT */
+    .ad-box {
+      width: 100%; max-width: 410px; min-height: 56px; margin-bottom: 12px;
+      background: #141426; border: 1px dashed #44446a; border-radius: 10px;
+      display: flex; justify-content: center; align-items: center;
+      font-size: 12px; color: #8c8ca8; text-align: center; padding: 6px;
+    }
+
+    /* LIVE CONTAINER & GIFT BAR */
+    #live-wrapper { position: fixed; inset: 0; width: 100vw; height: 100vh; background: #000; z-index: 999; }
+    #live-container { width: 100%; height: 100%; }
+    #gift-bar {
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 10000;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      background: rgba(15, 15, 26, 0.78); backdrop-filter: blur(6px);
+      padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
+    }
+    .coin-badge { font-size: 12px; font-weight: 700; color: #ffd166; white-space: nowrap; }
+    .gift-btns { display: flex; gap: 5px; }
+    .gift-btn {
+      background: #252542; color: #fff; border: 1px solid #444470;
+      border-radius: 8px; padding: 5px 8px; font-size: 11px; font-weight: 600; cursor: pointer;
+    }
+    .gift-btn:active { transform: scale(0.95); }
+    #gift-alert {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 10001;
+      background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff;
+      padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4); white-space: nowrap;
+    }
   </style>
 </head>
 <body>
 
+  <!-- ADSTERRA BANNER SLOT (Yahan apna Adsterra script paste kar sakte hain) -->
+  <div id="ad-banner-slot" class="ad-box">
+    Ad Space Ready (Adsterra Banner Code Yahan Lagega)
+  </div>
+
   <!-- STEP 1: STRICT 18+ AGE VERIFICATION -->
   <div id="age-screen" class="card">
     <h1>Maja hi Maja</h1>
-    <p class="sub">18+ Live Streaming & Video Party App</p>
+    <p class="sub">18+ Live Streaming & 6-Seat Video Party</p>
 
     <label for="dob">Apni Date of Birth chuno (18+ Zaroori hai):</label>
     <input type="date" id="dob" />
@@ -44,50 +79,77 @@
       </label>
     </div>
 
-    <button onclick="verifyAge()">Verify & Continue</button>
+    <button class="main-btn" onclick="verifyAge()">Verify & Continue</button>
     <div id="age-error" class="error"></div>
   </div>
 
-  <!-- STEP 2: LOBBY (HOST YA VIEWER CHUNO) -->
+  <!-- STEP 2: LOBBY (6-SEAT PARTY ROOM YA SOLO LIVE) -->
   <div id="lobby-screen" class="card hidden">
     <h1>Maja hi Maja Lobby</h1>
-    <p class="sub">18+ Verified Account</p>
+    <p class="sub">18+ Verified · 500 Free Welcome Coins</p>
 
     <label for="username">Apna Naam:</label>
-    <input type="text" id="username" placeholder="Jaise: Rahul" />
+    <input type="text" id="username" placeholder="Jaise: Tashi" />
 
-    <label for="room-id">Room ID (Same Room ID se sab judenge):</label>
+    <label for="room-id">Room ID (Same ID se dost judenge):</label>
     <input type="text" id="room-id" value="maja101" />
 
-    <label for="role">Role Chuno:</label>
-    <select id="role" onchange="toggleKycBox()">
-      <option value="Audience">Viewer (Live Dekhna Hai)</option>
-      <option value="Host">Host (Khud Live Jaana Hai - KYC Zaroori)</option>
+    <label for="room-mode">Room Type Chuno:</label>
+    <select id="room-mode" onchange="updateLobbyOptions()">
+      <option value="Party6">6-Seat Video Party Room (6 Log Ek Saath Video)</option>
+      <option value="LiveSolo">18+ Live Stream (Host / Viewer)</option>
     </select>
 
-    <!-- HOST KYC CHECK -->
-    <div id="kyc-box" class="hidden">
-      <label for="kyc-id">Host 18+ ID Proof (Aadhaar / PAN / Voter ID):</label>
-      <input type="file" id="kyc-id" accept="image/*" />
-      <div class="check-row">
-        <input type="checkbox" id="kyc-confirm" />
-        <label for="kyc-confirm" style="margin:0;">
-          Mera Government ID 18+ valid hai aur main live moderation rules follow karunga.
-        </label>
+    <!-- SOLO LIVE ROLE & KYC -->
+    <div id="solo-options" class="hidden">
+      <label for="role">Role Chuno:</label>
+      <select id="role" onchange="updateLobbyOptions()">
+        <option value="Audience">Viewer (Live Dekhna Hai)</option>
+        <option value="Host">Host (Khud Live Jaana Hai - KYC Zaroori)</option>
+      </select>
+
+      <div id="kyc-box" class="hidden">
+        <label for="kyc-id">Host 18+ ID Proof (Aadhaar / PAN / Voter ID):</label>
+        <input type="file" id="kyc-id" accept="image/*" />
+        <div class="check-row">
+          <input type="checkbox" id="kyc-confirm" />
+          <label for="kyc-confirm" style="margin:0;">
+            Mera Government ID 18+ valid hai aur main live rules follow karunga.
+          </label>
+        </div>
       </div>
     </div>
 
-    <button onclick="startLive()">Enter Live Room</button>
+    <button class="main-btn" onclick="startRoom()">Enter Room</button>
     <div id="lobby-error" class="error"></div>
   </div>
 
-  <!-- STEP 3: ASLI ZEGOCLOUD LIVE STREAM -->
-  <div id="live-container" class="hidden"></div>
+  <!-- STEP 3: LIVE / PARTY ROOM + VIRTUAL GIFTS -->
+  <div id="live-wrapper" class="hidden">
+    <div id="gift-bar">
+      <div class="coin-badge">🪙 <span id="coin-count">500</span></div>
+      <div class="gift-btns">
+        <button class="gift-btn" onclick="sendGift('Rose', '🌹', 10)">🌹 10</button>
+        <button class="gift-btn" onclick="sendGift('Heart', '💖', 50)">💖 50</button>
+        <button class="gift-btn" onclick="sendGift('Diamond', '💎', 100)">💎 100</button>
+      </div>
+    </div>
+    <div id="gift-alert" class="hidden"></div>
+    <div id="live-container"></div>
+  </div>
 
   <script src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js"></script>
   <script>
     const APP_ID = 2099832930;
     const SERVER_SECRET = "cf2274394bd7f9a72ebba82b06242772";
+
+    let coins = parseInt(localStorage.getItem("maja_coins") || "500", 10);
+    let currentUserName = "Guest";
+
+    function updateCoinUI() {
+      document.getElementById("coin-count").textContent = coins;
+    }
+    updateCoinUI();
 
     function verifyAge() {
       const dobVal = document.getElementById("dob").value;
@@ -121,24 +183,51 @@
       document.getElementById("lobby-screen").classList.remove("hidden");
     }
 
-    function toggleKycBox() {
+    function updateLobbyOptions() {
+      const mode = document.getElementById("room-mode").value;
+      const soloBox = document.getElementById("solo-options");
       const role = document.getElementById("role").value;
       const kycBox = document.getElementById("kyc-box");
-      if (role === "Host") {
-        kycBox.classList.remove("hidden");
+
+      if (mode === "LiveSolo") {
+        soloBox.classList.remove("hidden");
+        if (role === "Host") {
+          kycBox.classList.remove("hidden");
+        } else {
+          kycBox.classList.add("hidden");
+        }
       } else {
+        soloBox.classList.add("hidden");
         kycBox.classList.add("hidden");
       }
     }
 
-    function startLive() {
-      const userName = document.getElementById("username").value.trim() || "Guest_" + Math.floor(Math.random() * 1000);
+    function sendGift(giftName, emoji, cost) {
+      const alertBox = document.getElementById("gift-alert");
+      if (coins < cost) {
+        alertBox.textContent = "Coins kam hain! Recharge karein.";
+        alertBox.classList.remove("hidden");
+        setTimeout(() => alertBox.classList.add("hidden"), 2500);
+        return;
+      }
+      coins -= cost;
+      localStorage.setItem("maja_coins", coins);
+      updateCoinUI();
+
+      alertBox.textContent = currentUserName + " ne bheja " + emoji + " " + giftName + "!";
+      alertBox.classList.remove("hidden");
+      setTimeout(() => alertBox.classList.add("hidden"), 3000);
+    }
+
+    function startRoom() {
+      currentUserName = document.getElementById("username").value.trim() || "User_" + Math.floor(Math.random() * 1000);
       const roomID = document.getElementById("room-id").value.trim() || "maja101";
+      const modeVal = document.getElementById("room-mode").value;
       const roleVal = document.getElementById("role").value;
       const err = document.getElementById("lobby-error");
       err.textContent = "";
 
-      if (roleVal === "Host") {
+      if (modeVal === "LiveSolo" && roleVal === "Host") {
         const idFile = document.getElementById("kyc-id").files.length;
         const kycOk = document.getElementById("kyc-confirm").checked;
         if (!idFile || !kycOk) {
@@ -148,34 +237,52 @@
       }
 
       const userID = "user_" + Date.now();
-      const role = roleVal === "Host" ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience;
-
       const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
         APP_ID,
         SERVER_SECRET,
         roomID,
         userID,
-        userName
+        currentUserName
       );
 
       document.getElementById("lobby-screen").classList.add("hidden");
-      const container = document.getElementById("live-container");
-      container.classList.remove("hidden");
+      document.getElementById("ad-banner-slot").classList.add("hidden");
+      document.getElementById("live-wrapper").classList.remove("hidden");
 
       const zp = ZegoUIKitPrebuilt.create(kitToken);
-      zp.joinRoom({
-        container: container,
-        scenario: {
-          mode: ZegoUIKitPrebuilt.LiveStreaming,
-          config: { role: role }
-        },
-        sharedLinks: [
-          {
-            name: "Maja hi Maja Invite Link",
-            url: window.location.origin + window.location.pathname
-          }
-        ]
-      });
+
+      if (modeVal === "Party6") {
+        zp.joinRoom({
+          container: document.getElementById("live-container"),
+          scenario: {
+            mode: ZegoUIKitPrebuilt.GroupCall,
+          },
+          maxUsers: 6,
+          layout: "Grid",
+          showScreenSharingButton: false,
+          sharedLinks: [
+            {
+              name: "Maja hi Maja 6-Seat Party Link",
+              url: window.location.origin + window.location.pathname
+            }
+          ]
+        });
+      } else {
+        const role = roleVal === "Host" ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience;
+        zp.joinRoom({
+          container: document.getElementById("live-container"),
+          scenario: {
+            mode: ZegoUIKitPrebuilt.LiveStreaming,
+            config: { role: role }
+          },
+          sharedLinks: [
+            {
+              name: "Maja hi Maja Live Link",
+              url: window.location.origin + window.location.pathname
+            }
+          ]
+        });
+      }
     }
   </script>
 </body>
