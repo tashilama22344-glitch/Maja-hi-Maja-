@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maja hi Maja - 18+ Live Streaming</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #0f0f1a; color: #fff; min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+    .card { width: 92%; max-width: 400px; background: #1a1a2e; padding: 24px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+    h1 { margin: 0 0 6px; font-size: 24px; text-align: center; color: #ff4d8d; }
+    p.sub { margin: 0 0 20px; font-size: 13px; text-align: center; color: #b5b5c8; }
+    label { display: block; font-size: 13px; margin: 12px 0 6px; color: #ddd; }
+    input[type="text"], input[type="date"], input[type="file"], select {
+      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333355;
+      background: #121224; color: #fff; font-size: 15px;
+    }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; font-size: 13px; color: #ccc; }
+    .check-row input { margin-top: 3px; transform: scale(1.2); }
+    button {
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff;
+      font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px;
+    }
+    .error { color: #ff6b6b; font-size: 13px; margin-top: 10px; text-align: center; }
+    .hidden { display: none !important; }
+    #live-container { position: fixed; inset: 0; width: 100vw; height: 100vh; background: #000; z-index: 999; }
+  </style>
+</head>
+<body>
+
+  <!-- STEP 1: STRICT 18+ AGE VERIFICATION -->
+  <div id="age-screen" class="card">
+    <h1>Maja hi Maja</h1>
+    <p class="sub">18+ Live Streaming & Video Party App</p>
+
+    <label for="dob">Apni Date of Birth chuno (18+ Zaroori hai):</label>
+    <input type="date" id="dob" />
+
+    <div class="check-row">
+      <input type="checkbox" id="age-confirm" />
+      <label for="age-confirm" style="margin:0;">
+        Main confirm karta/karti hoon ki meri umar 18 saal ya usse zyada hai aur main 18+ community rules maanta hoon.
+      </label>
+    </div>
+
+    <button onclick="verifyAge()">Verify & Continue</button>
+    <div id="age-error" class="error"></div>
+  </div>
+
+  <!-- STEP 2: LOBBY (HOST YA VIEWER CHUNO) -->
+  <div id="lobby-screen" class="card hidden">
+    <h1>Maja hi Maja Lobby</h1>
+    <p class="sub">18+ Verified Account</p>
+
+    <label for="username">Apna Naam:</label>
+    <input type="text" id="username" placeholder="Jaise: Rahul" />
+
+    <label for="room-id">Room ID (Same Room ID se sab judenge):</label>
+    <input type="text" id="room-id" value="maja101" />
+
+    <label for="role">Role Chuno:</label>
+    <select id="role" onchange="toggleKycBox()">
+      <option value="Audience">Viewer (Live Dekhna Hai)</option>
+      <option value="Host">Host (Khud Live Jaana Hai - KYC Zaroori)</option>
+    </select>
+
+    <!-- HOST KYC CHECK -->
+    <div id="kyc-box" class="hidden">
+      <label for="kyc-id">Host 18+ ID Proof (Aadhaar / PAN / Voter ID):</label>
+      <input type="file" id="kyc-id" accept="image/*" />
+      <div class="check-row">
+        <input type="checkbox" id="kyc-confirm" />
+        <label for="kyc-confirm" style="margin:0;">
+          Mera Government ID 18+ valid hai aur main live moderation rules follow karunga.
+        </label>
+      </div>
+    </div>
+
+    <button onclick="startLive()">Enter Live Room</button>
+    <div id="lobby-error" class="error"></div>
+  </div>
+
+  <!-- STEP 3: ASLI ZEGOCLOUD LIVE STREAM -->
+  <div id="live-container" class="hidden"></div>
+
+  <script src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js"></script>
+  <script>
+    const APP_ID = 2099832930;
+    const SERVER_SECRET = "cf2274394bd7f9a72ebba82b06242772";
+
+    function verifyAge() {
+      const dobVal = document.getElementById("dob").value;
+      const isChecked = document.getElementById("age-confirm").checked;
+      const err = document.getElementById("age-error");
+      err.textContent = "";
+
+      if (!dobVal) {
+        err.textContent = "Kripya apni Date of Birth select karein.";
+        return;
+      }
+      if (!isChecked) {
+        err.textContent = "Aage badhne ke liye 18+ checkbox par tick karein.";
+        return;
+      }
+
+      const dob = new Date(dobVal);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+      }
+
+      if (age < 18) {
+        err.textContent = "Access Denied: Yeh app sirf 18+ users ke liye hai.";
+        return;
+      }
+
+      document.getElementById("age-screen").classList.add("hidden");
+      document.getElementById("lobby-screen").classList.remove("hidden");
+    }
+
+    function toggleKycBox() {
+      const role = document.getElementById("role").value;
+      const kycBox = document.getElementById("kyc-box");
+      if (role === "Host") {
+        kycBox.classList.remove("hidden");
+      } else {
+        kycBox.classList.add("hidden");
+      }
+    }
+
+    function startLive() {
+      const userName = document.getElementById("username").value.trim() || "Guest_" + Math.floor(Math.random() * 1000);
+      const roomID = document.getElementById("room-id").value.trim() || "maja101";
+      const roleVal = document.getElementById("role").value;
+      const err = document.getElementById("lobby-error");
+      err.textContent = "";
+
+      if (roleVal === "Host") {
+        const idFile = document.getElementById("kyc-id").files.length;
+        const kycOk = document.getElementById("kyc-confirm").checked;
+        if (!idFile || !kycOk) {
+          err.textContent = "Host banne ke liye 18+ ID photo aur confirmation zaroori hai.";
+          return;
+        }
+      }
+
+      const userID = "user_" + Date.now();
+      const role = roleVal === "Host" ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience;
+
+      const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
+        APP_ID,
+        SERVER_SECRET,
+        roomID,
+        userID,
+        userName
+      );
+
+      document.getElementById("lobby-screen").classList.add("hidden");
+      const container = document.getElementById("live-container");
+      container.classList.remove("hidden");
+
+      const zp = ZegoUIKitPrebuilt.create(kitToken);
+      zp.joinRoom({
+        container: container,
+        scenario: {
+          mode: ZegoUIKitPrebuilt.LiveStreaming,
+          config: { role: role }
+        },
+        sharedLinks: [
+          {
+            name: "Maja hi Maja Invite Link",
+            url: window.location.origin + window.location.pathname
+          }
+        ]
+      });
+    }
+  </script>
+</body>
+</html>
