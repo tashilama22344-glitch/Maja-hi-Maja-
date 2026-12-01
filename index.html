@@ -80,7 +80,6 @@
 
   /* LIVE ROOM CONTAINER */
   #liveRoomScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #1b152c, #090a0f 75%); z-index: 80; overflow: hidden; }
-  /* Solo Full-Screen Camera Video */
   #soloCameraVideo { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; transform: scaleX(-1); z-index: 1; }
   .beauty-on { filter: brightness(1.08) contrast(1.05) saturate(1.12); }
   .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 125px; background: linear-gradient(to bottom, rgba(0,0,0,0.68), transparent); z-index: 2; pointer-events: none; }
@@ -118,19 +117,19 @@
   .wish-prog { font-size: 10px; font-weight: 800; color: #fff; }
   .wish-cost { font-size: 9px; color: var(--gold); font-weight: 700; }
 
-  /* PK BATTLE: 2 EQUAL SIDE-BY-SIDE VIDEO BOXES */
+  /* PK BATTLE BOXES */
   #pkStageContainer {
     position: fixed;
-    top: 104px;
-    left: 12px;
-    right: 12px;
+    top: 102px;
+    left: 10px;
+    right: 10px;
     z-index: 10;
   }
   .pk-boxes-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
-    height: 235px;
+    height: 355px;
     position: relative;
   }
   .pk-video-box {
@@ -138,10 +137,10 @@
     border-radius: 16px;
     overflow: hidden;
     background: #171a26;
-    border: 2px solid rgba(255, 46, 116, 0.7);
+    border: 2px solid rgba(255, 46, 116, 0.75);
   }
   .pk-video-box.rival {
-    border-color: rgba(59, 130, 246, 0.7);
+    border-color: rgba(59, 130, 246, 0.75);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -158,8 +157,8 @@
     position: absolute;
     bottom: 8px;
     left: 8px;
-    background: rgba(0,0,0,0.65);
-    padding: 3px 8px;
+    background: rgba(0,0,0,0.68);
+    padding: 4px 9px;
     border-radius: 8px;
     font-size: 11px;
     font-weight: 700;
@@ -172,23 +171,23 @@
     background: linear-gradient(135deg, var(--pink), var(--gold));
     color: #000;
     font-weight: 900;
-    font-size: 12px;
-    padding: 5px 9px;
+    font-size: 13px;
+    padding: 6px 10px;
     border-radius: 99px;
     z-index: 5;
     box-shadow: 0 4px 12px rgba(0,0,0,0.6);
   }
   .pk-score-panel {
     margin-top: 8px;
-    background: rgba(0,0,0,0.55);
-    padding: 6px 10px;
+    background: rgba(0,0,0,0.6);
+    padding: 7px 10px;
     border-radius: 12px;
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.14);
   }
-  .pk-bar-wrap { height: 10px; border-radius: 99px; background: #2563eb; overflow: hidden; display: flex; margin-top: 4px; }
+  .pk-bar-wrap { height: 11px; border-radius: 99px; background: #2563eb; overflow: hidden; display: flex; margin-top: 4px; }
   .pk-left-fill { background: var(--pink); height: 100%; transition: width 0.3s; }
 
-  /* PARTY ROOM: 3 / 6 / 9 EQUAL BOXES FULL-WIDTH (HOST CAMERA INSIDE BOX #1) */
+  /* PARTY ROOM: AUTO-FIT RESPONSIVE BOXES FOR 3 (LARGE), 6 (MEDIUM), 9 (COMPACT) */
   #partyGridOverlay {
     position: fixed;
     top: 104px;
@@ -199,12 +198,41 @@
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
   }
+  /* 3 Seats = Large Boxes fitting phone screen */
+  #partyGridOverlay.seats-3 {
+    height: calc(100vh - 340px);
+    min-height: 220px;
+    max-height: 330px;
+  }
+  #partyGridOverlay.seats-3 .party-seat {
+    height: 100%;
+  }
+  /* 6 Seats = Medium Boxes (2 rows x 3 cols) */
+  #partyGridOverlay.seats-6 {
+    height: calc(100vh - 335px);
+    min-height: 240px;
+    max-height: 350px;
+    grid-template-rows: repeat(2, 1fr);
+  }
+  #partyGridOverlay.seats-6 .party-seat {
+    height: 100%;
+  }
+  /* 9 Seats = Compact Boxes (3 rows x 3 cols) */
+  #partyGridOverlay.seats-9 {
+    height: calc(100vh - 330px);
+    min-height: 260px;
+    max-height: 365px;
+    grid-template-rows: repeat(3, 1fr);
+  }
+  #partyGridOverlay.seats-9 .party-seat {
+    height: 100%;
+  }
+
   .party-seat {
     position: relative;
-    background: rgba(24, 27, 40, 0.85);
+    background: rgba(24, 27, 40, 0.88);
     border: 1.5px solid rgba(255,255,255,0.18);
     border-radius: 14px;
-    height: 104px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
@@ -214,9 +242,7 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .party-seat.host-seat {
-    border-color: var(--gold);
-  }
+  .party-seat.host-seat { border-color: var(--gold); }
   .party-seat video {
     position: absolute;
     inset: 0;
@@ -230,7 +256,7 @@
     bottom: 5px;
     left: 5px;
     right: 5px;
-    background: rgba(0,0,0,0.65);
+    background: rgba(0,0,0,0.68);
     border-radius: 6px;
     padding: 2px 5px;
     font-size: 10px;
@@ -242,9 +268,9 @@
   .premium-lock-overlay { position: fixed; inset: 0; background: rgba(10,11,18,0.92); backdrop-filter: blur(18px); z-index: 45; display: flex; align-items: center; justify-content: center; padding: 20px; }
 
   /* Transparent Floating Chat & Bottom Controls */
-  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 155px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
+  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 145px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
   .solo-chat-margin { right: 96px; }
-  .chat-msg { background: rgba(0,0,0,0.48); backdrop-filter: blur(4px); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; }
+  .chat-msg { background: rgba(0,0,0,0.52); backdrop-filter: blur(4px); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; }
   .live-bottom-bar { position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 15; display: flex; align-items: center; gap: 8px; }
   .live-chat-input { flex: 1; background: rgba(0,0,0,0.52); backdrop-filter: blur(8px); color: #fff; padding: 10px 14px; border-radius: 99px; font-size: 13px; border: 1px solid rgba(255,255,255,0.18); }
   .round-ctrl { width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.52); backdrop-filter: blur(8px); color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; }
@@ -414,11 +440,11 @@
     </div>
 
     <div id="partySizeRow" class="hidden" style="margin-bottom:12px;">
-      <p style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">Party Room Seats (Host Approval Required)</p>
+      <p style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">Party Room Seats (Auto-Fit Phone Screen)</p>
       <select id="partySeatsSelect" class="input-box" style="margin:0;">
-        <option value="3">3 Equal Boxes</option>
-        <option value="6" selected>6 Equal Boxes</option>
-        <option value="9">9 Equal Boxes</option>
+        <option value="3">3 Seats (Large Boxes)</option>
+        <option value="6" selected>6 Seats (Medium Boxes)</option>
+        <option value="9">9 Seats (Compact Boxes)</option>
       </select>
     </div>
 
@@ -484,7 +510,7 @@
   </div>
 </div>
 
-<!-- 10. PROFILE (VISIBLE PHOTO UPLOAD + EDIT PROFILE BUTTONS) -->
+<!-- 10. PROFILE -->
 <div id="profileScreen" class="screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -502,7 +528,6 @@
         <p style="font-size:12px;color:#d1d5db;margin-top:4px;" id="profBio">Global Live Host on Maja hi Maja</p>
       </div>
     </div>
-    <!-- CLEAR VISIBLE PHOTO & EDIT BUTTONS -->
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <button class="btn-secondary" style="padding:10px;font-size:13px;" onclick="triggerPhotoPicker()">📷 Change Photo</button>
       <button class="btn-primary" style="padding:10px;font-size:13px;" onclick="openEditProfileModal()">✏️ Edit Profile</button>
@@ -591,9 +616,8 @@
   </div>
 </div>
 
-<!-- 11. LIVE ROOM (SOLO FULL-SCREEN / PK 2-BOX / PARTY 3-6-9 BOXES) -->
+<!-- 11. LIVE ROOM -->
 <div id="liveRoomScreen" class="hidden">
-  <!-- Solo Full-Screen Camera Video (Hidden in PK & Party so video sits INSIDE boxes) -->
   <video id="soloCameraVideo" autoplay muted playsinline></video>
   <div id="soloGradTop" class="live-gradient-top"></div>
   <div id="soloGradBot" class="live-gradient-bottom"></div>
@@ -624,11 +648,12 @@
   <div class="live-sub-pills">
     <div class="sub-pill" id="autoPilotBadge" style="color:#34d399;border-color:rgba(52,211,153,0.4);">🛡️ Auto-Pilot ON</div>
     <button id="hostStartPremiumBtn" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
+    <button id="partySeatsSwitchBtn" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="cyclePartySeats()">🎙️ Seats: 6</button>
     <div class="sub-pill" style="color:var(--cyan);">💎 <span id="liveGemsEarned">0</span></div>
     <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
   </div>
 
-  <!-- FLOATING WISH GIFT STICKER (SOLO / VIP SOLO ONLY — HIDDEN IN PK & PARTY) -->
+  <!-- FLOATING WISH GIFT STICKER (SOLO / VIP SOLO ONLY) -->
   <div id="floatingWishCard" class="floating-wish-card" onclick="handleWishStickerTap()">
     <div class="wish-tag">WISH</div>
     <div class="wish-icon" id="screenWishIcon">👑</div>
@@ -636,7 +661,7 @@
     <div class="wish-cost" id="screenWishCost">🪙 500</div>
   </div>
 
-  <!-- PK BATTLE: 2 EQUAL SIDE-BY-SIDE VIDEO BOXES (VIDEO INSIDE LEFT BOX) -->
+  <!-- PK BATTLE: 2 EQUAL SIDE-BY-SIDE VIDEO BOXES -->
   <div id="pkStageContainer" class="hidden">
     <div class="pk-boxes-row">
       <div class="pk-video-box">
@@ -645,9 +670,9 @@
       </div>
       <div class="pk-vs-badge">VS</div>
       <div class="pk-video-box rival">
-        <div style="font-size:44px;margin-bottom:6px;">🔥</div>
-        <div style="font-size:13px;font-weight:800;">Rival Star</div>
-        <div style="font-size:10px;color:var(--muted);">Waiting / Live</div>
+        <div style="font-size:48px;margin-bottom:6px;">🔥</div>
+        <div style="font-size:14px;font-weight:800;">Rival Star</div>
+        <div style="font-size:11px;color:var(--muted);">Live Challenger</div>
         <div class="pk-box-label">⚔️ Challenger</div>
       </div>
     </div>
@@ -663,7 +688,7 @@
     </div>
   </div>
 
-  <!-- PARTY ROOM: 3 / 6 / 9 EQUAL BOXES FULL-WIDTH (HOST CAMERA INSIDE BOX #1) -->
+  <!-- PARTY ROOM: 3 (LARGE) / 6 (MEDIUM) / 9 (COMPACT) AUTO-FIT BOXES -->
   <div id="partyGridOverlay" class="hidden"></div>
 
   <!-- Viewer Premium Lock Overlay -->
@@ -742,6 +767,12 @@
     { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3 }
   ];
 
+  const BLOCKED_WORDS = [
+    'fuck', 'fucking', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'cock', 'pussy',
+    'boobs', 'tits', 'nude', 'nudes', 'naked', 'sex', 'porn', 'xxx', 'whore', 'slut',
+    'madarchod', 'bhenchod', 'bhosdike', 'chutiya', 'gandu', 'randi', 'harami', 'kamina'
+  ];
+
   const SAMPLE_ROOMS = [
     { id: 1, host: 'Sophia', flag: '🇺🇸', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃' },
     { id: 2, host: 'Aarav', flag: '🇮🇳', mode: 'PK', viewers: 1290, target: '1v1 PK Match', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸' },
@@ -759,6 +790,7 @@
     gems: 0,
     liveSeconds: 0,
     selectedMode: 'SOLO',
+    partySeatsCount: 6,
     targetGift: GIFTS[5],
     targetQty: 1,
     targetReceived: 0,
@@ -982,7 +1014,6 @@
     document.querySelectorAll('.mode-opt').forEach(m => m.classList.remove('active'));
     el.classList.add('active');
     document.getElementById('partySizeRow').classList.toggle('hidden', mode !== 'PARTY');
-    // Wish sticker setup is only shown for Solo & VIP Solo
     document.getElementById('preLiveWishSection').classList.toggle('hidden', mode === 'PK' || mode === 'PARTY');
   }
 
@@ -1003,7 +1034,6 @@
     el.classList.add('active');
   }
 
-  // CAMERA STREAM MANAGER (Routes video inside Solo, PK Left Box, or Party Seat #1)
   async function attachCameraToElement(videoElementId) {
     try {
       if (!state.stream) {
@@ -1031,6 +1061,7 @@
   async function startLiveBroadcast() {
     state.isHostOwnRoom = true;
     state.targetQty = parseInt(document.getElementById('targetQtySelect').value, 10);
+    state.partySeatsCount = parseInt(document.getElementById('partySeatsSelect').value, 10);
     state.targetReceived = 0;
     state.premiumLocked = state.selectedMode === 'VIP';
     state.pkMyScore = 0;
@@ -1040,11 +1071,11 @@
     document.getElementById('bottomNavBar').classList.add('hidden');
     document.getElementById('viewerPremiumLock').classList.add('hidden');
 
-    // Host sees NO Follow/Report/Block on own room
     document.getElementById('viewerFollowBtn').classList.add('hidden');
     document.getElementById('viewerReportBtn').classList.add('hidden');
     document.getElementById('viewerBlockBtn').classList.add('hidden');
     document.getElementById('hostStartPremiumBtn').classList.toggle('hidden', state.selectedMode === 'PK' || state.selectedMode === 'PARTY');
+    document.getElementById('partySeatsSwitchBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
 
     document.getElementById('liveHostName').textContent = state.userName;
     renderAvatarElement('liveHostAvatar');
@@ -1061,11 +1092,12 @@
     startLiveTimer();
   }
 
-  // JOIN ANOTHER HOST'S ROOM (VIEWER)
+  // JOIN OTHER HOST ROOM (VIEWER)
   async function joinOtherRoom(roomId) {
     const room = SAMPLE_ROOMS.find(r => r.id === roomId);
     state.isHostOwnRoom = false;
     state.selectedMode = room.mode;
+    state.partySeatsCount = 6;
     state.targetGift = GIFTS[5];
     state.targetQty = 1;
     state.targetReceived = 0;
@@ -1079,6 +1111,7 @@
     document.getElementById('viewerReportBtn').classList.remove('hidden');
     document.getElementById('viewerBlockBtn').classList.remove('hidden');
     document.getElementById('hostStartPremiumBtn').classList.add('hidden');
+    document.getElementById('partySeatsSwitchBtn').classList.add('hidden');
 
     document.getElementById('liveHostName').textContent = room.host;
     document.getElementById('liveHostAvatar').textContent = room.host[0];
@@ -1103,7 +1136,14 @@
     startLiveTimer();
   }
 
-  // CONFIGURE SOLO vs PK (2 BOXES) vs PARTY (3/6/9 BOXES WITH HOST INSIDE BOX #1)
+  // CYCLE PARTY SEATS LIVE (3 LARGE -> 6 MEDIUM -> 9 COMPACT)
+  async function cyclePartySeats() {
+    if (state.partySeatsCount === 3) state.partySeatsCount = 6;
+    else if (state.partySeatsCount === 6) state.partySeatsCount = 9;
+    else state.partySeatsCount = 3;
+    await configureLiveStageLayout();
+  }
+
   async function configureLiveStageLayout() {
     const soloVid = document.getElementById('soloCameraVideo');
     const soloGradTop = document.getElementById('soloGradTop');
@@ -1113,7 +1153,6 @@
     const partyGrid = document.getElementById('partyGridOverlay');
     const chatArea = document.getElementById('liveChatArea');
 
-    // Reset all
     soloVid.classList.add('hidden');
     soloGradTop.classList.add('hidden');
     soloGradBot.classList.add('hidden');
@@ -1123,12 +1162,12 @@
     chatArea.classList.remove('solo-chat-margin');
 
     if (state.selectedMode === 'PK') {
-      // PK Mode: Video strictly INSIDE Left PK Box, NO Wish Gift Card
       pkStage.classList.remove('hidden');
       await attachCameraToElement('pkHostVideo');
     } else if (state.selectedMode === 'PARTY') {
-      // Party Mode: 3 / 6 / 9 Equal Full-Width Boxes, Host Video INSIDE Box #1, NO Wish Gift Card
-      const seats = parseInt(document.getElementById('partySeatsSelect').value, 10);
+      const seats = state.partySeatsCount;
+      document.getElementById('partySeatsSwitchBtn').textContent = `🎙️ Seats: ${seats}`;
+      partyGrid.className = `seats-${seats}`;
       partyGrid.innerHTML = Array.from({ length: seats }, (_, i) => {
         if (i === 0) {
           return `
@@ -1140,7 +1179,7 @@
         }
         return `
           <div class="party-seat" onclick="requestPartySeat(${i + 1})">
-            <div style="font-size:20px;color:var(--muted);">➕</div>
+            <div style="font-size:${seats === 3 ? '28px' : '20px'};color:var(--muted);">➕</div>
             <div class="seat-tag">Seat ${i + 1}</div>
           </div>
         `;
@@ -1148,7 +1187,6 @@
       partyGrid.classList.remove('hidden');
       await attachCameraToElement('partyHostVideo');
     } else {
-      // Solo & VIP Solo Mode: Full-Screen Edge-to-Edge Video + Floating Wish Gift Card
       soloVid.classList.remove('hidden');
       soloGradTop.classList.remove('hidden');
       soloGradBot.classList.remove('hidden');
@@ -1166,7 +1204,6 @@
     }
   }
 
-  // FLOATING WISH STICKER ON SOLO SCREEN
   function updateWishStickerUI() {
     document.getElementById('screenWishIcon').textContent = state.targetGift.icon;
     document.getElementById('screenWishProg').textContent = `${state.targetReceived} / ${state.targetQty}`;
@@ -1181,7 +1218,6 @@
     }
   }
 
-  // PREMIUM ROOM LOCK & UNLOCK DURING SOLO LIVE
   function openPremiumSetupModal() {
     if (state.premiumLocked) {
       state.premiumLocked = false;
@@ -1239,7 +1275,21 @@
     switchTab('homeScreen');
   }
 
-  // CHAT & CONTROLS
+  // AUTO-PILOT CHAT FILTER
+  function filterAutoPilotText(rawText) {
+    if (state.premiumLocked) return { text: rawText, censored: false };
+    let clean = rawText;
+    let wasCensored = false;
+    BLOCKED_WORDS.forEach(word => {
+      const regex = new RegExp(`\\b${word}\\b`, 'gi');
+      if (regex.test(clean)) {
+        wasCensored = true;
+        clean = clean.replace(regex, '*'.repeat(word.length));
+      }
+    });
+    return { text: clean, censored: wasCensored };
+  }
+
   function appendChat(sender, text, isGift = false) {
     const box = document.getElementById('liveChatArea');
     const div = document.createElement('div');
@@ -1252,9 +1302,13 @@
 
   function sendLiveChat() {
     const input = document.getElementById('liveChatInput');
-    const msg = input.value.trim();
-    if (!msg) return;
-    appendChat(state.userName, msg);
+    const rawMsg = input.value.trim();
+    if (!rawMsg) return;
+    const filtered = filterAutoPilotText(rawMsg);
+    appendChat(state.userName, filtered.text);
+    if (filtered.censored) {
+      appendChat('System', '🛡️ Auto-Pilot censored inappropriate language.');
+    }
     input.value = '';
   }
 
