@@ -37,19 +37,15 @@
       font-size: 12px; color: #8c8ca8; text-align: center; padding: 6px;
     }
 
-    /* LIVE CONTAINER */
+    /* LAYER 1 (BOTTOM): DARK BACKGROUND CARDS FOR EMPTY SEATS */
     #live-wrapper { position: fixed; inset: 0; width: 100vw; height: 100vh; background: #0a0a14; z-index: 999; }
-    #live-container { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 9990; }
-    body.party-active #live-container div { transform: none !important; }
-
-    /* LAYER 1: DARK BACKGROUND CARDS FOR EMPTY SEATS */
     #six-seat-bg {
       position: fixed;
       top: 56px;
       bottom: 76px;
       left: 8px;
       right: 8px;
-      z-index: 9994;
+      z-index: 9985;
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: repeat(3, 1fr);
@@ -67,7 +63,27 @@
       font-weight: 600;
     }
 
-    /* LAYER 2: SNAP EACH USER VIDEO INTO ITS EXACT SEAT BOX */
+    /* LAYER 2 (MIDDLE): LIVE VIDEO CONTAINER ABOVE EMPTY CARDS */
+    #live-container {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 9990;
+      background: transparent !important;
+    }
+    body.party-active #live-container,
+    body.party-active #live-container > div {
+      background: transparent !important;
+    }
+    body.party-active #live-container div {
+      transform: none !important;
+    }
+    body.spotlight-active #live-container {
+      z-index: 9997 !important;
+    }
+
+    /* SNAP EACH USER VIDEO INTO ITS EXACT SEAT BOX */
     body.party-active #live-container video[data-seat] {
       position: fixed !important;
       width: var(--col-w) !important;
@@ -102,7 +118,7 @@
       left: calc(8px + var(--col-w) + 8px) !important;
     }
 
-    /* LAYER 3: SEAT BORDERS, LABELS & FULL BUTTONS ON TOP */
+    /* LAYER 3 (TOP): SEAT BORDERS, LABELS & FULL BUTTONS */
     #six-seat-overlay {
       position: fixed;
       top: 56px;
@@ -448,6 +464,7 @@
       }
       document.querySelectorAll("#live-container video").forEach(v => v.classList.remove("spotlight-video"));
       targetVideo.classList.add("spotlight-video");
+      document.body.classList.add("spotlight-active");
 
       document.getElementById("six-seat-overlay").classList.add("hidden");
       document.getElementById("six-seat-bg").classList.add("hidden");
@@ -459,6 +476,7 @@
 
     function exitSeatFull() {
       document.querySelectorAll("#live-container video").forEach(v => v.classList.remove("spotlight-video"));
+      document.body.classList.remove("spotlight-active");
 
       document.getElementById("exit-full-btn").classList.add("hidden");
       if (isPartyMode) {
