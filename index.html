@@ -76,7 +76,7 @@
       border: 1.5px solid rgba(168, 85, 247, 0.4); border-radius: 12px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden;
     }
-    .seat-cell.occupied { background: rgba(20, 16, 38, 0.55); border-color: rgba(255, 77, 141, 0.75); }
+    .seat-cell.occupied { background: transparent; border-color: rgba(255, 77, 141, 0.8); }
     .seat-top-bar { position: absolute; top: 4px; left: 5px; right: 5px; z-index: 28; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
     .seat-gift-badge { background: rgba(9, 8, 18, 0.78); color: #ffd166; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 8px; }
     .seat-btn-group { display: flex; gap: 3px; pointer-events: auto; }
@@ -112,12 +112,12 @@
     .btn-accept { background: #16a34a; color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-reject { background: #dc2626; color: #fff; border: none; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* ZEGO VIDEO LAYER */
+    /* ZEGO VIDEO LAYER — DIRECT GROUPCALL STREAM SNAPPED INTO EQUAL BOXES */
     #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 22 !important; background: transparent !important; pointer-events: none !important; overflow: hidden !important; }
-    #live-container * { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
-    #live-container video, #live-container audio { visibility: visible !important; opacity: 1 !important; }
+    #live-container div { transform: none !important; filter: none !important; contain: none !important; background: transparent !important; background-color: transparent !important; }
+    #live-container svg, #live-container button, #live-container span, #live-container p, #live-container img { opacity: 0 !important; pointer-events: none !important; }
     body.spotlight-active #live-container { z-index: 80 !important; background: #000 !important; }
-    #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 22 !important; background: #000 !important; }
+    #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 22 !important; background: #000 !important; opacity: 1 !important; visibility: visible !important; }
     #exit-full-btn { position: fixed; top: 14px; right: 14px; z-index: 95; background: #ff3b8d; color: #fff; border: none; border-radius: 20px; padding: 8px 14px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.6); cursor: pointer; }
 
     /* BOTTOM CHAT, VIEWER Q&A & CONTROLS */
@@ -178,7 +178,7 @@
     <div id="age-error" class="error"></div>
   </div>
 
-  <!-- STEP 2: LOBBY (ONLY HOST OR VIEWER — GUESTS MUST REQUEST & GET HOST APPROVAL) -->
+  <!-- STEP 2: LOBBY -->
   <div id="lobby-screen" class="card hidden">
     <h1>Maja hi Maja Lobby</h1>
     <p class="sub">18+ Verified · Host Approval Seat System</p>
@@ -349,7 +349,7 @@
     let currentUserName = "User";
     let currentUserID = "";
     let currentRoomID = "maja101";
-    let currentRole = "Host"; // "Host" | "Viewer" | "ApprovedGuest"
+    let currentRole = "Host";
     let myApprovedSeat = -1;
     let totalSeats = 6;
     let spotlightSeat = -1;
@@ -362,10 +362,8 @@
     let currentFacing = "user";
     let isFlipping = false;
 
-    // Seat occupancy & approval queue
-    // seatOccupants[idx] = { userID, userName } or null
     let seatOccupants = {};
-    let pendingRequests = []; // [{ userID, userName, seatNum }]
+    let pendingRequests = [];
     let viewerRequestPending = false;
 
     function verifyAge() {
@@ -423,7 +421,6 @@
             '<div class="seat-avatar-ring" id="seat-avatar-' + i + '">' + occ.userName.charAt(0).toUpperCase() + '</div>' +
             '<div class="seat-bottom-name" id="seat-lbl-' + i + '">' + occ.userName + '</div>';
         } else {
-          // Empty seat: Host invites via WhatsApp; Viewer taps to Request Host Approval
           const tapAction = currentRole === "Host"
             ? 'shareWhatsApp()'
             : 'requestSeatJoin(' + (i + 1) + ')';
@@ -484,7 +481,6 @@
         }
       } catch (e) {}
 
-      // Fallback via hidden Zego text chat input inside #live-container
       try {
         const container = document.getElementById("live-container");
         const input = container.querySelector("input[type='text'], textarea");
@@ -661,7 +657,11 @@
     }
 
     function handleIncomingMessage(msgInfo) {
-      const raw = (msgInfo && msgInfo.message) ? String(msgInfo.message) : "";
+      if (Array.isArray(msgInfo)) {
+        msgInfo.forEach(item => handleIncomingMessage(item));
+        return;
+      }
+      const raw = (msgInfo && msgInfo.message) ? String(msgInfo.message) : (typeof msgInfo === "string" ? msgInfo : "");
       if (!raw) return;
 
       if (raw.startsWith("__REQ_JOIN__|")) {
@@ -905,12 +905,21 @@
 
     function syncSeats() {
       const cells = document.querySelectorAll("#seat-grid .seat-cell");
-      const videos = Array.from(document.querySelectorAll("#live-container video"));
+      const allVideos = Array.from(document.querySelectorAll("#live-container video"));
+      // Only keep video elements that actually have a live video stream
+      const activeVideos = allVideos.filter(v => v.srcObject && v.srcObject.getVideoTracks().length > 0);
+
+      allVideos.forEach(v => {
+        if (!activeVideos.includes(v)) {
+          v.style.setProperty("display", "none", "important");
+        }
+      });
 
       if (spotlightSeat >= 0) {
-        videos.forEach((v, idx) => {
-          const ok = v.srcObject && (!v.muted || isCamOn);
-          if (idx === spotlightSeat && ok) {
+        activeVideos.forEach((v, idx) => {
+          const seatAttr = parseInt(v.getAttribute("data-seat") || String(idx), 10);
+          const ok = (!v.muted || isCamOn);
+          if (seatAttr === spotlightSeat && ok) {
             v.style.setProperty("display", "block", "important");
             v.style.setProperty("top", "0px", "important");
             v.style.setProperty("left", "0px", "important");
@@ -925,16 +934,32 @@
         return;
       }
 
-      videos.forEach((v, idx) => {
-        // Place local ApprovedGuest into their assigned seat box if available
-        let targetIdx = idx;
-        if (v.muted && currentRole === "ApprovedGuest" && myApprovedSeat >= 1 && myApprovedSeat < totalSeats) {
-          targetIdx = myApprovedSeat;
+      const occupiedSeatIndices = Object.keys(seatOccupants).map(Number).sort((a, b) => a - b);
+      let remoteSlotCursor = 0;
+
+      activeVideos.forEach((v) => {
+        let targetIdx = -1;
+        if (v.muted) {
+          // Local video
+          if (currentRole === "Host") targetIdx = 0;
+          else if (currentRole === "ApprovedGuest" && myApprovedSeat >= 1) targetIdx = myApprovedSeat;
+        } else {
+          // Remote video: Seat 0 if viewer, otherwise next occupied seat
+          while (remoteSlotCursor < occupiedSeatIndices.length) {
+            const candidate = occupiedSeatIndices[remoteSlotCursor++];
+            if (currentRole === "Host" && candidate === 0) continue;
+            if (currentRole === "ApprovedGuest" && candidate === myApprovedSeat) continue;
+            targetIdx = candidate;
+            break;
+          }
+          if (targetIdx === -1 && currentRole !== "Host") {
+            targetIdx = 0;
+          }
         }
-        if (targetIdx < totalSeats && cells[targetIdx]) {
+
+        if (targetIdx >= 0 && targetIdx < totalSeats && cells[targetIdx]) {
           v.setAttribute("data-seat", String(targetIdx));
-          const isLocal = v.muted;
-          const showVid = v.srcObject && (!isLocal || isCamOn);
+          const showVid = (!v.muted || isCamOn);
           const avatarEl = document.getElementById("seat-avatar-" + targetIdx);
 
           if (showVid) {
@@ -1014,17 +1039,21 @@
     function connectZegoRoom(canPublish) {
       const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(APP_ID, SERVER_SECRET, currentRoomID, currentUserID, currentUserName);
       zpInstance = ZegoUIKitPrebuilt.create(kitToken);
-      const zegoRole = canPublish ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience;
 
       zpInstance.joinRoom({
         container: document.getElementById("live-container"),
         scenario: {
-          mode: ZegoUIKitPrebuilt.LiveStreaming,
-          config: { role: zegoRole }
+          mode: ZegoUIKitPrebuilt.GroupCall
         },
         showPreJoinView: false,
         turnOnCameraWhenJoining: canPublish,
         turnOnMicrophoneWhenJoining: canPublish,
+        showMyCameraToggleButton: false,
+        showMyMicrophoneToggleButton: false,
+        showAudioVideoSettingsButton: false,
+        showScreenSharingButton: false,
+        showLayoutButton: false,
+        maxUsers: 15,
         onInRoomMessageReceived: (messageInfo) => {
           handleIncomingMessage(messageInfo);
         },
@@ -1079,7 +1108,6 @@
       document.getElementById("viewer-req-btn").classList.toggle("hidden", isHost);
       document.getElementById("guest-leave-seat-btn").classList.add("hidden");
 
-      // Viewers cannot use mic/cam until Host accepts their request
       document.getElementById("btn-mic").classList.toggle("hidden", !isHost);
       document.getElementById("btn-cam").classList.toggle("hidden", !isHost);
       document.getElementById("btn-flip").classList.toggle("hidden", !isHost);
