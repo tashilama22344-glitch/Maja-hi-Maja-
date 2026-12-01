@@ -22,10 +22,11 @@
     #six-seat-bg, #six-seat-overlay { position: fixed; top: 56px; bottom: 76px; left: 8px; right: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; pointer-events: none; }
     #six-seat-bg { z-index: 9991; }
     #six-seat-overlay { z-index: 9996; }
+    body.spotlight-active #six-seat-bg { inset: 0; top: 0; bottom: 0; left: 0; right: 0; background: #000; z-index: 9993; }
     .seat-bg-card { background: #161628; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; color: #8c8ca8; font-size: 12px; font-weight: 600; }
     .join-seat-btn { pointer-events: auto; background: rgba(255, 77, 141, 0.18); color: #ff85b3; border: 1px dashed rgba(255, 77, 141, 0.7); border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .join-seat-btn:active { background: #ff4d8d; color: #fff; }
-    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 9994 !important; background: transparent !important; pointer-events: none !important; }
+    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: auto !important; background: transparent !important; pointer-events: none !important; }
     body.party-active #live-container div { transform: none !important; background: transparent !important; background-color: transparent !important; }
     body.party-active #live-container button, body.party-active #live-container [role="button"], body.party-active #live-container input, body.party-active #live-container textarea { pointer-events: auto !important; }
     body.party-active #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 9995 !important; background: #161628 !important; }
@@ -33,8 +34,7 @@
     .seat-header { display: flex; justify-content: space-between; align-items: center; }
     .seat-tag { background: rgba(15, 15, 26, 0.85); color: #ff85b3; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255, 77, 141, 0.35); }
     .seat-full-btn { pointer-events: auto; background: rgba(15, 15, 26, 0.9); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; padding: 3px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
-    body.party-active #live-container video.spotlight-video { display: block !important; position: fixed !important; inset: 0 !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100dvh !important; border-radius: 0 !important; object-fit: cover !important; z-index: 9998 !important; background: #000 !important; }
-    #exit-full-btn { position: fixed; top: 58px; right: 10px; z-index: 10005; background: #ff4d8d; color: #fff; border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    #exit-full-btn { position: fixed; top: 58px; right: 10px; z-index: 10005; background: #ff4d8d; color: #fff; border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.5); cursor: pointer; }
     #gift-bar { position: fixed; top: 10px; left: 8px; right: 8px; z-index: 10000; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: rgba(15, 15, 26, 0.88); backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
     .coin-group { display: flex; align-items: center; gap: 5px; }
     .coin-badge { font-size: 12px; font-weight: 700; color: #ffd166; white-space: nowrap; }
@@ -148,6 +148,7 @@
     let coins = parseInt(localStorage.getItem("maja_coins") || "500", 10);
     let currentUserName = "Guest";
     let isPartyMode = false;
+    let spotlightSeat = -1;
     let seatSyncTimer = null;
 
     function updateCoinUI() { document.getElementById("coin-count").textContent = coins; }
@@ -162,16 +163,35 @@
     }
 
     function syncPartyVideos() {
-      if (!isPartyMode || document.body.classList.contains("spotlight-active")) return;
+      if (!isPartyMode) return;
       const seatBoxes = document.querySelectorAll("#six-seat-overlay .seat-box");
       const bgCards = document.querySelectorAll("#six-seat-bg .seat-bg-card");
       const videos = document.querySelectorAll("#live-container video");
+
+      if (spotlightSeat >= 0) {
+        videos.forEach((v, idx) => {
+          if (idx === spotlightSeat && v.srcObject) {
+            v.style.setProperty("display", "block", "important");
+            v.style.setProperty("top", "0px", "important");
+            v.style.setProperty("left", "0px", "important");
+            v.style.setProperty("width", "100vw", "important");
+            v.style.setProperty("height", "100dvh", "important");
+            v.style.setProperty("border-radius", "0px", "important");
+            v.style.setProperty("z-index", "9998", "important");
+          } else {
+            v.style.setProperty("display", "none", "important");
+          }
+        });
+        return;
+      }
 
       videos.forEach((v, idx) => {
         if (idx < 6 && seatBoxes[idx]) {
           v.setAttribute("data-seat", String(idx));
           if (v.srcObject) {
             v.style.setProperty("display", "block", "important");
+            v.style.setProperty("border-radius", "12px", "important");
+            v.style.setProperty("z-index", "9995", "important");
             const rect = seatBoxes[idx].getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
               v.style.setProperty("top", rect.top + "px", "important");
@@ -202,22 +222,26 @@
 
     function makeSeatFull(seatIndex) {
       const targetVideo = document.querySelector('#live-container video[data-seat="' + seatIndex + '"]');
-      if (!targetVideo || targetVideo.style.display === "none") {
+      if (!targetVideo || !targetVideo.srcObject) {
         showAlert("Seat " + (seatIndex + 1) + " is currently empty.");
         return;
       }
-      document.querySelectorAll("#live-container video").forEach(v => v.classList.remove("spotlight-video"));
-      targetVideo.classList.add("spotlight-video");
+      spotlightSeat = seatIndex;
       document.body.classList.add("spotlight-active");
       document.getElementById("six-seat-overlay").classList.add("hidden");
-      document.getElementById("six-seat-bg").classList.add("hidden");
       const exitBtn = document.getElementById("exit-full-btn");
       exitBtn.textContent = "✕ Exit Seat " + (seatIndex + 1);
       exitBtn.classList.remove("hidden");
+      syncPartyVideos();
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen();
+        }
+      } catch (e) {}
     }
 
     function exitSeatFull() {
-      document.querySelectorAll("#live-container video").forEach(v => v.classList.remove("spotlight-video"));
+      spotlightSeat = -1;
       document.body.classList.remove("spotlight-active");
       document.getElementById("exit-full-btn").classList.add("hidden");
       if (isPartyMode) {
@@ -225,6 +249,11 @@
         document.getElementById("six-seat-overlay").classList.remove("hidden");
         syncPartyVideos();
       }
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      } catch (e) {}
     }
 
     function openRecharge() { document.getElementById("recharge-modal").classList.remove("hidden"); }
@@ -299,6 +328,7 @@
 
       if (modeVal === "Party6") {
         isPartyMode = true;
+        spotlightSeat = -1;
         document.body.classList.add("party-active");
         document.getElementById("six-seat-bg").classList.remove("hidden");
         document.getElementById("six-seat-overlay").classList.remove("hidden");
@@ -318,6 +348,7 @@
         });
       } else {
         isPartyMode = false;
+        spotlightSeat = -1;
         document.body.classList.remove("party-active");
         document.getElementById("six-seat-bg").classList.add("hidden");
         document.getElementById("six-seat-overlay").classList.add("hidden");
