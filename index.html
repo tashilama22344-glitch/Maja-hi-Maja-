@@ -16,10 +16,9 @@
   .hidden { display: none !important; }
 
   .screen { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow-y: auto; padding-bottom: 84px; }
-  .center-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px; }
-  .modal-box { background: var(--card); border: 1px solid rgba(255,255,255,0.14); border-radius: 22px; padding: 22px; width: 100%; max-width: 400px; text-align: center; }
+  .center-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal-box { background: var(--card); border: 1px solid rgba(255,255,255,0.15); border-radius: 22px; padding: 22px; width: 100%; max-width: 400px; text-align: center; }
 
-  /* Splash Screen with Direct Fallback Button */
   #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #2a1038, #0b0c10 70%); z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
   .logo-orb { width: 92px; height: 92px; border-radius: 28px; background: linear-gradient(135deg, var(--pink), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 42px; box-shadow: 0 10px 35px rgba(255,46,116,0.5); margin-bottom: 16px; }
 
@@ -91,7 +90,7 @@
   .wish-prog { font-size: 10px; font-weight: 800; }
   .wish-cost { font-size: 9px; color: var(--gold); font-weight: 700; }
 
-  /* PK Stage (2 Large Side-by-Side Boxes) */
+  /* PK Stage */
   #pkStageContainer { position: fixed; top: 102px; left: 10px; right: 10px; z-index: 10; }
   .pk-boxes-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 350px; position: relative; }
   .pk-video-box { position: relative; border-radius: 16px; overflow: hidden; background: #171a26; border: 2px solid rgba(255,46,116,0.75); }
@@ -149,15 +148,15 @@
 </head>
 <body>
 
-<!-- 1. SPLASH SCREEN WITH DIRECT BUTTON (NEVER GETS STUCK) -->
-<div id="splashScreen" onclick="this.style.display='none';document.getElementById('ageGateModal').classList.remove('hidden');">
+<!-- 1. SPLASH SCREEN -->
+<div id="splashScreen" onclick="this.classList.add('hidden');document.getElementById('ageGateModal').classList.remove('hidden');">
   <div class="logo-orb">🔥</div>
   <h1 style="font-size:26px;font-weight:900;">Maja hi Maja</h1>
   <p style="color:var(--muted);font-size:13px;margin:6px 0 22px;">Global Live Streaming & Party</p>
   <button type="button" class="btn-primary" style="max-width:220px;">Enter App</button>
 </div>
 
-<!-- 2. 18+ AGE GATE -->
+<!-- 2. 18+ AGE GATE (INLINE GUARANTEED NEXT STEP) -->
 <div id="ageGateModal" class="center-modal hidden">
   <div class="modal-box">
     <div style="font-size:44px;margin-bottom:10px;">🔞</div>
@@ -165,24 +164,24 @@
     <p style="color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:18px;">
       You must be 18 years or older to enter Maja hi Maja. By continuing, you agree to our Terms of Service and Community Safety Policy.
     </p>
-    <button class="btn-primary" onclick="confirmAge()">I am 18+ & Agree</button>
+    <button type="button" class="btn-primary" onclick="document.getElementById('ageGateModal').classList.add('hidden');document.getElementById('loginModal').classList.remove('hidden');">I am 18+ & Agree</button>
   </div>
 </div>
 
-<!-- 3. LOGIN MODAL -->
+<!-- 3. LOGIN MODAL (INLINE GUARANTEED NEXT STEP) -->
 <div id="loginModal" class="center-modal hidden">
   <div class="modal-box">
     <div style="font-size:38px;margin-bottom:8px;">🌍</div>
     <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;">Sign In to Maja hi Maja</h2>
     <p style="color:var(--muted);font-size:12px;margin-bottom:16px;">Connect with global hosts & earn live rewards</p>
-    <button class="btn-primary" style="margin-bottom:10px;" onclick="loginAsUser('Google User')">Continue with Google</button>
-    <button class="btn-secondary" style="margin-bottom:10px;" onclick="loginAsUser('Facebook User')">Continue with Facebook</button>
-    <button class="btn-secondary" style="margin-bottom:14px;" onclick="loginAsUser('Twitter User')">Continue with Twitter (X)</button>
+    <button type="button" class="btn-primary" style="margin-bottom:10px;" onclick="document.getElementById('loginModal').classList.add('hidden');document.getElementById('profileSetupModal').classList.remove('hidden');if(window.loginAsUser)loginAsUser('Google User');">Continue with Google</button>
+    <button type="button" class="btn-secondary" style="margin-bottom:10px;" onclick="document.getElementById('loginModal').classList.add('hidden');document.getElementById('profileSetupModal').classList.remove('hidden');if(window.loginAsUser)loginAsUser('Facebook User');">Continue with Facebook</button>
+    <button type="button" class="btn-secondary" style="margin-bottom:14px;" onclick="document.getElementById('loginModal').classList.add('hidden');document.getElementById('profileSetupModal').classList.remove('hidden');if(window.loginAsUser)loginAsUser('Twitter User');">Continue with Twitter (X)</button>
     <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">
       <p style="font-size:11px;color:var(--gold);margin-bottom:8px;font-weight:700;">👑 Owner / Admin VIP Access</p>
       <div style="display:flex;gap:8px;">
         <input id="ownerPinInput" type="password" maxlength="4" placeholder="Enter PIN" class="input-box" style="margin:0;text-align:center;" />
-        <button class="btn-primary" style="width:auto;padding:0 18px;" onclick="loginOwner()">Unlock</button>
+        <button type="button" class="btn-primary" style="width:auto;padding:0 18px;" onclick="if(document.getElementById('ownerPinInput').value.trim()==='7860'){document.getElementById('loginModal').classList.add('hidden');document.getElementById('welcomeBonusModal').classList.remove('hidden');if(window.loginOwner)loginOwner();}else{alert('Invalid PIN');}">Unlock</button>
       </div>
     </div>
   </div>
@@ -195,7 +194,7 @@
     <p style="color:var(--muted);font-size:12px;margin-bottom:12px;">Upload your photo, display name & country</p>
     <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:12px;">
       <div id="setupAvatarPreview" class="avatar-circle" style="width:72px;height:72px;font-size:28px;margin-bottom:8px;">U</div>
-      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="triggerPhotoPicker()">📷 Upload Profile Photo</button>
+      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Upload Profile Photo</button>
     </div>
     <input id="setupNameInput" type="text" placeholder="Enter Display Name" class="input-box" />
     <select id="setupGenderInput" class="input-box">
@@ -210,11 +209,11 @@
       <option value="🇸🇦 Saudi Arabia">🇸🇦 Saudi Arabia</option>
       <option value="🇵🇭 Philippines">🇵🇭 Philippines</option>
     </select>
-    <button class="btn-primary" onclick="finishProfileSetup()">Save & Enter App</button>
+    <button type="button" class="btn-primary" onclick="document.getElementById('profileSetupModal').classList.add('hidden');document.getElementById('welcomeBonusModal').classList.remove('hidden');if(window.finishProfileSetup)finishProfileSetup();">Save & Enter App</button>
   </div>
 </div>
 
-<input id="globalPhotoFileInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
+<input id="globalPhotoFileInput" type="file" accept="image/*" class="hidden" onchange="if(window.handlePhotoSelected)handlePhotoSelected(event)" />
 
 <!-- 5. WELCOME BONUS -->
 <div id="welcomeBonusModal" class="center-modal hidden">
@@ -222,7 +221,7 @@
     <div style="font-size:48px;margin-bottom:8px;">🎁</div>
     <h2 style="font-size:20px;font-weight:800;color:var(--gold);margin-bottom:6px;">Day 1 Check-In Bonus!</h2>
     <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">You received <strong style="color:#fff;">+200 Free Coins</strong> to send gifts in live rooms.</p>
-    <button class="btn-primary" onclick="claimWelcomeBonus()">Claim +200 Coins</button>
+    <button type="button" class="btn-primary" onclick="document.getElementById('welcomeBonusModal').classList.add('hidden');if(window.claimWelcomeBonus)claimWelcomeBonus();">Claim +200 Coins</button>
   </div>
 </div>
 
@@ -266,7 +265,7 @@
         <option value="500">500 Coins / Min</option>
         <option value="1000">1,000 Coins / Min</option>
       </select>
-      <button class="btn-primary" style="width:auto;padding:0 16px;" onclick="saveCallRate()">Save</button>
+      <button type="button" class="btn-primary" style="width:auto;padding:0 16px;" onclick="saveCallRate()">Save</button>
     </div>
   </div>
   <div id="callHostsList"></div>
@@ -277,7 +276,7 @@
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <div class="brand-title">Pre-Live Setup</div>
-      <button class="icon-pill" onclick="switchTab('homeScreen')">✕ Close</button>
+      <button type="button" class="icon-pill" onclick="switchTab('homeScreen')">✕ Close</button>
     </div>
   </div>
   <div class="prelive-wrap">
@@ -297,7 +296,7 @@
       <video id="preLivePreview" autoplay muted playsinline></video>
       <div style="position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;">
         <span class="mode-badge" id="previewCountryBadge">🇮🇳 India</span>
-        <button class="icon-pill" onclick="toggleBeauty()">✨ Beauty: <span id="preBeautyText">ON</span></button>
+        <button type="button" class="icon-pill" onclick="toggleBeauty()">✨ Beauty: <span id="preBeautyText">ON</span></button>
       </div>
     </div>
 
@@ -324,7 +323,7 @@
       <div style="font-size:11px;color:var(--muted);">By tapping <strong>Start Live</strong>, you confirm you are 18+ and agree to our Community Guidelines.</div>
     </div>
 
-    <button class="btn-primary" onclick="startLiveBroadcast()">Start Live</button>
+    <button type="button" class="btn-primary" onclick="startLiveBroadcast()">Start Live</button>
   </div>
 </div>
 
@@ -340,7 +339,7 @@
     <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Share your personal invite code. Earn +100 Coins per active friend.</p>
     <div style="display:flex;gap:8px;">
       <input id="myInviteCode" type="text" readonly value="MAJA7860" class="input-box" style="margin:0;font-weight:800;color:var(--gold);" />
-      <button class="btn-primary" style="width:auto;padding:0 16px;" onclick="copyInvite()">Copy</button>
+      <button type="button" class="btn-primary" style="width:auto;padding:0 16px;" onclick="copyInvite()">Copy</button>
     </div>
   </div>
   <div class="section-card">
@@ -348,7 +347,7 @@
     <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Join an Agency or recruit hosts under your Agent Code to earn 10% commission on their Gems.</p>
     <div style="display:flex;gap:8px;margin-bottom:8px;">
       <input id="agencyCodeInput" type="text" placeholder="Enter Agent Code (e.g. AGENT10)" class="input-box" style="margin:0;" />
-      <button class="btn-secondary" style="width:auto;padding:0 16px;" onclick="bindAgency()">Bind</button>
+      <button type="button" class="btn-secondary" style="width:auto;padding:0 16px;" onclick="bindAgency()">Bind</button>
     </div>
     <p id="agencyStatusText" style="font-size:12px;color:var(--green);font-weight:700;">Agent Status: Active (10% Team Bonus Enabled)</p>
   </div>
@@ -365,7 +364,7 @@
 
   <div class="section-card">
     <div style="display:flex;align-items:center;gap:14px;margin-bottom:14px;">
-      <div class="avatar-circle" style="width:68px;height:68px;font-size:26px;" id="profAvatar" onclick="triggerPhotoPicker()">A</div>
+      <div class="avatar-circle" style="width:68px;height:68px;font-size:26px;" id="profAvatar" onclick="document.getElementById('globalPhotoFileInput').click()">A</div>
       <div style="flex:1;">
         <h3 style="font-size:18px;font-weight:800;" id="profName">App Owner</h3>
         <p style="font-size:12px;color:var(--muted);margin-top:2px;" id="profMeta">ID: 882910 • 🇮🇳 India</p>
@@ -373,8 +372,8 @@
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-      <button class="btn-secondary" style="padding:10px;font-size:13px;" onclick="triggerPhotoPicker()">📷 Change Photo</button>
-      <button class="btn-primary" style="padding:10px;font-size:13px;" onclick="openEditProfileModal()">✏️ Edit Profile</button>
+      <button type="button" class="btn-secondary" style="padding:10px;font-size:13px;" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Change Photo</button>
+      <button type="button" class="btn-primary" style="padding:10px;font-size:13px;" onclick="openEditProfileModal()">✏️ Edit Profile</button>
     </div>
   </div>
 
@@ -383,7 +382,7 @@
       <div style="background:var(--card2);padding:12px;border-radius:14px;">
         <p style="font-size:11px;color:var(--muted);">My Coins (Gifting)</p>
         <h3 style="font-size:18px;color:var(--gold);margin:4px 0;">🪙 <span id="profCoins">200</span></h3>
-        <button class="btn-secondary" style="padding:6px;font-size:11px;" onclick="topUpCoins()">+ Top Up</button>
+        <button type="button" class="btn-secondary" style="padding:6px;font-size:11px;" onclick="topUpCoins()">+ Top Up</button>
       </div>
       <div style="background:var(--card2);padding:12px;border-radius:14px;">
         <p style="font-size:11px;color:var(--muted);">My Gems (Earnings)</p>
@@ -428,7 +427,7 @@
     <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">
       Exchange Rate: <strong>10,000 Gems = ₹1,000 ($12)</strong> • Applicable platform & tax fees calculated automatically.
     </p>
-    <button class="btn-primary" onclick="requestWithdrawal()">Withdraw Gems</button>
+    <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw Gems</button>
   </div>
 </div>
 
@@ -438,7 +437,7 @@
     <h2 style="font-size:18px;font-weight:800;margin-bottom:12px;">✏️ Edit Profile</h2>
     <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:12px;">
       <div id="editAvatarPreview" class="avatar-circle" style="width:68px;height:68px;font-size:26px;margin-bottom:8px;">A</div>
-      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="triggerPhotoPicker()">📷 Select Photo from Gallery</button>
+      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Select Photo from Gallery</button>
     </div>
     <input id="editNameInput" type="text" class="input-box" placeholder="Display Name" />
     <input id="editBioInput" type="text" class="input-box" placeholder="Short Bio" />
@@ -451,8 +450,8 @@
       <option value="🇵🇭 Philippines">🇵🇭 Philippines</option>
     </select>
     <div style="display:flex;gap:8px;">
-      <button class="btn-secondary" onclick="closeEditProfileModal()">Cancel</button>
-      <button class="btn-primary" onclick="saveEditedProfile()">Save Changes</button>
+      <button type="button" class="btn-secondary" onclick="document.getElementById('editProfileModal').classList.add('hidden')">Cancel</button>
+      <button type="button" class="btn-primary" onclick="saveEditedProfile()">Save Changes</button>
     </div>
   </div>
 </div>
@@ -478,26 +477,25 @@
         </div>
         <div style="font-size:10px;color:#d1d5db;" id="liveModeSubtitle">SOLO • Public</div>
       </div>
-      <button id="viewerFollowBtn" class="hidden" style="background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:4px;cursor:pointer;" onclick="toggleFollow()">+ Follow</button>
+      <button id="viewerFollowBtn" type="button" class="hidden" style="background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:4px;cursor:pointer;" onclick="toggleFollow()">+ Follow</button>
     </div>
 
     <div class="top-actions">
       <div class="icon-pill">👁 <span id="liveViewersCount">128</span></div>
-      <button id="viewerReportBtn" class="icon-pill hidden" onclick="reportRoom()">⚠️</button>
-      <button id="viewerBlockBtn" class="icon-pill hidden" onclick="blockRoom()">🚫</button>
-      <button class="close-live-btn" onclick="endLiveRoom()">✕</button>
+      <button id="viewerReportBtn" type="button" class="icon-pill hidden" onclick="reportRoom()">⚠️</button>
+      <button id="viewerBlockBtn" type="button" class="icon-pill hidden" onclick="blockRoom()">🚫</button>
+      <button type="button" class="close-live-btn" onclick="endLiveRoom()">✕</button>
     </div>
   </div>
 
   <div class="live-sub-pills">
     <div class="sub-pill" id="autoPilotBadge" style="color:#34d399;border-color:rgba(52,211,153,0.4);">🛡️ Auto-Pilot ON</div>
-    <button id="hostStartPremiumBtn" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
-    <button id="partyAutoExpandBtn" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="simulateViewerGrowthExpand()">📈 Video Grid: 3 Boxes</button>
+    <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
+    <button id="partyAutoExpandBtn" type="button" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="simulateViewerGrowthExpand()">📈 Video Grid: 3 Boxes</button>
     <div class="sub-pill" style="color:var(--cyan);">💎 <span id="liveGemsEarned">0</span></div>
     <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
   </div>
 
-  <!-- Floating Wish Sticker (Solo Only) -->
   <div id="floatingWishCard" class="floating-wish-card" onclick="handleWishStickerTap()">
     <div class="wish-tag">WISH</div>
     <div class="wish-icon" id="screenWishIcon">👑</div>
@@ -505,7 +503,6 @@
     <div class="wish-cost" id="screenWishCost">🪙 500</div>
   </div>
 
-  <!-- PK Battle Stage -->
   <div id="pkStageContainer" class="hidden">
     <div class="pk-boxes-row">
       <div class="pk-video-box">
@@ -536,7 +533,6 @@
     </div>
   </div>
 
-  <!-- Hybrid Party Stage: Top 3/6/9 Video Boxes + Bottom 4 Audio-Only Voice Seats -->
   <div id="partyStageWrapper" class="hidden">
     <div id="partyGridOverlay"></div>
     <div class="audio-seats-panel">
@@ -548,28 +544,26 @@
     </div>
   </div>
 
-  <!-- Viewer Premium Lock -->
   <div id="viewerPremiumLock" class="premium-lock-overlay hidden">
     <div class="modal-box">
       <div style="font-size:46px;margin-bottom:8px;">👑</div>
       <h2 style="font-size:19px;font-weight:800;color:var(--gold);margin-bottom:6px;">Premium VIP Room</h2>
       <p style="color:var(--muted);font-size:13px;margin-bottom:16px;" id="premiumLockDesc">Send Crown (500 Coins) to unlock & watch this live stream.</p>
-      <button class="btn-primary" onclick="unlockPremiumWithGift()">🎁 Send Gift & Unlock</button>
+      <button type="button" class="btn-primary" onclick="unlockPremiumWithGift()">🎁 Send Gift & Unlock</button>
     </div>
   </div>
 
   <div id="giftAnimStage"></div>
   <div id="liveChatArea" class="live-chat-area solo-chat-margin"></div>
 
-  <!-- Bottom Controls (Includes Camera ON/OFF Button) -->
   <div class="live-bottom-bar">
     <input id="liveChatInput" type="text" class="live-chat-input" placeholder="Say something..." onkeydown="if(event.key==='Enter') sendLiveChat()" />
-    <button class="round-ctrl" onclick="sendLiveChat()">➤</button>
-    <button class="round-ctrl" id="camToggleBtn" onclick="toggleCamera()">📹</button>
-    <button class="round-ctrl" id="micToggleBtn" onclick="toggleMic()">🎤</button>
-    <button class="round-ctrl" onclick="toggleBeauty()">✨</button>
-    <button class="round-ctrl" onclick="flipCamera()">🔄</button>
-    <button class="gift-trigger-btn" onclick="openGiftStore()">🎁</button>
+    <button type="button" class="round-ctrl" onclick="sendLiveChat()">➤</button>
+    <button type="button" class="round-ctrl" id="camToggleBtn" onclick="toggleCamera()">📹</button>
+    <button type="button" class="round-ctrl" id="micToggleBtn" onclick="toggleMic()">🎤</button>
+    <button type="button" class="round-ctrl" onclick="toggleBeauty()">✨</button>
+    <button type="button" class="round-ctrl" onclick="flipCamera()">🔄</button>
+    <button type="button" class="gift-trigger-btn" onclick="openGiftStore()">🎁</button>
   </div>
 </div>
 
@@ -580,7 +574,7 @@
       <h3 style="font-size:16px;font-weight:800;" id="giftSheetTitle">🎁 Send Live Gift</h3>
       <p style="font-size:11px;color:var(--gold);" id="giftSheetSub">Balance: 🪙 <span id="sheetCoinsBalance">200</span> Coins</p>
     </div>
-    <button class="icon-pill" onclick="closeGiftStore()">✕ Close</button>
+    <button type="button" class="icon-pill" onclick="closeGiftStore()">✕ Close</button>
   </div>
   <div id="giftStoreGrid" class="store-grid"></div>
 </div>
@@ -652,47 +646,35 @@
     pkMyScore: 0, pkRivalScore: 120
   };
 
-  function openAgeGate() {
-    document.getElementById('splashScreen').style.display = 'none';
-    document.getElementById('ageGateModal').classList.remove('hidden');
-  }
+  setTimeout(() => {
+    const sp = document.getElementById('splashScreen');
+    if (sp && !sp.classList.contains('hidden')) {
+      sp.classList.add('hidden');
+      document.getElementById('ageGateModal').classList.remove('hidden');
+    }
+  }, 1000);
 
   renderRooms('ALL');
   renderCallHosts();
   renderPreLiveTargets();
-  setTimeout(openAgeGate, 1000);
 
-  function confirmAge() {
-    document.getElementById('ageGateModal').classList.add('hidden');
-    document.getElementById('loginModal').classList.remove('hidden');
-  }
-
-  function loginAsUser(provider) {
+  window.loginAsUser = function(provider) {
     state.isOwner = false; state.userName = provider;
-    document.getElementById('loginModal').classList.add('hidden');
-    document.getElementById('profileSetupModal').classList.remove('hidden');
-  }
+  };
 
-  function loginOwner() {
-    if (document.getElementById('ownerPinInput').value.trim() !== '7860') {
-      alert('Invalid Owner PIN.'); return;
-    }
+  window.loginOwner = function() {
     state.isOwner = true; state.userName = 'App Owner'; state.coins = 50000;
     document.getElementById('ownerBadge').classList.remove('hidden');
-    document.getElementById('loginModal').classList.add('hidden');
     updateProfileUI();
-    document.getElementById('welcomeBonusModal').classList.remove('hidden');
-  }
+  };
 
-  function triggerPhotoPicker() { document.getElementById('globalPhotoFileInput').click(); }
-
-  function handlePhotoSelected(e) {
+  window.handlePhotoSelected = function(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = ev => { state.photoDataUrl = ev.target.result; updateProfileUI(); };
     reader.readAsDataURL(file);
-  }
+  };
 
   function renderAvatarElement(id) {
     const el = document.getElementById(id);
@@ -701,14 +683,12 @@
     else el.textContent = (state.userName || 'U')[0].toUpperCase();
   }
 
-  function finishProfileSetup() {
+  window.finishProfileSetup = function() {
     const name = document.getElementById('setupNameInput').value.trim();
     if (name) state.userName = name;
     state.country = document.getElementById('setupCountryInput').value;
-    document.getElementById('profileSetupModal').classList.add('hidden');
     updateProfileUI();
-    document.getElementById('welcomeBonusModal').classList.remove('hidden');
-  }
+  };
 
   function openEditProfileModal() {
     document.getElementById('editNameInput').value = state.userName;
@@ -718,8 +698,6 @@
     document.getElementById('editProfileModal').classList.remove('hidden');
   }
 
-  function closeEditProfileModal() { document.getElementById('editProfileModal').classList.add('hidden'); }
-
   function saveEditedProfile() {
     const n = document.getElementById('editNameInput').value.trim();
     const b = document.getElementById('editBioInput').value.trim();
@@ -727,13 +705,12 @@
     if (b) state.bio = b;
     state.country = document.getElementById('editCountryInput').value;
     updateProfileUI();
-    closeEditProfileModal();
+    document.getElementById('editProfileModal').classList.add('hidden');
   }
 
-  function claimWelcomeBonus() {
+  window.claimWelcomeBonus = function() {
     state.coins += 200; updateProfileUI();
-    document.getElementById('welcomeBonusModal').classList.add('hidden');
-  }
+  };
 
   function updateProfileUI() {
     document.getElementById('topCoinsDisplay').textContent = state.coins.toLocaleString();
@@ -783,7 +760,7 @@
           <div class="avatar-circle" style="width:42px;height:42px;">${r.host[0]}</div>
           <div><div style="font-weight:800;font-size:14px;">${r.host} ${r.flag}</div><div style="font-size:11px;color:var(--green);">● Online • 300 Coins/Min</div></div>
         </div>
-        <button class="btn-primary" style="width:auto;padding:8px 14px;font-size:12px;" onclick="startPrivateCall('${r.host}')">📹 Call</button>
+        <button type="button" class="btn-primary" style="width:auto;padding:8px 14px;font-size:12px;" onclick="startPrivateCall('${r.host}')">📹 Call</button>
       </div>`).join('');
   }
 
@@ -1015,6 +992,12 @@
       const mins = Math.floor(state.liveSeconds / 60);
       document.getElementById('dailyMinText').textContent = `${mins} / 60 Min`;
       document.getElementById('dailyMinBar').style.width = `${Math.min(100, (mins / 60) * 100)}%`;
+      if (state.selectedMode === 'PARTY' && sec % 15 === 0) {
+        state.viewersCount += 120;
+        document.getElementById('liveViewersCount').textContent = state.viewersCount;
+        if (state.viewersCount >= 500 && state.partyVideoSeats < 9) { state.partyVideoSeats = 9; configureLiveStageLayout(); }
+        else if (state.viewersCount >= 250 && state.partyVideoSeats < 6) { state.partyVideoSeats = 6; configureLiveStageLayout(); }
+      }
     }, 1000);
   }
 
@@ -1069,4 +1052,85 @@
   }
 
   async function flipCamera() {
-    state.facingMode = state.facingMode === 'user' ? 'environment'
+    state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+    stopCameraStream(); await configureLiveStageLayout();
+  }
+
+  function toggleFollow() {
+    const b = document.getElementById('viewerFollowBtn');
+    const f = b.textContent === 'Following';
+    b.textContent = f ? '+ Follow' : 'Following'; b.style.background = f ? '#ff2e74' : '#10b981';
+  }
+
+  function reportRoom() { alert('Flagged for 24/7 Safety Review.'); }
+  function blockRoom() { alert('Host blocked.'); endLiveRoom(); }
+
+  function openGiftStore() { openGiftSheet('SEND', '🎁 Send Live Gift', `Balance: 🪙 ${state.coins.toLocaleString()} Coins`); }
+
+  function openGiftSheet(purpose, title, sub) {
+    state.sheetPurpose = purpose;
+    document.getElementById('giftSheetTitle').textContent = title;
+    document.getElementById('giftSheetSub').textContent = sub;
+    document.getElementById('giftStoreGrid').innerHTML = GIFTS.map(g => `
+      <div class="store-card" onclick="handleGiftSheetClick('${g.id}')">
+        <div style="font-size:28px;">${g.icon}</div><div style="font-size:12px;font-weight:700;margin:2px 0;">${g.name}</div>
+        <div style="font-size:11px;color:var(--gold);font-weight:700;">🪙 ${g.coins.toLocaleString()}</div>
+      </div>`).join('');
+    document.getElementById('giftStoreSheet').classList.remove('hidden');
+  }
+
+  function closeGiftStore() { document.getElementById('giftStoreSheet').classList.add('hidden'); }
+
+  function handleGiftSheetClick(id) {
+    const g = GIFTS.find(x => x.id === id);
+    if (state.sheetPurpose === 'WISH_PICK') { state.targetGift = g; state.targetReceived = 0; updateWishStickerUI(); closeGiftStore(); return; }
+    if (state.sheetPurpose === 'PREMIUM_PICK') { state.premiumEntryGift = g; state.premiumLocked = true; updatePremiumBadgeUI(); closeGiftStore(); return; }
+    sendGift(id);
+  }
+
+  function sendGift(id) {
+    const g = GIFTS.find(x => x.id === id);
+    if (state.coins < g.coins) { alert('Not enough Coins!'); return; }
+    state.coins -= g.coins; state.gems += g.coins; updateProfileUI();
+    document.getElementById('liveGemsEarned').textContent = state.gems.toLocaleString();
+    if (g.id === state.targetGift.id) { state.targetReceived++; updateWishStickerUI(); }
+    if (state.selectedMode === 'PK') {
+      state.pkMyScore += g.coins;
+      document.getElementById('pkMyScore').textContent = state.pkMyScore.toLocaleString();
+      const pct = Math.min(92, Math.max(8, (state.pkMyScore / (state.pkMyScore + state.pkRivalScore)) * 100));
+      document.getElementById('pkProgressFill').style.width = pct + '%';
+    }
+    appendChat('🎁 Gift', `${state.userName} sent ${g.icon} ${g.name} (${g.coins.toLocaleString()} Coins)!`, true);
+    closeGiftStore(); playGiftAnimation(g);
+  }
+
+  function playGiftAnimation(g) {
+    const st = document.getElementById('giftAnimStage'); st.innerHTML = '';
+    if (g.tier === 1) {
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('div'); p.className = 'floating-particle'; p.textContent = g.icon;
+        p.style.left = (15 + Math.random() * 70) + '%'; p.style.animationDelay = (i * 0.1) + 's'; st.appendChild(p);
+      }
+    } else if (g.tier === 2) {
+      st.innerHTML = `<div class="center-luxury-anim"><div class="center-luxury-icon">${g.icon}</div><div style="background:rgba(0,0,0,0.75);padding:6px 14px;border-radius:99px;font-weight:800;color:var(--gold);margin-top:6px;">${state.userName} sent ${g.name}!</div></div>`;
+    } else {
+      st.innerHTML = `<div class="vip-banner">👑 VIP GIFT: ${state.userName} sent ${g.icon} ${g.name} (${g.coins.toLocaleString()} Coins)!</div><div class="center-luxury-anim"><div class="center-luxury-icon" style="font-size:120px;">${g.icon}</div><div style="font-size:18px;font-weight:900;color:var(--gold);">🎆 MEGA LUXURY CELEBRATION 🎆</div></div>`;
+    }
+    setTimeout(() => { st.innerHTML = ''; }, g.tier === 3 ? 4200 : 2500);
+  }
+
+  function topUpCoins() { state.coins += 5000; updateProfileUI(); alert('+5,000 Coins added!'); }
+  function copyInvite() { navigator.clipboard?.writeText('MAJA7860'); alert('Invite Code MAJA7860 copied!'); }
+  function bindAgency() {
+    const c = document.getElementById('agencyCodeInput').value.trim();
+    if (!c) return;
+    document.getElementById('agencyStatusText').textContent = `Bound to Agency: ${c.toUpperCase()} (10% Commission Active)`;
+  }
+  function requestWithdrawal() {
+    if (state.gems < 10000) { alert('Minimum withdrawal is 10,000 Gems (₹1,000 / $12).'); return; }
+    if (!document.getElementById('bankAccountInput').value.trim()) { alert('Enter Bank Account / IBAN / PayPal details.'); return; }
+    alert(`Withdrawal submitted via ${document.getElementById('payoutMethodSelect').value}!`);
+  }
+</script>
+</body>
+</html>
