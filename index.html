@@ -51,19 +51,24 @@
     .wa-btn { background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.55); color: #86efac; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 18px; cursor: pointer; }
     .icon-circle-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
 
-    /* SUB-STATUS STRIP ABOVE HOST BOX (NO 18+ PILL HERE) */
+    /* SUB-STATUS STRIP ABOVE HOST BOX */
     .sub-badges { position: relative; z-index: 35; padding: 2px 10px 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .badge-left { display: flex; align-items: center; gap: 6px; }
+    .badge-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .seat-switch-btn {
       background: linear-gradient(90deg, #ff3b8d, #7c3aed); color: #fff;
       border: none; font-size: 11px; font-weight: 700; padding: 4px 10px;
       border-radius: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(255,59,141,0.35);
     }
-    .seat-switch-btn:active { transform: scale(0.95); }
+    .req-pill-btn {
+      background: rgba(250, 204, 21, 0.2); color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.6); font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 14px; cursor: pointer;
+    }
+    .req-pill-btn.pending { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border-color: #38bdf8; }
     .live-pill { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.35); }
     .viewer-pill { background: rgba(255,255,255,0.08); color: #e2e8f0; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; }
 
-    /* UNIFORM EQUAL-SIZED BOXES GRID (NO z-index TRAP SO VIDEO SHOWS INSIDE) */
+    /* UNIFORM EQUAL-SIZED BOXES GRID */
     .seat-grid-wrap { position: relative; padding: 0 8px; }
     .seat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .seat-cell {
@@ -74,7 +79,9 @@
     .seat-cell.occupied { background: rgba(20, 16, 38, 0.55); border-color: rgba(255, 77, 141, 0.75); }
     .seat-top-bar { position: absolute; top: 4px; left: 5px; right: 5px; z-index: 28; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
     .seat-gift-badge { background: rgba(9, 8, 18, 0.78); color: #ffd166; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 8px; }
-    .seat-expand-btn { pointer-events: auto; background: rgba(9, 8, 18, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: 2px 5px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .seat-btn-group { display: flex; gap: 3px; pointer-events: auto; }
+    .seat-expand-btn { background: rgba(9, 8, 18, 0.85); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 6px; padding: 2px 5px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .seat-kick-btn { background: rgba(225, 29, 72, 0.9); color: #fff; border: none; border-radius: 6px; padding: 2px 5px; font-size: 10px; font-weight: 700; cursor: pointer; }
     .seat-avatar-ring {
       width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, #ff3b8d, #7c3aed);
@@ -91,10 +98,24 @@
     .invite-circle:active { background: #ff3b8d; color: #fff; }
     .invite-label { margin-top: 3px; font-size: 9.5px; font-weight: 600; color: #b8b5d4; }
 
-    /* ZEGO VIDEO LAYER ABOVE SEAT BACKGROUND (z-index: 22) & BELOW SEAT BADGES (z-index: 28) */
+    /* HOST APPROVAL POPUP BANNER */
+    #host-approval-banner {
+      position: fixed; top: 84px; left: 10px; right: 10px; z-index: 96;
+      background: linear-gradient(135deg, #1e193b, #2a184a);
+      border: 1.5px solid #facc15; border-radius: 16px;
+      padding: 12px 14px; box-shadow: 0 10px 30px rgba(0,0,0,0.75);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .req-info { font-size: 12.5px; line-height: 1.3; }
+    .req-info strong { color: #fde047; display: block; font-size: 13.5px; }
+    .req-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .btn-accept { background: #16a34a; color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-reject { background: #dc2626; color: #fff; border: none; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    /* ZEGO VIDEO LAYER */
     #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 22 !important; background: transparent !important; pointer-events: none !important; overflow: hidden !important; }
-    #live-container * { visibility: hidden !important; pointer-events: none !important; }
-    #live-container video, #live-container audio { visibility: visible !important; }
+    #live-container * { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+    #live-container video, #live-container audio { visibility: visible !important; opacity: 1 !important; }
     body.spotlight-active #live-container { z-index: 80 !important; background: #000 !important; }
     #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 22 !important; background: #000 !important; }
     #exit-full-btn { position: fixed; top: 14px; right: 14px; z-index: 95; background: #ff3b8d; color: #fff; border: none; border-radius: 20px; padding: 8px 14px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.6); cursor: pointer; }
@@ -112,7 +133,7 @@
     .chat-line.question-card { background: rgba(250, 204, 21, 0.14); border-left: 3px solid #facc15; padding: 4px 7px; border-radius: 6px; color: #fef08a; }
     .chat-line.gift-card { background: rgba(255, 59, 141, 0.16); border-left: 3px solid #ff3b8d; padding: 4px 7px; border-radius: 6px; color: #fbcfe8; }
 
-    /* QUICK CHIPS (ASK HOST + REACTIONS) */
+    /* QUICK CHIPS */
     .reaction-row { display: flex; gap: 5px; overflow-x: auto; }
     .reaction-row::-webkit-scrollbar { display: none; }
     .ask-chip { flex-shrink: 0; background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.5); border-radius: 14px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
@@ -134,6 +155,7 @@
     .drawer-box { width: 100%; max-width: 410px; background: #18142e; border-radius: 18px; padding: 16px; border: 1px solid #352e5c; text-align: center; }
     .drawer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
     .drawer-item { background: #0e0b1d; border: 1px solid #352e5c; border-radius: 12px; padding: 10px 6px; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .req-list-item { display: flex; justify-content: space-between; align-items: center; background: #0e0b1d; border: 1px solid #352e5c; border-radius: 10px; padding: 8px 10px; margin: 6px 0; font-size: 12px; }
     .q-input { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #352e5c; background: #0e0b1d; color: #fff; font-size: 14px; margin: 10px 0; }
     .close-link { background: transparent; border: none; color: #a5a3c2; font-size: 12px; text-decoration: underline; cursor: pointer; margin-top: 6px; }
     #toast-alert { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 98; background: rgba(20, 16, 38, 0.94); color: #ff85b3; border: 1px solid #ff3b8d; padding: 6px 14px; border-radius: 18px; font-size: 12px; font-weight: 700; white-space: nowrap; }
@@ -142,7 +164,7 @@
 <body>
   <div id="ad-banner-slot" class="ad-box">Ad Space Ready (Paste Adsterra Banner Script Here)</div>
 
-  <!-- STEP 1: STRICT 18+ AGE VERIFICATION KEPT INTACT -->
+  <!-- STEP 1: 18+ AGE VERIFICATION -->
   <div id="age-screen" class="card">
     <h1>Maja hi Maja</h1>
     <p class="sub">18+ Live Streaming & Party Rooms</p>
@@ -156,10 +178,10 @@
     <div id="age-error" class="error"></div>
   </div>
 
-  <!-- STEP 2: LOBBY -->
+  <!-- STEP 2: LOBBY (ONLY HOST OR VIEWER — GUESTS MUST REQUEST & GET HOST APPROVAL) -->
   <div id="lobby-screen" class="card hidden">
     <h1>Maja hi Maja Lobby</h1>
-    <p class="sub">18+ Verified · Viewer Chat, Q&A & Gifting</p>
+    <p class="sub">18+ Verified · Host Approval Seat System</p>
 
     <label for="username">Your Name:</label>
     <input type="text" id="username" placeholder="e.g. Alex" />
@@ -169,9 +191,8 @@
 
     <label for="user-role">Join As:</label>
     <select id="user-role" onchange="updateRoleUI()">
-      <option value="Host">Host (Seat 1 · Control 3 / 6 / 9 Boxes)</option>
-      <option value="CoHost">Co-Host (Join Open Video Seat)</option>
-      <option value="Viewer">Viewer (Watch, Chat, Ask Host & Gift)</option>
+      <option value="Host">Host (Seat 1 · Approve Seat Requests & Control 3/6/9)</option>
+      <option value="Viewer">Viewer (Watch, Chat & Request Seat from Host)</option>
     </select>
 
     <div id="host-seat-picker">
@@ -190,6 +211,18 @@
   <div id="room-wrapper" class="hidden">
     <button type="button" id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
 
+    <!-- REAL-TIME HOST APPROVAL POPUP -->
+    <div id="host-approval-banner" class="hidden">
+      <div class="req-info">
+        <strong id="approval-title">🙋 Viewer wants to join Seat 2</strong>
+        <span id="approval-sub">Tap Accept to allow video & mic</span>
+      </div>
+      <div class="req-actions">
+        <button type="button" class="btn-accept" onclick="approveTopRequest()">✅ Accept</button>
+        <button type="button" class="btn-reject" onclick="rejectTopRequest()">✕ Reject</button>
+      </div>
+    </div>
+
     <!-- TOP BAR -->
     <div class="room-header">
       <div class="host-pill">
@@ -206,10 +239,13 @@
       </div>
     </div>
 
-    <!-- HOST SEAT EXPANDER (3 -> 6 -> 9) & VIEWER COUNT -->
+    <!-- SUB-STATUS STRIP -->
     <div class="sub-badges">
       <div class="badge-left">
         <button type="button" id="seat-cycle-btn" class="seat-switch-btn" onclick="cycleSeatCount()">🪑 Seats: 6 (3/6/9)</button>
+        <button type="button" id="host-req-list-btn" class="req-pill-btn hidden" onclick="openModal('requests-modal')">🔔 Requests (0)</button>
+        <button type="button" id="viewer-req-btn" class="req-pill-btn hidden" onclick="requestSeatJoin(0)">✋ Request Seat</button>
+        <button type="button" id="guest-leave-seat-btn" class="req-pill-btn hidden" onclick="leaveGuestSeat()">🚪 Leave Seat</button>
         <span class="live-pill">● Live</span>
       </div>
       <span class="viewer-pill">👥 <span id="member-count">1</span> Joined</span>
@@ -232,7 +268,7 @@
           <button type="button" class="chat-tab" onclick="filterChat('gift', this)">🎁 Gifts</button>
         </div>
         <div class="chat-box" id="chat-messages">
-          <div class="sys-notice">Welcome to Maja hi Maja! Viewers can chat, tap "❓ Ask Host" to ask questions, or send gifts.</div>
+          <div class="sys-notice">Welcome to Maja hi Maja! Viewers can tap "+ Join" on any seat or "✋ Request Seat" — joining starts only after Host accepts.</div>
         </div>
       </div>
 
@@ -257,6 +293,15 @@
     </div>
 
     <div id="toast-alert" class="hidden"></div>
+  </div>
+
+  <!-- HOST PENDING REQUESTS DRAWER -->
+  <div id="requests-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('requests-modal')">
+    <div class="drawer-box">
+      <h3 style="margin:0; font-size:15px; color:#fde047;">🔔 Seat Join Requests</h3>
+      <div id="requests-list-container" style="margin:10px 0; max-height:200px; overflow-y:auto;"></div>
+      <button type="button" class="close-link" onclick="closeModal('requests-modal')">Close</button>
+    </div>
   </div>
 
   <!-- ASK HOST Q&A DRAWER -->
@@ -303,16 +348,25 @@
     let giftCount = 0;
     let currentUserName = "User";
     let currentUserID = "";
-    let currentRole = "Host";
+    let currentRoomID = "maja101";
+    let currentRole = "Host"; // "Host" | "Viewer" | "ApprovedGuest"
+    let myApprovedSeat = -1;
     let totalSeats = 6;
     let spotlightSeat = -1;
     let seatSyncTimer = null;
     let activeChatFilter = "all";
+    let zpInstance = null;
 
     let isMicOn = true;
     let isCamOn = true;
     let currentFacing = "user";
     let isFlipping = false;
+
+    // Seat occupancy & approval queue
+    // seatOccupants[idx] = { userID, userName } or null
+    let seatOccupants = {};
+    let pendingRequests = []; // [{ userID, userName, seatNum }]
+    let viewerRequestPending = false;
 
     function verifyAge() {
       const dobVal = document.getElementById("dob").value;
@@ -336,25 +390,49 @@
       document.getElementById("host-seat-picker").classList.toggle("hidden", role !== "Host");
     }
 
+    function findFirstFreeSeat() {
+      for (let i = 1; i < totalSeats; i++) {
+        if (!seatOccupants[i]) return i + 1;
+      }
+      return 2;
+    }
+
     function buildEqualSeats(count) {
       totalSeats = count;
       const grid = document.getElementById("seat-grid");
       grid.innerHTML = "";
       for (let i = 0; i < count; i++) {
+        const occ = seatOccupants[i];
         const cell = document.createElement("div");
-        cell.className = "seat-cell" + (i === 0 ? " occupied" : "");
+        cell.className = "seat-cell" + ((i === 0 || occ) ? " occupied" : "");
         cell.setAttribute("data-idx", String(i));
+
         if (i === 0) {
+          const hostTitle = currentRole === "Host" ? (currentUserName + " · Host") : (occ ? occ.userName + " · Host" : "Seat 1 · Host");
+          const hostInit = (occ ? occ.userName : currentUserName).charAt(0).toUpperCase();
           cell.innerHTML =
-            '<div class="seat-top-bar"><span class="seat-gift-badge">🎁 <span id="seat-gifts-0">0</span></span><button type="button" class="seat-expand-btn" onclick="makeSeatFull(0)">⛶</button></div>' +
-            '<div class="seat-avatar-ring" id="seat-avatar-0">' + currentUserName.charAt(0).toUpperCase() + '</div>' +
-            '<div class="seat-bottom-name" id="seat-name-0">' + (currentRole === "Host" ? currentUserName + " · Host" : "Seat 1 · Host") + '</div>';
+            '<div class="seat-top-bar"><span class="seat-gift-badge">🎁 <span id="seat-gifts-0">' + giftCount + '</span></span><div class="seat-btn-group"><button type="button" class="seat-expand-btn" onclick="makeSeatFull(0)">⛶</button></div></div>' +
+            '<div class="seat-avatar-ring" id="seat-avatar-0">' + hostInit + '</div>' +
+            '<div class="seat-bottom-name" id="seat-name-0">' + hostTitle + '</div>';
+        } else if (occ) {
+          const kickHtml = currentRole === "Host"
+            ? '<button type="button" class="seat-kick-btn" onclick="kickGuestFromSeat(' + i + ')">✕</button>'
+            : '';
+          cell.innerHTML =
+            '<div class="seat-top-bar" id="seat-bar-' + i + '"><span class="seat-gift-badge">🎁 0</span><div class="seat-btn-group"><button type="button" class="seat-expand-btn" onclick="makeSeatFull(' + i + ')">⛶</button>' + kickHtml + '</div></div>' +
+            '<div class="seat-avatar-ring" id="seat-avatar-' + i + '">' + occ.userName.charAt(0).toUpperCase() + '</div>' +
+            '<div class="seat-bottom-name" id="seat-lbl-' + i + '">' + occ.userName + '</div>';
         } else {
+          // Empty seat: Host invites via WhatsApp; Viewer taps to Request Host Approval
+          const tapAction = currentRole === "Host"
+            ? 'shareWhatsApp()'
+            : 'requestSeatJoin(' + (i + 1) + ')';
+          const lblText = currentRole === "Host"
+            ? ('Seat ' + (i + 1))
+            : (viewerRequestPending ? 'Waiting...' : '+ Join');
           cell.innerHTML =
-            '<div class="seat-top-bar hidden" id="seat-bar-' + i + '"><span class="seat-gift-badge">🎁 0</span><button type="button" class="seat-expand-btn" onclick="makeSeatFull(' + i + ')">⛶</button></div>' +
-            '<div class="seat-avatar-ring hidden" id="seat-avatar-' + i + '">G</div>' +
-            '<button type="button" class="invite-circle" id="seat-inv-' + i + '" onclick="shareWhatsApp()">+</button>' +
-            '<div class="invite-label" id="seat-lbl-' + i + '">Seat ' + (i + 1) + '</div>';
+            '<button type="button" class="invite-circle" id="seat-inv-' + i + '" onclick="' + tapAction + '">+</button>' +
+            '<div class="invite-label" id="seat-lbl-' + i + '">' + lblText + '</div>';
         }
         grid.appendChild(cell);
       }
@@ -364,8 +442,10 @@
     }
 
     function cycleSeatCount() {
+      if (currentRole !== "Host") return;
       const nextCount = totalSeats === 3 ? 6 : (totalSeats === 6 ? 9 : 3);
       buildEqualSeats(nextCount);
+      broadcastState();
       showToast("Seat Boxes Set to " + nextCount);
     }
 
@@ -376,14 +456,314 @@
     }
     updateCoinUI();
 
-    function openModal(id) { updateCoinUI(); document.getElementById(id).classList.remove("hidden"); }
+    function openModal(id) {
+      updateCoinUI();
+      if (id === "requests-modal") renderRequestsDrawer();
+      document.getElementById(id).classList.remove("hidden");
+    }
     function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
 
     function showToast(msg) {
       const el = document.getElementById("toast-alert");
       el.textContent = msg;
       el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 2800);
+      setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    /* REAL-TIME IN-ROOM SIGNALING VIA ZEGO */
+    function sendRoomSignal(rawMsg) {
+      if (!zpInstance) return;
+      try {
+        if (typeof zpInstance.sendInRoomMessage === "function") {
+          zpInstance.sendInRoomMessage(rawMsg);
+          return;
+        }
+        if (zpInstance.core && typeof zpInstance.core.sendInRoomMessage === "function") {
+          zpInstance.core.sendInRoomMessage(rawMsg);
+          return;
+        }
+      } catch (e) {}
+
+      // Fallback via hidden Zego text chat input inside #live-container
+      try {
+        const container = document.getElementById("live-container");
+        const input = container.querySelector("input[type='text'], textarea");
+        if (input) {
+          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+          setter.call(input, rawMsg);
+          input.dispatchEvent(new Event("input", { bubbles: true }));
+          input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
+        }
+      } catch (e) {}
+    }
+
+    function broadcastState() {
+      if (currentRole !== "Host") return;
+      const payload = JSON.stringify({
+        totalSeats: totalSeats,
+        seatOccupants: seatOccupants,
+        giftCount: giftCount
+      });
+      sendRoomSignal("__STATE__|" + payload);
+    }
+
+    function requestSeatJoin(seatNum) {
+      if (currentRole === "Host") {
+        shareWhatsApp();
+        return;
+      }
+      if (currentRole === "ApprovedGuest") {
+        showToast("You are already on Seat " + (myApprovedSeat + 1));
+        return;
+      }
+      if (viewerRequestPending) {
+        showToast("Request already sent. Waiting for Host to accept...");
+        return;
+      }
+      const chosenSeat = seatNum > 0 ? seatNum : findFirstFreeSeat();
+      viewerRequestPending = true;
+      const reqBtn = document.getElementById("viewer-req-btn");
+      reqBtn.textContent = "⏳ Waiting for Host...";
+      reqBtn.classList.add("pending");
+      buildEqualSeats(totalSeats);
+
+      sendRoomSignal("__REQ_JOIN__|" + currentUserID + "|" + currentUserName + "|" + chosenSeat);
+      showToast("Join request sent! Waiting for Host approval...");
+    }
+
+    function renderApprovalUI() {
+      const banner = document.getElementById("host-approval-banner");
+      const badgeBtn = document.getElementById("host-req-list-btn");
+      if (currentRole !== "Host") {
+        banner.classList.add("hidden");
+        badgeBtn.classList.add("hidden");
+        return;
+      }
+      badgeBtn.classList.remove("hidden");
+      badgeBtn.textContent = "🔔 Requests (" + pendingRequests.length + ")";
+
+      if (pendingRequests.length > 0) {
+        const top = pendingRequests[0];
+        document.getElementById("approval-title").textContent = "🙋 " + top.userName + " wants to join Seat " + top.seatNum;
+        document.getElementById("approval-sub").textContent = "Viewer cannot join until you tap Accept";
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+      renderRequestsDrawer();
+    }
+
+    function renderRequestsDrawer() {
+      const box = document.getElementById("requests-list-container");
+      if (!box) return;
+      if (!pendingRequests.length) {
+        box.innerHTML = '<p style="color:#a5a3c2; font-size:12px;">No pending viewer requests.</p>';
+        return;
+      }
+      box.innerHTML = pendingRequests.map((r, i) =>
+        '<div class="req-list-item">' +
+          '<span><strong>' + r.userName + '</strong> → Seat ' + r.seatNum + '</span>' +
+          '<div style="display:flex; gap:5px;">' +
+            '<button type="button" class="btn-accept" style="padding:5px 9px;" onclick="acceptRequestAt(' + i + ')">Accept</button>' +
+            '<button type="button" class="btn-reject" style="padding:5px 8px;" onclick="rejectRequestAt(' + i + ')">Reject</button>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+    }
+
+    function acceptRequestAt(index) {
+      const req = pendingRequests[index];
+      if (!req) return;
+      pendingRequests.splice(index, 1);
+
+      let seatIdx = req.seatNum - 1;
+      if (seatIdx < 1 || seatIdx >= totalSeats || seatOccupants[seatIdx]) {
+        seatIdx = findFirstFreeSeat() - 1;
+      }
+      seatOccupants[seatIdx] = { userID: req.userID, userName: req.userName };
+
+      sendRoomSignal("__ACCEPT_JOIN__|" + req.userID + "|" + req.userName + "|" + (seatIdx + 1));
+      broadcastState();
+      buildEqualSeats(totalSeats);
+      renderApprovalUI();
+      appendChat("System", "Host accepted " + req.userName + " onto Seat " + (seatIdx + 1), "chat");
+      showToast("Accepted " + req.userName + "!");
+    }
+
+    function rejectRequestAt(index) {
+      const req = pendingRequests[index];
+      if (!req) return;
+      pendingRequests.splice(index, 1);
+      sendRoomSignal("__REJECT_JOIN__|" + req.userID);
+      renderApprovalUI();
+      showToast("Rejected " + req.userName);
+    }
+
+    function approveTopRequest() { acceptRequestAt(0); }
+    function rejectTopRequest() { rejectRequestAt(0); }
+
+    function kickGuestFromSeat(seatIdx) {
+      if (currentRole !== "Host") return;
+      const occ = seatOccupants[seatIdx];
+      if (!occ) return;
+      delete seatOccupants[seatIdx];
+      sendRoomSignal("__KICK_SEAT__|" + occ.userID);
+      broadcastState();
+      buildEqualSeats(totalSeats);
+      showToast("Removed " + occ.userName + " from Seat " + (seatIdx + 1));
+    }
+
+    function leaveGuestSeat() {
+      if (currentRole !== "ApprovedGuest") return;
+      sendRoomSignal("__LEAVE_SEAT__|" + currentUserID + "|" + myApprovedSeat);
+      switchZegoRole(false, -1);
+      showToast("You left the seat and returned to Viewer mode");
+    }
+
+    function switchZegoRole(becomeCoHost, seatNum) {
+      try {
+        if (zpInstance && typeof zpInstance.destroy === "function") {
+          zpInstance.destroy();
+        }
+      } catch (e) {}
+      document.getElementById("live-container").innerHTML = "";
+
+      if (becomeCoHost) {
+        currentRole = "ApprovedGuest";
+        myApprovedSeat = seatNum - 1;
+        viewerRequestPending = false;
+        isMicOn = true;
+        isCamOn = true;
+        document.getElementById("viewer-req-btn").classList.add("hidden");
+        document.getElementById("guest-leave-seat-btn").classList.remove("hidden");
+        document.getElementById("btn-mic").classList.remove("hidden");
+        document.getElementById("btn-cam").classList.remove("hidden");
+        document.getElementById("btn-flip").classList.remove("hidden");
+        document.getElementById("hdr-id").textContent = "Room: " + currentRoomID + " · Seat " + seatNum;
+      } else {
+        currentRole = "Viewer";
+        myApprovedSeat = -1;
+        viewerRequestPending = false;
+        isMicOn = false;
+        isCamOn = false;
+        const reqBtn = document.getElementById("viewer-req-btn");
+        reqBtn.textContent = "✋ Request Seat";
+        reqBtn.classList.remove("pending", "hidden");
+        document.getElementById("guest-leave-seat-btn").classList.add("hidden");
+        document.getElementById("btn-mic").classList.add("hidden");
+        document.getElementById("btn-cam").classList.add("hidden");
+        document.getElementById("btn-flip").classList.add("hidden");
+        document.getElementById("hdr-id").textContent = "Room: " + currentRoomID + " · Viewer";
+      }
+
+      buildEqualSeats(totalSeats);
+      connectZegoRoom(becomeCoHost);
+    }
+
+    function handleIncomingMessage(msgInfo) {
+      const raw = (msgInfo && msgInfo.message) ? String(msgInfo.message) : "";
+      if (!raw) return;
+
+      if (raw.startsWith("__REQ_JOIN__|")) {
+        if (currentRole !== "Host") return;
+        const parts = raw.split("|");
+        const uid = parts[1];
+        const uname = parts[2] || "Viewer";
+        const seatNum = parseInt(parts[3] || "2", 10);
+        if (!pendingRequests.some(r => r.userID === uid)) {
+          pendingRequests.push({ userID: uid, userName: uname, seatNum: seatNum });
+          renderApprovalUI();
+          showToast("🙋 " + uname + " requested to join!");
+        }
+        return;
+      }
+
+      if (raw.startsWith("__ACCEPT_JOIN__|")) {
+        const parts = raw.split("|");
+        const targetID = parts[1];
+        const targetName = parts[2];
+        const seatNum = parseInt(parts[3] || "2", 10);
+        seatOccupants[seatNum - 1] = { userID: targetID, userName: targetName };
+        if (targetID === currentUserID) {
+          showToast("✅ Host accepted! Joining Seat " + seatNum + "...");
+          switchZegoRole(true, seatNum);
+        } else {
+          buildEqualSeats(totalSeats);
+        }
+        return;
+      }
+
+      if (raw.startsWith("__REJECT_JOIN__|")) {
+        const targetID = raw.split("|")[1];
+        if (targetID === currentUserID) {
+          viewerRequestPending = false;
+          const reqBtn = document.getElementById("viewer-req-btn");
+          reqBtn.textContent = "✋ Request Seat";
+          reqBtn.classList.remove("pending");
+          buildEqualSeats(totalSeats);
+          showToast("❌ Host declined your join request");
+        }
+        return;
+      }
+
+      if (raw.startsWith("__KICK_SEAT__|")) {
+        const targetID = raw.split("|")[1];
+        if (targetID === currentUserID && currentRole === "ApprovedGuest") {
+          showToast("Host removed you from the seat");
+          switchZegoRole(false, -1);
+        }
+        return;
+      }
+
+      if (raw.startsWith("__LEAVE_SEAT__|")) {
+        const parts = raw.split("|");
+        const seatIdx = parseInt(parts[2] || "-1", 10);
+        if (seatIdx >= 1) {
+          delete seatOccupants[seatIdx];
+          if (currentRole === "Host") broadcastState();
+          buildEqualSeats(totalSeats);
+        }
+        return;
+      }
+
+      if (raw.startsWith("__STATE__|")) {
+        if (currentRole === "Host") return;
+        try {
+          const st = JSON.parse(raw.slice(10));
+          if (st.totalSeats) totalSeats = st.totalSeats;
+          if (st.seatOccupants) seatOccupants = st.seatOccupants;
+          if (typeof st.giftCount === "number") {
+            giftCount = st.giftCount;
+            const gBadge = document.getElementById("seat-gifts-0");
+            if (gBadge) gBadge.textContent = String(giftCount);
+          }
+          buildEqualSeats(totalSeats);
+        } catch (e) {}
+        return;
+      }
+
+      if (raw.startsWith("__CHAT__|")) {
+        const parts = raw.split("|");
+        if (parts[1] !== currentUserID) appendChat(parts[2], parts.slice(3).join("|"), "chat");
+        return;
+      }
+
+      if (raw.startsWith("__QNA__|")) {
+        const parts = raw.split("|");
+        if (parts[1] !== currentUserID) appendChat(parts[2], parts.slice(3).join("|"), "question");
+        return;
+      }
+
+      if (raw.startsWith("__GIFT__|")) {
+        const parts = raw.split("|");
+        if (parts[1] !== currentUserID) {
+          const cost = parseInt(parts[4] || "0", 10);
+          giftCount += cost;
+          const gBadge = document.getElementById("seat-gifts-0");
+          if (gBadge) gBadge.textContent = String(giftCount);
+          appendChat(parts[2], "gifted " + parts[3] + " (+" + cost + " Coins)", "gift");
+        }
+      }
     }
 
     function appendChat(sender, text, type = "chat") {
@@ -418,6 +798,7 @@
       const txt = inp.value.trim();
       if (!txt) return;
       appendChat(currentUserName, txt, "chat");
+      sendRoomSignal("__CHAT__|" + currentUserID + "|" + currentUserName + "|" + txt);
       inp.value = "";
     }
 
@@ -426,6 +807,7 @@
       const q = inp.value.trim();
       if (!q) return;
       appendChat(currentUserName, q, "question");
+      sendRoomSignal("__QNA__|" + currentUserID + "|" + currentUserName + "|" + q);
       inp.value = "";
       closeModal("ask-modal");
       showToast("Question sent to Host!");
@@ -433,12 +815,12 @@
 
     function sendReaction(label) {
       appendChat(currentUserName, "sent " + label, "chat");
+      sendRoomSignal("__CHAT__|" + currentUserID + "|" + currentUserName + "|sent " + label);
     }
 
     function shareWhatsApp() {
-      const roomID = document.getElementById("room-id").value.trim() || "maja101";
       const appUrl = window.location.origin + window.location.pathname;
-      const msg = encodeURIComponent("Join my live room on Maja hi Maja! Room ID: " + roomID + " -> " + appUrl);
+      const msg = encodeURIComponent("Join my live room on Maja hi Maja! Room ID: " + currentRoomID + " -> " + appUrl);
       window.open("https://api.whatsapp.com/send?text=" + msg, "_blank");
     }
 
@@ -544,30 +926,23 @@
       }
 
       videos.forEach((v, idx) => {
-        if (idx < totalSeats && cells[idx]) {
-          v.setAttribute("data-seat", String(idx));
-          if (idx > 0) {
-            cells[idx].classList.add("occupied");
-            const bar = document.getElementById("seat-bar-" + idx);
-            const inv = document.getElementById("seat-inv-" + idx);
-            const lbl = document.getElementById("seat-lbl-" + idx);
-            if (bar) bar.classList.remove("hidden");
-            if (inv) inv.classList.add("hidden");
-            if (lbl) {
-              lbl.className = "seat-bottom-name";
-              lbl.textContent = "Guest " + (idx + 1);
-            }
-          }
+        // Place local ApprovedGuest into their assigned seat box if available
+        let targetIdx = idx;
+        if (v.muted && currentRole === "ApprovedGuest" && myApprovedSeat >= 1 && myApprovedSeat < totalSeats) {
+          targetIdx = myApprovedSeat;
+        }
+        if (targetIdx < totalSeats && cells[targetIdx]) {
+          v.setAttribute("data-seat", String(targetIdx));
           const isLocal = v.muted;
           const showVid = v.srcObject && (!isLocal || isCamOn);
-          const avatarEl = document.getElementById("seat-avatar-" + idx);
+          const avatarEl = document.getElementById("seat-avatar-" + targetIdx);
 
           if (showVid) {
             if (avatarEl) avatarEl.classList.add("hidden");
             v.style.setProperty("display", "block", "important");
             v.style.setProperty("border-radius", "12px", "important");
             v.style.setProperty("z-index", "22", "important");
-            const rect = cells[idx].getBoundingClientRect();
+            const rect = cells[targetIdx].getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
               v.style.setProperty("top", rect.top + "px", "important");
               v.style.setProperty("left", rect.left + "px", "important");
@@ -622,6 +997,7 @@
       if (gBadge) gBadge.textContent = String(giftCount);
       closeModal("gift-modal");
       appendChat(currentUserName, "gifted " + emoji + " " + name + " (+" + cost + " Coins)", "gift");
+      sendRoomSignal("__GIFT__|" + currentUserID + "|" + currentUserName + "|" + emoji + " " + name + "|" + cost);
       showToast("Sent " + emoji + " " + name + "!");
     }
 
@@ -635,58 +1011,32 @@
       window.location.reload();
     }
 
-    function startRoom() {
-      currentRole = document.getElementById("user-role").value;
-      const defaultPrefix = currentRole === "Viewer" ? "Viewer_" : (currentRole === "CoHost" ? "Guest_" : "Host_");
-      currentUserName = document.getElementById("username").value.trim() || defaultPrefix + Math.floor(100 + Math.random() * 900);
-      currentUserID = "user_" + Date.now();
-      const roomID = document.getElementById("room-id").value.trim() || "maja101";
-      const startSeats = parseInt(document.getElementById("initial-seats").value || "6", 10);
+    function connectZegoRoom(canPublish) {
+      const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(APP_ID, SERVER_SECRET, currentRoomID, currentUserID, currentUserName);
+      zpInstance = ZegoUIKitPrebuilt.create(kitToken);
+      const zegoRole = canPublish ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience;
 
-      const initial = currentUserName.charAt(0).toUpperCase();
-      document.getElementById("hdr-avatar").textContent = initial;
-      document.getElementById("hdr-name").textContent = currentUserName;
-      document.getElementById("hdr-id").textContent = "Room: " + roomID + " · " + currentRole;
-
-      document.getElementById("seat-cycle-btn").classList.toggle("hidden", currentRole !== "Host");
-
-      const isViewer = (currentRole === "Viewer");
-      document.getElementById("btn-mic").classList.toggle("hidden", isViewer);
-      document.getElementById("btn-cam").classList.toggle("hidden", isViewer);
-      document.getElementById("btn-flip").classList.toggle("hidden", isViewer);
-
-      isMicOn = !isViewer;
-      isCamOn = !isViewer;
-      currentFacing = "user";
-
-      buildEqualSeats(startSeats);
-
-      const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(APP_ID, SERVER_SECRET, roomID, currentUserID, currentUserName);
-      document.getElementById("lobby-screen").classList.add("hidden");
-      document.getElementById("ad-banner-slot").classList.add("hidden");
-      document.getElementById("room-wrapper").classList.remove("hidden");
-
-      const zp = ZegoUIKitPrebuilt.create(kitToken);
-      const zegoRole = isViewer ? ZegoUIKitPrebuilt.Audience : ZegoUIKitPrebuilt.Host;
-
-      if (seatSyncTimer) clearInterval(seatSyncTimer);
-      seatSyncTimer = setInterval(syncSeats, 250);
-
-      zp.joinRoom({
+      zpInstance.joinRoom({
         container: document.getElementById("live-container"),
         scenario: {
           mode: ZegoUIKitPrebuilt.LiveStreaming,
           config: { role: zegoRole }
         },
         showPreJoinView: false,
-        turnOnCameraWhenJoining: !isViewer,
-        turnOnMicrophoneWhenJoining: !isViewer,
+        turnOnCameraWhenJoining: canPublish,
+        turnOnMicrophoneWhenJoining: canPublish,
+        onInRoomMessageReceived: (messageInfo) => {
+          handleIncomingMessage(messageInfo);
+        },
         onUserJoin: (users) => {
           const others = users.filter(u => u.userID !== currentUserID);
           if (!others.length) return;
           const countEl = document.getElementById("member-count");
           countEl.textContent = String(parseInt(countEl.textContent || "1", 10) + others.length);
           others.forEach(u => appendChat("System", (u.userName || "A viewer") + " joined the room", "chat"));
+          if (currentRole === "Host") {
+            setTimeout(broadcastState, 900);
+          }
         },
         onUserLeave: (users) => {
           const others = users.filter(u => u.userID !== currentUserID);
@@ -694,9 +1044,64 @@
           const countEl = document.getElementById("member-count");
           const nextVal = Math.max(1, parseInt(countEl.textContent || "1", 10) - others.length);
           countEl.textContent = String(nextVal);
+          others.forEach(u => {
+            pendingRequests = pendingRequests.filter(r => r.userID !== u.userID);
+            Object.keys(seatOccupants).forEach(k => {
+              if (seatOccupants[k] && seatOccupants[k].userID === u.userID) delete seatOccupants[k];
+            });
+          });
+          if (currentRole === "Host") {
+            renderApprovalUI();
+            broadcastState();
+            buildEqualSeats(totalSeats);
+          }
         },
         sharedLinks: [{ name: "Maja hi Maja Room", url: window.location.origin + window.location.pathname }]
       });
+    }
+
+    function startRoom() {
+      currentRole = document.getElementById("user-role").value;
+      const defaultPrefix = currentRole === "Viewer" ? "Viewer_" : "Host_";
+      currentUserName = document.getElementById("username").value.trim() || defaultPrefix + Math.floor(100 + Math.random() * 900);
+      currentUserID = "user_" + Date.now() + "_" + Math.floor(Math.random() * 999);
+      currentRoomID = document.getElementById("room-id").value.trim() || "maja101";
+      const startSeats = parseInt(document.getElementById("initial-seats").value || "6", 10);
+
+      const initial = currentUserName.charAt(0).toUpperCase();
+      document.getElementById("hdr-avatar").textContent = initial;
+      document.getElementById("hdr-name").textContent = currentUserName;
+      document.getElementById("hdr-id").textContent = "Room: " + currentRoomID + " · " + currentRole;
+
+      const isHost = (currentRole === "Host");
+      document.getElementById("seat-cycle-btn").classList.toggle("hidden", !isHost);
+      document.getElementById("host-req-list-btn").classList.toggle("hidden", !isHost);
+      document.getElementById("viewer-req-btn").classList.toggle("hidden", isHost);
+      document.getElementById("guest-leave-seat-btn").classList.add("hidden");
+
+      // Viewers cannot use mic/cam until Host accepts their request
+      document.getElementById("btn-mic").classList.toggle("hidden", !isHost);
+      document.getElementById("btn-cam").classList.toggle("hidden", !isHost);
+      document.getElementById("btn-flip").classList.toggle("hidden", !isHost);
+
+      isMicOn = isHost;
+      isCamOn = isHost;
+      currentFacing = "user";
+      seatOccupants = {};
+      if (isHost) {
+        seatOccupants[0] = { userID: currentUserID, userName: currentUserName };
+      }
+
+      buildEqualSeats(startSeats);
+
+      document.getElementById("lobby-screen").classList.add("hidden");
+      document.getElementById("ad-banner-slot").classList.add("hidden");
+      document.getElementById("room-wrapper").classList.remove("hidden");
+
+      if (seatSyncTimer) clearInterval(seatSyncTimer);
+      seatSyncTimer = setInterval(syncSeats, 250);
+
+      connectZegoRoom(isHost);
     }
   </script>
 </body>
