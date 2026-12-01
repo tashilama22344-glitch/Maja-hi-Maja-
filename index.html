@@ -11,315 +11,103 @@
     h1 { margin: 0 0 6px; font-size: 24px; text-align: center; color: #ff4d8d; }
     p.sub { margin: 0 0 16px; font-size: 13px; text-align: center; color: #b5b5c8; }
     label { display: block; font-size: 13px; margin: 12px 0 6px; color: #ddd; }
-    input[type="text"], input[type="date"], input[type="file"], select {
-      width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333355;
-      background: #121224; color: #fff; font-size: 15px;
-    }
+    input[type="text"], input[type="date"], input[type="file"], select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333355; background: #121224; color: #fff; font-size: 15px; }
     .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 13px; color: #ccc; }
     .check-row input { margin-top: 3px; transform: scale(1.2); }
-    button.main-btn {
-      width: 100%; padding: 13px; border: none; border-radius: 10px;
-      background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff;
-      font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px;
-    }
+    button.main-btn { width: 100%; padding: 13px; border: none; border-radius: 10px; background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
     .error { color: #ff6b6b; font-size: 13px; margin-top: 10px; text-align: center; }
     .hidden { display: none !important; }
-
-    /* AD BANNER SLOT */
-    .ad-box {
-      width: 100%; max-width: 410px; min-height: 56px; margin-bottom: 12px;
-      background: #141426; border: 1px dashed #44446a; border-radius: 10px;
-      display: flex; justify-content: center; align-items: center;
-      font-size: 12px; color: #8c8ca8; text-align: center; padding: 6px;
-    }
-
-    /* LIVE WRAPPER */
+    .ad-box { width: 100%; max-width: 410px; min-height: 56px; margin-bottom: 12px; background: #141426; border: 1px dashed #44446a; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #8c8ca8; text-align: center; padding: 6px; }
     #live-wrapper { position: fixed; inset: 0; width: 100vw; height: 100dvh; background: #0f0f1a; z-index: 999; }
-
-    /* LAYER 1: UNIFORM BACKGROUND CARDS FOR ALL 6 SEATS */
-    #six-seat-bg {
-      position: fixed;
-      top: 56px;
-      bottom: 76px;
-      left: 8px;
-      right: 8px;
-      z-index: 9992;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: repeat(3, 1fr);
-      gap: 8px;
-      pointer-events: none;
-    }
-    .seat-bg-card {
-      background: #161628;
-      border-radius: 12px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #7a7a9a;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    /* LAYER 2: ZEGO CONTAINER (GRID HIDDEN BEHIND UNIFORM CARDS, CONTROLS ACTIVE) */
-    #live-container {
-      position: fixed !important;
-      inset: 0 !important;
-      width: 100vw !important;
-      height: 100dvh !important;
-      z-index: auto !important;
-      background: transparent !important;
-      pointer-events: none !important;
-    }
-    body.party-active #live-container div {
-      transform: none !important;
-      background: transparent !important;
-      background-color: transparent !important;
-    }
-    body.party-active #live-container button,
-    body.party-active #live-container [role="button"],
-    body.party-active #live-container input,
-    body.party-active #live-container textarea {
-      pointer-events: auto !important;
-    }
-
-    /* LAYER 3: SNAP ACTIVE CAMERA VIDEOS EXACTLY INSIDE SEAT BOXES */
-    body.party-active #live-container video[data-seat] {
-      position: fixed !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      border: none !important;
-      max-width: none !important;
-      max-height: none !important;
-      min-width: 0 !important;
-      min-height: 0 !important;
-      object-fit: cover !important;
-      border-radius: 12px !important;
-      z-index: 9995 !important;
-      background: #161628 !important;
-    }
-
-    /* LAYER 4: UNIFORM PINK BORDERS, LABELS & FULL BUTTONS ON TOP */
-    #six-seat-overlay {
-      position: fixed;
-      top: 56px;
-      bottom: 76px;
-      left: 8px;
-      right: 8px;
-      z-index: 9996;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: repeat(3, 1fr);
-      gap: 8px;
-      pointer-events: none;
-    }
-    .seat-box {
-      border: 1.5px solid rgba(255, 77, 141, 0.75);
-      border-radius: 12px;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 6px 8px;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .seat-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
-    .seat-tag {
-      background: rgba(15, 15, 26, 0.85);
-      color: #ff85b3;
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid rgba(255, 77, 141, 0.35);
-    }
-    .seat-full-btn {
-      pointer-events: auto;
-      background: rgba(15, 15, 26, 0.9);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 6px;
-      padding: 3px 7px;
-      font-size: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .seat-full-btn:active {
-      background: #ff4d8d;
-      transform: scale(0.94);
-    }
-
-    /* FULL SCREEN SPOTLIGHT VIDEO */
-    body.party-active #live-container video.spotlight-video {
-      display: block !important;
-      position: fixed !important;
-      inset: 0 !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100vw !important;
-      height: 100dvh !important;
-      border-radius: 0 !important;
-      object-fit: cover !important;
-      z-index: 9998 !important;
-      background: #000 !important;
-    }
-    #exit-full-btn {
-      position: fixed;
-      top: 58px;
-      right: 10px;
-      z-index: 10005;
-      background: #ff4d8d;
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 7px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.5);
-      cursor: pointer;
-    }
-
-    /* TOP GIFT & COIN BAR */
-    #gift-bar {
-      position: fixed; top: 10px; left: 8px; right: 8px; z-index: 10000;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      background: rgba(15, 15, 26, 0.88); backdrop-filter: blur(6px);
-      padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12);
-    }
+    #six-seat-bg, #six-seat-overlay { position: fixed; top: 56px; bottom: 76px; left: 8px; right: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; pointer-events: none; }
+    #six-seat-bg { z-index: 9992; }
+    #six-seat-overlay { z-index: 9996; }
+    .seat-bg-card { background: #161628; border-radius: 12px; display: flex; justify-content: center; align-items: center; color: #7a7a9a; font-size: 12px; font-weight: 600; }
+    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; background: transparent !important; pointer-events: none !important; }
+    body.party-active #live-container div { transform: none !important; background: transparent !important; background-color: transparent !important; }
+    body.party-active #live-container button, body.party-active #live-container [role="button"], body.party-active #live-container input, body.party-active #live-container textarea { pointer-events: auto !important; }
+    body.party-active #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 9995 !important; background: #161628 !important; }
+    .seat-box { border: 1.5px solid rgba(255, 77, 141, 0.75); border-radius: 12px; padding: 6px 8px; overflow: hidden; }
+    .seat-header { display: flex; justify-content: space-between; align-items: center; }
+    .seat-tag { background: rgba(15, 15, 26, 0.85); color: #ff85b3; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255, 77, 141, 0.35); }
+    .seat-full-btn { pointer-events: auto; background: rgba(15, 15, 26, 0.9); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; padding: 3px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    body.party-active #live-container video.spotlight-video { display: block !important; position: fixed !important; inset: 0 !important; top: 0 !important; left: 0 !important; width: 100vw !important; height: 100dvh !important; border-radius: 0 !important; object-fit: cover !important; z-index: 9998 !important; background: #000 !important; }
+    #exit-full-btn { position: fixed; top: 58px; right: 10px; z-index: 10005; background: #ff4d8d; color: #fff; border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    #gift-bar { position: fixed; top: 10px; left: 8px; right: 8px; z-index: 10000; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: rgba(15, 15, 26, 0.88); backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
     .coin-group { display: flex; align-items: center; gap: 5px; }
     .coin-badge { font-size: 12px; font-weight: 700; color: #ffd166; white-space: nowrap; }
-    .add-coin-btn {
-      background: #ff4d8d; color: #fff; border: none; border-radius: 6px;
-      padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
-    .screen-btn {
-      background: #2e2e52; color: #fff; border: 1px solid #555588; border-radius: 6px;
-      padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer;
-    }
+    .add-coin-btn { background: #ff4d8d; color: #fff; border: none; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .screen-btn { background: #2e2e52; color: #fff; border: 1px solid #555588; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .gift-btns { display: flex; gap: 4px; }
-    .gift-btn {
-      background: #252542; color: #fff; border: 1px solid #444470;
-      border-radius: 8px; padding: 5px 7px; font-size: 11px; font-weight: 600; cursor: pointer;
-    }
-    .gift-btn:active { transform: scale(0.95); }
-    #gift-alert {
-      position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 10006;
-      background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff;
-      padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4); white-space: nowrap;
-    }
-
-    /* RECHARGE MODAL */
-    #recharge-modal {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 10007;
-      display: flex; justify-content: center; align-items: center; padding: 16px;
-    }
-    .modal-box {
-      width: 100%; max-width: 340px; background: #1a1a2e; padding: 20px;
-      border-radius: 16px; border: 1px solid #333355; text-align: center;
-    }
-    .pack-btn {
-      width: 100%; padding: 11px; margin: 8px 0; border-radius: 10px;
-      background: #252542; color: #fff; border: 1px solid #444470;
-      font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    .close-btn {
-      margin-top: 10px; background: transparent; border: none;
-      color: #aaa; font-size: 13px; cursor: pointer; text-decoration: underline;
-    }
+    .gift-btn { background: #252542; color: #fff; border: 1px solid #444470; border-radius: 8px; padding: 5px 7px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    #gift-alert { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 10006; background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    #recharge-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 10007; display: flex; justify-content: center; align-items: center; padding: 16px; }
+    .modal-box { width: 100%; max-width: 340px; background: #1a1a2e; padding: 20px; border-radius: 16px; border: 1px solid #333355; text-align: center; }
+    .pack-btn { width: 100%; padding: 11px; margin: 8px 0; border-radius: 10px; background: #252542; color: #fff; border: 1px solid #444470; font-size: 14px; font-weight: 600; cursor: pointer; }
+    .close-btn { margin-top: 10px; background: transparent; border: none; color: #aaa; font-size: 13px; cursor: pointer; text-decoration: underline; }
   </style>
 </head>
 <body>
+  <div id="ad-banner-slot" class="ad-box">Ad Space Ready (Paste Adsterra Banner Script Here)</div>
 
-  <!-- ADSTERRA BANNER SLOT -->
-  <div id="ad-banner-slot" class="ad-box">
-    Ad Space Ready (Paste Adsterra Banner Script Here)
-  </div>
-
-  <!-- STEP 1: STRICT 18+ AGE VERIFICATION -->
   <div id="age-screen" class="card">
     <h1>Maja hi Maja</h1>
     <p class="sub">18+ Live Streaming & 6-Seat Video Party</p>
-
     <label for="dob">Select your Date of Birth (18+ Required):</label>
     <input type="date" id="dob" />
-
     <div class="check-row">
       <input type="checkbox" id="age-confirm" />
-      <label for="age-confirm" style="margin:0;">
-        I confirm that I am 18 years of age or older and agree to follow the 18+ community guidelines.
-      </label>
+      <label for="age-confirm" style="margin:0;">I confirm that I am 18 years of age or older and agree to follow the 18+ community guidelines.</label>
     </div>
-
-    <button class="main-btn" onclick="verifyAge()">Verify & Continue</button>
+    <button type="button" class="main-btn" onclick="verifyAge()">Verify & Continue</button>
     <div id="age-error" class="error"></div>
   </div>
 
-  <!-- STEP 2: LOBBY -->
   <div id="lobby-screen" class="card hidden">
     <h1>Maja hi Maja Lobby</h1>
     <p class="sub">18+ Verified · 500 Free Welcome Coins</p>
-
     <label for="username">Your Name:</label>
     <input type="text" id="username" placeholder="e.g. Alex" />
-
     <label for="room-id">Room ID (Share with friends to join):</label>
     <input type="text" id="room-id" value="maja101" />
-
     <label for="room-mode">Select Room Type:</label>
     <select id="room-mode" onchange="updateLobbyOptions()">
       <option value="Party6">6-Seat Video Party Room (6 Boxes)</option>
       <option value="LiveSolo">18+ Live Stream (Host / Viewer)</option>
     </select>
-
-    <!-- SOLO LIVE ROLE & KYC -->
     <div id="solo-options" class="hidden">
       <label for="role">Select Role:</label>
       <select id="role" onchange="updateLobbyOptions()">
         <option value="Audience">Viewer (Watch Live)</option>
         <option value="Host">Host (Go Live - 18+ KYC Required)</option>
       </select>
-
       <div id="kyc-box" class="hidden">
         <label for="kyc-id">Host 18+ ID Proof (Government ID / Passport / License):</label>
         <input type="file" id="kyc-id" accept="image/*" />
         <div class="check-row">
           <input type="checkbox" id="kyc-confirm" />
-          <label for="kyc-confirm" style="margin:0;">
-            My Government ID is valid (18+) and I agree to follow all live moderation rules.
-          </label>
+          <label for="kyc-confirm" style="margin:0;">My Government ID is valid (18+) and I agree to follow all live moderation rules.</label>
         </div>
       </div>
     </div>
-
-    <button class="main-btn" onclick="startRoom()">Enter Room</button>
+    <button type="button" class="main-btn" onclick="startRoom()">Enter Room</button>
     <div id="lobby-error" class="error"></div>
   </div>
 
-  <!-- STEP 3: LIVE / PARTY ROOM + 6-BOX GRID + FULL SCREEN + GIFTS -->
   <div id="live-wrapper" class="hidden">
     <div id="gift-bar">
       <div class="coin-group">
         <div class="coin-badge">🪙 <span id="coin-count">500</span></div>
-        <button class="add-coin-btn" onclick="openRecharge()">+ Coins</button>
-        <button class="screen-btn" onclick="toggleAppFullScreen()">⛶ Screen</button>
+        <button type="button" class="add-coin-btn" onclick="openRecharge()">+ Coins</button>
+        <button type="button" class="screen-btn" onclick="toggleAppFullScreen()">⛶ Screen</button>
       </div>
       <div class="gift-btns">
-        <button class="gift-btn" onclick="sendGift('Rose', '🌹', 10)">🌹 10</button>
-        <button class="gift-btn" onclick="sendGift('Heart', '💖', 50)">💖 50</button>
-        <button class="gift-btn" onclick="sendGift('Diamond', '💎', 100)">💎 100</button>
+        <button type="button" class="gift-btn" onclick="sendGift('Rose', '🌹', 10)">🌹 10</button>
+        <button type="button" class="gift-btn" onclick="sendGift('Heart', '💖', 50)">💖 50</button>
+        <button type="button" class="gift-btn" onclick="sendGift('Diamond', '💎', 100)">💎 100</button>
       </div>
     </div>
-
-    <button id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
-
-    <!-- UNIFORM EMPTY SEAT BACKGROUND CARDS -->
+    <button type="button" id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
     <div id="six-seat-bg" class="hidden">
       <div class="seat-bg-card">Seat 1</div>
       <div class="seat-bg-card">Empty Seat</div>
@@ -328,60 +116,26 @@
       <div class="seat-bg-card">Empty Seat</div>
       <div class="seat-bg-card">Empty Seat</div>
     </div>
-
-    <!-- PERMANENT 6-SEAT VISUAL BORDERS WITH FULL SCREEN BUTTONS -->
     <div id="six-seat-overlay" class="hidden">
-      <div class="seat-box">
-        <div class="seat-header">
-          <span class="seat-tag">Seat 1 · Host</span>
-          <button class="seat-full-btn" onclick="makeSeatFull(0)">⛶ Full</button>
-        </div>
-      </div>
-      <div class="seat-box">
-        <div class="seat-header">
-          <span class="seat-tag">Seat 2</span>
-          <button class="seat-full-btn" onclick="makeSeatFull(1)">⛶ Full</button>
-        </div>
-      </div>
-      <div class="seat-box">
-        <div class="seat-header">
-          <span class="seat-tag">Seat 3</span>
-          <button class="seat-full-btn" onclick="makeSeatFull(2)">⛶ Full</button>
-        </div>
-      </div>
-      <div class="seat-box">
-        <div class="seat-header">
-          <span class="seat-tag">Seat 4</span>
-          <button class="seat-full-btn" onclick="makeSeatFull(3)">⛶ Full</button>
-        </div>
-      </div>
-      <div class="seat-box">
-        <div class="seat-header">
-          <span class="seat-tag">Seat 5</span>
-          <button class="seat-full-btn" onclick="makeSeatFull(4)">⛶ Full</button>
-        </div>
-      </div>
-      <div class="seat-box">
-        <div class="seat-header">
-          <span class="seat-tag">Seat 6</span>
-          <button class="seat-full-btn" onclick="makeSeatFull(5)">⛶ Full</button>
-        </div>
-      </div>
+      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 1 · Host</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(0)">⛶ Full</button></div></div>
+      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 2</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(1)">⛶ Full</button></div></div>
+      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 3</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(2)">⛶ Full</button></div></div>
+      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 4</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(3)">⛶ Full</button></div></div>
+      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 5</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(4)">⛶ Full</button></div></div>
+      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 6</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(5)">⛶ Full</button></div></div>
     </div>
-
     <div id="gift-alert" class="hidden"></div>
     <div id="live-container"></div>
   </div>
 
-  <!-- RECHARGE COINS POPUP -->
   <div id="recharge-modal" class="hidden">
     <div class="modal-box">
       <h3 style="margin:0 0 6px; color:#ff4d8d;">Top Up Coins</h3>
       <p style="margin:0 0 12px; font-size:12px; color:#b5b5c8;">Choose a coin pack to send virtual gifts</p>
-      <button class="pack-btn" onclick="addCoins(100)">🪙 100 Coins — ₹49</button>
-      <button class="pack-btn" onclick="addCoins(500)">🪙 500 Coins — ₹199</button>
-      <button class="pack-btn" onclick="addCoins(1500)">🪙 1,500 Coins — ₹499</button>
-      <button class="close-btn" onclick="closeRecharge()">Close</button>
+      <button type="button" class="pack-btn" onclick="addCoins(100)">🪙 100 Coins — ₹49</button>
+      <button type="button" class="pack-btn" onclick="addCoins(500)">🪙 500 Coins — ₹199</button>
+      <button type="button" class="pack-btn" onclick="addCoins(1500)">🪙 1,500 Coins — ₹499</button>
+      <button type="button" class="close-btn" onclick="closeRecharge()">Close</button>
     </div>
   </div>
 
@@ -389,15 +143,12 @@
   <script>
     const APP_ID = 2099832930;
     const SERVER_SECRET = "cf2274394bd7f9a72ebba82b06242772";
-
     let coins = parseInt(localStorage.getItem("maja_coins") || "500", 10);
     let currentUserName = "Guest";
     let isPartyMode = false;
     let seatSyncTimer = null;
 
-    function updateCoinUI() {
-      document.getElementById("coin-count").textContent = coins;
-    }
+    function updateCoinUI() { document.getElementById("coin-count").textContent = coins; }
     updateCoinUI();
 
     function syncPartyVideos() {
@@ -406,15 +157,14 @@
       const bgCards = document.querySelectorAll("#six-seat-bg .seat-bg-card");
       const videos = document.querySelectorAll("#live-container video");
 
-      bgCards.forEach((card, i) => {
-        card.textContent = i === 0 ? "Seat 1" : "Empty Seat";
-      });
+      bgCards.forEach((card, i) => { card.textContent = i === 0 ? "Seat 1" : "Empty Seat"; });
 
       videos.forEach((v, idx) => {
         if (idx < 6 && seatBoxes[idx]) {
           v.setAttribute("data-seat", String(idx));
-          const hasVideo = v.videoWidth > 0 && v.readyState >= 2;
-          if (hasVideo) {
+          const tracks = v.srcObject && v.srcObject.getVideoTracks ? v.srcObject.getVideoTracks() : [];
+          const hasCam = v.videoWidth > 0 || tracks.some(t => t.enabled && t.readyState === "live");
+          if (hasCam) {
             v.style.setProperty("display", "block", "important");
             const rect = seatBoxes[idx].getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
@@ -425,90 +175,60 @@
             }
           } else {
             v.style.setProperty("display", "none", "important");
-            if (bgCards[idx]) {
-              bgCards[idx].textContent = "Joined (Cam Off)";
-            }
+            if (bgCards[idx]) bgCards[idx].textContent = "Joined (Cam Off)";
           }
         } else {
           v.removeAttribute("data-seat");
         }
       });
     }
-
     window.addEventListener("resize", syncPartyVideos);
 
-    function requestBrowserFull() {
+    function toggleAppFullScreen() {
       try {
-        const el = document.documentElement;
-        if (!document.fullscreenElement && el.requestFullscreen) {
-          el.requestFullscreen();
-        }
-      } catch (e) {}
-    }
-
-    function exitBrowserFull() {
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+          document.documentElement.requestFullscreen();
+        } else if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen();
         }
       } catch (e) {}
     }
 
-    function toggleAppFullScreen() {
-      if (!document.fullscreenElement) {
-        requestBrowserFull();
-        showAlert("Full Screen Enabled");
-      } else {
-        exitBrowserFull();
-        showAlert("Exited Full Screen");
-      }
-    }
-
     function makeSeatFull(seatIndex) {
       const targetVideo = document.querySelector('#live-container video[data-seat="' + seatIndex + '"]');
-      if (!targetVideo || targetVideo.videoWidth === 0) {
+      if (!targetVideo || targetVideo.style.display === "none") {
         showAlert("Seat " + (seatIndex + 1) + " has no active video.");
         return;
       }
       document.querySelectorAll("#live-container video").forEach(v => v.classList.remove("spotlight-video"));
       targetVideo.classList.add("spotlight-video");
       document.body.classList.add("spotlight-active");
-
       document.getElementById("six-seat-overlay").classList.add("hidden");
       document.getElementById("six-seat-bg").classList.add("hidden");
       const exitBtn = document.getElementById("exit-full-btn");
       exitBtn.textContent = "✕ Exit Seat " + (seatIndex + 1);
       exitBtn.classList.remove("hidden");
-      requestBrowserFull();
     }
 
     function exitSeatFull() {
       document.querySelectorAll("#live-container video").forEach(v => v.classList.remove("spotlight-video"));
       document.body.classList.remove("spotlight-active");
-
       document.getElementById("exit-full-btn").classList.add("hidden");
       if (isPartyMode) {
         document.getElementById("six-seat-bg").classList.remove("hidden");
         document.getElementById("six-seat-overlay").classList.remove("hidden");
         syncPartyVideos();
       }
-      exitBrowserFull();
     }
 
-    function openRecharge() {
-      document.getElementById("recharge-modal").classList.remove("hidden");
-    }
-
-    function closeRecharge() {
-      document.getElementById("recharge-modal").classList.add("hidden");
-    }
-
+    function openRecharge() { document.getElementById("recharge-modal").classList.remove("hidden"); }
+    function closeRecharge() { document.getElementById("recharge-modal").classList.add("hidden"); }
     function addCoins(amount) {
       coins += amount;
       localStorage.setItem("maja_coins", coins);
       updateCoinUI();
       closeRecharge();
-      showAlert("Added " + amount + " Coins to your wallet!");
+      showAlert("Added " + amount + " Coins!");
     }
 
     function showAlert(msg) {
@@ -523,27 +243,83 @@
       const isChecked = document.getElementById("age-confirm").checked;
       const err = document.getElementById("age-error");
       err.textContent = "";
-
-      if (!dobVal) {
-        err.textContent = "Please select your Date of Birth.";
-        return;
-      }
-      if (!isChecked) {
-        err.textContent = "Please tick the 18+ confirmation checkbox to continue.";
-        return;
-      }
-
+      if (!dobVal) { err.textContent = "Please select your Date of Birth."; return; }
+      if (!isChecked) { err.textContent = "Please tick the 18+ confirmation checkbox."; return; }
       const dob = new Date(dobVal);
       const today = new Date();
       let age = today.getFullYear() - dob.getFullYear();
       const m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
-        age--;
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      if (age < 18) { err.textContent = "Access Denied: 18+ only."; return; }
+      document.getElementById("age-screen").classList.add("hidden");
+      document.getElementById("lobby-screen").classList.remove("hidden");
+    }
+
+    function updateLobbyOptions() {
+      const mode = document.getElementById("room-mode").value;
+      const role = document.getElementById("role").value;
+      document.getElementById("solo-options").classList.toggle("hidden", mode !== "LiveSolo");
+      document.getElementById("kyc-box").classList.toggle("hidden", !(mode === "LiveSolo" && role === "Host"));
+    }
+
+    function sendGift(giftName, emoji, cost) {
+      if (coins < cost) { showAlert("Insufficient coins! Tap + Coins."); return; }
+      coins -= cost;
+      localStorage.setItem("maja_coins", coins);
+      updateCoinUI();
+      showAlert(currentUserName + " sent " + emoji + " " + giftName + "!");
+    }
+
+    function startRoom() {
+      currentUserName = document.getElementById("username").value.trim() || "User_" + Math.floor(Math.random() * 1000);
+      const roomID = document.getElementById("room-id").value.trim() || "maja101";
+      const modeVal = document.getElementById("room-mode").value;
+      const roleVal = document.getElementById("role").value;
+      const err = document.getElementById("lobby-error");
+      err.textContent = "";
+
+      if (modeVal === "LiveSolo" && roleVal === "Host") {
+        if (!document.getElementById("kyc-id").files.length || !document.getElementById("kyc-confirm").checked) {
+          err.textContent = "Host 18+ ID photo and confirmation required.";
+          return;
+        }
       }
 
-      if (age < 18) {
-        err.textContent = "Access Denied: This app is strictly for users aged 18 and above.";
-        return;
-      }
+      const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(APP_ID, SERVER_SECRET, roomID, "user_" + Date.now(), currentUserName);
+      document.getElementById("lobby-screen").classList.add("hidden");
+      document.getElementById("ad-banner-slot").classList.add("hidden");
+      document.getElementById("live-wrapper").classList.remove("hidden");
+      const zp = ZegoUIKitPrebuilt.create(kitToken);
 
-      document.getElementById("age-screen").class
+      if (modeVal === "Party6") {
+        isPartyMode = true;
+        document.body.classList.add("party-active");
+        document.getElementById("six-seat-bg").classList.remove("hidden");
+        document.getElementById("six-seat-overlay").classList.remove("hidden");
+        if (seatSyncTimer) clearInterval(seatSyncTimer);
+        seatSyncTimer = setInterval(syncPartyVideos, 300);
+        zp.joinRoom({
+          container: document.getElementById("live-container"),
+          scenario: { mode: ZegoUIKitPrebuilt.GroupCall },
+          maxUsers: 6,
+          layout: "Grid",
+          showLayoutButton: false,
+          showScreenSharingButton: false,
+          sharedLinks: [{ name: "Maja hi Maja Party", url: window.location.origin + window.location.pathname }]
+        });
+      } else {
+        isPartyMode = false;
+        document.body.classList.remove("party-active");
+        document.getElementById("six-seat-bg").classList.add("hidden");
+        document.getElementById("six-seat-overlay").classList.add("hidden");
+        if (seatSyncTimer) clearInterval(seatSyncTimer);
+        zp.joinRoom({
+          container: document.getElementById("live-container"),
+          scenario: { mode: ZegoUIKitPrebuilt.LiveStreaming, config: { role: roleVal === "Host" ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience } },
+          sharedLinks: [{ name: "Maja hi Maja Live", url: window.location.origin + window.location.pathname }]
+        });
+      }
+    }
+  </script>
+</body>
+</html>
