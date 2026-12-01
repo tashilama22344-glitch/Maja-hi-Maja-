@@ -98,25 +98,27 @@
   .pk-bar-wrap { height: 11px; border-radius: 99px; background: #2563eb; overflow: hidden; display: flex; margin-top: 4px; }
   .pk-left-fill { background: var(--pink); height: 100%; transition: width 0.3s; }
 
-  #partyStageWrapper { position: fixed; top: 102px; left: 12px; right: 12px; z-index: 10; display: flex; flex-direction: column; gap: 10px; }
+  /* LARGER PARTY BOXES FOR 3, 6, AND 9 SEATS */
+  #partyStageWrapper { position: fixed; top: 102px; left: 10px; right: 10px; z-index: 10; display: flex; flex-direction: column; gap: 12px; }
   #partyGridOverlay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-  #partyGridOverlay.seats-3 { grid-template-rows: 145px; }
-  #partyGridOverlay.seats-6 { grid-template-rows: repeat(2, 130px); }
-  #partyGridOverlay.seats-9 { grid-template-rows: repeat(3, 108px); }
-  .party-seat { position: relative; background: rgba(24,27,40,0.9); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; cursor: pointer; }
+  #partyGridOverlay.seats-3 { grid-template-rows: 210px; }
+  #partyGridOverlay.seats-6 { grid-template-rows: repeat(2, 195px); }
+  #partyGridOverlay.seats-9 { grid-template-rows: repeat(3, 135px); }
+  .party-seat { position: relative; background: rgba(24,27,40,0.92); border: 1.5px solid rgba(255,255,255,0.2); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; cursor: pointer; }
   .party-seat.host-seat { border-color: var(--gold); }
   .party-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-  .seat-tag { position: absolute; bottom: 5px; left: 5px; right: 5px; background: rgba(0,0,0,0.7); border-radius: 6px; padding: 2px 4px; font-size: 10px; text-align: center; z-index: 4; }
+  .seat-tag { position: absolute; bottom: 6px; left: 5px; right: 5px; background: rgba(0,0,0,0.72); border-radius: 6px; padding: 3px 4px; font-size: 10px; text-align: center; z-index: 4; }
 
-  .audio-seats-panel { background: rgba(19,22,34,0.88); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 10px; }
-  .audio-seats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 8px; }
-  .audio-seat-item { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
-  .audio-circle { width: 48px; height: 48px; border-radius: 50%; background: var(--card2); border: 1.5px dashed rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-size: 18px; }
-  .audio-circle.active-voice { border: 2px solid var(--green); box-shadow: 0 0 12px rgba(16,185,129,0.65); }
+  /* Larger Audio Seats Panel (3-Box Mode Only) */
+  .audio-seats-panel { background: rgba(19,22,34,0.9); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 10px; }
+  .audio-seats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .audio-seat-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
+  .audio-circle { width: 58px; height: 58px; border-radius: 50%; background: var(--card2); border: 1.5px dashed rgba(255,255,255,0.32); display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .audio-circle.active-voice { border: 2px solid var(--green); box-shadow: 0 0 14px rgba(16,185,129,0.7); }
 
   .premium-lock-overlay { position: fixed; inset: 0; background: rgba(10,11,18,0.92); backdrop-filter: blur(18px); z-index: 45; display: flex; align-items: center; justify-content: center; padding: 20px; }
 
-  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 135px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
+  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 125px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
   .solo-chat-margin { right: 94px; }
   .chat-msg { background: rgba(0,0,0,0.52); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; }
   .live-bottom-bar { position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 15; display: flex; align-items: center; gap: 6px; }
@@ -284,7 +286,7 @@
     </div>
 
     <div id="partyInfoBanner" class="hidden" style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);border-radius:12px;padding:10px;margin-bottom:12px;font-size:12px;color:#e5e7eb;">
-      🎙️ <strong>Hybrid Party Room:</strong> Starts with <strong>3 Video Boxes + 4 Audio Voice Seats</strong> (Audio seats appear only in 3-box mode, and hide in 6 or 9 boxes).
+      🎙️ <strong>Hybrid Party Room:</strong> Starts with <strong>3 Large Video Boxes + 4 Audio Voice Seats</strong> (Audio seats appear only in 3-box mode, and hide in 6 or 9 boxes).
     </div>
 
     <div class="preview-box">
@@ -528,7 +530,6 @@
     </div>
   </div>
 
-  <!-- Hybrid Party Stage: Audio Voice Seats ONLY shown in 3-box mode, hidden in 6 & 9 boxes -->
   <div id="partyStageWrapper" class="hidden">
     <div id="partyGridOverlay"></div>
     <div id="audioSeatsPanel" class="audio-seats-panel">
@@ -876,8 +877,8 @@
     document.getElementById('liveViewersCount').textContent = state.viewersCount;
     await configureLiveStageLayout();
     appendChat('System', state.partyVideoSeats === 3
-      ? `📈 3-Box Mode: 3 Video Boxes + 4 Audio Voice Seats active.`
-      : `📈 ${state.partyVideoSeats}-Box Mode: Audio seats hidden (Video grid active).`);
+      ? `📈 3-Box Mode: 3 Large Video Boxes + 4 Audio Voice Seats active.`
+      : `📈 ${state.partyVideoSeats}-Box Mode: Large Video Grid active (Audio seats hidden).`);
   }
 
   async function configureLiveStageLayout() {
@@ -902,11 +903,10 @@
           <div class="seat-tag">👑 ${state.isHostOwnRoom ? state.userName : 'Host'}</div>
         </div>` : `
         <div class="party-seat" onclick="requestVideoSeat(${i + 1})">
-          <div style="font-size:18px;color:var(--muted);">📹</div>
+          <div style="font-size:20px;color:var(--muted);">📹</div>
           <div class="seat-tag">Video ${i + 1}</div>
         </div>`).join('');
 
-      // Audio seats ONLY in 3-box mode; hidden in 6 and 9 boxes
       const audioPanel = document.getElementById('audioSeatsPanel');
       if (seats === 3) {
         audioPanel.classList.remove('hidden');
@@ -931,7 +931,7 @@
     document.getElementById('audioSeatsGrid').innerHTML = state.audioSeats.map(s => `
       <div class="audio-seat-item" onclick="handleAudioSeatTap(${s.id})">
         <div class="audio-circle ${s.occupied ? 'active-voice' : ''}">${s.icon}</div>
-        <div style="font-size:10px;font-weight:700;color:${s.occupied ? '#34d399' : '#9ca3af'};">${s.name}</div>
+        <div style="font-size:11px;font-weight:700;color:${s.occupied ? '#34d399' : '#9ca3af'};">${s.name}</div>
       </div>`).join('');
   }
 
