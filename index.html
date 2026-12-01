@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maja hi Maja - 18+ Live & Party Rooms</title>
+  <title>Maja hi Maja - Live Streaming, PK Battle, Premium & Party Rooms</title>
   <script>
     window._activePCs = [];
     window._localVideoTrackId = null;
@@ -34,56 +34,237 @@
   </script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #090812; color: #fff; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px; }
-    .card { width: 100%; max-width: 410px; background: #141226; padding: 22px; border-radius: 18px; box-shadow: 0 10px 35px rgba(0,0,0,0.6); border: 1px solid rgba(255, 77, 141, 0.25); }
-    h1 { margin: 0 0 6px; font-size: 25px; text-align: center; background: linear-gradient(90deg, #ff4d8d, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    p.sub { margin: 0 0 16px; font-size: 13px; text-align: center; color: #a5a3c2; }
-    label { display: block; font-size: 13px; margin: 12px 0 6px; color: #e2e0f5; font-weight: 600; }
-    input[type="text"], input[type="date"], select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2e2a52; background: #0d0b1a; color: #fff; font-size: 15px; }
-    .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 13px; color: #c4c2de; }
-    .check-row input { margin-top: 3px; transform: scale(1.2); }
-    button.main-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(90deg, #ff3b8d, #7c3aed); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 14px; }
-    .error { color: #fb7185; font-size: 13px; margin-top: 10px; text-align: center; }
+    body { margin: 0; background: #090812; color: #fff; min-height: 100dvh; overflow-x: hidden; }
     .hidden { display: none !important; }
-    .ad-box { width: 100%; max-width: 410px; min-height: 54px; margin-bottom: 12px; background: #121022; border: 1px dashed #3b3663; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #8c89ad; text-align: center; padding: 6px; }
 
-    /* LIVE ROOM CONTAINER */
+    /* STEP 1: 18+ AGE GATE */
+    #age-screen {
+      min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px;
+      background: radial-gradient(circle at 20% 20%, #2a1347 0%, #090812 70%);
+    }
+    .card { width: 100%; max-width: 410px; background: #141226; padding: 22px; border-radius: 18px; box-shadow: 0 10px 35px rgba(0,0,0,0.65); border: 1px solid rgba(255, 77, 141, 0.28); }
+    .card h1 { margin: 0 0 4px; font-size: 26px; text-align: center; background: linear-gradient(90deg, #ff4d8d, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    p.sub { margin: 0 0 14px; font-size: 12.5px; text-align: center; color: #a5a3c2; }
+    label { display: block; font-size: 12.5px; margin: 10px 0 5px; color: #e2e0f5; font-weight: 600; }
+    input[type="text"], input[type="date"], select { width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid #2e2a52; background: #0d0b1a; color: #fff; font-size: 14.5px; }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; font-size: 12.5px; color: #c4c2de; }
+    .check-row input { margin-top: 3px; transform: scale(1.2); }
+    button.main-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(90deg, #ff3b8d, #7c3aed); color: #fff; font-size: 15.5px; font-weight: 700; cursor: pointer; margin-top: 12px; }
+    .error { color: #fb7185; font-size: 12.5px; margin-top: 8px; text-align: center; }
+
+    /* STEP 2: MODIFIED HOME DISCOVERY SCREEN */
+    #home-screen {
+      min-height: 100dvh; max-width: 480px; margin: 0 auto; padding-bottom: 84px;
+      background: radial-gradient(circle at 15% 5%, #261242 0%, #0d0b1a 45%, #090812 100%);
+    }
+    .home-top-bar {
+      position: sticky; top: 0; z-index: 40; padding: 10px 12px 6px;
+      background: rgba(13, 11, 26, 0.9); backdrop-filter: blur(10px);
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .home-coin-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.45);
+      color: #ffd166; font-size: 12.5px; font-weight: 800; padding: 5px 10px; border-radius: 20px; cursor: pointer;
+    }
+    .home-coin-plus {
+      width: 18px; height: 18px; border-radius: 50%; background: #ff3b8d; color: #fff;
+      display: inline-flex; justify-content: center; align-items: center; font-size: 13px; font-weight: 900;
+    }
+    .home-top-icons { display: flex; align-items: center; gap: 7px; }
+    .home-icon-chip {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
+      color: #fff; border-radius: 16px; padding: 5px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* CATEGORY TABS & SEARCH */
+    .home-tabs-row {
+      padding: 6px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .home-tabs { display: flex; gap: 14px; overflow-x: auto; }
+    .home-tabs::-webkit-scrollbar { display: none; }
+    .home-tab {
+      background: transparent; border: none; color: #94a3b8; font-size: 14px; font-weight: 700;
+      padding: 4px 0; cursor: pointer; position: relative; white-space: nowrap;
+    }
+    .home-tab.active { color: #fff; font-size: 16px; }
+    .home-tab.active::after {
+      content: ""; position: absolute; bottom: -2px; left: 20%; right: 20%; height: 3px;
+      border-radius: 3px; background: linear-gradient(90deg, #ff3b8d, #a855f7);
+    }
+    .join-id-pill {
+      background: rgba(255, 59, 141, 0.16); border: 1px solid rgba(255, 59, 141, 0.45);
+      color: #ff85b3; border-radius: 16px; padding: 5px 10px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+
+    /* ADSTERRA BANNER SLOT ON HOME */
+    .ad-box {
+      margin: 6px 12px 10px; min-height: 54px; background: linear-gradient(90deg, #1b1538, #281747);
+      border: 1px dashed rgba(168, 85, 247, 0.45); border-radius: 12px;
+      display: flex; justify-content: center; align-items: center; font-size: 11.5px; color: #c4b5fd; text-align: center; padding: 6px;
+    }
+
+    /* RISING STARS ROW */
+    .section-title { padding: 2px 12px 6px; font-size: 13.5px; font-weight: 800; color: #f8fafc; display: flex; align-items: center; gap: 5px; }
+    .stars-scroll { display: flex; gap: 8px; overflow-x: auto; padding: 0 12px 10px; }
+    .stars-scroll::-webkit-scrollbar { display: none; }
+    .star-card {
+      flex-shrink: 0; width: 84px; background: #16132b; border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer; position: relative;
+    }
+    .star-badge {
+      position: absolute; top: 4px; left: 4px; background: rgba(255, 59, 141, 0.88);
+      color: #fff; font-size: 8.5px; font-weight: 800; padding: 1px 5px; border-radius: 6px;
+    }
+    .star-avatar {
+      width: 44px; height: 44px; margin: 4px auto 5px; border-radius: 50%;
+      background: linear-gradient(135deg, #ff3b8d, #7c3aed); border: 2px solid #ffd166;
+      display: flex; justify-content: center; align-items: center; font-size: 17px; font-weight: 800;
+    }
+    .star-name { font-size: 10.5px; font-weight: 700; color: #e2e8f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* FILTER CHIPS */
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; padding: 0 12px 10px; }
+    .filter-row::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      flex-shrink: 0; background: #17142e; color: #cbd5e1; border: 1px solid #2d2852;
+      border-radius: 16px; padding: 5px 12px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .filter-chip.active { background: linear-gradient(90deg, #ff3b8d, #7c3aed); color: #fff; border-color: transparent; }
+
+    /* 2-COLUMN LIVE ROOMS DISCOVERY GRID */
+    .live-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 12px; }
+    .live-card {
+      position: relative; aspect-ratio: 1 / 1.24; border-radius: 14px; overflow: hidden;
+      background: linear-gradient(160deg, #241942, #120f24); border: 1px solid rgba(255,255,255,0.12);
+      display: flex; flex-direction: column; justify-content: space-between; padding: 8px; cursor: pointer;
+    }
+    .live-card-top { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .tag-mode { font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 8px; color: #fff; }
+    .tag-live { background: #e11d48; }
+    .tag-premium { background: linear-gradient(90deg, #d97706, #f59e0b); color: #090812; }
+    .tag-pk { background: linear-gradient(90deg, #ff3b8d, #2563eb); }
+    .tag-party { background: #7c3aed; }
+    .tag-viewers { background: rgba(0,0,0,0.55); color: #e2e8f0; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 8px; }
+    .live-card-center { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .card-big-avatar {
+      width: 58px; height: 58px; border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #6366f1); border: 2.5px solid rgba(255,255,255,0.75);
+      display: flex; justify-content: center; align-items: center; font-size: 22px; font-weight: 800;
+    }
+    .live-card-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 4px; }
+    .card-room-title { font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-room-sub { font-size: 10px; color: #cbd5e1; }
+    .card-join-icon {
+      width: 28px; height: 28px; flex-shrink: 0; border-radius: 50%;
+      background: linear-gradient(135deg, #ff3b8d, #7c3aed); color: #fff;
+      display: flex; justify-content: center; align-items: center; font-size: 13px;
+    }
+
+    /* BOTTOM NAVIGATION DOCK (GO LIVE, PK BATTLE, PARTY ROOM, COINS) */
+    .bottom-dock {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 45;
+      max-width: 480px; margin: 0 auto;
+      background: rgba(15, 12, 30, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255, 77, 141, 0.3);
+      display: grid; grid-template-columns: repeat(4, 1fr); padding: 7px 6px 9px; gap: 4px;
+    }
+    .dock-btn {
+      background: transparent; border: none; color: #cbd5e1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 10.5px; font-weight: 700; cursor: pointer; padding: 4px 2px; border-radius: 12px;
+    }
+    .dock-btn .dock-ico {
+      width: 34px; height: 28px; border-radius: 10px; display: flex; justify-content: center; align-items: center;
+      font-size: 16px; background: rgba(255,255,255,0.07);
+    }
+    .dock-btn.primary .dock-ico {
+      background: linear-gradient(135deg, #ff3b8d, #7c3aed); color: #fff; box-shadow: 0 3px 10px rgba(255,59,141,0.45);
+    }
+    .dock-btn.primary { color: #ff85b3; }
+
+    /* ================= ACTIVE ROOM SHELL (ALL 4 MODES) ================= */
     #room-wrapper {
       position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 999;
       background: radial-gradient(circle at 15% 15%, #2b1448 0%, #120d24 48%, #090712 100%);
       display: flex; flex-direction: column; overflow: hidden;
     }
-
-    /* TOP HEADER */
     .room-header { position: relative; z-index: 35; padding: 8px 10px 4px; display: flex; justify-content: space-between; align-items: center; }
-    .host-pill { display: flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, 0.08); padding: 4px 12px 4px 4px; border-radius: 24px; border: 1px solid rgba(255, 77, 141, 0.35); backdrop-filter: blur(8px); }
+    .host-pill { display: flex; align-items: center; gap: 8px; background: rgba(15, 12, 30, 0.72); padding: 4px 12px 4px 4px; border-radius: 24px; border: 1px solid rgba(255, 77, 141, 0.4); backdrop-filter: blur(8px); }
     .host-mini-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #ff3b8d, #8b5cf6); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 14px; border: 1.5px solid #ffd166; }
     .host-meta { line-height: 1.15; }
     .host-meta .h-name { font-size: 13px; font-weight: 700; color: #fff; }
     .host-meta .h-id { font-size: 10px; color: #d8b4fe; }
     .header-actions { display: flex; align-items: center; gap: 6px; }
-    .coin-chip { background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.45); color: #ffd166; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 18px; cursor: pointer; }
-    .wa-btn { background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.55); color: #86efac; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 18px; cursor: pointer; }
-    .icon-circle-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+    .coin-chip { background: rgba(20, 16, 38, 0.85); border: 1px solid rgba(255, 209, 102, 0.55); color: #ffd166; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 18px; cursor: pointer; }
+    .wa-btn { background: rgba(22, 101, 52, 0.8); border: 1px solid rgba(34, 197, 94, 0.65); color: #bbf7d0; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 18px; cursor: pointer; }
+    .icon-circle-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(15, 12, 30, 0.75); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
 
-    /* SUB-STATUS STRIP ABOVE HOST BOX */
     .sub-badges { position: relative; z-index: 35; padding: 2px 10px 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .badge-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .seat-switch-btn {
+    .badge-left { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .action-pill-btn {
       background: linear-gradient(90deg, #ff3b8d, #7c3aed); color: #fff;
-      border: none; font-size: 11px; font-weight: 700; padding: 4px 10px;
+      border: none; font-size: 10.5px; font-weight: 700; padding: 4px 10px;
       border-radius: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(255,59,141,0.35);
     }
-    .req-pill-btn {
-      background: rgba(250, 204, 21, 0.2); color: #fde047;
-      border: 1px solid rgba(250, 204, 21, 0.6); font-size: 11px; font-weight: 700;
+    .gold-pill-btn {
+      background: rgba(245, 158, 11, 0.25); color: #fde047;
+      border: 1px solid rgba(250, 204, 21, 0.65); font-size: 10.5px; font-weight: 700;
       padding: 4px 10px; border-radius: 14px; cursor: pointer;
     }
-    .req-pill-btn.pending { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border-color: #38bdf8; }
-    .live-pill { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.35); }
-    .viewer-pill { background: rgba(255,255,255,0.08); color: #e2e8f0; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; }
+    .gold-pill-btn.active-premium { background: #f59e0b; color: #090812; }
+    .live-pill { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .viewer-pill { background: rgba(15, 12, 30, 0.75); color: #e2e8f0; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; }
 
-    /* UNIFORM EQUAL-SIZED BOXES GRID */
+    /* SOLO & PREMIUM LIVE STAGE */
+    #solo-stage-wrap { position: fixed; inset: 0; z-index: 15; pointer-events: none; }
+    #solo-stage-box { position: absolute; inset: 0; width: 100%; height: 100%; background: #0d0b1a; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .solo-avatar-big { width: 84px; height: 84px; border-radius: 50%; background: linear-gradient(135deg, #ff3b8d, #7c3aed); border: 3px solid #ffd166; display: flex; justify-content: center; align-items: center; font-size: 32px; font-weight: 800; }
+
+    /* PREMIUM TICKET PAYWALL */
+    #premium-gate-overlay {
+      position: fixed; inset: 0; z-index: 65;
+      background: rgba(9, 8, 18, 0.94); backdrop-filter: blur(16px);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px; text-align: center;
+    }
+    .vip-ticket-card {
+      width: 100%; max-width: 340px; background: linear-gradient(160deg, #1f1738, #120e24);
+      border: 1.5px solid #fbbf24; border-radius: 20px; padding: 24px 18px;
+      box-shadow: 0 12px 40px rgba(245, 158, 11, 0.25);
+    }
+    .vip-ticket-card h2 { margin: 6px 0; font-size: 20px; color: #fde047; }
+    .vip-ticket-card p { margin: 0 0 16px; font-size: 13px; color: #cbd5e1; line-height: 1.4; }
+    .btn-unlock-vip { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(90deg, #f59e0b, #ec4899); color: #fff; font-size: 15px; font-weight: 800; cursor: pointer; }
+
+    /* 1v1 PK BATTLE STAGE */
+    #pk-stage-wrap { position: relative; z-index: 25; padding: 0 8px; }
+    .pk-score-card { background: rgba(15, 12, 30, 0.88); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 6px 8px; margin-bottom: 6px; }
+    .pk-score-top { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 800; margin-bottom: 4px; }
+    .pk-left-txt { color: #ff6b9d; }
+    .pk-timer-pill { background: #1e1b38; border: 1px solid #fbbf24; color: #fde047; padding: 2px 8px; border-radius: 10px; font-size: 11px; }
+    .pk-right-txt { color: #60a5fa; }
+    .pk-bar-track { width: 100%; height: 10px; background: #2563eb; border-radius: 8px; overflow: hidden; display: flex; }
+    .pk-bar-fill { height: 100%; width: 50%; background: linear-gradient(90deg, #ff3b8d, #f43f5e); transition: width 0.35s ease; }
+    .pk-split-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pk-box {
+      position: relative; aspect-ratio: 1 / 1.25; border-radius: 12px; overflow: hidden;
+      background: rgba(20, 16, 38, 0.65); display: flex; flex-direction: column; justify-content: center; align-items: center;
+    }
+    .pk-box.left-team { border: 2px solid #ff3b8d; }
+    .pk-box.right-team { border: 2px solid #3b82f6; }
+    .pk-vs-badge {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 30;
+      width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg, #ff3b8d, #3b82f6);
+      border: 2px solid #fff; display: flex; justify-content: center; align-items: center;
+      font-size: 12px; font-weight: 900; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.6); pointer-events: none;
+    }
+    .pk-gift-quick {
+      pointer-events: auto; background: rgba(9, 8, 18, 0.85); color: #ffd166;
+      border: 1px solid rgba(255, 209, 102, 0.5); border-radius: 8px; padding: 2px 6px;
+      font-size: 9.5px; font-weight: 700; cursor: pointer;
+    }
+
+    /* PARTY ROOM EQUAL BOXES (3 / 6 / 9) */
     .seat-grid-wrap { position: relative; padding: 0 8px; }
     .seat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .seat-cell {
@@ -110,10 +291,9 @@
       color: #ff85b3; font-size: 18px; font-weight: 600;
       display: flex; justify-content: center; align-items: center; cursor: pointer;
     }
-    .invite-circle:active { background: #ff3b8d; color: #fff; }
     .invite-label { margin-top: 3px; font-size: 9.5px; font-weight: 600; color: #b8b5d4; }
 
-    /* HOST APPROVAL POPUP BANNER */
+    /* HOST APPROVAL BANNER */
     #host-approval-banner {
       position: fixed; top: 84px; left: 10px; right: 10px; z-index: 96;
       background: linear-gradient(135deg, #1e193b, #2a184a);
@@ -127,7 +307,7 @@
     .btn-accept { background: #16a34a; color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-reject { background: #dc2626; color: #fff; border: none; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* ZEGO VIDEO LAYER — HIDE WHITE SPINNER & SNAP ONLY VIDEOS INTO EQUAL BOXES */
+    /* ZEGO VIDEO LAYER */
     #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 22 !important; background: transparent !important; pointer-events: none !important; overflow: hidden !important; }
     #live-container div { transform: none !important; filter: none !important; contain: none !important; background: transparent !important; background-color: transparent !important; }
     #live-container *::before, #live-container *::after { opacity: 0 !important; display: none !important; }
@@ -138,104 +318,230 @@
 
     /* BOTTOM CHAT, VIEWER Q&A & CONTROLS */
     .bottom-section { position: relative; z-index: 35; margin-top: auto; padding: 6px 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-    .chat-row { display: flex; align-items: stretch; gap: 6px; max-height: 132px; }
+    .chat-row { display: flex; align-items: stretch; gap: 6px; max-height: 125px; }
     .chat-tabs { display: flex; flex-direction: column; gap: 4px; }
-    .chat-tab { writing-mode: vertical-rl; transform: rotate(180deg); padding: 7px 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); font-size: 10px; font-weight: 700; cursor: pointer; background: rgba(255, 255, 255, 0.06); color: #cbd5e1; }
+    .chat-tab { writing-mode: vertical-rl; transform: rotate(180deg); padding: 6px 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); font-size: 10px; font-weight: 700; cursor: pointer; background: rgba(15, 12, 30, 0.72); color: #cbd5e1; }
     .chat-tab.active { background: #ff3b8d; color: #fff; border-color: #ff3b8d; }
-    .chat-box { flex: 1; background: rgba(15, 12, 30, 0.76); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 8px 10px; overflow-y: auto; font-size: 11.5px; line-height: 1.4; color: #f1f5f9; }
+    .chat-box { flex: 1; background: rgba(15, 12, 30, 0.76); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 8px 10px; overflow-y: auto; font-size: 11.5px; line-height: 1.4; color: #f1f5f9; }
     .sys-notice { color: #a5b4fc; font-weight: 600; margin-bottom: 5px; }
     .chat-line { margin-bottom: 4px; }
     .chat-line span.sender { color: #ff85b3; font-weight: 700; margin-right: 5px; }
-    .chat-line.question-card { background: rgba(250, 204, 21, 0.14); border-left: 3px solid #facc15; padding: 4px 7px; border-radius: 6px; color: #fef08a; }
-    .chat-line.gift-card { background: rgba(255, 59, 141, 0.16); border-left: 3px solid #ff3b8d; padding: 4px 7px; border-radius: 6px; color: #fbcfe8; }
+    .chat-line.question-card { background: rgba(250, 204, 21, 0.16); border-left: 3px solid #facc15; padding: 4px 7px; border-radius: 6px; color: #fef08a; }
+    .chat-line.gift-card { background: rgba(255, 59, 141, 0.18); border-left: 3px solid #ff3b8d; padding: 4px 7px; border-radius: 6px; color: #fbcfe8; }
 
-    /* QUICK CHIPS */
     .reaction-row { display: flex; gap: 5px; overflow-x: auto; }
     .reaction-row::-webkit-scrollbar { display: none; }
-    .ask-chip { flex-shrink: 0; background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.5); border-radius: 14px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .react-pill { flex-shrink: 0; background: rgba(255, 255, 255, 0.08); color: #f8fafc; border: 1px solid rgba(255, 77, 141, 0.28); border-radius: 14px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    .react-pill:active { background: #ff3b8d; }
+    .ask-chip { flex-shrink: 0; background: rgba(250, 204, 21, 0.22); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.55); border-radius: 14px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .react-pill { flex-shrink: 0; background: rgba(15, 12, 30, 0.75); color: #f8fafc; border: 1px solid rgba(255, 77, 141, 0.35); border-radius: 14px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
 
-    /* BOTTOM ACTION BAR */
     .action-bar { display: flex; align-items: center; gap: 5px; }
-    .say-input-wrap { flex: 1; display: flex; align-items: center; background: rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 0 10px; height: 36px; border: 1px solid rgba(255,255,255,0.14); }
+    .say-input-wrap { flex: 1; display: flex; align-items: center; background: rgba(15, 12, 30, 0.82); border-radius: 18px; padding: 0 10px; height: 36px; border: 1px solid rgba(255,255,255,0.16); }
     .say-input-wrap input { width: 100%; background: transparent; border: none; color: #fff; font-size: 12px; outline: none; }
     .say-input-wrap input::placeholder { color: #a5a3c2; }
     .send-mini-btn { background: transparent; border: none; color: #ff85b3; font-weight: 700; font-size: 12px; cursor: pointer; padding-left: 4px; }
-    .ctrl-icon-btn { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 15px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
-    .ctrl-icon-btn.off { background: rgba(225, 29, 72, 0.35); border-color: #fb7185; color: #fecdd3; }
+    .ctrl-icon-btn { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); background: rgba(15, 12, 30, 0.85); color: #fff; font-size: 15px; display: flex; justify-content: center; align-items: center; cursor: pointer; }
+    .ctrl-icon-btn.off { background: rgba(225, 29, 72, 0.45); border-color: #fb7185; color: #fecdd3; }
     .gift-circle-btn { background: linear-gradient(135deg, #ff3b8d, #7c3aed); border: none; }
 
-    /* MODALS & TOAST */
-    .popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 90; display: flex; justify-content: center; align-items: flex-end; padding: 12px; }
-    .drawer-box { width: 100%; max-width: 410px; background: #18142e; border-radius: 18px; padding: 16px; border: 1px solid #352e5c; text-align: center; }
+    /* MODALS & DRAWERS */
+    .popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 1050; display: flex; justify-content: center; align-items: flex-end; padding: 12px; }
+    .drawer-box { width: 100%; max-width: 410px; background: #18142e; border-radius: 20px; padding: 18px; border: 1px solid #352e5c; text-align: left; }
+    .drawer-box h3 { margin: 0 0 10px; font-size: 16px; color: #ff85b3; text-align: center; }
     .drawer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
-    .drawer-item { background: #0e0b1d; border: 1px solid #352e5c; border-radius: 12px; padding: 10px 6px; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .drawer-item { background: #0e0b1d; border: 1px solid #352e5c; border-radius: 12px; padding: 10px 6px; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
+    .pk-target-row { display: flex; gap: 8px; margin-bottom: 10px; }
+    .pk-target-btn { flex: 1; padding: 8px; border-radius: 10px; border: 1px solid #352e5c; background: #0e0b1d; color: #cbd5e1; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .pk-target-btn.selected-left { border-color: #ff3b8d; background: rgba(255, 59, 141, 0.25); color: #fff; }
+    .pk-target-btn.selected-right { border-color: #3b82f6; background: rgba(59, 130, 246, 0.25); color: #fff; }
     .req-list-item { display: flex; justify-content: space-between; align-items: center; background: #0e0b1d; border: 1px solid #352e5c; border-radius: 10px; padding: 8px 10px; margin: 6px 0; font-size: 12px; }
     .q-input { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #352e5c; background: #0e0b1d; color: #fff; font-size: 14px; margin: 10px 0; }
-    .close-link { background: transparent; border: none; color: #a5a3c2; font-size: 12px; text-decoration: underline; cursor: pointer; margin-top: 6px; }
-    #toast-alert { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 98; background: rgba(20, 16, 38, 0.94); color: #ff85b3; border: 1px solid #ff3b8d; padding: 6px 14px; border-radius: 18px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .close-link { display: block; width: 100%; text-align: center; background: transparent; border: none; color: #a5a3c2; font-size: 12.5px; text-decoration: underline; cursor: pointer; margin-top: 10px; }
+    #toast-alert { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 1100; background: rgba(20, 16, 38, 0.96); color: #ff85b3; border: 1px solid #ff3b8d; padding: 7px 15px; border-radius: 18px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   </style>
 </head>
 <body>
-  <div id="ad-banner-slot" class="ad-box">Ad Space Ready (Paste Adsterra Banner Script Here)</div>
 
-  <!-- STEP 1: 18+ AGE VERIFICATION -->
-  <div id="age-screen" class="card">
-    <h1>Maja hi Maja</h1>
-    <p class="sub">18+ Live Streaming & Party Rooms</p>
-    <label for="dob">Select your Date of Birth (18+ Required):</label>
-    <input type="date" id="dob" />
-    <div class="check-row">
-      <input type="checkbox" id="age-confirm" />
-      <label for="age-confirm" style="margin:0;">I confirm that I am 18 years of age or older and agree to follow the 18+ community guidelines.</label>
+  <!-- STEP 1: 18+ AGE GATE -->
+  <div id="age-screen">
+    <div class="card">
+      <h1>Maja hi Maja</h1>
+      <p class="sub">18+ Live Streaming, PK Battle & Party Rooms</p>
+      <label for="dob">Select your Date of Birth (18+ Required):</label>
+      <input type="date" id="dob" />
+      <div class="check-row">
+        <input type="checkbox" id="age-confirm" />
+        <label for="age-confirm" style="margin:0;">I confirm that I am 18 years of age or older and agree to follow the 18+ community guidelines.</label>
+      </div>
+      <button type="button" class="main-btn" onclick="verifyAge()">Verify & Open App</button>
+      <div id="age-error" class="error"></div>
     </div>
-    <button type="button" class="main-btn" onclick="verifyAge()">Verify & Continue</button>
-    <div id="age-error" class="error"></div>
   </div>
 
-  <!-- STEP 2: LOBBY -->
-  <div id="lobby-screen" class="card hidden">
-    <h1>Maja hi Maja Lobby</h1>
-    <p class="sub">18+ Verified · Host Approval Seat System</p>
+  <!-- STEP 2: MODIFIED DISCOVERY HOME SCREEN -->
+  <div id="home-screen" class="hidden">
+    <!-- TOP BAR -->
+    <div class="home-top-bar">
+      <div class="home-coin-pill" onclick="openModal('coin-modal')">
+        <span>🪙 <span id="home-coins">500</span></span>
+        <span class="home-coin-plus">+</span>
+      </div>
+      <div class="home-top-icons">
+        <button type="button" class="home-icon-chip" onclick="claimDailyBonus()">📅 +50 Coins</button>
+        <button type="button" class="home-icon-chip" onclick="openModal('profile-modal')">👤 <span id="home-user-label">Alex</span></button>
+      </div>
+    </div>
 
-    <label for="username">Your Name:</label>
-    <input type="text" id="username" placeholder="e.g. Alex" />
+    <!-- CATEGORY TABS + JOIN BY ROOM ID -->
+    <div class="home-tabs-row">
+      <div class="home-tabs">
+        <button type="button" class="home-tab active" onclick="filterHomeCards('all', this)">Popular</button>
+        <button type="button" class="home-tab" onclick="filterHomeCards('PremiumLive', this)">Premium</button>
+        <button type="button" class="home-tab" onclick="filterHomeCards('PKBattle', this)">PK Battle</button>
+        <button type="button" class="home-tab" onclick="filterHomeCards('PartyRoom', this)">Party</button>
+      </div>
+      <button type="button" class="join-id-pill" onclick="openModal('join-id-modal')">🔍 Room ID</button>
+    </div>
 
-    <label for="room-id">Room ID:</label>
-    <input type="text" id="room-id" value="maja101" />
+    <!-- ADSTERRA BANNER SLOT -->
+    <div id="ad-banner-slot" class="ad-box">Adsterra Banner Slot Ready (Paste Your Ad Script Here)</div>
 
-    <label for="user-role">Join As:</label>
-    <select id="user-role" onchange="updateRoleUI()">
-      <option value="Host">Host (Seat 1 · Approve Seat Requests & Control 3/6/9)</option>
-      <option value="Viewer">Viewer (Watch, Chat & Request Seat from Host)</option>
-    </select>
+    <!-- RISING STARS -->
+    <div class="section-title">🔥 Rising Stars</div>
+    <div class="stars-scroll" id="rising-stars-row"></div>
 
-    <div id="host-seat-picker">
-      <label for="initial-seats">Starting Seat Boxes (You can change live):</label>
-      <select id="initial-seats">
-        <option value="3">3 Equal Boxes (1 Row)</option>
-        <option value="6" selected>6 Equal Boxes (2 Rows)</option>
-        <option value="9">9 Equal Boxes (3 Rows)</option>
+    <!-- QUICK FILTER CHIPS -->
+    <div class="filter-row">
+      <button type="button" class="filter-chip active" onclick="filterHomeCards('all', this, true)">All Rooms</button>
+      <button type="button" class="filter-chip" onclick="filterHomeCards('SoloLive', this, true)">● Solo Live</button>
+      <button type="button" class="filter-chip" onclick="filterHomeCards('PremiumLive', this, true)">👑 VIP Premium</button>
+      <button type="button" class="filter-chip" onclick="filterHomeCards('PKBattle', this, true)">⚔️ 1v1 PK</button>
+      <button type="button" class="filter-chip" onclick="filterHomeCards('PartyRoom', this, true)">🎉 3/6/9 Party</button>
+    </div>
+
+    <!-- 2-COLUMN LIVE ROOMS GRID -->
+    <div class="live-grid" id="home-live-grid"></div>
+
+    <!-- BOTTOM ACTION BAR: GO LIVE, PK BATTLE, PARTY ROOM, COINS -->
+    <div class="bottom-dock">
+      <button type="button" class="dock-btn primary" onclick="openHostLauncher('SoloLive')">
+        <span class="dock-ico">📹</span>
+        <span>Go Live</span>
+      </button>
+      <button type="button" class="dock-btn" onclick="openHostLauncher('PKBattle')">
+        <span class="dock-ico">⚔️</span>
+        <span>PK Battle</span>
+      </button>
+      <button type="button" class="dock-btn" onclick="openHostLauncher('PartyRoom')">
+        <span class="dock-ico">🎉</span>
+        <span>Party Room</span>
+      </button>
+      <button type="button" class="dock-btn" onclick="openModal('coin-modal')">
+        <span class="dock-ico">🪙</span>
+        <span>Coins</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- HOST QUICK LAUNCH DRAWER (WHEN TAPPING GO LIVE / PK / PARTY AT BOTTOM) -->
+  <div id="host-launch-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('host-launch-modal')">
+    <div class="drawer-box">
+      <h3 id="launch-modal-title">📹 Start Live Stream</h3>
+
+      <label for="launch-name">Your Host Name:</label>
+      <input type="text" id="launch-name" placeholder="e.g. Alex" />
+
+      <label for="launch-room-id">Room ID (Share with Viewers):</label>
+      <input type="text" id="launch-room-id" value="maja101" />
+
+      <!-- Live Type Selector (Solo vs Premium VIP) -->
+      <div id="launch-live-type-box">
+        <label for="launch-live-type">Stream Type:</label>
+        <select id="launch-live-type" onchange="toggleLaunchPremiumPicker()">
+          <option value="SoloLive">Free Public Live Stream</option>
+          <option value="PremiumLive">👑 Premium Live Stream (Paid VIP Ticket)</option>
+        </select>
+        <div id="launch-ticket-box" class="hidden">
+          <label for="launch-ticket-price">VIP Entry Ticket Price (Coins):</label>
+          <select id="launch-ticket-price">
+            <option value="50">50 Coins — VIP Pass</option>
+            <option value="100" selected>100 Coins — Gold Pass</option>
+            <option value="200">200 Coins — Royal Pass</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Party Seat Count Selector (3 / 6 / 9) -->
+      <div id="launch-party-box" class="hidden">
+        <label for="launch-seat-count">Starting Equal Seat Boxes (Change anytime live):</label>
+        <select id="launch-seat-count">
+          <option value="3">3 Equal Boxes (1 Row)</option>
+          <option value="6" selected>6 Equal Boxes (2 Rows)</option>
+          <option value="9">9 Equal Boxes (3 Rows)</option>
+        </select>
+      </div>
+
+      <button type="button" class="main-btn" onclick="launchHostRoom()">Start Now</button>
+      <button type="button" class="close-link" onclick="closeModal('host-launch-modal')">Cancel</button>
+    </div>
+  </div>
+
+  <!-- VIEWER JOIN BY ROOM ID DRAWER -->
+  <div id="join-id-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('join-id-modal')">
+    <div class="drawer-box">
+      <h3>🔍 Join Live Room by ID</h3>
+      <label for="viewer-join-name">Your Name:</label>
+      <input type="text" id="viewer-join-name" placeholder="e.g. Viewer" />
+      <label for="viewer-join-room">Enter Room ID:</label>
+      <input type="text" id="viewer-join-room" value="maja101" />
+      <label for="viewer-join-mode">Room Mode:</label>
+      <select id="viewer-join-mode">
+        <option value="SoloLive">Live Stream / Premium VIP</option>
+        <option value="PKBattle">1v1 PK Battle</option>
+        <option value="PartyRoom">Video Party Room (3/6/9)</option>
       </select>
+      <button type="button" class="main-btn" onclick="joinRoomAsViewer()">Join Room</button>
+      <button type="button" class="close-link" onclick="closeModal('join-id-modal')">Cancel</button>
     </div>
-
-    <button type="button" class="main-btn" onclick="startRoom()">Enter Room</button>
   </div>
 
-  <!-- STEP 3: LIVE ROOM -->
+  <!-- PROFILE NAME DRAWER -->
+  <div id="profile-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('profile-modal')">
+    <div class="drawer-box">
+      <h3>👤 Your Profile</h3>
+      <label for="profile-name-input">Display Name:</label>
+      <input type="text" id="profile-name-input" placeholder="Enter your name" />
+      <button type="button" class="main-btn" onclick="saveProfileName()">Save Name</button>
+      <button type="button" class="close-link" onclick="closeModal('profile-modal')">Close</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: ACTIVE LIVE ROOM (ALL 4 MODES) -->
   <div id="room-wrapper" class="hidden">
     <button type="button" id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
 
     <!-- REAL-TIME HOST APPROVAL POPUP -->
     <div id="host-approval-banner" class="hidden">
       <div class="req-info">
-        <strong id="approval-title">🙋 Viewer wants to join Seat 2</strong>
+        <strong id="approval-title">🙋 Viewer wants to join</strong>
         <span id="approval-sub">Tap Accept to allow video & mic</span>
       </div>
       <div class="req-actions">
         <button type="button" class="btn-accept" onclick="approveTopRequest()">✅ Accept</button>
         <button type="button" class="btn-reject" onclick="rejectTopRequest()">✕ Reject</button>
+      </div>
+    </div>
+
+    <!-- PREMIUM LIVE TICKET PAYWALL FOR VIEWERS -->
+    <div id="premium-gate-overlay" class="hidden">
+      <div class="vip-ticket-card">
+        <div style="font-size:34px;">👑</div>
+        <h2>Premium Live Stream</h2>
+        <p id="premium-gate-desc">This Host is streaming in Premium VIP mode. Unlock full access with your entry ticket.</p>
+        <button type="button" class="btn-unlock-vip" id="btn-pay-ticket" onclick="unlockPremiumRoom()">🎟️ Pay 100 Coins to Watch</button>
+        <div style="margin-top:12px; display:flex; justify-content:center; gap:14px;">
+          <button type="button" class="close-link" onclick="openModal('coin-modal')">+ Top Up Coins</button>
+          <button type="button" class="close-link" onclick="leaveRoom()">Leave Room</button>
+        </div>
       </div>
     </div>
 
@@ -255,27 +561,72 @@
       </div>
     </div>
 
-    <!-- SUB-STATUS STRIP -->
+    <!-- MODE CONTROLS STRIP -->
     <div class="sub-badges">
       <div class="badge-left">
-        <button type="button" id="seat-cycle-btn" class="seat-switch-btn" onclick="cycleSeatCount()">🪑 Seats: 6 (3/6/9)</button>
-        <button type="button" id="host-req-list-btn" class="req-pill-btn hidden" onclick="openModal('requests-modal')">🔔 Requests (0)</button>
-        <button type="button" id="viewer-req-btn" class="req-pill-btn hidden" onclick="requestSeatJoin(0)">✋ Request Seat</button>
-        <button type="button" id="guest-leave-seat-btn" class="req-pill-btn hidden" onclick="leaveGuestSeat()">🚪 Leave Seat</button>
-        <span class="live-pill">● Live</span>
+        <button type="button" id="seat-cycle-btn" class="action-pill-btn hidden" onclick="cycleSeatCount()">🪑 Seats: 6 (3/6/9)</button>
+        <button type="button" id="host-req-list-btn" class="gold-pill-btn hidden" onclick="openModal('requests-modal')">🔔 Requests (0)</button>
+        <button type="button" id="viewer-req-btn" class="gold-pill-btn hidden" onclick="requestSeatJoin(0)">✋ Request Seat</button>
+        <button type="button" id="guest-leave-seat-btn" class="gold-pill-btn hidden" onclick="leaveGuestSeat()">🚪 Leave Seat</button>
+        <button type="button" id="toggle-premium-btn" class="gold-pill-btn hidden" onclick="toggleLivePremium()">👑 Premium: OFF</button>
+        <button type="button" id="pk-timer-btn" class="action-pill-btn hidden" onclick="startOrResetPK()">⚔️ Start 3m PK</button>
+        <button type="button" id="pk-join-btn" class="gold-pill-btn hidden" onclick="requestSeatJoin(2)">⚔️ Challenge PK</button>
+        <span class="live-pill" id="mode-badge">● Live</span>
       </div>
-      <span class="viewer-pill">👥 <span id="member-count">1</span> Joined</span>
+      <span class="viewer-pill">👥 <span id="member-count">1</span></span>
     </div>
 
-    <!-- UNIFORM EQUAL-SIZED SEAT BOXES -->
-    <div class="seat-grid-wrap">
+    <!-- MODE 1 & 2 STAGE: SOLO / PREMIUM LIVE -->
+    <div id="solo-stage-wrap" class="hidden">
+      <div id="solo-stage-box">
+        <div class="solo-avatar-big" id="solo-avatar">H</div>
+        <div style="margin-top:10px; font-size:14px; font-weight:700; color:#e2e8f0;" id="solo-stage-label">Host Live Stage</div>
+      </div>
+    </div>
+
+    <!-- MODE 3 STAGE: 1v1 PK BATTLE -->
+    <div id="pk-stage-wrap" class="hidden">
+      <div class="pk-score-card">
+        <div class="pk-score-top">
+          <span class="pk-left-txt">🔴 <span id="pk-left-name">Host 1</span>: <span id="pk-left-score">0</span></span>
+          <span class="pk-timer-pill" id="pk-clock">⏱️ 03:00</span>
+          <span class="pk-right-txt"><span id="pk-right-score">0</span> :<span id="pk-right-name">Open</span> 🔵</span>
+        </div>
+        <div class="pk-bar-track">
+          <div class="pk-bar-fill" id="pk-bar-fill"></div>
+        </div>
+      </div>
+      <div class="pk-split-grid">
+        <div class="pk-box left-team" id="pk-box-0">
+          <div class="seat-top-bar">
+            <span class="seat-gift-badge">🔴 Host 1</span>
+            <button type="button" class="pk-gift-quick" onclick="openGiftForTeam('left')">🎁 Gift</button>
+          </div>
+          <div class="seat-avatar-ring" id="pk-avatar-0">H</div>
+          <div class="seat-bottom-name" id="pk-lbl-0">Host 1</div>
+        </div>
+        <div class="pk-vs-badge">VS</div>
+        <div class="pk-box right-team" id="pk-box-1">
+          <div class="seat-top-bar">
+            <span class="seat-gift-badge">🔵 Rival</span>
+            <button type="button" class="pk-gift-quick" onclick="openGiftForTeam('right')">🎁 Gift</button>
+          </div>
+          <div class="seat-avatar-ring hidden" id="pk-avatar-1">R</div>
+          <button type="button" class="invite-circle" id="pk-inv-1" onclick="handlePKRightSlotTap()">+</button>
+          <div class="invite-label" id="pk-lbl-1">Join PK</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODE 4 STAGE: VIDEO PARTY ROOM EQUAL BOXES -->
+    <div class="seat-grid-wrap hidden" id="party-stage-wrap">
       <div class="seat-grid" id="seat-grid"></div>
     </div>
 
     <!-- ZEGO VIDEO LAYER -->
     <div id="live-container"></div>
 
-    <!-- BOTTOM LIVE CHAT, VIEWER Q&A & CONTROLS -->
+    <!-- BOTTOM CHAT, Q&A & HOST CONTROLS -->
     <div class="bottom-section">
       <div class="chat-row">
         <div class="chat-tabs">
@@ -284,7 +635,7 @@
           <button type="button" class="chat-tab" onclick="filterChat('gift', this)">🎁 Gifts</button>
         </div>
         <div class="chat-box" id="chat-messages">
-          <div class="sys-notice">Welcome to Maja hi Maja! Viewers can tap "+ Join" on any seat or "✋ Request Seat" — joining starts only after Host accepts.</div>
+          <div class="sys-notice">Welcome to Maja hi Maja! Chat live, ask questions, or send virtual gifts.</div>
         </div>
       </div>
 
@@ -293,7 +644,7 @@
         <button type="button" class="react-pill" onclick="sendReaction('🔥 Fire')">🔥 Fire</button>
         <button type="button" class="react-pill" onclick="sendReaction('💖 Love')">💖 Love</button>
         <button type="button" class="react-pill" onclick="sendReaction('👏 Bravo')">👏 Bravo</button>
-        <button type="button" class="react-pill" onclick="sendReaction('🥂 Cheers')">🥂 Cheers</button>
+        <button type="button" class="react-pill" onclick="sendReaction('👑 VIP')">👑 VIP</button>
       </div>
 
       <div class="action-bar">
@@ -307,23 +658,21 @@
         <button type="button" class="ctrl-icon-btn gift-circle-btn" title="Send Gift" onclick="openModal('gift-modal')">🎁</button>
       </div>
     </div>
-
-    <div id="toast-alert" class="hidden"></div>
   </div>
 
-  <!-- HOST PENDING REQUESTS DRAWER -->
+  <!-- REQUESTS DRAWER -->
   <div id="requests-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('requests-modal')">
     <div class="drawer-box">
-      <h3 style="margin:0; font-size:15px; color:#fde047;">🔔 Seat Join Requests</h3>
+      <h3>🔔 Join & PK Requests</h3>
       <div id="requests-list-container" style="margin:10px 0; max-height:200px; overflow-y:auto;"></div>
       <button type="button" class="close-link" onclick="closeModal('requests-modal')">Close</button>
     </div>
   </div>
 
-  <!-- ASK HOST Q&A DRAWER -->
+  <!-- ASK HOST DRAWER -->
   <div id="ask-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('ask-modal')">
     <div class="drawer-box">
-      <h3 style="margin:0; font-size:15px; color:#fde047;">❓ Ask a Question to the Host</h3>
+      <h3>❓ Ask a Question to the Host</h3>
       <input type="text" id="question-input" class="q-input" placeholder="Type your question for the Host..." onkeydown="if(event.key==='Enter') submitQuestion()" />
       <button type="button" class="main-btn" style="margin-top:4px;" onclick="submitQuestion()">Post Question</button>
       <button type="button" class="close-link" onclick="closeModal('ask-modal')">Cancel</button>
@@ -333,7 +682,11 @@
   <!-- GIFT DRAWER -->
   <div id="gift-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('gift-modal')">
     <div class="drawer-box">
-      <h3 style="margin:0; font-size:15px; color:#ffd166;">Send Gift · 🪙 <span id="gift-coin-bal">500</span></h3>
+      <h3>Send Gift · 🪙 <span id="gift-coin-bal">500</span></h3>
+      <div id="pk-gift-selector" class="pk-target-row hidden">
+        <button type="button" id="sel-left-btn" class="pk-target-btn selected-left" onclick="selectPKTeam('left')">🔴 Support Left Host</button>
+        <button type="button" id="sel-right-btn" class="pk-target-btn" onclick="selectPKTeam('right')">🔵 Support Right Rival</button>
+      </div>
       <div class="drawer-grid">
         <button type="button" class="drawer-item" onclick="sendGift('Rose', '🌹', 10)">🌹 Rose<br><span style="color:#ffd166;">10 Coins</span></button>
         <button type="button" class="drawer-item" onclick="sendGift('Heart', '💖', 50)">💖 Heart<br><span style="color:#ffd166;">50 Coins</span></button>
@@ -346,7 +699,7 @@
   <!-- COIN RECHARGE DRAWER -->
   <div id="coin-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('coin-modal')">
     <div class="drawer-box">
-      <h3 style="margin:0; font-size:15px; color:#ff85b3;">Top Up Coins · 🪙 <span id="wallet-coin-bal">500</span></h3>
+      <h3>Top Up Coins · 🪙 <span id="wallet-coin-bal">500</span></h3>
       <div class="drawer-grid">
         <button type="button" class="drawer-item" onclick="addCoins(100)">🪙 100<br><span style="color:#6ee7b7;">₹49</span></button>
         <button type="button" class="drawer-item" onclick="addCoins(500)">🪙 500<br><span style="color:#6ee7b7;">₹199</span></button>
@@ -356,15 +709,20 @@
     </div>
   </div>
 
+  <div id="toast-alert" class="hidden"></div>
+
   <script src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js"></script>
   <script>
     const APP_ID = 2099832930;
     const SERVER_SECRET = "cf2274394bd7f9a72ebba82b06242772";
     let coins = parseInt(localStorage.getItem("maja_coins") || "500", 10);
+    let savedUserName = localStorage.getItem("maja_username") || "Alex";
     let giftCount = 0;
-    let currentUserName = "User";
+
+    let currentUserName = savedUserName;
     let currentUserID = "";
     let currentRoomID = "maja101";
+    let currentMode = "SoloLive";
     let currentRole = "Host";
     let myApprovedSeat = -1;
     let totalSeats = 6;
@@ -372,6 +730,17 @@
     let seatSyncTimer = null;
     let activeChatFilter = "all";
     let zpInstance = null;
+    let selectedLaunchType = "SoloLive";
+
+    let isPremiumActive = false;
+    let premiumTicketCost = 100;
+    let hasUnlockedPremium = false;
+
+    let pkLeftScore = 0;
+    let pkRightScore = 0;
+    let pkSecondsLeft = 180;
+    let pkTimerInterval = null;
+    let pkGiftSide = "left";
 
     let isMicOn = true;
     let isCamOn = true;
@@ -381,6 +750,85 @@
     let seatOccupants = {};
     let pendingRequests = [];
     let viewerRequestPending = false;
+
+    /* FEATURED ROOMS FOR HOME DISCOVERY */
+    const DISCOVERY_ROOMS = [
+      { id: "maja101", host: "Aarav Live", title: "Late Night Chill & Q&A", mode: "SoloLive", tag: "● Live", tagClass: "tag-live", viewers: 142 },
+      { id: "vip202", host: "Riya VIP", title: "Exclusive Lounge (100🪙)", mode: "PremiumLive", tag: "👑 VIP 100🪙", tagClass: "tag-premium", viewers: 89 },
+      { id: "pk303", host: "Kabir vs Neha", title: "3-Min Super PK Challenge", mode: "PKBattle", tag: "⚔️ 1v1 PK", tagClass: "tag-pk", viewers: 215 },
+      { id: "party404", host: "Maja Party", title: "6-Seat Music & Hangout", mode: "PartyRoom", tag: "🎉 Party 6", tagClass: "tag-party", viewers: 64 }
+    ];
+
+    function renderHomeDiscovery(filterMode = "all") {
+      const starsRow = document.getElementById("rising-stars-row");
+      starsRow.innerHTML = DISCOVERY_ROOMS.map(r =>
+        '<div class="star-card" onclick="quickJoinRoomCard(\'' + r.id + '\', \'' + r.mode + '\')">' +
+          '<span class="star-badge">' + (r.mode === "PartyRoom" ? "Party" : (r.mode === "PKBattle" ? "PK" : "Live")) + '</span>' +
+          '<div class="star-avatar">' + r.host.charAt(0) + '</div>' +
+          '<div class="star-name">' + r.host + '</div>' +
+        '</div>'
+      ).join("");
+
+      const filtered = filterMode === "all" ? DISCOVERY_ROOMS : DISCOVERY_ROOMS.filter(r => r.mode === filterMode);
+      const grid = document.getElementById("home-live-grid");
+      grid.innerHTML = filtered.map(r =>
+        '<div class="live-card" onclick="quickJoinRoomCard(\'' + r.id + '\', \'' + r.mode + '\')">' +
+          '<div class="live-card-top">' +
+            '<span class="tag-mode ' + r.tagClass + '">' + r.tag + '</span>' +
+            '<span class="tag-viewers">👁️ ' + r.viewers + '</span>' +
+          '</div>' +
+          '<div class="live-card-center">' +
+            '<div class="card-big-avatar">' + r.host.charAt(0) + '</div>' +
+          '</div>' +
+          '<div class="live-card-bottom">' +
+            '<div style="min-width:0;">' +
+              '<div class="card-room-title">' + r.title + '</div>' +
+              '<div class="card-room-sub">' + r.host + ' · ID: ' + r.id + '</div>' +
+            '</div>' +
+            '<div class="card-join-icon">📹</div>' +
+          '</div>' +
+        '</div>'
+      ).join("");
+    }
+    renderHomeDiscovery("all");
+
+    function filterHomeCards(mode, btn, isChip = false) {
+      if (isChip) {
+        document.querySelectorAll(".filter-chip").forEach(c => c.classList.remove("active"));
+      } else {
+        document.querySelectorAll(".home-tab").forEach(t => t.classList.remove("active"));
+      }
+      btn.classList.add("active");
+      renderHomeDiscovery(mode);
+    }
+
+    function updateCoinUI() {
+      document.getElementById("home-coins").textContent = coins;
+      document.getElementById("hdr-coins").textContent = coins;
+      document.getElementById("gift-coin-bal").textContent = coins;
+      document.getElementById("wallet-coin-bal").textContent = coins;
+      document.getElementById("home-user-label").textContent = savedUserName;
+    }
+    updateCoinUI();
+
+    function claimDailyBonus() {
+      coins += 50;
+      localStorage.setItem("maja_coins", coins);
+      updateCoinUI();
+      showToast("📅 Claimed +50 Daily Bonus Coins!");
+    }
+
+    function saveProfileName() {
+      const val = document.getElementById("profile-name-input").value.trim();
+      if (val) {
+        savedUserName = val;
+        currentUserName = val;
+        localStorage.setItem("maja_username", val);
+        updateCoinUI();
+      }
+      closeModal("profile-modal");
+      showToast("Profile updated: " + savedUserName);
+    }
 
     function verifyAge() {
       const dobVal = document.getElementById("dob").value;
@@ -396,16 +844,202 @@
       if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
       if (age < 18) { err.textContent = "Access Denied: This app is strictly for 18+ users."; return; }
       document.getElementById("age-screen").classList.add("hidden");
-      document.getElementById("lobby-screen").classList.remove("hidden");
+      document.getElementById("home-screen").classList.remove("hidden");
     }
 
-    function updateRoleUI() {
-      const role = document.getElementById("user-role").value;
-      document.getElementById("host-seat-picker").classList.toggle("hidden", role !== "Host");
+    function openHostLauncher(type) {
+      selectedLaunchType = type;
+      document.getElementById("launch-name").value = savedUserName;
+      document.getElementById("launch-live-type-box").classList.toggle("hidden", type !== "SoloLive");
+      document.getElementById("launch-party-box").classList.toggle("hidden", type !== "PartyRoom");
+
+      if (type === "SoloLive") document.getElementById("launch-modal-title").textContent = "📹 Go Live (Public / Premium VIP)";
+      else if (type === "PKBattle") document.getElementById("launch-modal-title").textContent = "⚔️ Start 1v1 PK Battle";
+      else document.getElementById("launch-modal-title").textContent = "🎉 Create Video Party Room";
+
+      toggleLaunchPremiumPicker();
+      openModal("host-launch-modal");
     }
 
+    function toggleLaunchPremiumPicker() {
+      const lt = document.getElementById("launch-live-type").value;
+      document.getElementById("launch-ticket-box").classList.toggle("hidden", lt !== "PremiumLive");
+    }
+
+    function launchHostRoom() {
+      const nameVal = document.getElementById("launch-name").value.trim() || savedUserName;
+      savedUserName = nameVal;
+      localStorage.setItem("maja_username", savedUserName);
+      updateCoinUI();
+
+      const roomVal = document.getElementById("launch-room-id").value.trim() || "maja101";
+      let finalMode = selectedLaunchType;
+      if (selectedLaunchType === "SoloLive") {
+        finalMode = document.getElementById("launch-live-type").value;
+      }
+      const ticketCost = parseInt(document.getElementById("launch-ticket-price").value || "100", 10);
+      const seatCount = parseInt(document.getElementById("launch-seat-count").value || "6", 10);
+
+      closeModal("host-launch-modal");
+      enterLiveRoom({
+        mode: finalMode,
+        role: "Host",
+        userName: nameVal,
+        roomID: roomVal,
+        ticketCost: ticketCost,
+        startSeats: seatCount
+      });
+    }
+
+    function quickJoinRoomCard(roomID, mode) {
+      document.getElementById("viewer-join-name").value = savedUserName;
+      document.getElementById("viewer-join-room").value = roomID;
+      document.getElementById("viewer-join-mode").value = (mode === "PremiumLive" ? "SoloLive" : mode);
+      openModal("join-id-modal");
+    }
+
+    function joinRoomAsViewer() {
+      const nameVal = document.getElementById("viewer-join-name").value.trim() || savedUserName;
+      savedUserName = nameVal;
+      localStorage.setItem("maja_username", savedUserName);
+      updateCoinUI();
+
+      const roomVal = document.getElementById("viewer-join-room").value.trim() || "maja101";
+      const modeVal = document.getElementById("viewer-join-mode").value;
+      closeModal("join-id-modal");
+
+      enterLiveRoom({
+        mode: modeVal,
+        role: "Viewer",
+        userName: nameVal,
+        roomID: roomVal,
+        ticketCost: 100,
+        startSeats: 6
+      });
+    }
+
+    function openModal(id) {
+      updateCoinUI();
+      if (id === "profile-modal") document.getElementById("profile-name-input").value = savedUserName;
+      if (id === "requests-modal") renderRequestsDrawer();
+      if (id === "gift-modal") document.getElementById("pk-gift-selector").classList.toggle("hidden", currentMode !== "PKBattle");
+      document.getElementById(id).classList.remove("hidden");
+    }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-alert");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3000);
+    }
+
+    /* ================= PREMIUM LIVE FEATURE ================= */
+    function updatePremiumUI() {
+      const btn = document.getElementById("toggle-premium-btn");
+      if (currentRole === "Host" && (currentMode === "SoloLive" || currentMode === "PremiumLive")) {
+        btn.classList.remove("hidden");
+        btn.textContent = isPremiumActive ? ("👑 Premium ON (" + premiumTicketCost + "🪙)") : "👑 Go Premium";
+        btn.classList.toggle("active-premium", isPremiumActive);
+      } else {
+        btn.classList.add("hidden");
+      }
+
+      const gate = document.getElementById("premium-gate-overlay");
+      if (currentRole === "Viewer" && isPremiumActive && !hasUnlockedPremium) {
+        document.getElementById("btn-pay-ticket").textContent = "🎟️ Pay " + premiumTicketCost + " Coins to Watch";
+        gate.classList.remove("hidden");
+      } else {
+        gate.classList.add("hidden");
+      }
+    }
+
+    function toggleLivePremium() {
+      if (currentRole !== "Host") return;
+      isPremiumActive = !isPremiumActive;
+      updatePremiumUI();
+      broadcastState();
+      showToast(isPremiumActive ? ("Premium Live Enabled (" + premiumTicketCost + " Coins)") : "Switched to Free Public Live");
+    }
+
+    function unlockPremiumRoom() {
+      if (coins < premiumTicketCost) {
+        openModal("coin-modal");
+        showToast("Insufficient coins! Top up to unlock VIP stream.");
+        return;
+      }
+      coins -= premiumTicketCost;
+      localStorage.setItem("maja_coins", coins);
+      updateCoinUI();
+      hasUnlockedPremium = true;
+      updatePremiumUI();
+      appendChat(currentUserName, "unlocked 👑 Premium VIP Stream (" + premiumTicketCost + " Coins)", "gift");
+      sendRoomSignal("__GIFT__|" + currentUserID + "|" + currentUserName + "|👑 VIP Ticket|" + premiumTicketCost + "|left");
+      showToast("👑 Premium Live Unlocked!");
+    }
+
+    /* ================= PK BATTLE FEATURE ================= */
+    function updatePKUI() {
+      document.getElementById("pk-left-score").textContent = String(pkLeftScore);
+      document.getElementById("pk-right-score").textContent = String(pkRightScore);
+      const total = pkLeftScore + pkRightScore;
+      const leftPct = total === 0 ? 50 : Math.min(90, Math.max(10, Math.round((pkLeftScore / total) * 100)));
+      document.getElementById("pk-bar-fill").style.width = leftPct + "%";
+
+      const occRight = seatOccupants[1];
+      document.getElementById("pk-right-name").textContent = occRight ? occRight.userName : "Open";
+      document.getElementById("pk-lbl-1").textContent = occRight ? occRight.userName : (viewerRequestPending ? "Waiting..." : "Join PK");
+      document.getElementById("pk-inv-1").classList.toggle("hidden", !!occRight);
+      document.getElementById("pk-avatar-1").classList.toggle("hidden", !occRight);
+      if (occRight) document.getElementById("pk-avatar-1").textContent = occRight.userName.charAt(0).toUpperCase();
+    }
+
+    function startOrResetPK() {
+      if (currentRole !== "Host") return;
+      pkLeftScore = 0;
+      pkRightScore = 0;
+      pkSecondsLeft = 180;
+      updatePKUI();
+      if (pkTimerInterval) clearInterval(pkTimerInterval);
+      pkTimerInterval = setInterval(() => {
+        pkSecondsLeft--;
+        if (pkSecondsLeft <= 0) {
+          clearInterval(pkTimerInterval);
+          document.getElementById("pk-clock").textContent = "🏁 END";
+          const winner = pkLeftScore >= pkRightScore ? document.getElementById("pk-left-name").textContent : document.getElementById("pk-right-name").textContent;
+          appendChat("System", "🏆 PK Battle Ended! Winner: " + winner, "gift");
+          showToast("🏆 Winner: " + winner + "!");
+          return;
+        }
+        const mins = String(Math.floor(pkSecondsLeft / 60)).padStart(2, "0");
+        const secs = String(pkSecondsLeft % 60).padStart(2, "0");
+        document.getElementById("pk-clock").textContent = "⏱️ " + mins + ":" + secs;
+      }, 1000);
+      broadcastState();
+      appendChat("System", "⚔️ 3-Minute PK Battle Started! Send gifts to support your favorite Host!", "gift");
+      showToast("⚔️ PK Battle Started!");
+    }
+
+    function handlePKRightSlotTap() {
+      if (currentRole === "Host") shareWhatsApp();
+      else requestSeatJoin(2);
+    }
+
+    function selectPKTeam(side) {
+      pkGiftSide = side;
+      document.getElementById("sel-left-btn").classList.toggle("selected-left", side === "left");
+      document.getElementById("sel-right-btn").classList.toggle("selected-right", side === "right");
+    }
+
+    function openGiftForTeam(side) {
+      selectPKTeam(side);
+      openModal("gift-modal");
+    }
+
+    /* ================= PARTY ROOM EQUAL BOXES (3 / 6 / 9) ================= */
     function findFirstFreeSeat() {
-      for (let i = 1; i < totalSeats; i++) {
+      const max = currentMode === "PKBattle" ? 2 : totalSeats;
+      for (let i = 1; i < max; i++) {
         if (!seatOccupants[i]) return i + 1;
       }
       return 2;
@@ -437,12 +1071,8 @@
             '<div class="seat-avatar-ring" id="seat-avatar-' + i + '">' + occ.userName.charAt(0).toUpperCase() + '</div>' +
             '<div class="seat-bottom-name" id="seat-lbl-' + i + '">' + occ.userName + '</div>';
         } else {
-          const tapAction = currentRole === "Host"
-            ? 'shareWhatsApp()'
-            : 'requestSeatJoin(' + (i + 1) + ')';
-          const lblText = currentRole === "Host"
-            ? ('Seat ' + (i + 1))
-            : (viewerRequestPending ? 'Waiting...' : '+ Join');
+          const tapAction = currentRole === "Host" ? 'shareWhatsApp()' : 'requestSeatJoin(' + (i + 1) + ')';
+          const lblText = currentRole === "Host" ? ('Seat ' + (i + 1)) : (viewerRequestPending ? 'Waiting...' : '+ Join');
           cell.innerHTML =
             '<button type="button" class="invite-circle" id="seat-inv-' + i + '" onclick="' + tapAction + '">+</button>' +
             '<div class="invite-label" id="seat-lbl-' + i + '">' + lblText + '</div>';
@@ -451,7 +1081,7 @@
       }
       const cycleBtn = document.getElementById("seat-cycle-btn");
       if (cycleBtn) cycleBtn.textContent = "🪑 Seats: " + count + " (3/6/9)";
-      syncSeats();
+      syncAllVideos();
     }
 
     function cycleSeatCount() {
@@ -462,36 +1092,7 @@
       showToast("Seat Boxes Set to " + nextCount);
     }
 
-    function updateCoinUI() {
-      document.getElementById("hdr-coins").textContent = coins;
-      document.getElementById("gift-coin-bal").textContent = coins;
-      document.getElementById("wallet-coin-bal").textContent = coins;
-    }
-    updateCoinUI();
-
-    function openModal(id) {
-      updateCoinUI();
-      if (id === "requests-modal") renderRequestsDrawer();
-      document.getElementById(id).classList.remove("hidden");
-    }
-    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast-alert");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-      setTimeout(() => el.classList.add("hidden"), 3000);
-    }
-
-    function isLocalVideoElement(v) {
-      if (!v) return false;
-      if (v.muted || v.hasAttribute("muted")) return true;
-      const tracks = v.srcObject && v.srcObject.getVideoTracks ? v.srcObject.getVideoTracks() : [];
-      if (window._localVideoTrackId && tracks.some(t => t.id === window._localVideoTrackId)) return true;
-      return false;
-    }
-
-    /* REAL-TIME IN-ROOM SIGNALING VIA ZEGO */
+    /* ================= HOST APPROVAL WORKFLOW ================= */
     function sendRoomSignal(rawMsg) {
       if (!zpInstance) return;
       try {
@@ -504,51 +1105,40 @@
           return;
         }
       } catch (e) {}
-
-      try {
-        const container = document.getElementById("live-container");
-        const input = container.querySelector("input[type='text'], textarea");
-        if (input) {
-          const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-          setter.call(input, rawMsg);
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-          input.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", code: "Enter", keyCode: 13, bubbles: true }));
-        }
-      } catch (e) {}
     }
 
     function broadcastState() {
       if (currentRole !== "Host") return;
       const payload = JSON.stringify({
+        mode: currentMode,
         totalSeats: totalSeats,
         seatOccupants: seatOccupants,
-        giftCount: giftCount
+        giftCount: giftCount,
+        isPremiumActive: isPremiumActive,
+        premiumTicketCost: premiumTicketCost,
+        pkLeftScore: pkLeftScore,
+        pkRightScore: pkRightScore
       });
       sendRoomSignal("__STATE__|" + payload);
     }
 
     function requestSeatJoin(seatNum) {
-      if (currentRole === "Host") {
-        shareWhatsApp();
-        return;
-      }
-      if (currentRole === "ApprovedGuest") {
-        showToast("You are already on Seat " + (myApprovedSeat + 1));
-        return;
-      }
-      if (viewerRequestPending) {
-        showToast("Request already sent. Waiting for Host to accept...");
-        return;
-      }
+      if (currentRole === "Host") { shareWhatsApp(); return; }
+      if (currentRole === "ApprovedGuest") { showToast("You are already live on stage!"); return; }
+      if (viewerRequestPending) { showToast("Request already sent. Waiting for Host to accept..."); return; }
+
       const chosenSeat = seatNum > 0 ? seatNum : findFirstFreeSeat();
       viewerRequestPending = true;
       const reqBtn = document.getElementById("viewer-req-btn");
-      reqBtn.textContent = "⏳ Waiting for Host...";
-      reqBtn.classList.add("pending");
-      buildEqualSeats(totalSeats);
+      if (reqBtn) reqBtn.textContent = "⏳ Waiting...";
+      const pkBtn = document.getElementById("pk-join-btn");
+      if (pkBtn) pkBtn.textContent = "⏳ Waiting...";
+
+      if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+      if (currentMode === "PKBattle") updatePKUI();
 
       sendRoomSignal("__REQ_JOIN__|" + currentUserID + "|" + currentUserName + "|" + chosenSeat);
-      showToast("Join request sent! Waiting for Host approval...");
+      showToast("Request sent! Waiting for Host approval...");
     }
 
     function renderApprovalUI() {
@@ -564,8 +1154,9 @@
 
       if (pendingRequests.length > 0) {
         const top = pendingRequests[0];
-        document.getElementById("approval-title").textContent = "🙋 " + top.userName + " wants to join Seat " + top.seatNum;
-        document.getElementById("approval-sub").textContent = "Viewer cannot join until you tap Accept";
+        const label = currentMode === "PKBattle" ? "PK Battle" : ("Seat " + top.seatNum);
+        document.getElementById("approval-title").textContent = "🙋 " + top.userName + " wants to join " + label;
+        document.getElementById("approval-sub").textContent = "Tap Accept to allow camera & mic";
         banner.classList.remove("hidden");
       } else {
         banner.classList.add("hidden");
@@ -577,7 +1168,7 @@
       const box = document.getElementById("requests-list-container");
       if (!box) return;
       if (!pendingRequests.length) {
-        box.innerHTML = '<p style="color:#a5a3c2; font-size:12px;">No pending viewer requests.</p>';
+        box.innerHTML = '<p style="color:#a5a3c2; font-size:12px; text-align:center;">No pending requests.</p>';
         return;
       }
       box.innerHTML = pendingRequests.map((r, i) =>
@@ -597,16 +1188,18 @@
       pendingRequests.splice(index, 1);
 
       let seatIdx = req.seatNum - 1;
-      if (seatIdx < 1 || seatIdx >= totalSeats || seatOccupants[seatIdx]) {
+      const max = currentMode === "PKBattle" ? 2 : totalSeats;
+      if (seatIdx < 1 || seatIdx >= max || seatOccupants[seatIdx]) {
         seatIdx = findFirstFreeSeat() - 1;
       }
       seatOccupants[seatIdx] = { userID: req.userID, userName: req.userName };
 
       sendRoomSignal("__ACCEPT_JOIN__|" + req.userID + "|" + req.userName + "|" + (seatIdx + 1));
       broadcastState();
-      buildEqualSeats(totalSeats);
+      if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+      if (currentMode === "PKBattle") updatePKUI();
       renderApprovalUI();
-      appendChat("System", "Host accepted " + req.userName + " onto Seat " + (seatIdx + 1), "chat");
+      appendChat("System", "Host accepted " + req.userName + " live!", "chat");
       showToast("Accepted " + req.userName + "!");
     }
 
@@ -629,22 +1222,21 @@
       delete seatOccupants[seatIdx];
       sendRoomSignal("__KICK_SEAT__|" + occ.userID);
       broadcastState();
-      buildEqualSeats(totalSeats);
-      showToast("Removed " + occ.userName + " from Seat " + (seatIdx + 1));
+      if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+      if (currentMode === "PKBattle") updatePKUI();
+      showToast("Removed " + occ.userName);
     }
 
     function leaveGuestSeat() {
       if (currentRole !== "ApprovedGuest") return;
       sendRoomSignal("__LEAVE_SEAT__|" + currentUserID + "|" + myApprovedSeat);
       switchZegoRole(false, -1);
-      showToast("You left the seat and returned to Viewer mode");
+      showToast("Returned to Viewer mode");
     }
 
     function switchZegoRole(becomeCoHost, seatNum) {
       try {
-        if (zpInstance && typeof zpInstance.destroy === "function") {
-          zpInstance.destroy();
-        }
+        if (zpInstance && typeof zpInstance.destroy === "function") zpInstance.destroy();
       } catch (e) {}
       document.getElementById("live-container").innerHTML = "";
       window._localVideoTrackId = null;
@@ -656,45 +1248,47 @@
         isMicOn = true;
         isCamOn = true;
         document.getElementById("viewer-req-btn").classList.add("hidden");
+        document.getElementById("pk-join-btn").classList.add("hidden");
         document.getElementById("guest-leave-seat-btn").classList.remove("hidden");
         document.getElementById("btn-mic").classList.remove("hidden");
         document.getElementById("btn-cam").classList.remove("hidden");
         document.getElementById("btn-flip").classList.remove("hidden");
-        document.getElementById("hdr-id").textContent = "Room: " + currentRoomID + " · Seat " + seatNum;
       } else {
         currentRole = "Viewer";
         myApprovedSeat = -1;
         viewerRequestPending = false;
         isMicOn = false;
         isCamOn = false;
-        const reqBtn = document.getElementById("viewer-req-btn");
-        reqBtn.textContent = "✋ Request Seat";
-        reqBtn.classList.remove("pending", "hidden");
         document.getElementById("guest-leave-seat-btn").classList.add("hidden");
         document.getElementById("btn-mic").classList.add("hidden");
         document.getElementById("btn-cam").classList.add("hidden");
         document.getElementById("btn-flip").classList.add("hidden");
-        document.getElementById("hdr-id").textContent = "Room: " + currentRoomID + " · Viewer";
+        if (currentMode === "PartyRoom") {
+          const reqBtn = document.getElementById("viewer-req-btn");
+          reqBtn.textContent = "✋ Request Seat";
+          reqBtn.classList.remove("hidden");
+        }
+        if (currentMode === "PKBattle") {
+          const pkBtn = document.getElementById("pk-join-btn");
+          pkBtn.textContent = "⚔️ Challenge PK";
+          pkBtn.classList.remove("hidden");
+        }
       }
 
-      buildEqualSeats(totalSeats);
+      if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+      if (currentMode === "PKBattle") updatePKUI();
       connectZegoRoom(becomeCoHost);
     }
 
     function handleIncomingMessage(msgInfo) {
-      if (Array.isArray(msgInfo)) {
-        msgInfo.forEach(item => handleIncomingMessage(item));
-        return;
-      }
+      if (Array.isArray(msgInfo)) { msgInfo.forEach(item => handleIncomingMessage(item)); return; }
       const raw = (msgInfo && msgInfo.message) ? String(msgInfo.message) : (typeof msgInfo === "string" ? msgInfo : "");
       if (!raw) return;
 
       if (raw.startsWith("__REQ_JOIN__|")) {
         if (currentRole !== "Host") return;
         const parts = raw.split("|");
-        const uid = parts[1];
-        const uname = parts[2] || "Viewer";
-        const seatNum = parseInt(parts[3] || "2", 10);
+        const uid = parts[1], uname = parts[2] || "Viewer", seatNum = parseInt(parts[3] || "2", 10);
         if (!pendingRequests.some(r => r.userID === uid)) {
           pendingRequests.push({ userID: uid, userName: uname, seatNum: seatNum });
           renderApprovalUI();
@@ -705,48 +1299,47 @@
 
       if (raw.startsWith("__ACCEPT_JOIN__|")) {
         const parts = raw.split("|");
-        const targetID = parts[1];
-        const targetName = parts[2];
-        const seatNum = parseInt(parts[3] || "2", 10);
+        const targetID = parts[1], targetName = parts[2], seatNum = parseInt(parts[3] || "2", 10);
         seatOccupants[seatNum - 1] = { userID: targetID, userName: targetName };
         if (targetID === currentUserID) {
-          showToast("✅ Host accepted! Joining Seat " + seatNum + "...");
+          showToast("✅ Host accepted! Going live...");
           switchZegoRole(true, seatNum);
         } else {
-          buildEqualSeats(totalSeats);
+          if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+          if (currentMode === "PKBattle") updatePKUI();
         }
         return;
       }
 
       if (raw.startsWith("__REJECT_JOIN__|")) {
-        const targetID = raw.split("|")[1];
-        if (targetID === currentUserID) {
+        if (raw.split("|")[1] === currentUserID) {
           viewerRequestPending = false;
           const reqBtn = document.getElementById("viewer-req-btn");
-          reqBtn.textContent = "✋ Request Seat";
-          reqBtn.classList.remove("pending");
-          buildEqualSeats(totalSeats);
-          showToast("❌ Host declined your join request");
+          if (reqBtn) reqBtn.textContent = "✋ Request Seat";
+          const pkBtn = document.getElementById("pk-join-btn");
+          if (pkBtn) pkBtn.textContent = "⚔️ Challenge PK";
+          if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+          if (currentMode === "PKBattle") updatePKUI();
+          showToast("❌ Host declined your request");
         }
         return;
       }
 
       if (raw.startsWith("__KICK_SEAT__|")) {
-        const targetID = raw.split("|")[1];
-        if (targetID === currentUserID && currentRole === "ApprovedGuest") {
-          showToast("Host removed you from the seat");
+        if (raw.split("|")[1] === currentUserID && currentRole === "ApprovedGuest") {
+          showToast("Host removed you from stage");
           switchZegoRole(false, -1);
         }
         return;
       }
 
       if (raw.startsWith("__LEAVE_SEAT__|")) {
-        const parts = raw.split("|");
-        const seatIdx = parseInt(parts[2] || "-1", 10);
+        const seatIdx = parseInt(raw.split("|")[2] || "-1", 10);
         if (seatIdx >= 1) {
           delete seatOccupants[seatIdx];
           if (currentRole === "Host") broadcastState();
-          buildEqualSeats(totalSeats);
+          if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+          if (currentMode === "PKBattle") updatePKUI();
         }
         return;
       }
@@ -762,7 +1355,14 @@
             const gBadge = document.getElementById("seat-gifts-0");
             if (gBadge) gBadge.textContent = String(giftCount);
           }
-          buildEqualSeats(totalSeats);
+          if (typeof st.isPremiumActive === "boolean") isPremiumActive = st.isPremiumActive;
+          if (typeof st.premiumTicketCost === "number") premiumTicketCost = st.premiumTicketCost;
+          if (typeof st.pkLeftScore === "number") pkLeftScore = st.pkLeftScore;
+          if (typeof st.pkRightScore === "number") pkRightScore = st.pkRightScore;
+
+          updatePremiumUI();
+          if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+          if (currentMode === "PKBattle") updatePKUI();
         } catch (e) {}
         return;
       }
@@ -783,27 +1383,29 @@
         const parts = raw.split("|");
         if (parts[1] !== currentUserID) {
           const cost = parseInt(parts[4] || "0", 10);
+          const side = parts[5] || "left";
           giftCount += cost;
           const gBadge = document.getElementById("seat-gifts-0");
           if (gBadge) gBadge.textContent = String(giftCount);
+          if (currentMode === "PKBattle") {
+            if (side === "right") pkRightScore += cost;
+            else pkLeftScore += cost;
+            updatePKUI();
+          }
           appendChat(parts[2], "gifted " + parts[3] + " (+" + cost + " Coins)", "gift");
         }
       }
     }
 
+    /* ================= CHAT, REACTIONS, WHATSAPP & GIFTS ================= */
     function appendChat(sender, text, type = "chat") {
       const box = document.getElementById("chat-messages");
       const line = document.createElement("div");
       line.className = "chat-line" + (type === "question" ? " question-card" : (type === "gift" ? " gift-card" : ""));
       line.setAttribute("data-type", type);
-      if (activeChatFilter !== "all" && activeChatFilter !== type) {
-        line.classList.add("hidden");
-      }
-      if (type === "question") {
-        line.innerHTML = '<strong>❓ [Question] ' + sender + ':</strong> ' + text;
-      } else {
-        line.innerHTML = '<span class="sender">' + sender + ':</span>' + text;
-      }
+      if (activeChatFilter !== "all" && activeChatFilter !== type) line.classList.add("hidden");
+      if (type === "question") line.innerHTML = '<strong>❓ [Question] ' + sender + ':</strong> ' + text;
+      else line.innerHTML = '<span class="sender">' + sender + ':</span>' + text;
       box.appendChild(line);
       box.scrollTop = box.scrollHeight;
     }
@@ -845,8 +1447,48 @@
 
     function shareWhatsApp() {
       const appUrl = window.location.origin + window.location.pathname;
-      const msg = encodeURIComponent("Join my live room on Maja hi Maja! Room ID: " + currentRoomID + " -> " + appUrl);
+      const msg = encodeURIComponent("Join my live room on Maja hi Maja! Mode: " + currentMode + " | Room ID: " + currentRoomID + " -> " + appUrl);
       window.open("https://api.whatsapp.com/send?text=" + msg, "_blank");
+    }
+
+    function addCoins(amount) {
+      coins += amount;
+      localStorage.setItem("maja_coins", coins);
+      updateCoinUI();
+      closeModal("coin-modal");
+      showToast("Added " + amount + " Coins!");
+    }
+
+    function sendGift(name, emoji, cost) {
+      if (coins < cost) { closeModal("gift-modal"); openModal("coin-modal"); showToast("Low coins! Please top up."); return; }
+      coins -= cost;
+      giftCount += cost;
+      localStorage.setItem("maja_coins", coins);
+      updateCoinUI();
+
+      const gBadge = document.getElementById("seat-gifts-0");
+      if (gBadge) gBadge.textContent = String(giftCount);
+
+      if (currentMode === "PKBattle") {
+        if (pkGiftSide === "right") pkRightScore += cost;
+        else pkLeftScore += cost;
+        updatePKUI();
+      }
+
+      closeModal("gift-modal");
+      const targetNote = currentMode === "PKBattle" ? (pkGiftSide === "right" ? " to Rival" : " to Host 1") : "";
+      appendChat(currentUserName, "gifted " + emoji + " " + name + targetNote + " (+" + cost + " Coins)", "gift");
+      sendRoomSignal("__GIFT__|" + currentUserID + "|" + currentUserName + "|" + emoji + " " + name + "|" + cost + "|" + pkGiftSide);
+      showToast("Sent " + emoji + " " + name + "!");
+    }
+
+    /* ================= INDEPENDENT HOST CONTROLS (MIC, CAM, FLIP) ================= */
+    function isLocalVideoElement(v) {
+      if (!v) return false;
+      if (v.muted || v.hasAttribute("muted")) return true;
+      const tracks = v.srcObject && v.srcObject.getVideoTracks ? v.srcObject.getVideoTracks() : [];
+      if (window._localVideoTrackId && tracks.some(t => t.id === window._localVideoTrackId)) return true;
+      return false;
     }
 
     function getLocalVideoEl() {
@@ -857,15 +1499,9 @@
     function toggleMic() {
       isMicOn = !isMicOn;
       const localVid = getLocalVideoEl();
-      if (localVid && localVid.srcObject) {
-        localVid.srcObject.getAudioTracks().forEach(t => { t.enabled = isMicOn; });
-      }
+      if (localVid && localVid.srcObject) localVid.srcObject.getAudioTracks().forEach(t => { t.enabled = isMicOn; });
       window._activePCs.forEach(pc => {
-        try {
-          pc.getSenders().forEach(s => {
-            if (s.track && s.track.kind === "audio") s.track.enabled = isMicOn;
-          });
-        } catch (e) {}
+        try { pc.getSenders().forEach(s => { if (s.track && s.track.kind === "audio") s.track.enabled = isMicOn; }); } catch (e) {}
       });
       const btn = document.getElementById("btn-mic");
       btn.textContent = isMicOn ? "🎤" : "🔇";
@@ -876,21 +1512,15 @@
     function toggleCam() {
       isCamOn = !isCamOn;
       const localVid = getLocalVideoEl();
-      if (localVid && localVid.srcObject) {
-        localVid.srcObject.getVideoTracks().forEach(t => { t.enabled = isCamOn; });
-      }
+      if (localVid && localVid.srcObject) localVid.srcObject.getVideoTracks().forEach(t => { t.enabled = isCamOn; });
       window._activePCs.forEach(pc => {
-        try {
-          pc.getSenders().forEach(s => {
-            if (s.track && s.track.kind === "video") s.track.enabled = isCamOn;
-          });
-        } catch (e) {}
+        try { pc.getSenders().forEach(s => { if (s.track && s.track.kind === "video") s.track.enabled = isCamOn; }); } catch (e) {}
       });
       const btn = document.getElementById("btn-cam");
       btn.textContent = isCamOn ? "📷" : "🚫";
       btn.classList.toggle("off", !isCamOn);
       if (!isCamOn && spotlightSeat >= 0) exitSeatFull();
-      syncSeats();
+      syncAllVideos();
       showToast(isCamOn ? "Camera On" : "Camera Off");
     }
 
@@ -901,14 +1531,11 @@
       const nextFacing = currentFacing === "user" ? "environment" : "user";
       const localVid = getLocalVideoEl();
       try {
-        if (localVid && localVid.srcObject) {
-          localVid.srcObject.getVideoTracks().forEach(t => t.stop());
-        }
+        if (localVid && localVid.srcObject) localVid.srcObject.getVideoTracks().forEach(t => t.stop());
         const newStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: nextFacing } }, audio: false });
         const newTrack = newStream.getVideoTracks()[0];
         if (!newTrack) throw new Error("No camera");
         window._localVideoTrackId = newTrack.id;
-
         for (const pc of window._activePCs) {
           try {
             for (const s of pc.getSenders()) {
@@ -930,22 +1557,16 @@
       }
     }
 
-    function syncSeats() {
-      const cells = document.querySelectorAll("#seat-grid .seat-cell");
+    /* ================= VIDEO SNAPPING ACROSS ALL 4 MODES ================= */
+    function syncAllVideos() {
       const allVideos = Array.from(document.querySelectorAll("#live-container video"));
       const activeVideos = allVideos.filter(v => v.srcObject && v.srcObject.getVideoTracks().length > 0);
-
-      allVideos.forEach(v => {
-        if (!activeVideos.includes(v)) {
-          v.style.setProperty("display", "none", "important");
-        }
-      });
+      allVideos.forEach(v => { if (!activeVideos.includes(v)) v.style.setProperty("display", "none", "important"); });
 
       if (spotlightSeat >= 0) {
         activeVideos.forEach((v, idx) => {
           const seatAttr = parseInt(v.getAttribute("data-seat") || String(idx), 10);
-          const isLocal = isLocalVideoElement(v);
-          const ok = (!isLocal || isCamOn);
+          const ok = (!isLocalVideoElement(v) || isCamOn);
           if (seatAttr === spotlightSeat && ok) {
             v.style.setProperty("display", "block", "important");
             v.style.setProperty("top", "0px", "important");
@@ -961,6 +1582,64 @@
         return;
       }
 
+      if (currentMode === "SoloLive" || currentMode === "PremiumLive") {
+        const soloBox = document.getElementById("solo-stage-box");
+        const hostVid = activeVideos.find(v => currentRole === "Host" ? (isLocalVideoElement(v) || activeVideos.length === 1) : !isLocalVideoElement(v)) || activeVideos[0];
+        activeVideos.forEach(v => {
+          if (v === hostVid && (!isLocalVideoElement(v) || isCamOn)) {
+            const rect = soloBox.getBoundingClientRect();
+            v.style.setProperty("display", "block", "important");
+            v.style.setProperty("top", rect.top + "px", "important");
+            v.style.setProperty("left", rect.left + "px", "important");
+            v.style.setProperty("width", rect.width + "px", "important");
+            v.style.setProperty("height", rect.height + "px", "important");
+            v.style.setProperty("border-radius", "0px", "important");
+            v.style.setProperty("z-index", "22", "important");
+          } else {
+            v.style.setProperty("display", "none", "important");
+          }
+        });
+        return;
+      }
+
+      if (currentMode === "PKBattle") {
+        const box0 = document.getElementById("pk-box-0");
+        const box1 = document.getElementById("pk-box-1");
+        let placedRight = false;
+
+        activeVideos.forEach(v => {
+          const isLocal = isLocalVideoElement(v) || (activeVideos.length === 1 && currentRole === "Host");
+          let targetBox = null;
+          if (isLocal) {
+            targetBox = currentRole === "Host" ? box0 : (currentRole === "ApprovedGuest" ? box1 : null);
+          } else {
+            if (currentRole !== "Host" && !placedRight) {
+              targetBox = box0.hasAttribute("data-filled") ? box1 : box0;
+            } else {
+              targetBox = box1;
+            }
+          }
+
+          if (targetBox && (!isLocal || isCamOn)) {
+            targetBox.setAttribute("data-filled", "1");
+            const rect = targetBox.getBoundingClientRect();
+            v.style.setProperty("display", "block", "important");
+            v.style.setProperty("top", rect.top + "px", "important");
+            v.style.setProperty("left", rect.left + "px", "important");
+            v.style.setProperty("width", rect.width + "px", "important");
+            v.style.setProperty("height", rect.height + "px", "important");
+            v.style.setProperty("border-radius", "12px", "important");
+            v.style.setProperty("z-index", "22", "important");
+          } else {
+            v.style.setProperty("display", "none", "important");
+          }
+        });
+        box0.removeAttribute("data-filled");
+        box1.removeAttribute("data-filled");
+        return;
+      }
+
+      const cells = document.querySelectorAll("#seat-grid .seat-cell");
       const occupiedSeatIndices = Object.keys(seatOccupants).map(Number).sort((a, b) => a - b);
       let remoteSlotCursor = 0;
 
@@ -979,9 +1658,7 @@
             targetIdx = candidate;
             break;
           }
-          if (targetIdx === -1 && currentRole !== "Host") {
-            targetIdx = 0;
-          }
+          if (targetIdx === -1 && currentRole !== "Host") targetIdx = 0;
         }
 
         if (targetIdx >= 0 && targetIdx < totalSeats && cells[targetIdx]) {
@@ -1010,7 +1687,7 @@
         }
       });
     }
-    window.addEventListener("resize", syncSeats);
+    window.addEventListener("resize", syncAllVideos);
 
     function makeSeatFull(idx) {
       const target = document.querySelector('#live-container video[data-seat="' + idx + '"]');
@@ -1021,36 +1698,14 @@
       spotlightSeat = idx;
       document.body.classList.add("spotlight-active");
       document.getElementById("exit-full-btn").classList.remove("hidden");
-      syncSeats();
+      syncAllVideos();
     }
 
     function exitSeatFull() {
       spotlightSeat = -1;
       document.body.classList.remove("spotlight-active");
       document.getElementById("exit-full-btn").classList.add("hidden");
-      syncSeats();
-    }
-
-    function addCoins(amount) {
-      coins += amount;
-      localStorage.setItem("maja_coins", coins);
-      updateCoinUI();
-      closeModal("coin-modal");
-      showToast("Added " + amount + " Coins!");
-    }
-
-    function sendGift(name, emoji, cost) {
-      if (coins < cost) { closeModal("gift-modal"); openModal("coin-modal"); showToast("Low coins! Please top up."); return; }
-      coins -= cost;
-      giftCount += cost;
-      localStorage.setItem("maja_coins", coins);
-      updateCoinUI();
-      const gBadge = document.getElementById("seat-gifts-0");
-      if (gBadge) gBadge.textContent = String(giftCount);
-      closeModal("gift-modal");
-      appendChat(currentUserName, "gifted " + emoji + " " + name + " (+" + cost + " Coins)", "gift");
-      sendRoomSignal("__GIFT__|" + currentUserID + "|" + currentUserName + "|" + emoji + " " + name + "|" + cost);
-      showToast("Sent " + emoji + " " + name + "!");
+      syncAllVideos();
     }
 
     function leaveRoom() {
@@ -1058,9 +1713,13 @@
         document.querySelectorAll("#live-container video").forEach(v => {
           if (v.srcObject) { v.srcObject.getTracks().forEach(t => t.stop()); v.srcObject = null; }
         });
+        if (zpInstance && typeof zpInstance.destroy === "function") zpInstance.destroy();
       } catch (e) {}
       if (seatSyncTimer) clearInterval(seatSyncTimer);
-      window.location.reload();
+      if (pkTimerInterval) clearInterval(pkTimerInterval);
+      document.getElementById("live-container").innerHTML = "";
+      document.getElementById("room-wrapper").classList.add("hidden");
+      document.getElementById("home-screen").classList.remove("hidden");
     }
 
     function connectZegoRoom(canPublish) {
@@ -1069,9 +1728,7 @@
 
       zpInstance.joinRoom({
         container: document.getElementById("live-container"),
-        scenario: {
-          mode: ZegoUIKitPrebuilt.GroupCall
-        },
+        scenario: { mode: ZegoUIKitPrebuilt.GroupCall },
         showPreJoinView: false,
         turnOnCameraWhenJoining: canPublish,
         turnOnMicrophoneWhenJoining: canPublish,
@@ -1081,26 +1738,21 @@
         showScreenSharingButton: false,
         showLayoutButton: false,
         layout: "Grid",
-        maxUsers: 9,
-        onInRoomMessageReceived: (messageInfo) => {
-          handleIncomingMessage(messageInfo);
-        },
+        maxUsers: 12,
+        onInRoomMessageReceived: (messageInfo) => handleIncomingMessage(messageInfo),
         onUserJoin: (users) => {
           const others = users.filter(u => u.userID !== currentUserID);
           if (!others.length) return;
           const countEl = document.getElementById("member-count");
           countEl.textContent = String(parseInt(countEl.textContent || "1", 10) + others.length);
           others.forEach(u => appendChat("System", (u.userName || "A viewer") + " joined the room", "chat"));
-          if (currentRole === "Host") {
-            setTimeout(broadcastState, 900);
-          }
+          if (currentRole === "Host") setTimeout(broadcastState, 900);
         },
         onUserLeave: (users) => {
           const others = users.filter(u => u.userID !== currentUserID);
           if (!others.length) return;
           const countEl = document.getElementById("member-count");
-          const nextVal = Math.max(1, parseInt(countEl.textContent || "1", 10) - others.length);
-          countEl.textContent = String(nextVal);
+          countEl.textContent = String(Math.max(1, parseInt(countEl.textContent || "1", 10) - others.length));
           others.forEach(u => {
             pendingRequests = pendingRequests.filter(r => r.userID !== u.userID);
             Object.keys(seatOccupants).forEach(k => {
@@ -1110,31 +1762,42 @@
           if (currentRole === "Host") {
             renderApprovalUI();
             broadcastState();
-            buildEqualSeats(totalSeats);
+            if (currentMode === "PartyRoom") buildEqualSeats(totalSeats);
+            if (currentMode === "PKBattle") updatePKUI();
           }
         },
         sharedLinks: [{ name: "Maja hi Maja Room", url: window.location.origin + window.location.pathname }]
       });
     }
 
-    function startRoom() {
-      currentRole = document.getElementById("user-role").value;
-      const defaultPrefix = currentRole === "Viewer" ? "Viewer_" : "Host_";
-      currentUserName = document.getElementById("username").value.trim() || defaultPrefix + Math.floor(100 + Math.random() * 900);
+    function enterLiveRoom(cfg) {
+      currentMode = cfg.mode;
+      currentRole = cfg.role;
+      currentUserName = cfg.userName;
       currentUserID = "user_" + Date.now() + "_" + Math.floor(Math.random() * 999);
-      currentRoomID = document.getElementById("room-id").value.trim() || "maja101";
-      const startSeats = parseInt(document.getElementById("initial-seats").value || "6", 10);
+      currentRoomID = cfg.roomID;
+      giftCount = 0;
+      pendingRequests = [];
+      viewerRequestPending = false;
 
+      const isHost = (currentRole === "Host");
       const initial = currentUserName.charAt(0).toUpperCase();
       document.getElementById("hdr-avatar").textContent = initial;
       document.getElementById("hdr-name").textContent = currentUserName;
       document.getElementById("hdr-id").textContent = "Room: " + currentRoomID + " · " + currentRole;
+      document.getElementById("member-count").textContent = "1";
 
-      const isHost = (currentRole === "Host");
-      document.getElementById("seat-cycle-btn").classList.toggle("hidden", !isHost);
-      document.getElementById("host-req-list-btn").classList.toggle("hidden", !isHost);
-      document.getElementById("viewer-req-btn").classList.toggle("hidden", isHost);
+      document.getElementById("solo-stage-wrap").classList.add("hidden");
+      document.getElementById("pk-stage-wrap").classList.add("hidden");
+      document.getElementById("party-stage-wrap").classList.add("hidden");
+
+      document.getElementById("seat-cycle-btn").classList.add("hidden");
+      document.getElementById("host-req-list-btn").classList.add("hidden");
+      document.getElementById("viewer-req-btn").classList.add("hidden");
       document.getElementById("guest-leave-seat-btn").classList.add("hidden");
+      document.getElementById("toggle-premium-btn").classList.add("hidden");
+      document.getElementById("pk-timer-btn").classList.add("hidden");
+      document.getElementById("pk-join-btn").classList.add("hidden");
 
       document.getElementById("btn-mic").classList.toggle("hidden", !isHost);
       document.getElementById("btn-cam").classList.toggle("hidden", !isHost);
@@ -1144,18 +1807,49 @@
       isCamOn = isHost;
       currentFacing = "user";
       seatOccupants = {};
-      if (isHost) {
-        seatOccupants[0] = { userID: currentUserID, userName: currentUserName };
+      if (isHost) seatOccupants[0] = { userID: currentUserID, userName: currentUserName };
+
+      if (currentMode === "SoloLive" || currentMode === "PremiumLive") {
+        document.getElementById("solo-stage-wrap").classList.remove("hidden");
+        document.getElementById("solo-avatar").textContent = initial;
+        document.getElementById("solo-stage-label").textContent = isHost ? (currentUserName + " · Live") : "Host Live Stage";
+        isPremiumActive = (currentMode === "PremiumLive");
+        premiumTicketCost = cfg.ticketCost || 100;
+        hasUnlockedPremium = isHost;
+        document.getElementById("mode-badge").textContent = isPremiumActive ? "👑 Premium Live" : "● Solo Live";
+        updatePremiumUI();
+      } else if (currentMode === "PKBattle") {
+        document.getElementById("pk-stage-wrap").classList.remove("hidden");
+        document.getElementById("mode-badge").textContent = "⚔️ PK Battle";
+        pkLeftScore = 0;
+        pkRightScore = 0;
+        if (isHost) {
+          document.getElementById("pk-left-name").textContent = currentUserName;
+          document.getElementById("pk-avatar-0").textContent = initial;
+          document.getElementById("pk-lbl-0").textContent = currentUserName;
+          document.getElementById("pk-timer-btn").classList.remove("hidden");
+          document.getElementById("host-req-list-btn").classList.remove("hidden");
+        } else {
+          document.getElementById("pk-join-btn").classList.remove("hidden");
+        }
+        updatePKUI();
+      } else {
+        document.getElementById("party-stage-wrap").classList.remove("hidden");
+        document.getElementById("mode-badge").textContent = "🎉 Party Room";
+        if (isHost) {
+          document.getElementById("seat-cycle-btn").classList.remove("hidden");
+          document.getElementById("host-req-list-btn").classList.remove("hidden");
+        } else {
+          document.getElementById("viewer-req-btn").classList.remove("hidden");
+        }
+        buildEqualSeats(cfg.startSeats || 6);
       }
 
-      buildEqualSeats(startSeats);
-
-      document.getElementById("lobby-screen").classList.add("hidden");
-      document.getElementById("ad-banner-slot").classList.add("hidden");
+      document.getElementById("home-screen").classList.add("hidden");
       document.getElementById("room-wrapper").classList.remove("hidden");
 
       if (seatSyncTimer) clearInterval(seatSyncTimer);
-      seatSyncTimer = setInterval(syncSeats, 250);
+      seatSyncTimer = setInterval(syncAllVideos, 250);
 
       connectZegoRoom(isHost);
     }
