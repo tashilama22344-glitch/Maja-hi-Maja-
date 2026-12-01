@@ -18,32 +18,40 @@
     .error { color: #ff6b6b; font-size: 13px; margin-top: 10px; text-align: center; }
     .hidden { display: none !important; }
     .ad-box { width: 100%; max-width: 410px; min-height: 56px; margin-bottom: 12px; background: #141426; border: 1px dashed #44446a; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #8c8ca8; text-align: center; padding: 6px; }
+
+    /* LIVE WRAPPER & 6-SEAT GRID */
     #live-wrapper { position: fixed; inset: 0; width: 100vw; height: 100dvh; background: #0f0f1a; z-index: 999; }
     #six-seat-bg, #six-seat-overlay { position: fixed; top: 56px; bottom: 76px; left: 8px; right: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; pointer-events: none; }
-    #six-seat-bg { z-index: 9991; }
+    #six-seat-bg { z-index: 9990; }
     #six-seat-overlay { z-index: 9996; }
-    body.spotlight-active #six-seat-bg { inset: 0; top: 0; bottom: 0; left: 0; right: 0; background: #000; z-index: 9993; }
-    .seat-bg-card { background: #161628; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; color: #8c8ca8; font-size: 12px; font-weight: 600; }
+    .seat-bg-card { background: #161628; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; color: #8c8ca8; font-size: 12px; font-weight: 600; text-align: center; padding: 8px; }
     .join-seat-btn { pointer-events: auto; background: rgba(255, 77, 141, 0.18); color: #ff85b3; border: 1px dashed rgba(255, 77, 141, 0.7); border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .join-seat-btn:active { background: #ff4d8d; color: #fff; }
-    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: auto !important; background: transparent !important; pointer-events: none !important; }
-    body.party-active #live-container div { transform: none !important; background: transparent !important; background-color: transparent !important; }
-    body.party-active #live-container button, body.party-active #live-container [role="button"], body.party-active #live-container input, body.party-active #live-container textarea { pointer-events: auto !important; }
+
+    /* ZEGO CONTAINER & BOTTOM CONTROLS ALWAYS VISIBLE */
+    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 9994 !important; background: transparent !important; pointer-events: none !important; }
+    body.spotlight-active #live-container { z-index: 10001 !important; background: #000 !important; }
+    body.party-active #live-container div { transform: none !important; filter: none !important; contain: none !important; background: transparent !important; background-color: transparent !important; }
+    body.party-active #live-container button, body.party-active #live-container [role="button"] { pointer-events: auto !important; opacity: 1 !important; visibility: visible !important; }
     body.party-active #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 9995 !important; background: #161628 !important; }
+
+    /* SEAT BORDERS & HEADER BUTTONS */
     .seat-box { border: 1.5px solid rgba(255, 77, 141, 0.75); border-radius: 12px; padding: 6px 8px; overflow: hidden; }
     .seat-header { display: flex; justify-content: space-between; align-items: center; }
     .seat-tag { background: rgba(15, 15, 26, 0.85); color: #ff85b3; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255, 77, 141, 0.35); }
     .seat-full-btn { pointer-events: auto; background: rgba(15, 15, 26, 0.9); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; padding: 3px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
-    #exit-full-btn { position: fixed; top: 58px; right: 10px; z-index: 10005; background: #ff4d8d; color: #fff; border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.5); cursor: pointer; }
-    #gift-bar { position: fixed; top: 10px; left: 8px; right: 8px; z-index: 10000; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: rgba(15, 15, 26, 0.88); backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
+    #exit-full-btn { position: fixed; top: 58px; right: 10px; z-index: 10006; background: #ff4d8d; color: #fff; border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.5); cursor: pointer; }
+
+    /* TOP BAR, ALERTS & MODALS */
+    #gift-bar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 10005; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: rgba(15, 15, 26, 0.88); backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
     .coin-group { display: flex; align-items: center; gap: 5px; }
     .coin-badge { font-size: 12px; font-weight: 700; color: #ffd166; white-space: nowrap; }
     .add-coin-btn { background: #ff4d8d; color: #fff; border: none; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .screen-btn { background: #2e2e52; color: #fff; border: 1px solid #555588; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .gift-btns { display: flex; gap: 4px; }
     .gift-btn { background: #252542; color: #fff; border: 1px solid #444470; border-radius: 8px; padding: 5px 7px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    #gift-alert { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 10006; background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; }
-    #recharge-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 10007; display: flex; justify-content: center; align-items: center; padding: 16px; }
+    #gift-alert { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 10007; background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    #recharge-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 10008; display: flex; justify-content: center; align-items: center; padding: 16px; }
     .modal-box { width: 100%; max-width: 340px; background: #1a1a2e; padding: 20px; border-radius: 16px; border: 1px solid #333355; text-align: center; }
     .pack-btn { width: 100%; padding: 11px; margin: 8px 0; border-radius: 10px; background: #252542; color: #fff; border: 1px solid #444470; font-size: 14px; font-weight: 600; cursor: pointer; }
     .close-btn { margin-top: 10px; background: transparent; border: none; color: #aaa; font-size: 13px; cursor: pointer; text-decoration: underline; }
@@ -111,7 +119,7 @@
     </div>
     <button type="button" id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
     <div id="six-seat-bg" class="hidden">
-      <div class="seat-bg-card">Connecting Camera...</div>
+      <div class="seat-bg-card" id="seat-bg-0">Tap Camera Icon Below to Start Video</div>
       <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(2)">+ Join</button></div>
       <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(3)">+ Join</button></div>
       <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(4)">+ Join</button></div>
@@ -165,7 +173,6 @@
     function syncPartyVideos() {
       if (!isPartyMode) return;
       const seatBoxes = document.querySelectorAll("#six-seat-overlay .seat-box");
-      const bgCards = document.querySelectorAll("#six-seat-bg .seat-bg-card");
       const videos = document.querySelectorAll("#live-container video");
 
       if (spotlightSeat >= 0) {
@@ -177,7 +184,7 @@
             v.style.setProperty("width", "100vw", "important");
             v.style.setProperty("height", "100dvh", "important");
             v.style.setProperty("border-radius", "0px", "important");
-            v.style.setProperty("z-index", "9998", "important");
+            v.style.setProperty("z-index", "10002", "important");
           } else {
             v.style.setProperty("display", "none", "important");
           }
@@ -201,7 +208,6 @@
             }
           } else {
             v.style.setProperty("display", "none", "important");
-            if (bgCards[idx]) bgCards[idx].innerHTML = "Joined (Cam Off)";
           }
         } else {
           v.removeAttribute("data-seat");
@@ -223,21 +229,17 @@
     function makeSeatFull(seatIndex) {
       const targetVideo = document.querySelector('#live-container video[data-seat="' + seatIndex + '"]');
       if (!targetVideo || !targetVideo.srcObject) {
-        showAlert("Seat " + (seatIndex + 1) + " is currently empty.");
+        showAlert("Seat " + (seatIndex + 1) + " camera is off. Turn camera on first.");
         return;
       }
       spotlightSeat = seatIndex;
       document.body.classList.add("spotlight-active");
+      document.getElementById("six-seat-bg").classList.add("hidden");
       document.getElementById("six-seat-overlay").classList.add("hidden");
       const exitBtn = document.getElementById("exit-full-btn");
       exitBtn.textContent = "✕ Exit Seat " + (seatIndex + 1);
       exitBtn.classList.remove("hidden");
       syncPartyVideos();
-      try {
-        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen();
-        }
-      } catch (e) {}
     }
 
     function exitSeatFull() {
@@ -249,11 +251,6 @@
         document.getElementById("six-seat-overlay").classList.remove("hidden");
         syncPartyVideos();
       }
-      try {
-        if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen();
-        }
-      } catch (e) {}
     }
 
     function openRecharge() { document.getElementById("recharge-modal").classList.remove("hidden"); }
@@ -333,13 +330,15 @@
         document.getElementById("six-seat-bg").classList.remove("hidden");
         document.getElementById("six-seat-overlay").classList.remove("hidden");
         if (seatSyncTimer) clearInterval(seatSyncTimer);
-        seatSyncTimer = setInterval(syncPartyVideos, 300);
+        seatSyncTimer = setInterval(syncPartyVideos, 250);
         zp.joinRoom({
           container: document.getElementById("live-container"),
           scenario: { mode: ZegoUIKitPrebuilt.GroupCall },
           showPreJoinView: false,
           turnOnCameraWhenJoining: true,
           turnOnMicrophoneWhenJoining: true,
+          showMyCameraToggleButton: true,
+          showMyMicrophoneToggleButton: true,
           maxUsers: 6,
           layout: "Grid",
           showLayoutButton: false,
