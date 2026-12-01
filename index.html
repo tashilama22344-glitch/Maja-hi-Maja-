@@ -20,10 +20,12 @@
     .ad-box { width: 100%; max-width: 410px; min-height: 56px; margin-bottom: 12px; background: #141426; border: 1px dashed #44446a; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #8c8ca8; text-align: center; padding: 6px; }
     #live-wrapper { position: fixed; inset: 0; width: 100vw; height: 100dvh; background: #0f0f1a; z-index: 999; }
     #six-seat-bg, #six-seat-overlay { position: fixed; top: 56px; bottom: 76px; left: 8px; right: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; pointer-events: none; }
-    #six-seat-bg { z-index: 9992; }
+    #six-seat-bg { z-index: 9991; }
     #six-seat-overlay { z-index: 9996; }
-    .seat-bg-card { background: #161628; border-radius: 12px; display: flex; justify-content: center; align-items: center; color: #7a7a9a; font-size: 12px; font-weight: 600; }
-    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; background: transparent !important; pointer-events: none !important; }
+    .seat-bg-card { background: #161628; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; color: #8c8ca8; font-size: 12px; font-weight: 600; }
+    .join-seat-btn { pointer-events: auto; background: rgba(255, 77, 141, 0.18); color: #ff85b3; border: 1px dashed rgba(255, 77, 141, 0.7); border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .join-seat-btn:active { background: #ff4d8d; color: #fff; }
+    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 9994 !important; background: transparent !important; pointer-events: none !important; }
     body.party-active #live-container div { transform: none !important; background: transparent !important; background-color: transparent !important; }
     body.party-active #live-container button, body.party-active #live-container [role="button"], body.party-active #live-container input, body.party-active #live-container textarea { pointer-events: auto !important; }
     body.party-active #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 9995 !important; background: #161628 !important; }
@@ -109,12 +111,12 @@
     </div>
     <button type="button" id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
     <div id="six-seat-bg" class="hidden">
-      <div class="seat-bg-card">Seat 1</div>
-      <div class="seat-bg-card">Empty Seat</div>
-      <div class="seat-bg-card">Empty Seat</div>
-      <div class="seat-bg-card">Empty Seat</div>
-      <div class="seat-bg-card">Empty Seat</div>
-      <div class="seat-bg-card">Empty Seat</div>
+      <div class="seat-bg-card">Connecting Camera...</div>
+      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(2)">+ Join</button></div>
+      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(3)">+ Join</button></div>
+      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(4)">+ Join</button></div>
+      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(5)">+ Join</button></div>
+      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(6)">+ Join</button></div>
     </div>
     <div id="six-seat-overlay" class="hidden">
       <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 1 · Host</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(0)">⛶ Full</button></div></div>
@@ -151,20 +153,24 @@
     function updateCoinUI() { document.getElementById("coin-count").textContent = coins; }
     updateCoinUI();
 
+    function inviteToSeat(seatNum) {
+      const link = window.location.origin + window.location.pathname;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).catch(() => {});
+      }
+      showAlert("Link copied! Share to join Seat " + seatNum);
+    }
+
     function syncPartyVideos() {
       if (!isPartyMode || document.body.classList.contains("spotlight-active")) return;
       const seatBoxes = document.querySelectorAll("#six-seat-overlay .seat-box");
       const bgCards = document.querySelectorAll("#six-seat-bg .seat-bg-card");
       const videos = document.querySelectorAll("#live-container video");
 
-      bgCards.forEach((card, i) => { card.textContent = i === 0 ? "Seat 1" : "Empty Seat"; });
-
       videos.forEach((v, idx) => {
         if (idx < 6 && seatBoxes[idx]) {
           v.setAttribute("data-seat", String(idx));
-          const tracks = v.srcObject && v.srcObject.getVideoTracks ? v.srcObject.getVideoTracks() : [];
-          const hasCam = v.videoWidth > 0 || tracks.some(t => t.enabled && t.readyState === "live");
-          if (hasCam) {
+          if (v.srcObject) {
             v.style.setProperty("display", "block", "important");
             const rect = seatBoxes[idx].getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
@@ -175,7 +181,7 @@
             }
           } else {
             v.style.setProperty("display", "none", "important");
-            if (bgCards[idx]) bgCards[idx].textContent = "Joined (Cam Off)";
+            if (bgCards[idx]) bgCards[idx].innerHTML = "Joined (Cam Off)";
           }
         } else {
           v.removeAttribute("data-seat");
@@ -197,7 +203,7 @@
     function makeSeatFull(seatIndex) {
       const targetVideo = document.querySelector('#live-container video[data-seat="' + seatIndex + '"]');
       if (!targetVideo || targetVideo.style.display === "none") {
-        showAlert("Seat " + (seatIndex + 1) + " has no active video.");
+        showAlert("Seat " + (seatIndex + 1) + " is currently empty.");
         return;
       }
       document.querySelectorAll("#live-container video").forEach(v => v.classList.remove("spotlight-video"));
@@ -301,6 +307,9 @@
         zp.joinRoom({
           container: document.getElementById("live-container"),
           scenario: { mode: ZegoUIKitPrebuilt.GroupCall },
+          showPreJoinView: false,
+          turnOnCameraWhenJoining: true,
+          turnOnMicrophoneWhenJoining: true,
           maxUsers: 6,
           layout: "Grid",
           showLayoutButton: false,
@@ -316,6 +325,9 @@
         zp.joinRoom({
           container: document.getElementById("live-container"),
           scenario: { mode: ZegoUIKitPrebuilt.LiveStreaming, config: { role: roleVal === "Host" ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience } },
+          showPreJoinView: false,
+          turnOnCameraWhenJoining: roleVal === "Host",
+          turnOnMicrophoneWhenJoining: roleVal === "Host",
           sharedLinks: [{ name: "Maja hi Maja Live", url: window.location.origin + window.location.pathname }]
         });
       }
