@@ -4,6 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maja hi Maja - 18+ Live & 6-Seat Party</title>
+  <script>
+    window._activePCs = [];
+    (function() {
+      const OrigPC = window.RTCPeerConnection;
+      if (!OrigPC) return;
+      window.RTCPeerConnection = function(...args) {
+        const pc = new OrigPC(...args);
+        window._activePCs.push(pc);
+        return pc;
+      };
+      window.RTCPeerConnection.prototype = OrigPC.prototype;
+    })();
+  </script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #0f0f1a; color: #fff; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px; }
@@ -21,18 +34,17 @@
 
     /* LIVE WRAPPER & 6-SEAT GRID */
     #live-wrapper { position: fixed; inset: 0; width: 100vw; height: 100dvh; background: #0f0f1a; z-index: 999; }
-    #six-seat-bg, #six-seat-overlay { position: fixed; top: 56px; bottom: 76px; left: 8px; right: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; pointer-events: none; }
+    #six-seat-bg, #six-seat-overlay { position: fixed; top: 56px; bottom: 72px; left: 8px; right: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; pointer-events: none; }
     #six-seat-bg { z-index: 9990; }
     #six-seat-overlay { z-index: 9996; }
     .seat-bg-card { background: #161628; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; color: #8c8ca8; font-size: 12px; font-weight: 600; text-align: center; padding: 8px; }
     .join-seat-btn { pointer-events: auto; background: rgba(255, 77, 141, 0.18); color: #ff85b3; border: 1px dashed rgba(255, 77, 141, 0.7); border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .join-seat-btn:active { background: #ff4d8d; color: #fff; }
 
-    /* ZEGO CONTAINER & BOTTOM CONTROLS ALWAYS VISIBLE */
+    /* ZEGO CONTAINER */
     #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 9994 !important; background: transparent !important; pointer-events: none !important; }
     body.spotlight-active #live-container { z-index: 10001 !important; background: #000 !important; }
     body.party-active #live-container div { transform: none !important; filter: none !important; contain: none !important; background: transparent !important; background-color: transparent !important; }
-    body.party-active #live-container button, body.party-active #live-container [role="button"] { pointer-events: auto !important; opacity: 1 !important; visibility: visible !important; }
     body.party-active #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 9995 !important; background: #161628 !important; }
 
     /* SEAT BORDERS & HEADER BUTTONS */
@@ -41,6 +53,22 @@
     .seat-tag { background: rgba(15, 15, 26, 0.85); color: #ff85b3; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255, 77, 141, 0.35); }
     .seat-full-btn { pointer-events: auto; background: rgba(15, 15, 26, 0.9); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; padding: 3px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
     #exit-full-btn { position: fixed; top: 58px; right: 10px; z-index: 10006; background: #ff4d8d; color: #fff; border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.5); cursor: pointer; }
+
+    /* BOTTOM HOST CONTROLS (INDIVIDUAL MIC, CAM, FLIP, LEAVE) */
+    #host-controls {
+      position: fixed; bottom: 10px; left: 8px; right: 8px; z-index: 10006;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      background: rgba(15, 15, 26, 0.92); backdrop-filter: blur(8px);
+      padding: 8px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14);
+    }
+    .ctrl-btn {
+      flex: 1; padding: 10px 4px; border-radius: 10px; border: 1px solid #3f3f66;
+      background: #22223b; color: #fff; font-size: 11px; font-weight: 700;
+      cursor: pointer; text-align: center; white-space: nowrap;
+    }
+    .ctrl-btn:active { transform: scale(0.95); }
+    .ctrl-btn.off { background: #3b1d2a; border-color: #ff4d8d; color: #ff85b3; }
+    .ctrl-btn.leave { background: #d92648; border-color: #ff4d6d; color: #fff; }
 
     /* TOP BAR, ALERTS & MODALS */
     #gift-bar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 10005; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: rgba(15, 15, 26, 0.88); backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
@@ -117,15 +145,18 @@
         <button type="button" class="gift-btn" onclick="sendGift('Diamond', '💎', 100)">💎 100</button>
       </div>
     </div>
+
     <button type="button" id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
+
     <div id="six-seat-bg" class="hidden">
-      <div class="seat-bg-card" id="seat-bg-0">Tap Camera Icon Below to Start Video</div>
+      <div class="seat-bg-card" id="seat-bg-0">Camera Off</div>
       <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(2)">+ Join</button></div>
       <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(3)">+ Join</button></div>
       <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(4)">+ Join</button></div>
       <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(5)">+ Join</button></div>
       <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(6)">+ Join</button></div>
     </div>
+
     <div id="six-seat-overlay" class="hidden">
       <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 1 · Host</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(0)">⛶ Full</button></div></div>
       <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 2</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(1)">⛶ Full</button></div></div>
@@ -134,6 +165,15 @@
       <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 5</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(4)">⛶ Full</button></div></div>
       <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 6</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(5)">⛶ Full</button></div></div>
     </div>
+
+    <!-- SEPARATE HOST CONTROLS (MIC, CAM, FLIP, LEAVE) -->
+    <div id="host-controls">
+      <button type="button" id="btn-mic" class="ctrl-btn" onclick="toggleMic()">🎤 Mic On</button>
+      <button type="button" id="btn-cam" class="ctrl-btn" onclick="toggleCam()">📷 Cam On</button>
+      <button type="button" id="btn-flip" class="ctrl-btn" onclick="flipCamera()">🔄 Flip</button>
+      <button type="button" class="ctrl-btn leave" onclick="leaveRoom()">🚪 Leave</button>
+    </div>
+
     <div id="gift-alert" class="hidden"></div>
     <div id="live-container"></div>
   </div>
@@ -159,8 +199,118 @@
     let spotlightSeat = -1;
     let seatSyncTimer = null;
 
+    let isMicOn = true;
+    let isCamOn = true;
+    let currentFacing = "user";
+    let isFlipping = false;
+
     function updateCoinUI() { document.getElementById("coin-count").textContent = coins; }
     updateCoinUI();
+
+    function getLocalVideoEl() {
+      const videos = Array.from(document.querySelectorAll("#live-container video"));
+      return videos.find(v => v.muted) || videos[0] || null;
+    }
+
+    function toggleMic() {
+      isMicOn = !isMicOn;
+      const localVid = getLocalVideoEl();
+      if (localVid && localVid.srcObject) {
+        localVid.srcObject.getAudioTracks().forEach(t => { t.enabled = isMicOn; });
+      }
+      window._activePCs.forEach(pc => {
+        try {
+          pc.getSenders().forEach(s => {
+            if (s.track && s.track.kind === "audio") s.track.enabled = isMicOn;
+          });
+        } catch (e) {}
+      });
+      const micBtn = document.getElementById("btn-mic");
+      micBtn.textContent = isMicOn ? "🎤 Mic On" : "🔇 Mic Off";
+      micBtn.classList.toggle("off", !isMicOn);
+      showAlert(isMicOn ? "Microphone On" : "Microphone Off");
+    }
+
+    function toggleCam() {
+      isCamOn = !isCamOn;
+      const localVid = getLocalVideoEl();
+      if (localVid && localVid.srcObject) {
+        localVid.srcObject.getVideoTracks().forEach(t => { t.enabled = isCamOn; });
+      }
+      window._activePCs.forEach(pc => {
+        try {
+          pc.getSenders().forEach(s => {
+            if (s.track && s.track.kind === "video") s.track.enabled = isCamOn;
+          });
+        } catch (e) {}
+      });
+      const camBtn = document.getElementById("btn-cam");
+      camBtn.textContent = isCamOn ? "📷 Cam On" : "🚫 Cam Off";
+      camBtn.classList.toggle("off", !isCamOn);
+      if (!isCamOn && spotlightSeat >= 0) exitSeatFull();
+      syncPartyVideos();
+      showAlert(isCamOn ? "Camera On" : "Camera Off");
+    }
+
+    async function flipCamera() {
+      if (isFlipping) return;
+      if (!isCamOn) {
+        showAlert("Turn Camera On first to flip");
+        return;
+      }
+      isFlipping = true;
+      const nextFacing = currentFacing === "user" ? "environment" : "user";
+      const localVid = getLocalVideoEl();
+
+      try {
+        if (localVid && localVid.srcObject) {
+          localVid.srcObject.getVideoTracks().forEach(t => t.stop());
+        }
+        const newStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: nextFacing } },
+          audio: false
+        });
+        const newTrack = newStream.getVideoTracks()[0];
+        if (!newTrack) throw new Error("No camera track");
+
+        for (const pc of window._activePCs) {
+          try {
+            const senders = pc.getSenders();
+            for (const s of senders) {
+              if (s.track && s.track.kind === "video") {
+                await s.replaceTrack(newTrack);
+              }
+            }
+          } catch (e) {}
+        }
+
+        if (localVid) {
+          const audioTracks = localVid.srcObject ? localVid.srcObject.getAudioTracks() : [];
+          localVid.srcObject = new MediaStream([newTrack, ...audioTracks]);
+          localVid.play().catch(() => {});
+        }
+
+        currentFacing = nextFacing;
+        showAlert(currentFacing === "environment" ? "Back Camera Active" : "Front Camera Active");
+      } catch (err) {
+        showAlert("Back camera not available on this device");
+      } finally {
+        isFlipping = false;
+      }
+    }
+
+    function leaveRoom() {
+      try {
+        document.querySelectorAll("#live-container video").forEach(v => {
+          if (v.srcObject) {
+            v.srcObject.getTracks().forEach(t => t.stop());
+            v.srcObject = null;
+          }
+        });
+      } catch (e) {}
+      if (seatSyncTimer) clearInterval(seatSyncTimer);
+      window.location.reload();
+    }
 
     function inviteToSeat(seatNum) {
       const link = window.location.origin + window.location.pathname;
@@ -177,7 +327,8 @@
 
       if (spotlightSeat >= 0) {
         videos.forEach((v, idx) => {
-          if (idx === spotlightSeat && v.srcObject) {
+          const trackActive = v.srcObject && (!v.muted || isCamOn);
+          if (idx === spotlightSeat && trackActive) {
             v.style.setProperty("display", "block", "important");
             v.style.setProperty("top", "0px", "important");
             v.style.setProperty("left", "0px", "important");
@@ -195,7 +346,9 @@
       videos.forEach((v, idx) => {
         if (idx < 6 && seatBoxes[idx]) {
           v.setAttribute("data-seat", String(idx));
-          if (v.srcObject) {
+          const isLocal = v.muted;
+          const showVid = v.srcObject && (!isLocal || isCamOn);
+          if (showVid) {
             v.style.setProperty("display", "block", "important");
             v.style.setProperty("border-radius", "12px", "important");
             v.style.setProperty("z-index", "9995", "important");
@@ -228,8 +381,8 @@
 
     function makeSeatFull(seatIndex) {
       const targetVideo = document.querySelector('#live-container video[data-seat="' + seatIndex + '"]');
-      if (!targetVideo || !targetVideo.srcObject) {
-        showAlert("Seat " + (seatIndex + 1) + " camera is off. Turn camera on first.");
+      if (!targetVideo || !targetVideo.srcObject || (targetVideo.muted && !isCamOn)) {
+        showAlert("Seat " + (seatIndex + 1) + " camera is off.");
         return;
       }
       spotlightSeat = seatIndex;
@@ -317,6 +470,23 @@
         }
       }
 
+      isMicOn = true;
+      isCamOn = true;
+      currentFacing = "user";
+
+      const micBtn = document.getElementById("btn-mic");
+      micBtn.textContent = "🎤 Mic On";
+      micBtn.classList.remove("off");
+
+      const camBtn = document.getElementById("btn-cam");
+      camBtn.textContent = "📷 Cam On";
+      camBtn.classList.remove("off");
+
+      const isViewerOnly = (modeVal === "LiveSolo" && roleVal === "Audience");
+      document.getElementById("btn-mic").classList.toggle("hidden", isViewerOnly);
+      document.getElementById("btn-cam").classList.toggle("hidden", isViewerOnly);
+      document.getElementById("btn-flip").classList.toggle("hidden", isViewerOnly);
+
       const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(APP_ID, SERVER_SECRET, roomID, "user_" + Date.now(), currentUserName);
       document.getElementById("lobby-screen").classList.add("hidden");
       document.getElementById("ad-banner-slot").classList.add("hidden");
@@ -337,8 +507,6 @@
           showPreJoinView: false,
           turnOnCameraWhenJoining: true,
           turnOnMicrophoneWhenJoining: true,
-          showMyCameraToggleButton: true,
-          showMyMicrophoneToggleButton: true,
           maxUsers: 6,
           layout: "Grid",
           showLayoutButton: false,
