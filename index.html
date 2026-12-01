@@ -51,7 +51,6 @@
   .nav-item.active { color: var(--pink); }
   .go-live-btn { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; margin-top: -22px; box-shadow: 0 6px 20px rgba(255,46,116,0.55); border: 3px solid var(--bg); cursor: pointer; }
 
-  /* Pre-Live Setup */
   .prelive-wrap { padding: 14px 16px; max-width: 480px; margin: 0 auto; }
   .mode-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
   .mode-opt { padding: 11px 4px; border-radius: 14px; background: var(--card2); text-align: center; font-size: 11px; font-weight: 800; cursor: pointer; border: 2px solid transparent; color: var(--muted); }
@@ -64,7 +63,6 @@
   .safety-notice { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); border-radius: 14px; padding: 11px; text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.45; }
   .safety-notice ul { padding-left: 18px; margin: 5px 0; color: #e5e7eb; }
 
-  /* Live Room */
   #liveRoomScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #1b152c, #090a0f 75%); z-index: 80; overflow: hidden; }
   #soloCameraVideo { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; transform: scaleX(-1); z-index: 1; }
   .beauty-on { filter: brightness(1.08) contrast(1.05) saturate(1.12); }
@@ -83,14 +81,12 @@
   .live-sub-pills { position: fixed; top: 62px; left: 12px; right: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .sub-pill { background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; }
 
-  /* Floating Wish Sticker (Solo Only) */
   .floating-wish-card { position: fixed; right: 12px; top: 145px; z-index: 16; width: 76px; background: rgba(15,17,26,0.75); border: 1.5px solid rgba(251,191,36,0.75); border-radius: 16px; padding: 6px 4px; text-align: center; cursor: pointer; }
   .wish-tag { background: linear-gradient(90deg, var(--gold), #f59e0b); color: #000; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 99px; display: inline-block; }
   .wish-icon { font-size: 30px; margin: 2px 0; }
   .wish-prog { font-size: 10px; font-weight: 800; }
   .wish-cost { font-size: 9px; color: var(--gold); font-weight: 700; }
 
-  /* PK Stage */
   #pkStageContainer { position: fixed; top: 102px; left: 10px; right: 10px; z-index: 10; }
   .pk-boxes-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 350px; position: relative; }
   .pk-video-box { position: relative; border-radius: 16px; overflow: hidden; background: #171a26; border: 2px solid rgba(255,46,116,0.75); }
@@ -102,12 +98,11 @@
   .pk-bar-wrap { height: 11px; border-radius: 99px; background: #2563eb; overflow: hidden; display: flex; margin-top: 4px; }
   .pk-left-fill { background: var(--pink); height: 100%; transition: width 0.3s; }
 
-  /* Hybrid Party Stage: Top 3/6/9 Video Boxes + Bottom Audio-Only Voice Seats */
   #partyStageWrapper { position: fixed; top: 102px; left: 12px; right: 12px; z-index: 10; display: flex; flex-direction: column; gap: 10px; }
   #partyGridOverlay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
   #partyGridOverlay.seats-3 { grid-template-rows: 145px; }
-  #partyGridOverlay.seats-6 { grid-template-rows: repeat(2, 115px); }
-  #partyGridOverlay.seats-9 { grid-template-rows: repeat(3, 90px); }
+  #partyGridOverlay.seats-6 { grid-template-rows: repeat(2, 130px); }
+  #partyGridOverlay.seats-9 { grid-template-rows: repeat(3, 108px); }
   .party-seat { position: relative; background: rgba(24,27,40,0.9); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; cursor: pointer; }
   .party-seat.host-seat { border-color: var(--gold); }
   .party-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
@@ -156,7 +151,7 @@
   <button type="button" class="btn-primary" style="max-width:220px;">Enter App</button>
 </div>
 
-<!-- 2. 18+ AGE GATE (INLINE GUARANTEED NEXT STEP) -->
+<!-- 2. 18+ AGE GATE -->
 <div id="ageGateModal" class="center-modal hidden">
   <div class="modal-box">
     <div style="font-size:44px;margin-bottom:10px;">🔞</div>
@@ -168,7 +163,7 @@
   </div>
 </div>
 
-<!-- 3. LOGIN MODAL (INLINE GUARANTEED NEXT STEP) -->
+<!-- 3. LOGIN MODAL -->
 <div id="loginModal" class="center-modal hidden">
   <div class="modal-box">
     <div style="font-size:38px;margin-bottom:8px;">🌍</div>
@@ -289,7 +284,7 @@
     </div>
 
     <div id="partyInfoBanner" class="hidden" style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);border-radius:12px;padding:10px;margin-bottom:12px;font-size:12px;color:#e5e7eb;">
-      🎙️ <strong>Hybrid Party Room:</strong> Starts with <strong>3 Video Boxes</strong> on top + <strong>4 Audio-Only Voice Seats</strong> below, and auto-expands to 6 or 9 boxes as viewers grow!
+      🎙️ <strong>Hybrid Party Room:</strong> Starts with <strong>3 Video Boxes + 4 Audio Voice Seats</strong> (Audio seats appear only in 3-box mode, and hide in 6 or 9 boxes).
     </div>
 
     <div class="preview-box">
@@ -533,11 +528,12 @@
     </div>
   </div>
 
+  <!-- Hybrid Party Stage: Audio Voice Seats ONLY shown in 3-box mode, hidden in 6 & 9 boxes -->
   <div id="partyStageWrapper" class="hidden">
     <div id="partyGridOverlay"></div>
-    <div class="audio-seats-panel">
+    <div id="audioSeatsPanel" class="audio-seats-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span style="font-size:11px;font-weight:800;color:#93c5fd;">🎧 Audio Voice Seats (Camera Off • Voice Only)</span>
+        <span style="font-size:11px;font-weight:800;color:#93c5fd;">🎧 Audio Voice Seats (3-Box Mode Only • Voice Only)</span>
         <span style="font-size:10px;color:var(--muted);">Tap to Join</span>
       </div>
       <div id="audioSeatsGrid" class="audio-seats-grid"></div>
@@ -625,7 +621,7 @@
   const SAMPLE_ROOMS = [
     { id: 1, host: 'Sophia', flag: '🇺🇸', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃' },
     { id: 2, host: 'Aarav', flag: '🇮🇳', mode: 'PK', viewers: 1290, target: '1v1 PK Match', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸' },
-    { id: 3, host: 'Layla', flag: '🇦🇪', mode: 'PARTY', viewers: 615, target: '3 Video + 4 Audio', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️' },
+    { id: 3, host: 'Layla', flag: '🇦🇪', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️' },
     { id: 4, host: 'Chloe', flag: '🇬🇧', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑' }
   ];
 
@@ -879,7 +875,9 @@
     else { state.partyVideoSeats = 3; state.viewersCount = 128; }
     document.getElementById('liveViewersCount').textContent = state.viewersCount;
     await configureLiveStageLayout();
-    appendChat('System', `📈 Viewers (${state.viewersCount}) — Video boxes auto-adjusted to ${state.partyVideoSeats} + 4 audio seats.`);
+    appendChat('System', state.partyVideoSeats === 3
+      ? `📈 3-Box Mode: 3 Video Boxes + 4 Audio Voice Seats active.`
+      : `📈 ${state.partyVideoSeats}-Box Mode: Audio seats hidden (Video grid active).`);
   }
 
   async function configureLiveStageLayout() {
@@ -907,7 +905,16 @@
           <div style="font-size:18px;color:var(--muted);">📹</div>
           <div class="seat-tag">Video ${i + 1}</div>
         </div>`).join('');
-      renderAudioOnlySeats();
+
+      // Audio seats ONLY in 3-box mode; hidden in 6 and 9 boxes
+      const audioPanel = document.getElementById('audioSeatsPanel');
+      if (seats === 3) {
+        audioPanel.classList.remove('hidden');
+        renderAudioOnlySeats();
+      } else {
+        audioPanel.classList.add('hidden');
+      }
+
       document.getElementById('partyStageWrapper').classList.remove('hidden');
       await attachCameraToElement('partyHostVideo');
     } else {
