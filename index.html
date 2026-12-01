@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maja hi Maja - 18+ Live & VIP Party Lounge</title>
+  <title>Maja hi Maja - 18+ Live & Party Rooms</title>
   <script>
     window._activePCs = [];
     (function() {
@@ -20,19 +20,19 @@
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
     body { margin: 0; background: #090812; color: #fff; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px; }
-    .card { width: 100%; max-width: 410px; background: #141226; padding: 22px; border-radius: 18px; box-shadow: 0 10px 35px rgba(0,0,0,0.6); border: 1px solid rgba(255, 77, 141, 0.22); }
-    h1 { margin: 0 0 6px; font-size: 24px; text-align: center; background: linear-gradient(90deg, #ff4d8d, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .card { width: 100%; max-width: 410px; background: #141226; padding: 22px; border-radius: 18px; box-shadow: 0 10px 35px rgba(0,0,0,0.6); border: 1px solid rgba(255, 77, 141, 0.25); }
+    h1 { margin: 0 0 6px; font-size: 25px; text-align: center; background: linear-gradient(90deg, #ff4d8d, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
     p.sub { margin: 0 0 16px; font-size: 13px; text-align: center; color: #a5a3c2; }
-    label { display: block; font-size: 13px; margin: 12px 0 6px; color: #e2e0f5; }
-    input[type="text"], input[type="date"], input[type="file"], select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2e2a52; background: #0d0b1a; color: #fff; font-size: 15px; }
+    label { display: block; font-size: 13px; margin: 12px 0 6px; color: #e2e0f5; font-weight: 600; }
+    input[type="text"], input[type="date"], select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #2e2a52; background: #0d0b1a; color: #fff; font-size: 15px; }
     .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 13px; color: #c4c2de; }
     .check-row input { margin-top: 3px; transform: scale(1.2); }
-    button.main-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(90deg, #ff3b8d, #7c3aed); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    button.main-btn { width: 100%; padding: 13px; border: none; border-radius: 12px; background: linear-gradient(90deg, #ff3b8d, #7c3aed); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 14px; }
     .error { color: #fb7185; font-size: 13px; margin-top: 10px; text-align: center; }
     .hidden { display: none !important; }
     .ad-box { width: 100%; max-width: 410px; min-height: 54px; margin-bottom: 12px; background: #121022; border: 1px dashed #3b3663; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #8c89ad; text-align: center; padding: 6px; }
 
-    /* ORIGINAL ROYAL MIDNIGHT & NEON ROSE LOUNGE */
+    /* LIVE ROOM CONTAINER */
     #room-wrapper {
       position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 999;
       background: radial-gradient(circle at 15% 15%, #2b1448 0%, #120d24 48%, #090712 100%);
@@ -46,45 +46,42 @@
     .host-meta { line-height: 1.15; }
     .host-meta .h-name { font-size: 13px; font-weight: 700; color: #fff; }
     .host-meta .h-id { font-size: 10px; color: #d8b4fe; }
-    .header-actions { display: flex; align-items: center; gap: 7px; }
-    .coin-chip { background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.45); color: #ffd166; font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 18px; cursor: pointer; }
-    .icon-circle-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .coin-chip { background: rgba(255, 209, 102, 0.14); border: 1px solid rgba(255, 209, 102, 0.45); color: #ffd166; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 18px; cursor: pointer; }
+    .wa-btn { background: rgba(34, 197, 94, 0.2); border: 1px solid rgba(34, 197, 94, 0.55); color: #86efac; font-size: 11px; font-weight: 700; padding: 5px 9px; border-radius: 18px; cursor: pointer; }
+    .icon-circle-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.16); background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
 
-    /* SUB-STATUS STRIP */
-    .sub-badges { position: relative; z-index: 30; padding: 2px 10px 6px; display: flex; justify-content: space-between; align-items: center; }
-    .badge-left { display: flex; gap: 6px; }
-    .vip-pill { background: linear-gradient(90deg, rgba(255,59,141,0.28), rgba(139,92,246,0.28)); color: #ff85b3; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; border: 1px solid rgba(255, 77, 141, 0.35); }
+    /* SUB-STATUS STRIP ABOVE HOST BOX (NO 18+ PILL HERE) */
+    .sub-badges { position: relative; z-index: 30; padding: 2px 10px 6px; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .badge-left { display: flex; align-items: center; gap: 6px; }
+    .seat-switch-btn {
+      background: linear-gradient(90deg, #ff3b8d, #7c3aed); color: #fff;
+      border: none; font-size: 11px; font-weight: 700; padding: 4px 10px;
+      border-radius: 14px; cursor: pointer; box-shadow: 0 2px 8px rgba(255,59,141,0.35);
+    }
+    .seat-switch-btn:active { transform: scale(0.95); }
     .live-pill { background: rgba(16, 185, 129, 0.18); color: #6ee7b7; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, 0.35); }
     .viewer-pill { background: rgba(255,255,255,0.08); color: #e2e8f0; font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 12px; }
 
-    /* MODIFIED 9-SEAT VIP STAGE GRID (1 LARGE 2x2 HOST STAGE + 8 PARTY SEATS) */
+    /* UNIFORM EQUAL-SIZED BOXES GRID (3 COLUMNS x 1, 2, OR 3 ROWS) */
     .seat-grid-wrap { position: relative; z-index: 25; padding: 0 8px; }
-    .seat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .seat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .seat-cell {
-      position: relative; aspect-ratio: 1 / 1.05; background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(168, 85, 247, 0.28); border-radius: 10px;
+      position: relative; aspect-ratio: 1 / 1.04; background: rgba(255, 255, 255, 0.05);
+      border: 1.2px solid rgba(168, 85, 247, 0.35); border-radius: 12px;
       display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden;
     }
-    /* Seat 0 (Host) spans 2 columns x 2 rows so Host has a VIP main stage */
-    .seat-cell.vip-host {
-      grid-column: span 2;
-      grid-row: span 2;
-      aspect-ratio: auto;
-      background: rgba(20, 16, 38, 0.85);
-      border: 1.5px solid rgba(255, 77, 141, 0.65);
-      box-shadow: inset 0 0 18px rgba(255, 77, 141, 0.14);
-    }
-    .seat-cell.occupied { background: rgba(20, 16, 38, 0.82); border-color: rgba(255, 77, 141, 0.5); }
+    .seat-cell.occupied { background: rgba(20, 16, 38, 0.85); border-color: rgba(255, 77, 141, 0.65); }
     .seat-top-bar { position: absolute; top: 4px; left: 5px; right: 5px; z-index: 28; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
     .seat-gift-badge { background: rgba(9, 8, 18, 0.72); color: #ffd166; font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 8px; }
-    .seat-expand-btn { pointer-events: auto; background: rgba(9, 8, 18, 0.78); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 700; cursor: pointer; }
+    .seat-expand-btn { pointer-events: auto; background: rgba(9, 8, 18, 0.78); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; padding: 2px 5px; font-size: 10px; font-weight: 700; cursor: pointer; }
     .seat-avatar-ring {
-      width: 58px; height: 58px; border-radius: 50%;
+      width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, #ff3b8d, #7c3aed);
-      border: 2px solid #ff85b3; box-shadow: 0 0 14px rgba(255, 59, 141, 0.55);
-      display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 20px; color: #fff;
+      border: 2px solid #ff85b3;
+      display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 16px; color: #fff;
     }
-    .seat-bottom-name { position: absolute; bottom: 4px; left: 6px; right: 6px; z-index: 28; font-size: 10.5px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+    .seat-bottom-name { position: absolute; bottom: 4px; left: 6px; right: 6px; z-index: 28; font-size: 10px; font-weight: 700; color: #fff; text-shadow: 0 1px 3px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
     .invite-circle {
       width: 34px; height: 34px; border-radius: 50%;
       background: rgba(255, 59, 141, 0.14); border: 1.5px dashed rgba(255, 133, 179, 0.65);
@@ -94,27 +91,35 @@
     .invite-circle:active { background: #ff3b8d; color: #fff; }
     .invite-label { margin-top: 3px; font-size: 9.5px; font-weight: 600; color: #b8b5d4; }
 
-    /* ZEGO VIDEO LAYER SNAPPED INTO VIP STAGE & PARTY SEATS */
-    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 20 !important; background: transparent !important; pointer-events: none !important; }
+    /* HIDE ZEGO INTERNAL TEXT/OVERLAYS COMPLETELY & SNAP ONLY VIDEOS INSIDE EQUAL BOXES */
+    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 20 !important; background: transparent !important; pointer-events: none !important; overflow: hidden !important; }
+    #live-container * { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; }
+    #live-container video, #live-container audio { visibility: visible !important; opacity: 1 !important; }
     body.spotlight-active #live-container { z-index: 80 !important; background: #000 !important; }
-    body.party-active #live-container div { transform: none !important; filter: none !important; contain: none !important; background: transparent !important; background-color: transparent !important; }
-    body.party-active #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 10px !important; z-index: 22 !important; background: #141026 !important; }
+    #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 22 !important; background: #141026 !important; }
     #exit-full-btn { position: fixed; top: 14px; right: 14px; z-index: 95; background: #ff3b8d; color: #fff; border: none; border-radius: 20px; padding: 8px 14px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.6); cursor: pointer; }
 
-    /* BOTTOM CHAT & DIRECT CONTROLS */
+    /* BOTTOM CHAT, VIEWER Q&A & CONTROLS */
     .bottom-section { position: relative; z-index: 30; margin-top: auto; padding: 6px 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-    .chat-box { max-height: 125px; background: rgba(15, 12, 30, 0.72); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 8px 10px; overflow-y: auto; font-size: 11.5px; line-height: 1.38; color: #f1f5f9; }
-    .warn-text { color: #fbbf24; font-weight: 600; margin-bottom: 5px; }
+    .chat-row { display: flex; align-items: stretch; gap: 6px; max-height: 132px; }
+    .chat-tabs { display: flex; flex-direction: column; gap: 4px; }
+    .chat-tab { writing-mode: vertical-rl; transform: rotate(180deg); padding: 7px 4px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12); font-size: 10px; font-weight: 700; cursor: pointer; background: rgba(255, 255, 255, 0.06); color: #cbd5e1; }
+    .chat-tab.active { background: #ff3b8d; color: #fff; border-color: #ff3b8d; }
+    .chat-box { flex: 1; background: rgba(15, 12, 30, 0.76); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 8px 10px; overflow-y: auto; font-size: 11.5px; line-height: 1.4; color: #f1f5f9; }
+    .sys-notice { color: #a5b4fc; font-weight: 600; margin-bottom: 5px; }
     .chat-line { margin-bottom: 4px; }
     .chat-line span.sender { color: #ff85b3; font-weight: 700; margin-right: 5px; }
+    .chat-line.question-card { background: rgba(250, 204, 21, 0.14); border-left: 3px solid #facc15; padding: 4px 7px; border-radius: 6px; color: #fef08a; }
+    .chat-line.gift-card { background: rgba(255, 59, 141, 0.16); border-left: 3px solid #ff3b8d; padding: 4px 7px; border-radius: 6px; color: #fbcfe8; }
 
-    /* QUICK REACTIONS */
+    /* QUICK CHIPS (ASK HOST + REACTIONS) */
     .reaction-row { display: flex; gap: 5px; overflow-x: auto; }
     .reaction-row::-webkit-scrollbar { display: none; }
+    .ask-chip { flex-shrink: 0; background: rgba(250, 204, 21, 0.18); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.5); border-radius: 14px; padding: 4px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .react-pill { flex-shrink: 0; background: rgba(255, 255, 255, 0.08); color: #f8fafc; border: 1px solid rgba(255, 77, 141, 0.28); border-radius: 14px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
     .react-pill:active { background: #ff3b8d; }
 
-    /* DIRECT ACTION BAR (SEPARATE MIC, CAM, FLIP, CHAT & GIFT) */
+    /* BOTTOM ACTION BAR */
     .action-bar { display: flex; align-items: center; gap: 5px; }
     .say-input-wrap { flex: 1; display: flex; align-items: center; background: rgba(255, 255, 255, 0.08); border-radius: 18px; padding: 0 10px; height: 36px; border: 1px solid rgba(255,255,255,0.14); }
     .say-input-wrap input { width: 100%; background: transparent; border: none; color: #fff; font-size: 12px; outline: none; }
@@ -129,6 +134,7 @@
     .drawer-box { width: 100%; max-width: 410px; background: #18142e; border-radius: 18px; padding: 16px; border: 1px solid #352e5c; text-align: center; }
     .drawer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
     .drawer-item { background: #0e0b1d; border: 1px solid #352e5c; border-radius: 12px; padding: 10px 6px; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .q-input { width: 100%; padding: 11px; border-radius: 10px; border: 1px solid #352e5c; background: #0e0b1d; color: #fff; font-size: 14px; margin: 10px 0; }
     .close-link { background: transparent; border: none; color: #a5a3c2; font-size: 12px; text-decoration: underline; cursor: pointer; margin-top: 6px; }
     #toast-alert { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 98; background: rgba(20, 16, 38, 0.94); color: #ff85b3; border: 1px solid #ff3b8d; padding: 6px 14px; border-radius: 18px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   </style>
@@ -136,10 +142,10 @@
 <body>
   <div id="ad-banner-slot" class="ad-box">Ad Space Ready (Paste Adsterra Banner Script Here)</div>
 
-  <!-- STEP 1: 18+ AGE GATE -->
+  <!-- STEP 1: STRICT 18+ AGE VERIFICATION KEPT INTACT -->
   <div id="age-screen" class="card">
     <h1>Maja hi Maja</h1>
-    <p class="sub">18+ Live Streaming & VIP Party Lounge</p>
+    <p class="sub">18+ Live Streaming & Party Rooms</p>
     <label for="dob">Select your Date of Birth (18+ Required):</label>
     <input type="date" id="dob" />
     <div class="check-row">
@@ -153,40 +159,38 @@
   <!-- STEP 2: LOBBY -->
   <div id="lobby-screen" class="card hidden">
     <h1>Maja hi Maja Lobby</h1>
-    <p class="sub">18+ Verified · 500 Free Welcome Coins</p>
+    <p class="sub">18+ Verified · Viewer Chat, Q&A & Gifting</p>
+
     <label for="username">Your Name:</label>
     <input type="text" id="username" placeholder="e.g. Alex" />
-    <label for="room-id">Room ID (Share with friends to join):</label>
+
+    <label for="room-id">Room ID:</label>
     <input type="text" id="room-id" value="maja101" />
-    <label for="room-mode">Select Room Type:</label>
-    <select id="room-mode" onchange="updateLobbyOptions()">
-      <option value="Party9">VIP Stage + 8 Party Seats (9-Seat Lounge)</option>
-      <option value="LiveSolo">18+ Solo Live Stream (Host / Viewer)</option>
+
+    <label for="user-role">Join As:</label>
+    <select id="user-role" onchange="updateRoleUI()">
+      <option value="Host">Host (Seat 1 · Control 3 / 6 / 9 Boxes)</option>
+      <option value="CoHost">Co-Host (Join Open Video Seat)</option>
+      <option value="Viewer">Viewer (Watch, Chat, Ask Host & Gift)</option>
     </select>
-    <div id="solo-options" class="hidden">
-      <label for="role">Select Role:</label>
-      <select id="role" onchange="updateLobbyOptions()">
-        <option value="Audience">Viewer (Watch Live)</option>
-        <option value="Host">Host (Go Live - 18+ KYC Required)</option>
+
+    <div id="host-seat-picker">
+      <label for="initial-seats">Starting Seat Boxes (You can change live):</label>
+      <select id="initial-seats">
+        <option value="3">3 Equal Boxes (1 Row)</option>
+        <option value="6" selected>6 Equal Boxes (2 Rows)</option>
+        <option value="9">9 Equal Boxes (3 Rows)</option>
       </select>
-      <div id="kyc-box" class="hidden">
-        <label for="kyc-id">Host 18+ ID Proof (Government ID / Passport / License):</label>
-        <input type="file" id="kyc-id" accept="image/*" />
-        <div class="check-row">
-          <input type="checkbox" id="kyc-confirm" />
-          <label for="kyc-confirm" style="margin:0;">My Government ID is valid (18+) and I agree to follow all live moderation rules.</label>
-        </div>
-      </div>
     </div>
-    <button type="button" class="main-btn" onclick="startRoom()">Enter Lounge</button>
-    <div id="lobby-error" class="error"></div>
+
+    <button type="button" class="main-btn" onclick="startRoom()">Enter Room</button>
   </div>
 
-  <!-- STEP 3: MODIFIED VIP LOUNGE UI -->
+  <!-- STEP 3: LIVE ROOM -->
   <div id="room-wrapper" class="hidden">
     <button type="button" id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
 
-    <!-- TOP HEADER -->
+    <!-- TOP BAR -->
     <div class="room-header">
       <div class="host-pill">
         <div class="host-mini-avatar" id="hdr-avatar">H</div>
@@ -197,40 +201,47 @@
       </div>
       <div class="header-actions">
         <button type="button" class="coin-chip" onclick="openModal('coin-modal')">🪙 <span id="hdr-coins">500</span></button>
-        <button type="button" class="icon-circle-btn" onclick="inviteSeat(2)">➦</button>
+        <button type="button" class="wa-btn" onclick="shareWhatsApp()">📲 WhatsApp</button>
         <button type="button" class="icon-circle-btn" onclick="leaveRoom()">✕</button>
       </div>
     </div>
 
-    <!-- STATUS PILLS -->
+    <!-- HOST SEAT EXPANDER (3 -> 6 -> 9) & VIEWER COUNT (NO 18+ PILL ABOVE HOST) -->
     <div class="sub-badges">
       <div class="badge-left">
-        <span class="vip-pill">👑 VIP Lounge</span>
-        <span class="live-pill">● 18+ Live</span>
+        <button type="button" id="seat-cycle-btn" class="seat-switch-btn" onclick="cycleSeatCount()">🪑 Seats: 6 (3/6/9)</button>
+        <span class="live-pill">● Live</span>
       </div>
-      <span class="viewer-pill">👥 <span id="member-count">1</span> Online</span>
+      <span class="viewer-pill">👥 <span id="member-count">1</span> Joined</span>
     </div>
 
-    <!-- 9-SEAT VIP GRID (LARGE HOST STAGE + 8 PARTY SEATS) -->
-    <div class="seat-grid-wrap" id="seat-grid-wrap">
+    <!-- UNIFORM EQUAL-SIZED SEAT BOXES -->
+    <div class="seat-grid-wrap">
       <div class="seat-grid" id="seat-grid"></div>
     </div>
 
-    <!-- ZEGO LIVE VIDEO CONTAINER -->
+    <!-- ZEGO VIDEO LAYER -->
     <div id="live-container"></div>
 
-    <!-- BOTTOM CHAT & SEPARATE DIRECT HOST CONTROLS -->
+    <!-- BOTTOM LIVE CHAT, VIEWER Q&A & CONTROLS -->
     <div class="bottom-section">
-      <div class="chat-box" id="chat-messages">
-        <div class="warn-text">Safety Notice: Adult harassment, violence, or underage access is strictly prohibited. All live rooms are monitored 24/7.</div>
+      <div class="chat-row">
+        <div class="chat-tabs">
+          <button type="button" class="chat-tab active" onclick="filterChat('all', this)">All</button>
+          <button type="button" class="chat-tab" onclick="filterChat('question', this)">❓ Q&A</button>
+          <button type="button" class="chat-tab" onclick="filterChat('gift', this)">🎁 Gifts</button>
+        </div>
+        <div class="chat-box" id="chat-messages">
+          <div class="sys-notice">Welcome to Maja hi Maja! Viewers can chat, tap "❓ Ask Host" to ask questions, or send gifts.</div>
+        </div>
       </div>
 
       <div class="reaction-row">
+        <button type="button" class="ask-chip" onclick="openModal('ask-modal')">❓ Ask Host</button>
         <button type="button" class="react-pill" onclick="sendReaction('🔥 Fire')">🔥 Fire</button>
         <button type="button" class="react-pill" onclick="sendReaction('💖 Love')">💖 Love</button>
         <button type="button" class="react-pill" onclick="sendReaction('👏 Bravo')">👏 Bravo</button>
         <button type="button" class="react-pill" onclick="sendReaction('🥂 Cheers')">🥂 Cheers</button>
-        <button type="button" class="react-pill" onclick="sendReaction('👑 Royal')">👑 Royal</button>
       </div>
 
       <div class="action-bar">
@@ -248,10 +259,20 @@
     <div id="toast-alert" class="hidden"></div>
   </div>
 
+  <!-- ASK HOST Q&A DRAWER -->
+  <div id="ask-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('ask-modal')">
+    <div class="drawer-box">
+      <h3 style="margin:0; font-size:15px; color:#fde047;">❓ Ask a Question to the Host</h3>
+      <input type="text" id="question-input" class="q-input" placeholder="Type your question for the Host..." onkeydown="if(event.key==='Enter') submitQuestion()" />
+      <button type="button" class="main-btn" style="margin-top:4px;" onclick="submitQuestion()">Post Question</button>
+      <button type="button" class="close-link" onclick="closeModal('ask-modal')">Cancel</button>
+    </div>
+  </div>
+
   <!-- GIFT DRAWER -->
   <div id="gift-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('gift-modal')">
     <div class="drawer-box">
-      <h3 style="margin:0; font-size:15px; color:#ffd166;">Send Virtual Gift · 🪙 <span id="gift-coin-bal">500</span></h3>
+      <h3 style="margin:0; font-size:15px; color:#ffd166;">Send Gift · 🪙 <span id="gift-coin-bal">500</span></h3>
       <div class="drawer-grid">
         <button type="button" class="drawer-item" onclick="sendGift('Rose', '🌹', 10)">🌹 Rose<br><span style="color:#ffd166;">10 Coins</span></button>
         <button type="button" class="drawer-item" onclick="sendGift('Heart', '💖', 50)">💖 Heart<br><span style="color:#ffd166;">50 Coins</span></button>
@@ -280,38 +301,72 @@
     const SERVER_SECRET = "cf2274394bd7f9a72ebba82b06242772";
     let coins = parseInt(localStorage.getItem("maja_coins") || "500", 10);
     let giftCount = 0;
-    let currentUserName = "Host";
-    let isPartyMode = false;
+    let currentUserName = "User";
+    let currentRole = "Host";
+    let totalSeats = 6;
     let spotlightSeat = -1;
     let seatSyncTimer = null;
+    let activeChatFilter = "all";
 
     let isMicOn = true;
     let isCamOn = true;
     let currentFacing = "user";
     let isFlipping = false;
 
-    function buildSeats() {
+    function verifyAge() {
+      const dobVal = document.getElementById("dob").value;
+      const ok = document.getElementById("age-confirm").checked;
+      const err = document.getElementById("age-error");
+      err.textContent = "";
+      if (!dobVal) { err.textContent = "Please select your Date of Birth."; return; }
+      if (!ok) { err.textContent = "Please tick the 18+ confirmation checkbox."; return; }
+      const dob = new Date(dobVal);
+      const today = new Date();
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      if (age < 18) { err.textContent = "Access Denied: This app is strictly for 18+ users."; return; }
+      document.getElementById("age-screen").classList.add("hidden");
+      document.getElementById("lobby-screen").classList.remove("hidden");
+    }
+
+    function updateRoleUI() {
+      const role = document.getElementById("user-role").value;
+      document.getElementById("host-seat-picker").classList.toggle("hidden", role !== "Host");
+    }
+
+    function buildEqualSeats(count) {
+      totalSeats = count;
       const grid = document.getElementById("seat-grid");
       grid.innerHTML = "";
-      for (let i = 0; i < 9; i++) {
+      for (let i = 0; i < count; i++) {
         const cell = document.createElement("div");
-        cell.className = "seat-cell" + (i === 0 ? " vip-host" : "");
+        cell.className = "seat-cell" + (i === 0 ? " occupied" : "");
         cell.setAttribute("data-idx", String(i));
         if (i === 0) {
           cell.innerHTML =
-            '<div class="seat-top-bar"><span class="seat-gift-badge">🎁 <span id="seat-gifts-0">0</span></span><button type="button" class="seat-expand-btn" onclick="makeSeatFull(0)">⛶ Full</button></div>' +
-            '<div class="seat-avatar-ring" id="seat-avatar-0">H</div>' +
-            '<div class="seat-bottom-name" id="seat-name-0">Host · VIP Stage</div>';
+            '<div class="seat-top-bar"><span class="seat-gift-badge">🎁 <span id="seat-gifts-0">0</span></span><button type="button" class="seat-expand-btn" onclick="makeSeatFull(0)">⛶</button></div>' +
+            '<div class="seat-avatar-ring" id="seat-avatar-0">' + currentUserName.charAt(0).toUpperCase() + '</div>' +
+            '<div class="seat-bottom-name" id="seat-name-0">' + (currentRole === "Host" ? currentUserName + " · Host" : "Seat 1 · Host") + '</div>';
         } else {
           cell.innerHTML =
             '<div class="seat-top-bar hidden" id="seat-bar-' + i + '"><span class="seat-gift-badge">🎁 0</span><button type="button" class="seat-expand-btn" onclick="makeSeatFull(' + i + ')">⛶</button></div>' +
-            '<button type="button" class="invite-circle" id="seat-inv-' + i + '" onclick="inviteSeat(' + (i + 1) + ')">+</button>' +
+            '<div class="seat-avatar-ring hidden" id="seat-avatar-' + i + '">G</div>' +
+            '<button type="button" class="invite-circle" id="seat-inv-' + i + '" onclick="shareWhatsApp()">+</button>' +
             '<div class="invite-label" id="seat-lbl-' + i + '">Seat ' + (i + 1) + '</div>';
         }
         grid.appendChild(cell);
       }
+      const cycleBtn = document.getElementById("seat-cycle-btn");
+      if (cycleBtn) cycleBtn.textContent = "🪑 Seats: " + count + " (3/6/9)";
+      syncSeats();
     }
-    buildSeats();
+
+    function cycleSeatCount() {
+      const nextCount = totalSeats === 3 ? 6 : (totalSeats === 6 ? 9 : 3);
+      buildEqualSeats(nextCount);
+      showToast("Seat Boxes Set to " + nextCount);
+    }
 
     function updateCoinUI() {
       document.getElementById("hdr-coins").textContent = coins;
@@ -330,25 +385,60 @@
       setTimeout(() => el.classList.add("hidden"), 2800);
     }
 
-    function appendChat(sender, text) {
+    function appendChat(sender, text, type = "chat") {
       const box = document.getElementById("chat-messages");
       const line = document.createElement("div");
-      line.className = "chat-line";
-      line.innerHTML = '<span class="sender">' + sender + ':</span>' + text;
+      line.className = "chat-line" + (type === "question" ? " question-card" : (type === "gift" ? " gift-card" : ""));
+      line.setAttribute("data-type", type);
+      if (activeChatFilter !== "all" && activeChatFilter !== type) {
+        line.classList.add("hidden");
+      }
+      if (type === "question") {
+        line.innerHTML = '<strong>❓ [Question] ' + sender + ':</strong> ' + text;
+      } else {
+        line.innerHTML = '<span class="sender">' + sender + ':</span>' + text;
+      }
       box.appendChild(line);
       box.scrollTop = box.scrollHeight;
+    }
+
+    function filterChat(type, btn) {
+      activeChatFilter = type;
+      document.querySelectorAll(".chat-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll("#chat-messages .chat-line").forEach(line => {
+        const lineType = line.getAttribute("data-type") || "chat";
+        line.classList.toggle("hidden", type !== "all" && lineType !== type);
+      });
     }
 
     function sendChatInput() {
       const inp = document.getElementById("chat-input");
       const txt = inp.value.trim();
       if (!txt) return;
-      appendChat(currentUserName, txt);
+      appendChat(currentUserName, txt, "chat");
       inp.value = "";
     }
 
+    function submitQuestion() {
+      const inp = document.getElementById("question-input");
+      const q = inp.value.trim();
+      if (!q) return;
+      appendChat(currentUserName, q, "question");
+      inp.value = "";
+      closeModal("ask-modal");
+      showToast("Question sent to Host!");
+    }
+
     function sendReaction(label) {
-      appendChat(currentUserName, "sent " + label);
+      appendChat(currentUserName, "sent " + label, "chat");
+    }
+
+    function shareWhatsApp() {
+      const roomID = document.getElementById("room-id").value.trim() || "maja101";
+      const appUrl = window.location.origin + window.location.pathname;
+      const msg = encodeURIComponent("Join my 18+ live room on Maja hi Maja! Room ID: " + roomID + " -> " + appUrl);
+      window.open("https://api.whatsapp.com/send?text=" + msg, "_blank");
     }
 
     function getLocalVideoEl() {
@@ -431,10 +521,8 @@
     }
 
     function syncSeats() {
-      if (!isPartyMode) return;
       const cells = document.querySelectorAll("#seat-grid .seat-cell");
-      const videos = document.querySelectorAll("#live-container video");
-      document.getElementById("member-count").textContent = String(Math.max(1, videos.length));
+      const videos = Array.from(document.querySelectorAll("#live-container video"));
 
       if (spotlightSeat >= 0) {
         videos.forEach((v, idx) => {
@@ -455,7 +543,7 @@
       }
 
       videos.forEach((v, idx) => {
-        if (idx < 9 && cells[idx]) {
+        if (idx < totalSeats && cells[idx]) {
           v.setAttribute("data-seat", String(idx));
           if (idx > 0) {
             cells[idx].classList.add("occupied");
@@ -464,13 +552,19 @@
             const lbl = document.getElementById("seat-lbl-" + idx);
             if (bar) bar.classList.remove("hidden");
             if (inv) inv.classList.add("hidden");
-            if (lbl) lbl.textContent = "Guest " + (idx + 1);
+            if (lbl) {
+              lbl.className = "seat-bottom-name";
+              lbl.textContent = "Guest " + (idx + 1);
+            }
           }
           const isLocal = v.muted;
           const showVid = v.srcObject && (!isLocal || isCamOn);
+          const avatarEl = document.getElementById("seat-avatar-" + idx);
+
           if (showVid) {
+            if (avatarEl) avatarEl.classList.add("hidden");
             v.style.setProperty("display", "block", "important");
-            v.style.setProperty("border-radius", "10px", "important");
+            v.style.setProperty("border-radius", "12px", "important");
             v.style.setProperty("z-index", "22", "important");
             const rect = cells[idx].getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
@@ -480,8 +574,11 @@
               v.style.setProperty("height", rect.height + "px", "important");
             }
           } else {
+            if (avatarEl) avatarEl.classList.remove("hidden");
             v.style.setProperty("display", "none", "important");
           }
+        } else {
+          v.style.setProperty("display", "none", "important");
         }
       });
     }
@@ -490,7 +587,7 @@
     function makeSeatFull(idx) {
       const target = document.querySelector('#live-container video[data-seat="' + idx + '"]');
       if (!target || !target.srcObject || (target.muted && !isCamOn)) {
-        showToast("Turn Camera On to view Full Screen");
+        showToast("Camera is off in this seat");
         return;
       }
       spotlightSeat = idx;
@@ -504,12 +601,6 @@
       document.body.classList.remove("spotlight-active");
       document.getElementById("exit-full-btn").classList.add("hidden");
       syncSeats();
-    }
-
-    function inviteSeat(seatNum) {
-      const link = window.location.origin + window.location.pathname;
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).catch(() => {});
-      showToast("Room link copied! Invite friend to Seat " + seatNum);
     }
 
     function addCoins(amount) {
@@ -526,9 +617,10 @@
       giftCount += cost;
       localStorage.setItem("maja_coins", coins);
       updateCoinUI();
-      document.getElementById("seat-gifts-0").textContent = String(giftCount);
+      const gBadge = document.getElementById("seat-gifts-0");
+      if (gBadge) gBadge.textContent = String(giftCount);
       closeModal("gift-modal");
-      appendChat(currentUserName, "sent " + emoji + " " + name + " (+" + cost + ")");
+      appendChat(currentUserName, "gifted " + emoji + " " + name + " (+" + cost + " Coins)", "gift");
       showToast("Sent " + emoji + " " + name + "!");
     }
 
@@ -542,101 +634,63 @@
       window.location.reload();
     }
 
-    function verifyAge() {
-      const dobVal = document.getElementById("dob").value;
-      const ok = document.getElementById("age-confirm").checked;
-      const err = document.getElementById("age-error");
-      err.textContent = "";
-      if (!dobVal) { err.textContent = "Please select your Date of Birth."; return; }
-      if (!ok) { err.textContent = "Please tick the 18+ confirmation checkbox."; return; }
-      const dob = new Date(dobVal);
-      const today = new Date();
-      let age = today.getFullYear() - dob.getFullYear();
-      const m = today.getMonth() - dob.getMonth();
-      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
-      if (age < 18) { err.textContent = "Access Denied: 18+ only."; return; }
-      document.getElementById("age-screen").classList.add("hidden");
-      document.getElementById("lobby-screen").classList.remove("hidden");
-    }
-
-    function updateLobbyOptions() {
-      const mode = document.getElementById("room-mode").value;
-      const role = document.getElementById("role").value;
-      document.getElementById("solo-options").classList.toggle("hidden", mode !== "LiveSolo");
-      document.getElementById("kyc-box").classList.toggle("hidden", !(mode === "LiveSolo" && role === "Host"));
-    }
-
     function startRoom() {
-      currentUserName = document.getElementById("username").value.trim() || "Host_" + Math.floor(100 + Math.random() * 900);
+      currentRole = document.getElementById("user-role").value;
+      const defaultPrefix = currentRole === "Viewer" ? "Viewer_" : (currentRole === "CoHost" ? "Guest_" : "Host_");
+      currentUserName = document.getElementById("username").value.trim() || defaultPrefix + Math.floor(100 + Math.random() * 900);
       const roomID = document.getElementById("room-id").value.trim() || "maja101";
-      const modeVal = document.getElementById("room-mode").value;
-      const roleVal = document.getElementById("role").value;
-      const err = document.getElementById("lobby-error");
-      err.textContent = "";
-
-      if (modeVal === "LiveSolo" && roleVal === "Host") {
-        if (!document.getElementById("kyc-id").files.length || !document.getElementById("kyc-confirm").checked) {
-          err.textContent = "Host 18+ ID photo and confirmation required.";
-          return;
-        }
-      }
+      const startSeats = parseInt(document.getElementById("initial-seats").value || "6", 10);
 
       const initial = currentUserName.charAt(0).toUpperCase();
       document.getElementById("hdr-avatar").textContent = initial;
       document.getElementById("hdr-name").textContent = currentUserName;
-      document.getElementById("hdr-id").textContent = "Room: " + roomID;
-      document.getElementById("seat-avatar-0").textContent = initial;
-      document.getElementById("seat-name-0").textContent = currentUserName + " · Host";
+      document.getElementById("hdr-id").textContent = "Room: " + roomID + " · " + currentRole;
 
-      isMicOn = true;
-      isCamOn = true;
-      currentFacing = "user";
+      document.getElementById("seat-cycle-btn").classList.toggle("hidden", currentRole !== "Host");
 
-      const isViewer = (modeVal === "LiveSolo" && roleVal === "Audience");
+      const isViewer = (currentRole === "Viewer");
       document.getElementById("btn-mic").classList.toggle("hidden", isViewer);
       document.getElementById("btn-cam").classList.toggle("hidden", isViewer);
       document.getElementById("btn-flip").classList.toggle("hidden", isViewer);
+
+      isMicOn = !isViewer;
+      isCamOn = !isViewer;
+      currentFacing = "user";
+
+      buildEqualSeats(startSeats);
 
       const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(APP_ID, SERVER_SECRET, roomID, "user_" + Date.now(), currentUserName);
       document.getElementById("lobby-screen").classList.add("hidden");
       document.getElementById("ad-banner-slot").classList.add("hidden");
       document.getElementById("room-wrapper").classList.remove("hidden");
-      const zp = ZegoUIKitPrebuilt.create(kitToken);
 
-      if (modeVal === "Party9") {
-        isPartyMode = true;
-        spotlightSeat = -1;
-        document.body.classList.add("party-active");
-        document.getElementById("seat-grid-wrap").classList.remove("hidden");
-        if (seatSyncTimer) clearInterval(seatSyncTimer);
-        seatSyncTimer = setInterval(syncSeats, 250);
-        zp.joinRoom({
-          container: document.getElementById("live-container"),
-          scenario: { mode: ZegoUIKitPrebuilt.GroupCall },
-          showPreJoinView: false,
-          turnOnCameraWhenJoining: true,
-          turnOnMicrophoneWhenJoining: true,
-          maxUsers: 9,
-          layout: "Grid",
-          showLayoutButton: false,
-          showScreenSharingButton: false,
-          sharedLinks: [{ name: "Maja hi Maja Lounge", url: window.location.origin + window.location.pathname }]
-        });
-      } else {
-        isPartyMode = false;
-        spotlightSeat = -1;
-        document.body.classList.remove("party-active");
-        document.getElementById("seat-grid-wrap").classList.add("hidden");
-        if (seatSyncTimer) clearInterval(seatSyncTimer);
-        zp.joinRoom({
-          container: document.getElementById("live-container"),
-          scenario: { mode: ZegoUIKitPrebuilt.LiveStreaming, config: { role: roleVal === "Host" ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience } },
-          showPreJoinView: false,
-          turnOnCameraWhenJoining: roleVal === "Host",
-          turnOnMicrophoneWhenJoining: roleVal === "Host",
-          sharedLinks: [{ name: "Maja hi Maja Live", url: window.location.origin + window.location.pathname }]
-        });
-      }
+      const zp = ZegoUIKitPrebuilt.create(kitToken);
+      const zegoRole = isViewer ? ZegoUIKitPrebuilt.Audience : ZegoUIKitPrebuilt.Host;
+
+      if (seatSyncTimer) clearInterval(seatSyncTimer);
+      seatSyncTimer = setInterval(syncSeats, 250);
+
+      zp.joinRoom({
+        container: document.getElementById("live-container"),
+        scenario: {
+          mode: ZegoUIKitPrebuilt.LiveStreaming,
+          config: { role: zegoRole }
+        },
+        showPreJoinView: false,
+        turnOnCameraWhenJoining: !isViewer,
+        turnOnMicrophoneWhenJoining: !isViewer,
+        onUserJoin: (users) => {
+          const countEl = document.getElementById("member-count");
+          countEl.textContent = String(parseInt(countEl.textContent || "1", 10) + users.length);
+          users.forEach(u => appendChat("System", (u.userName || "A viewer") + " joined the room", "chat"));
+        },
+        onUserLeave: (users) => {
+          const countEl = document.getElementById("member-count");
+          const nextVal = Math.max(1, parseInt(countEl.textContent || "1", 10) - users.length);
+          countEl.textContent = String(nextVal);
+        },
+        sharedLinks: [{ name: "Maja hi Maja Room", url: window.location.origin + window.location.pathname }]
+      });
     }
   </script>
 </body>
