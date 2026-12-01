@@ -6,15 +6,30 @@
   <title>Maja hi Maja - 18+ Live & Party Rooms</title>
   <script>
     window._activePCs = [];
+    window._localVideoTrackId = null;
+
     (function() {
       const OrigPC = window.RTCPeerConnection;
-      if (!OrigPC) return;
-      window.RTCPeerConnection = function(...args) {
-        const pc = new OrigPC(...args);
-        window._activePCs.push(pc);
-        return pc;
-      };
-      window.RTCPeerConnection.prototype = OrigPC.prototype;
+      if (OrigPC) {
+        window.RTCPeerConnection = function(...args) {
+          const pc = new OrigPC(...args);
+          window._activePCs.push(pc);
+          return pc;
+        };
+        window.RTCPeerConnection.prototype = OrigPC.prototype;
+      }
+
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        const origGUM = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+        navigator.mediaDevices.getUserMedia = async function(constraints) {
+          const stream = await origGUM(constraints);
+          const vTracks = stream.getVideoTracks();
+          if (vTracks && vTracks.length > 0) {
+            window._localVideoTrackId = vTracks[0].id;
+          }
+          return stream;
+        };
+      }
     })();
   </script>
   <style>
@@ -112,9 +127,10 @@
     .btn-accept { background: #16a34a; color: #fff; border: none; border-radius: 10px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
     .btn-reject { background: #dc2626; color: #fff; border: none; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
 
-    /* ZEGO VIDEO LAYER — DIRECT GROUPCALL STREAM SNAPPED INTO EQUAL BOXES */
+    /* ZEGO VIDEO LAYER — HIDE WHITE SPINNER & SNAP ONLY VIDEOS INTO EQUAL BOXES */
     #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 22 !important; background: transparent !important; pointer-events: none !important; overflow: hidden !important; }
     #live-container div { transform: none !important; filter: none !important; contain: none !important; background: transparent !important; background-color: transparent !important; }
+    #live-container *::before, #live-container *::after { opacity: 0 !important; display: none !important; }
     #live-container svg, #live-container button, #live-container span, #live-container p, #live-container img { opacity: 0 !important; pointer-events: none !important; }
     body.spotlight-active #live-container { z-index: 80 !important; background: #000 !important; }
     #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 22 !important; background: #000 !important; opacity: 1 !important; visibility: visible !important; }
@@ -467,6 +483,14 @@
       setTimeout(() => el.classList.add("hidden"), 3000);
     }
 
+    function isLocalVideoElement(v) {
+      if (!v) return false;
+      if (v.muted || v.hasAttribute("muted")) return true;
+      const tracks = v.srcObject && v.srcObject.getVideoTracks ? v.srcObject.getVideoTracks() : [];
+      if (window._localVideoTrackId && tracks.some(t => t.id === window._localVideoTrackId)) return true;
+      return false;
+    }
+
     /* REAL-TIME IN-ROOM SIGNALING VIA ZEGO */
     function sendRoomSignal(rawMsg) {
       if (!zpInstance) return;
@@ -623,6 +647,7 @@
         }
       } catch (e) {}
       document.getElementById("live-container").innerHTML = "";
+      window._localVideoTrackId = null;
 
       if (becomeCoHost) {
         currentRole = "ApprovedGuest";
@@ -826,7 +851,7 @@
 
     function getLocalVideoEl() {
       const videos = Array.from(document.querySelectorAll("#live-container video"));
-      return videos.find(v => v.muted) || videos[0] || null;
+      return videos.find(v => isLocalVideoElement(v)) || videos[0] || null;
     }
 
     function toggleMic() {
@@ -882,6 +907,8 @@
         const newStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: nextFacing } }, audio: false });
         const newTrack = newStream.getVideoTracks()[0];
         if (!newTrack) throw new Error("No camera");
+        window._localVideoTrackId = newTrack.id;
+
         for (const pc of window._activePCs) {
           try {
             for (const s of pc.getSenders()) {
@@ -906,7 +933,6 @@
     function syncSeats() {
       const cells = document.querySelectorAll("#seat-grid .seat-cell");
       const allVideos = Array.from(document.querySelectorAll("#live-container video"));
-      // Only keep video elements that actually have a live video stream
       const activeVideos = allVideos.filter(v => v.srcObject && v.srcObject.getVideoTracks().length > 0);
 
       allVideos.forEach(v => {
@@ -918,7 +944,8 @@
       if (spotlightSeat >= 0) {
         activeVideos.forEach((v, idx) => {
           const seatAttr = parseInt(v.getAttribute("data-seat") || String(idx), 10);
-          const ok = (!v.muted || isCamOn);
+          const isLocal = isLocalVideoElement(v);
+          const ok = (!isLocal || isCamOn);
           if (seatAttr === spotlightSeat && ok) {
             v.style.setProperty("display", "block", "important");
             v.style.setProperty("top", "0px", "important");
@@ -938,13 +965,13 @@
       let remoteSlotCursor = 0;
 
       activeVideos.forEach((v) => {
+        const isLocal = isLocalVideoElement(v) || (activeVideos.length === 1 && currentRole === "Host");
         let targetIdx = -1;
-        if (v.muted) {
-          // Local video
+
+        if (isLocal) {
           if (currentRole === "Host") targetIdx = 0;
           else if (currentRole === "ApprovedGuest" && myApprovedSeat >= 1) targetIdx = myApprovedSeat;
         } else {
-          // Remote video: Seat 0 if viewer, otherwise next occupied seat
           while (remoteSlotCursor < occupiedSeatIndices.length) {
             const candidate = occupiedSeatIndices[remoteSlotCursor++];
             if (currentRole === "Host" && candidate === 0) continue;
@@ -959,7 +986,7 @@
 
         if (targetIdx >= 0 && targetIdx < totalSeats && cells[targetIdx]) {
           v.setAttribute("data-seat", String(targetIdx));
-          const showVid = (!v.muted || isCamOn);
+          const showVid = (!isLocal || isCamOn);
           const avatarEl = document.getElementById("seat-avatar-" + targetIdx);
 
           if (showVid) {
@@ -987,7 +1014,7 @@
 
     function makeSeatFull(idx) {
       const target = document.querySelector('#live-container video[data-seat="' + idx + '"]');
-      if (!target || !target.srcObject || (target.muted && !isCamOn)) {
+      if (!target || !target.srcObject || (isLocalVideoElement(target) && !isCamOn)) {
         showToast("Camera is off in this seat");
         return;
       }
@@ -1053,7 +1080,8 @@
         showAudioVideoSettingsButton: false,
         showScreenSharingButton: false,
         showLayoutButton: false,
-        maxUsers: 15,
+        layout: "Grid",
+        maxUsers: 9,
         onInRoomMessageReceived: (messageInfo) => {
           handleIncomingMessage(messageInfo);
         },
