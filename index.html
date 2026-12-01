@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maja hi Maja - 18+ Live & 6-Seat Party</title>
+  <title>Maja hi Maja - 18+ Live & Party Room</title>
   <script>
     window._activePCs = [];
     (function() {
@@ -19,78 +19,127 @@
   </script>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: #0f0f1a; color: #fff; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px; }
-    .card { width: 100%; max-width: 410px; background: #1a1a2e; padding: 22px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
-    h1 { margin: 0 0 6px; font-size: 24px; text-align: center; color: #ff4d8d; }
-    p.sub { margin: 0 0 16px; font-size: 13px; text-align: center; color: #b5b5c8; }
-    label { display: block; font-size: 13px; margin: 12px 0 6px; color: #ddd; }
-    input[type="text"], input[type="date"], input[type="file"], select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #333355; background: #121224; color: #fff; font-size: 15px; }
-    .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 13px; color: #ccc; }
+    body { margin: 0; background: #0f172a; color: #fff; min-height: 100dvh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 14px; }
+    .card { width: 100%; max-width: 410px; background: #1a2238; padding: 22px; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.08); }
+    h1 { margin: 0 0 6px; font-size: 24px; text-align: center; color: #38bdf8; }
+    p.sub { margin: 0 0 16px; font-size: 13px; text-align: center; color: #94a3b8; }
+    label { display: block; font-size: 13px; margin: 12px 0 6px; color: #e2e8f0; }
+    input[type="text"], input[type="date"], input[type="file"], select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #334155; background: #0f172a; color: #fff; font-size: 15px; }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; font-size: 13px; color: #cbd5e1; }
     .check-row input { margin-top: 3px; transform: scale(1.2); }
-    button.main-btn { width: 100%; padding: 13px; border: none; border-radius: 10px; background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
-    .error { color: #ff6b6b; font-size: 13px; margin-top: 10px; text-align: center; }
+    button.main-btn { width: 100%; padding: 13px; border: none; border-radius: 10px; background: linear-gradient(90deg, #0284c7, #6366f1); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+    .error { color: #f87171; font-size: 13px; margin-top: 10px; text-align: center; }
     .hidden { display: none !important; }
-    .ad-box { width: 100%; max-width: 410px; min-height: 56px; margin-bottom: 12px; background: #141426; border: 1px dashed #44446a; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #8c8ca8; text-align: center; padding: 6px; }
+    .ad-box { width: 100%; max-width: 410px; min-height: 54px; margin-bottom: 12px; background: #1e293b; border: 1px dashed #475569; border-radius: 10px; display: flex; justify-content: center; align-items: center; font-size: 12px; color: #94a3b8; text-align: center; padding: 6px; }
 
-    /* LIVE WRAPPER & 6-SEAT GRID */
-    #live-wrapper { position: fixed; inset: 0; width: 100vw; height: 100dvh; background: #0f0f1a; z-index: 999; }
-    #six-seat-bg, #six-seat-overlay { position: fixed; top: 56px; bottom: 72px; left: 8px; right: 8px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); gap: 8px; pointer-events: none; }
-    #six-seat-bg { z-index: 9990; }
-    #six-seat-overlay { z-index: 9996; }
-    .seat-bg-card { background: #161628; border-radius: 12px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; color: #8c8ca8; font-size: 12px; font-weight: 600; text-align: center; padding: 8px; }
-    .join-seat-btn { pointer-events: auto; background: rgba(255, 77, 141, 0.18); color: #ff85b3; border: 1px dashed rgba(255, 77, 141, 0.7); border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .join-seat-btn:active { background: #ff4d8d; color: #fff; }
+    /* PARTY ROOM STADIUM SKY & TURF THEME */
+    #room-wrapper {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 999;
+      background: linear-gradient(180deg, #1d4ed8 0%, #2563eb 32%, #1e40af 62%, #15803d 84%, #166534 100%);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    #room-wrapper::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 20% 25%, rgba(255,255,255,0.14) 0%, transparent 45%),
+                  radial-gradient(circle at 80% 18%, rgba(56,189,248,0.22) 0%, transparent 40%);
+    }
 
-    /* ZEGO CONTAINER */
-    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 9994 !important; background: transparent !important; pointer-events: none !important; }
-    body.spotlight-active #live-container { z-index: 10001 !important; background: #000 !important; }
+    /* TOP ROOM HEADER */
+    .room-header { position: relative; z-index: 30; padding: 8px 10px 4px; display: flex; justify-content: space-between; align-items: center; }
+    .host-pill { display: flex; align-items: center; gap: 8px; background: rgba(15, 23, 42, 0.45); padding: 4px 10px 4px 4px; border-radius: 24px; backdrop-filter: blur(6px); }
+    .host-mini-avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #f472b6, #60a5fa); display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 14px; border: 1.5px solid #fff; }
+    .host-meta { line-height: 1.15; }
+    .host-meta .h-name { font-size: 13px; font-weight: 700; color: #fff; }
+    .host-meta .h-id { font-size: 10px; color: #cbd5e1; }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-circle-btn { width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(15, 23, 42, 0.45); color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; }
+
+    /* SUB-BADGES ROW (ONLY 2 PILLS - RED SKETCHED 3RD PILL REMOVED) */
+    .sub-badges { position: relative; z-index: 30; padding: 2px 10px 6px; display: flex; align-items: center; gap: 6px; }
+    .rank-pill { background: rgba(15, 23, 42, 0.48); color: #fde047; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 14px; }
+    .mission-pill { background: rgba(88, 28, 135, 0.62); color: #f3e8ff; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 14px; border: 1px solid rgba(216, 180, 254, 0.35); }
+
+    /* 12-SEAT GRID (4 COLUMNS x 3 ROWS) */
+    .seat-grid-wrap { position: relative; z-index: 25; padding: 0 6px; }
+    .seat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+    .seat-cell {
+      position: relative; aspect-ratio: 1 / 1.06; background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 6px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; overflow: hidden;
+    }
+    .seat-cell.occupied { background: rgba(15, 23, 42, 0.68); }
+    .seat-top-bar { position: absolute; top: 3px; left: 4px; right: 4px; z-index: 28; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+    .seat-gift-badge { background: rgba(0,0,0,0.45); color: #fff; font-size: 9px; font-weight: 700; padding: 1px 5px; border-radius: 8px; }
+    .seat-expand-btn { pointer-events: auto; background: rgba(0,0,0,0.5); color: #fff; border: none; border-radius: 4px; padding: 1px 4px; font-size: 10px; cursor: pointer; }
+    .seat-avatar-ring {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      border: 2px solid #f472b6; box-shadow: 0 0 10px rgba(244, 114, 182, 0.65);
+      display: flex; justify-content: center; align-items: center; font-weight: 800; font-size: 16px; color: #fff;
+    }
+    .seat-bottom-name { position: absolute; bottom: 3px; left: 4px; right: 4px; z-index: 28; font-size: 10px; font-weight: 600; color: #fff; text-shadow: 0 1px 2px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+    .invite-circle {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: rgba(56, 189, 248, 0.22); border: 1.5px solid #67e8f9;
+      box-shadow: 0 0 8px rgba(103, 232, 249, 0.45);
+      color: #fff; font-size: 20px; font-weight: 500;
+      display: flex; justify-content: center; align-items: center; cursor: pointer;
+    }
+    .invite-label { margin-top: 4px; font-size: 10px; font-weight: 600; color: #e0f2fe; }
+    .viewer-count-pill { position: absolute; right: 8px; bottom: -22px; z-index: 28; background: rgba(15, 23, 42, 0.55); color: #fff; font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+
+    /* ZEGO LIVE VIDEO LAYER SNAPPED INTO SEATS */
+    #live-container { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100dvh !important; z-index: 20 !important; background: transparent !important; pointer-events: none !important; }
+    body.spotlight-active #live-container { z-index: 80 !important; background: #000 !important; }
     body.party-active #live-container div { transform: none !important; filter: none !important; contain: none !important; background: transparent !important; background-color: transparent !important; }
-    body.party-active #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 12px !important; z-index: 9995 !important; background: #161628 !important; }
+    body.party-active #live-container video[data-seat] { position: fixed !important; margin: 0 !important; padding: 0 !important; border: none !important; max-width: none !important; max-height: none !important; object-fit: cover !important; border-radius: 6px !important; z-index: 22 !important; background: #0f172a !important; }
+    #exit-full-btn { position: fixed; top: 14px; right: 14px; z-index: 95; background: #ef4444; color: #fff; border: none; border-radius: 20px; padding: 8px 14px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.5); cursor: pointer; }
 
-    /* SEAT BORDERS & HEADER BUTTONS */
-    .seat-box { border: 1.5px solid rgba(255, 77, 141, 0.75); border-radius: 12px; padding: 6px 8px; overflow: hidden; }
-    .seat-header { display: flex; justify-content: space-between; align-items: center; }
-    .seat-tag { background: rgba(15, 15, 26, 0.85); color: #ff85b3; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(255, 77, 141, 0.35); }
-    .seat-full-btn { pointer-events: auto; background: rgba(15, 15, 26, 0.9); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 6px; padding: 3px 7px; font-size: 10px; font-weight: 700; cursor: pointer; }
-    #exit-full-btn { position: fixed; top: 58px; right: 10px; z-index: 10006; background: #ff4d8d; color: #fff; border: none; border-radius: 10px; padding: 7px 12px; font-size: 12px; font-weight: 700; box-shadow: 0 4px 14px rgba(0,0,0,0.5); cursor: pointer; }
+    /* BOTTOM CHAT AREA (NO RIGHT FLOATING BANNER) */
+    .bottom-section { position: relative; z-index: 30; margin-top: auto; padding: 6px 8px 8px; display: flex; flex-direction: column; gap: 6px; }
+    .chat-row { display: flex; align-items: stretch; gap: 6px; max-height: 155px; }
+    .chat-tabs { display: flex; flex-direction: column; gap: 4px; }
+    .chat-tab { writing-mode: vertical-rl; transform: rotate(180deg); padding: 8px 4px; border-radius: 8px; border: none; font-size: 10px; font-weight: 700; cursor: pointer; background: rgba(15, 23, 42, 0.55); color: #cbd5e1; }
+    .chat-tab.active { background: #38bdf8; color: #0f172a; }
+    .chat-box { flex: 1; background: rgba(15, 23, 42, 0.58); backdrop-filter: blur(6px); border-radius: 12px; padding: 8px 10px; overflow-y: auto; font-size: 11.5px; line-height: 1.38; color: #f8fafc; }
+    .warn-text { color: #fde047; font-weight: 600; margin-bottom: 6px; }
+    .chat-line { margin-bottom: 4px; }
+    .chat-line span.sender { color: #7dd3fc; font-weight: 700; margin-right: 4px; }
 
-    /* BOTTOM HOST CONTROLS (INDIVIDUAL MIC, CAM, FLIP, LEAVE) */
-    #host-controls {
-      position: fixed; bottom: 10px; left: 8px; right: 8px; z-index: 10006;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px;
-      background: rgba(15, 15, 26, 0.92); backdrop-filter: blur(8px);
-      padding: 8px 10px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.14);
-    }
-    .ctrl-btn {
-      flex: 1; padding: 10px 4px; border-radius: 10px; border: 1px solid #3f3f66;
-      background: #22223b; color: #fff; font-size: 11px; font-weight: 700;
-      cursor: pointer; text-align: center; white-space: nowrap;
-    }
-    .ctrl-btn:active { transform: scale(0.95); }
-    .ctrl-btn.off { background: #3b1d2a; border-color: #ff4d8d; color: #ff85b3; }
-    .ctrl-btn.leave { background: #d92648; border-color: #ff4d6d; color: #fff; }
+    /* REACTION PILLS ROW */
+    .reaction-row { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px; }
+    .reaction-row::-webkit-scrollbar { display: none; }
+    .react-pill { flex-shrink: 0; background: rgba(15, 23, 42, 0.62); color: #fff; border: 1px solid rgba(255,255,255,0.16); border-radius: 14px; padding: 4px 10px; font-size: 11px; font-weight: 600; cursor: pointer; }
+    .react-pill:active { transform: scale(0.94); background: #0284c7; }
 
-    /* TOP BAR, ALERTS & MODALS */
-    #gift-bar { position: fixed; top: 8px; left: 8px; right: 8px; z-index: 10005; display: flex; justify-content: space-between; align-items: center; gap: 6px; background: rgba(15, 15, 26, 0.88); backdrop-filter: blur(6px); padding: 7px 10px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.12); }
-    .coin-group { display: flex; align-items: center; gap: 5px; }
-    .coin-badge { font-size: 12px; font-weight: 700; color: #ffd166; white-space: nowrap; }
-    .add-coin-btn { background: #ff4d8d; color: #fff; border: none; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .screen-btn { background: #2e2e52; color: #fff; border: 1px solid #555588; border-radius: 6px; padding: 3px 7px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .gift-btns { display: flex; gap: 4px; }
-    .gift-btn { background: #252542; color: #fff; border: 1px solid #444470; border-radius: 8px; padding: 5px 7px; font-size: 11px; font-weight: 600; cursor: pointer; }
-    #gift-alert { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 10007; background: linear-gradient(90deg, #ff4d8d, #7c3aed); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; white-space: nowrap; }
-    #recharge-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 10008; display: flex; justify-content: center; align-items: center; padding: 16px; }
-    .modal-box { width: 100%; max-width: 340px; background: #1a1a2e; padding: 20px; border-radius: 16px; border: 1px solid #333355; text-align: center; }
-    .pack-btn { width: 100%; padding: 11px; margin: 8px 0; border-radius: 10px; background: #252542; color: #fff; border: 1px solid #444470; font-size: 14px; font-weight: 600; cursor: pointer; }
-    .close-btn { margin-top: 10px; background: transparent; border: none; color: #aaa; font-size: 13px; cursor: pointer; text-decoration: underline; }
+    /* BOTTOM INPUT & ACTION ICONS (NO GAME CONTROLLER ICON) */
+    .action-bar { display: flex; align-items: center; gap: 6px; }
+    .bar-icon-btn { width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%; border: none; background: rgba(15, 23, 42, 0.72); color: #fff; font-size: 15px; display: flex; justify-content: center; align-items: center; cursor: pointer; position: relative; }
+    .bar-icon-btn.off { background: #991b1b; color: #fecaca; }
+    .say-input-wrap { flex: 1; display: flex; align-items: center; background: rgba(15, 23, 42, 0.68); border-radius: 18px; padding: 0 10px; height: 34px; border: 1px solid rgba(255,255,255,0.14); }
+    .say-input-wrap input { width: 100%; background: transparent; border: none; color: #fff; font-size: 12px; outline: none; }
+    .say-input-wrap input::placeholder { color: #cbd5e1; }
+    .send-mini-btn { background: transparent; border: none; color: #38bdf8; font-weight: 700; font-size: 12px; cursor: pointer; padding-left: 4px; }
+    .badge-dot { position: absolute; top: -3px; right: -3px; background: #ef4444; color: #fff; font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 8px; }
+    .gift-circle-btn { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+
+    /* POPUP DRAWERS (GIFTS, COINS, HOST CAMERA/FLIP TOOLS) */
+    .popup-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 90; display: flex; justify-content: center; align-items: flex-end; padding: 12px; }
+    .drawer-box { width: 100%; max-width: 410px; background: #1e293b; border-radius: 18px; padding: 16px; border: 1px solid #334155; text-align: center; }
+    .drawer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+    .drawer-item { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 10px 6px; color: #fff; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .drawer-item.off { background: #450a0a; border-color: #ef4444; color: #fca5a5; }
+    .close-link { background: transparent; border: none; color: #94a3b8; font-size: 12px; text-decoration: underline; cursor: pointer; margin-top: 6px; }
+    #toast-alert { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); z-index: 98; background: rgba(15, 23, 42, 0.92); color: #38bdf8; border: 1px solid #38bdf8; padding: 6px 14px; border-radius: 18px; font-size: 12px; font-weight: 700; white-space: nowrap; }
   </style>
 </head>
 <body>
   <div id="ad-banner-slot" class="ad-box">Ad Space Ready (Paste Adsterra Banner Script Here)</div>
 
+  <!-- STEP 1: 18+ AGE GATE -->
   <div id="age-screen" class="card">
     <h1>Maja hi Maja</h1>
-    <p class="sub">18+ Live Streaming & 6-Seat Video Party</p>
+    <p class="sub">18+ Live Streaming & 12-Seat Party Room</p>
     <label for="dob">Select your Date of Birth (18+ Required):</label>
     <input type="date" id="dob" />
     <div class="check-row">
@@ -101,6 +150,7 @@
     <div id="age-error" class="error"></div>
   </div>
 
+  <!-- STEP 2: LOBBY -->
   <div id="lobby-screen" class="card hidden">
     <h1>Maja hi Maja Lobby</h1>
     <p class="sub">18+ Verified · 500 Free Welcome Coins</p>
@@ -110,8 +160,8 @@
     <input type="text" id="room-id" value="maja101" />
     <label for="room-mode">Select Room Type:</label>
     <select id="room-mode" onchange="updateLobbyOptions()">
-      <option value="Party6">6-Seat Video Party Room (6 Boxes)</option>
-      <option value="LiveSolo">18+ Live Stream (Host / Viewer)</option>
+      <option value="Party12">12-Seat Party Room (4x3 Grid)</option>
+      <option value="LiveSolo">18+ Solo Live Stream (Host / Viewer)</option>
     </select>
     <div id="solo-options" class="hidden">
       <label for="role">Select Role:</label>
@@ -132,60 +182,112 @@
     <div id="lobby-error" class="error"></div>
   </div>
 
-  <div id="live-wrapper" class="hidden">
-    <div id="gift-bar">
-      <div class="coin-group">
-        <div class="coin-badge">🪙 <span id="coin-count">500</span></div>
-        <button type="button" class="add-coin-btn" onclick="openRecharge()">+ Coins</button>
-        <button type="button" class="screen-btn" onclick="toggleAppFullScreen()">⛶ Screen</button>
-      </div>
-      <div class="gift-btns">
-        <button type="button" class="gift-btn" onclick="sendGift('Rose', '🌹', 10)">🌹 10</button>
-        <button type="button" class="gift-btn" onclick="sendGift('Heart', '💖', 50)">💖 50</button>
-        <button type="button" class="gift-btn" onclick="sendGift('Diamond', '💎', 100)">💎 100</button>
-      </div>
-    </div>
-
+  <!-- STEP 3: PARTY ROOM UI (MATCHING REFERENCE SCREENSHOT) -->
+  <div id="room-wrapper" class="hidden">
     <button type="button" id="exit-full-btn" class="hidden" onclick="exitSeatFull()">✕ Exit Full</button>
 
-    <div id="six-seat-bg" class="hidden">
-      <div class="seat-bg-card" id="seat-bg-0">Camera Off</div>
-      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(2)">+ Join</button></div>
-      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(3)">+ Join</button></div>
-      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(4)">+ Join</button></div>
-      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(5)">+ Join</button></div>
-      <div class="seat-bg-card"><button type="button" class="join-seat-btn" onclick="inviteToSeat(6)">+ Join</button></div>
+    <!-- TOP BAR -->
+    <div class="room-header">
+      <div class="host-pill">
+        <div class="host-mini-avatar" id="hdr-avatar">H</div>
+        <div class="host-meta">
+          <div class="h-name" id="hdr-name">Host</div>
+          <div class="h-id" id="hdr-id">ID: 6284358</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-circle-btn" onclick="inviteSeat(2)">➦</button>
+        <button type="button" class="icon-circle-btn" onclick="leaveRoom()">✕</button>
+      </div>
     </div>
 
-    <div id="six-seat-overlay" class="hidden">
-      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 1 · Host</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(0)">⛶ Full</button></div></div>
-      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 2</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(1)">⛶ Full</button></div></div>
-      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 3</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(2)">⛶ Full</button></div></div>
-      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 4</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(3)">⛶ Full</button></div></div>
-      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 5</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(4)">⛶ Full</button></div></div>
-      <div class="seat-box"><div class="seat-header"><span class="seat-tag">Seat 6</span><button type="button" class="seat-full-btn" onclick="makeSeatFull(5)">⛶ Full</button></div></div>
+    <!-- SUB BADGES -->
+    <div class="sub-badges">
+      <div class="rank-pill">🏆 No.99+</div>
+      <div class="mission-pill">✨ Flying ... 0/1</div>
     </div>
 
-    <!-- SEPARATE HOST CONTROLS (MIC, CAM, FLIP, LEAVE) -->
-    <div id="host-controls">
-      <button type="button" id="btn-mic" class="ctrl-btn" onclick="toggleMic()">🎤 Mic On</button>
-      <button type="button" id="btn-cam" class="ctrl-btn" onclick="toggleCam()">📷 Cam On</button>
-      <button type="button" id="btn-flip" class="ctrl-btn" onclick="flipCamera()">🔄 Flip</button>
-      <button type="button" class="ctrl-btn leave" onclick="leaveRoom()">🚪 Leave</button>
+    <!-- 12-SEAT GRID (4x3) -->
+    <div class="seat-grid-wrap" id="seat-grid-wrap">
+      <div class="seat-grid" id="seat-grid"></div>
+      <div class="viewer-count-pill">👥 <span id="member-count">1</span></div>
     </div>
 
-    <div id="gift-alert" class="hidden"></div>
+    <!-- ZEGO VIDEO CONTAINER -->
     <div id="live-container"></div>
+
+    <!-- BOTTOM CHAT & CONTROLS -->
+    <div class="bottom-section">
+      <div class="chat-row">
+        <div class="chat-tabs">
+          <button type="button" class="chat-tab active" onclick="switchTab(this)">All</button>
+          <button type="button" class="chat-tab" onclick="switchTab(this)">Chat</button>
+        </div>
+        <div class="chat-box" id="chat-messages">
+          <div class="warn-text">Welcome to Maja hi Maja Room! Warning: Pornography, vulgarity, violence, juveniles and other related situations are strictly prohibited. AI system reviews it 24 hours a day. Once violating the regulations, you will be punished severely!</div>
+        </div>
+      </div>
+
+      <div class="reaction-row">
+        <button type="button" class="react-pill" onclick="sendReaction('❤️ Beat')">❤️ Beat</button>
+        <button type="button" class="react-pill" onclick="sendReaction('✅ Bingo')">✅ Bingo</button>
+        <button type="button" class="react-pill" onclick="sendReaction('✨ Blingbling')">✨ Blingbling</button>
+        <button type="button" class="react-pill" onclick="sendReaction('👏 Clap')">👏 Clap</button>
+        <button type="button" class="react-pill" onclick="sendReaction('🎉 Wow')">🎉 Wow</button>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="btn-mic" class="bar-icon-btn" onclick="toggleMic()">🎤</button>
+        <div class="say-input-wrap">
+          <input type="text" id="chat-input" placeholder="Say something" onkeydown="if(event.key==='Enter') sendChatInput()" />
+          <button type="button" class="send-mini-btn" onclick="sendChatInput()">Send</button>
+        </div>
+        <button type="button" class="bar-icon-btn" onclick="document.getElementById('chat-input').focus()">💬<span class="badge-dot" id="chat-badge">1</span></button>
+        <button type="button" class="bar-icon-btn" onclick="openModal('coin-modal')">💰</button>
+        <button type="button" class="bar-icon-btn gift-circle-btn" onclick="openModal('gift-modal')">🎁</button>
+        <button type="button" class="bar-icon-btn" onclick="openModal('tools-modal')">⊞</button>
+      </div>
+    </div>
+
+    <div id="toast-alert" class="hidden"></div>
   </div>
 
-  <div id="recharge-modal" class="hidden">
-    <div class="modal-box">
-      <h3 style="margin:0 0 6px; color:#ff4d8d;">Top Up Coins</h3>
-      <p style="margin:0 0 12px; font-size:12px; color:#b5b5c8;">Choose a coin pack to send virtual gifts</p>
-      <button type="button" class="pack-btn" onclick="addCoins(100)">🪙 100 Coins — ₹49</button>
-      <button type="button" class="pack-btn" onclick="addCoins(500)">🪙 500 Coins — ₹199</button>
-      <button type="button" class="pack-btn" onclick="addCoins(1500)">🪙 1,500 Coins — ₹499</button>
-      <button type="button" class="close-btn" onclick="closeRecharge()">Close</button>
+  <!-- HOST TOOLS DRAWER (INDEPENDENT CAM ON/OFF, FLIP CAMERA, SCREEN) -->
+  <div id="tools-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('tools-modal')">
+    <div class="drawer-box">
+      <h3 style="margin:0; font-size:15px; color:#38bdf8;">Host Camera & Room Controls</h3>
+      <div class="drawer-grid">
+        <button type="button" id="btn-cam" class="drawer-item" onclick="toggleCam()">📷 Cam On</button>
+        <button type="button" id="btn-flip" class="drawer-item" onclick="flipCamera()">🔄 Flip Cam</button>
+        <button type="button" class="drawer-item" onclick="toggleAppFullScreen()">⛶ Screen</button>
+      </div>
+      <button type="button" class="close-link" onclick="closeModal('tools-modal')">Close</button>
+    </div>
+  </div>
+
+  <!-- GIFT DRAWER -->
+  <div id="gift-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('gift-modal')">
+    <div class="drawer-box">
+      <h3 style="margin:0; font-size:15px; color:#fbbf24;">Send Virtual Gift · 🪙 <span id="gift-coin-bal">500</span></h3>
+      <div class="drawer-grid">
+        <button type="button" class="drawer-item" onclick="sendGift('Rose', '🌹', 10)">🌹 Rose<br><span style="color:#fde047;">10 Coins</span></button>
+        <button type="button" class="drawer-item" onclick="sendGift('Heart', '💖', 50)">💖 Heart<br><span style="color:#fde047;">50 Coins</span></button>
+        <button type="button" class="drawer-item" onclick="sendGift('Diamond', '💎', 100)">💎 Diamond<br><span style="color:#fde047;">100 Coins</span></button>
+      </div>
+      <button type="button" class="close-link" onclick="closeModal('gift-modal')">Close</button>
+    </div>
+  </div>
+
+  <!-- COIN RECHARGE DRAWER -->
+  <div id="coin-modal" class="popup-overlay hidden" onclick="if(event.target===this) closeModal('coin-modal')">
+    <div class="drawer-box">
+      <h3 style="margin:0; font-size:15px; color:#38bdf8;">Wallet Balance: 🪙 <span id="wallet-coin-bal">500</span></h3>
+      <div class="drawer-grid">
+        <button type="button" class="drawer-item" onclick="addCoins(100)">🪙 100<br><span style="color:#4ade80;">₹49</span></button>
+        <button type="button" class="drawer-item" onclick="addCoins(500)">🪙 500<br><span style="color:#4ade80;">₹199</span></button>
+        <button type="button" class="drawer-item" onclick="addCoins(1500)">🪙 1500<br><span style="color:#4ade80;">₹499</span></button>
+      </div>
+      <button type="button" class="close-link" onclick="closeModal('coin-modal')">Close</button>
     </div>
   </div>
 
@@ -194,7 +296,8 @@
     const APP_ID = 2099832930;
     const SERVER_SECRET = "cf2274394bd7f9a72ebba82b06242772";
     let coins = parseInt(localStorage.getItem("maja_coins") || "500", 10);
-    let currentUserName = "Guest";
+    let giftCount = 0;
+    let currentUserName = "Host";
     let isPartyMode = false;
     let spotlightSeat = -1;
     let seatSyncTimer = null;
@@ -204,8 +307,72 @@
     let currentFacing = "user";
     let isFlipping = false;
 
-    function updateCoinUI() { document.getElementById("coin-count").textContent = coins; }
+    function build12Seats() {
+      const grid = document.getElementById("seat-grid");
+      grid.innerHTML = "";
+      for (let i = 0; i < 12; i++) {
+        const cell = document.createElement("div");
+        cell.className = "seat-cell" + (i === 0 ? " occupied" : "");
+        cell.setAttribute("data-idx", String(i));
+        if (i === 0) {
+          cell.innerHTML =
+            '<div class="seat-top-bar"><span class="seat-gift-badge">🎁 <span id="seat-gifts-0">0</span></span><button type="button" class="seat-expand-btn" onclick="makeSeatFull(0)">⛶</button></div>' +
+            '<div class="seat-avatar-ring" id="seat-avatar-0">H</div>' +
+            '<div class="seat-bottom-name" id="seat-name-0">Host</div>';
+        } else {
+          cell.innerHTML =
+            '<div class="seat-top-bar hidden" id="seat-bar-' + i + '"><span class="seat-gift-badge">🎁 0</span><button type="button" class="seat-expand-btn" onclick="makeSeatFull(' + i + ')">⛶</button></div>' +
+            '<button type="button" class="invite-circle" id="seat-inv-' + i + '" onclick="inviteSeat(' + (i + 1) + ')">+</button>' +
+            '<div class="invite-label" id="seat-lbl-' + i + '">Invite</div>';
+        }
+        grid.appendChild(cell);
+      }
+    }
+    build12Seats();
+
+    function updateCoinUI() {
+      document.getElementById("gift-coin-bal").textContent = coins;
+      document.getElementById("wallet-coin-bal").textContent = coins;
+    }
     updateCoinUI();
+
+    function openModal(id) { updateCoinUI(); document.getElementById(id).classList.remove("hidden"); }
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-alert");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 2800);
+    }
+
+    function appendChat(sender, text) {
+      const box = document.getElementById("chat-messages");
+      const line = document.createElement("div");
+      line.className = "chat-line";
+      line.innerHTML = '<span class="sender">' + sender + ':</span>' + text;
+      box.appendChild(line);
+      box.scrollTop = box.scrollHeight;
+      const badge = document.getElementById("chat-badge");
+      badge.textContent = String(parseInt(badge.textContent || "1", 10) + 1);
+    }
+
+    function sendChatInput() {
+      const inp = document.getElementById("chat-input");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      appendChat(currentUserName, txt);
+      inp.value = "";
+    }
+
+    function sendReaction(label) {
+      appendChat(currentUserName, "sent " + label);
+    }
+
+    function switchTab(btn) {
+      document.querySelectorAll(".chat-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
 
     function getLocalVideoEl() {
       const videos = Array.from(document.querySelectorAll("#live-container video"));
@@ -225,10 +392,10 @@
           });
         } catch (e) {}
       });
-      const micBtn = document.getElementById("btn-mic");
-      micBtn.textContent = isMicOn ? "🎤 Mic On" : "🔇 Mic Off";
-      micBtn.classList.toggle("off", !isMicOn);
-      showAlert(isMicOn ? "Microphone On" : "Microphone Off");
+      const btn = document.getElementById("btn-mic");
+      btn.textContent = isMicOn ? "🎤" : "🔇";
+      btn.classList.toggle("off", !isMicOn);
+      showToast(isMicOn ? "Microphone On" : "Microphone Off");
     }
 
     function toggleCam() {
@@ -244,98 +411,65 @@
           });
         } catch (e) {}
       });
-      const camBtn = document.getElementById("btn-cam");
-      camBtn.textContent = isCamOn ? "📷 Cam On" : "🚫 Cam Off";
-      camBtn.classList.toggle("off", !isCamOn);
+      const btn = document.getElementById("btn-cam");
+      btn.textContent = isCamOn ? "📷 Cam On" : "🚫 Cam Off";
+      btn.classList.toggle("off", !isCamOn);
       if (!isCamOn && spotlightSeat >= 0) exitSeatFull();
-      syncPartyVideos();
-      showAlert(isCamOn ? "Camera On" : "Camera Off");
+      syncSeats();
+      showToast(isCamOn ? "Camera On" : "Camera Off (Avatar Shown)");
     }
 
     async function flipCamera() {
       if (isFlipping) return;
-      if (!isCamOn) {
-        showAlert("Turn Camera On first to flip");
-        return;
-      }
+      if (!isCamOn) { showToast("Turn Camera On first to flip"); return; }
       isFlipping = true;
       const nextFacing = currentFacing === "user" ? "environment" : "user";
       const localVid = getLocalVideoEl();
-
       try {
         if (localVid && localVid.srcObject) {
           localVid.srcObject.getVideoTracks().forEach(t => t.stop());
         }
-        const newStream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: nextFacing } },
-          audio: false
-        });
+        const newStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: nextFacing } }, audio: false });
         const newTrack = newStream.getVideoTracks()[0];
-        if (!newTrack) throw new Error("No camera track");
-
+        if (!newTrack) throw new Error("No camera");
         for (const pc of window._activePCs) {
           try {
-            const senders = pc.getSenders();
-            for (const s of senders) {
-              if (s.track && s.track.kind === "video") {
-                await s.replaceTrack(newTrack);
-              }
+            for (const s of pc.getSenders()) {
+              if (s.track && s.track.kind === "video") await s.replaceTrack(newTrack);
             }
           } catch (e) {}
         }
-
         if (localVid) {
           const audioTracks = localVid.srcObject ? localVid.srcObject.getAudioTracks() : [];
           localVid.srcObject = new MediaStream([newTrack, ...audioTracks]);
           localVid.play().catch(() => {});
         }
-
         currentFacing = nextFacing;
-        showAlert(currentFacing === "environment" ? "Back Camera Active" : "Front Camera Active");
-      } catch (err) {
-        showAlert("Back camera not available on this device");
+        showToast(currentFacing === "environment" ? "Back Camera Active" : "Front Camera Active");
+      } catch (e) {
+        showToast("Back camera not available");
       } finally {
         isFlipping = false;
       }
     }
 
-    function leaveRoom() {
-      try {
-        document.querySelectorAll("#live-container video").forEach(v => {
-          if (v.srcObject) {
-            v.srcObject.getTracks().forEach(t => t.stop());
-            v.srcObject = null;
-          }
-        });
-      } catch (e) {}
-      if (seatSyncTimer) clearInterval(seatSyncTimer);
-      window.location.reload();
-    }
-
-    function inviteToSeat(seatNum) {
-      const link = window.location.origin + window.location.pathname;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).catch(() => {});
-      }
-      showAlert("Link copied! Share to join Seat " + seatNum);
-    }
-
-    function syncPartyVideos() {
+    function syncSeats() {
       if (!isPartyMode) return;
-      const seatBoxes = document.querySelectorAll("#six-seat-overlay .seat-box");
+      const cells = document.querySelectorAll("#seat-grid .seat-cell");
       const videos = document.querySelectorAll("#live-container video");
+      document.getElementById("member-count").textContent = String(Math.max(1, videos.length));
 
       if (spotlightSeat >= 0) {
         videos.forEach((v, idx) => {
-          const trackActive = v.srcObject && (!v.muted || isCamOn);
-          if (idx === spotlightSeat && trackActive) {
+          const ok = v.srcObject && (!v.muted || isCamOn);
+          if (idx === spotlightSeat && ok) {
             v.style.setProperty("display", "block", "important");
             v.style.setProperty("top", "0px", "important");
             v.style.setProperty("left", "0px", "important");
             v.style.setProperty("width", "100vw", "important");
             v.style.setProperty("height", "100dvh", "important");
             v.style.setProperty("border-radius", "0px", "important");
-            v.style.setProperty("z-index", "10002", "important");
+            v.style.setProperty("z-index", "85", "important");
           } else {
             v.style.setProperty("display", "none", "important");
           }
@@ -344,15 +478,24 @@
       }
 
       videos.forEach((v, idx) => {
-        if (idx < 6 && seatBoxes[idx]) {
+        if (idx < 12 && cells[idx]) {
           v.setAttribute("data-seat", String(idx));
+          if (idx > 0) {
+            cells[idx].classList.add("occupied");
+            const bar = document.getElementById("seat-bar-" + idx);
+            const inv = document.getElementById("seat-inv-" + idx);
+            const lbl = document.getElementById("seat-lbl-" + idx);
+            if (bar) bar.classList.remove("hidden");
+            if (inv) inv.classList.add("hidden");
+            if (lbl) lbl.textContent = "Guest " + (idx + 1);
+          }
           const isLocal = v.muted;
           const showVid = v.srcObject && (!isLocal || isCamOn);
           if (showVid) {
             v.style.setProperty("display", "block", "important");
-            v.style.setProperty("border-radius", "12px", "important");
-            v.style.setProperty("z-index", "9995", "important");
-            const rect = seatBoxes[idx].getBoundingClientRect();
+            v.style.setProperty("border-radius", "6px", "important");
+            v.style.setProperty("z-index", "22", "important");
+            const rect = cells[idx].getBoundingClientRect();
             if (rect.width > 0 && rect.height > 0) {
               v.style.setProperty("top", rect.top + "px", "important");
               v.style.setProperty("left", rect.left + "px", "important");
@@ -362,74 +505,80 @@
           } else {
             v.style.setProperty("display", "none", "important");
           }
-        } else {
-          v.removeAttribute("data-seat");
         }
       });
     }
-    window.addEventListener("resize", syncPartyVideos);
+    window.addEventListener("resize", syncSeats);
 
-    function toggleAppFullScreen() {
-      try {
-        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen();
-        } else if (document.fullscreenElement && document.exitFullscreen) {
-          document.exitFullscreen();
-        }
-      } catch (e) {}
-    }
-
-    function makeSeatFull(seatIndex) {
-      const targetVideo = document.querySelector('#live-container video[data-seat="' + seatIndex + '"]');
-      if (!targetVideo || !targetVideo.srcObject || (targetVideo.muted && !isCamOn)) {
-        showAlert("Seat " + (seatIndex + 1) + " camera is off.");
+    function makeSeatFull(idx) {
+      const target = document.querySelector('#live-container video[data-seat="' + idx + '"]');
+      if (!target || !target.srcObject || (target.muted && !isCamOn)) {
+        showToast("Turn Camera On to view Full Screen");
         return;
       }
-      spotlightSeat = seatIndex;
+      spotlightSeat = idx;
       document.body.classList.add("spotlight-active");
-      document.getElementById("six-seat-bg").classList.add("hidden");
-      document.getElementById("six-seat-overlay").classList.add("hidden");
-      const exitBtn = document.getElementById("exit-full-btn");
-      exitBtn.textContent = "✕ Exit Seat " + (seatIndex + 1);
-      exitBtn.classList.remove("hidden");
-      syncPartyVideos();
+      document.getElementById("exit-full-btn").classList.remove("hidden");
+      syncSeats();
     }
 
     function exitSeatFull() {
       spotlightSeat = -1;
       document.body.classList.remove("spotlight-active");
       document.getElementById("exit-full-btn").classList.add("hidden");
-      if (isPartyMode) {
-        document.getElementById("six-seat-bg").classList.remove("hidden");
-        document.getElementById("six-seat-overlay").classList.remove("hidden");
-        syncPartyVideos();
-      }
+      syncSeats();
     }
 
-    function openRecharge() { document.getElementById("recharge-modal").classList.remove("hidden"); }
-    function closeRecharge() { document.getElementById("recharge-modal").classList.add("hidden"); }
+    function toggleAppFullScreen() {
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+        else if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      } catch (e) {}
+    }
+
+    function inviteSeat(seatNum) {
+      const link = window.location.origin + window.location.pathname;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(link).catch(() => {});
+      showToast("Room link copied! Invite friend to Seat " + seatNum);
+    }
+
     function addCoins(amount) {
       coins += amount;
       localStorage.setItem("maja_coins", coins);
       updateCoinUI();
-      closeRecharge();
-      showAlert("Added " + amount + " Coins!");
+      closeModal("coin-modal");
+      showToast("Added " + amount + " Coins!");
     }
 
-    function showAlert(msg) {
-      const alertBox = document.getElementById("gift-alert");
-      alertBox.textContent = msg;
-      alertBox.classList.remove("hidden");
-      setTimeout(() => alertBox.classList.add("hidden"), 3000);
+    function sendGift(name, emoji, cost) {
+      if (coins < cost) { closeModal("gift-modal"); openModal("coin-modal"); showToast("Low coins! Please top up."); return; }
+      coins -= cost;
+      giftCount += cost;
+      localStorage.setItem("maja_coins", coins);
+      updateCoinUI();
+      document.getElementById("seat-gifts-0").textContent = String(giftCount);
+      closeModal("gift-modal");
+      appendChat(currentUserName, "sent " + emoji + " " + name + " (+" + cost + ")");
+      showToast("Sent " + emoji + " " + name + "!");
+    }
+
+    function leaveRoom() {
+      try {
+        document.querySelectorAll("#live-container video").forEach(v => {
+          if (v.srcObject) { v.srcObject.getTracks().forEach(t => t.stop()); v.srcObject = null; }
+        });
+      } catch (e) {}
+      if (seatSyncTimer) clearInterval(seatSyncTimer);
+      window.location.reload();
     }
 
     function verifyAge() {
       const dobVal = document.getElementById("dob").value;
-      const isChecked = document.getElementById("age-confirm").checked;
+      const ok = document.getElementById("age-confirm").checked;
       const err = document.getElementById("age-error");
       err.textContent = "";
       if (!dobVal) { err.textContent = "Please select your Date of Birth."; return; }
-      if (!isChecked) { err.textContent = "Please tick the 18+ confirmation checkbox."; return; }
+      if (!ok) { err.textContent = "Please tick the 18+ confirmation checkbox."; return; }
       const dob = new Date(dobVal);
       const today = new Date();
       let age = today.getFullYear() - dob.getFullYear();
@@ -447,16 +596,8 @@
       document.getElementById("kyc-box").classList.toggle("hidden", !(mode === "LiveSolo" && role === "Host"));
     }
 
-    function sendGift(giftName, emoji, cost) {
-      if (coins < cost) { showAlert("Insufficient coins! Tap + Coins."); return; }
-      coins -= cost;
-      localStorage.setItem("maja_coins", coins);
-      updateCoinUI();
-      showAlert(currentUserName + " sent " + emoji + " " + giftName + "!");
-    }
-
     function startRoom() {
-      currentUserName = document.getElementById("username").value.trim() || "User_" + Math.floor(Math.random() * 1000);
+      currentUserName = document.getElementById("username").value.trim() || "Host_" + Math.floor(100 + Math.random() * 900);
       const roomID = document.getElementById("room-id").value.trim() || "maja101";
       const modeVal = document.getElementById("room-mode").value;
       const roleVal = document.getElementById("role").value;
@@ -470,44 +611,37 @@
         }
       }
 
+      const initial = currentUserName.charAt(0).toUpperCase();
+      document.getElementById("hdr-avatar").textContent = initial;
+      document.getElementById("hdr-name").textContent = currentUserName;
+      document.getElementById("hdr-id").textContent = "ID: " + Math.floor(1000000 + Math.random() * 9000000);
+      document.getElementById("seat-avatar-0").textContent = initial;
+      document.getElementById("seat-name-0").textContent = currentUserName;
+
       isMicOn = true;
       isCamOn = true;
       currentFacing = "user";
 
-      const micBtn = document.getElementById("btn-mic");
-      micBtn.textContent = "🎤 Mic On";
-      micBtn.classList.remove("off");
-
-      const camBtn = document.getElementById("btn-cam");
-      camBtn.textContent = "📷 Cam On";
-      camBtn.classList.remove("off");
-
-      const isViewerOnly = (modeVal === "LiveSolo" && roleVal === "Audience");
-      document.getElementById("btn-mic").classList.toggle("hidden", isViewerOnly);
-      document.getElementById("btn-cam").classList.toggle("hidden", isViewerOnly);
-      document.getElementById("btn-flip").classList.toggle("hidden", isViewerOnly);
-
       const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(APP_ID, SERVER_SECRET, roomID, "user_" + Date.now(), currentUserName);
       document.getElementById("lobby-screen").classList.add("hidden");
       document.getElementById("ad-banner-slot").classList.add("hidden");
-      document.getElementById("live-wrapper").classList.remove("hidden");
+      document.getElementById("room-wrapper").classList.remove("hidden");
       const zp = ZegoUIKitPrebuilt.create(kitToken);
 
-      if (modeVal === "Party6") {
+      if (modeVal === "Party12") {
         isPartyMode = true;
         spotlightSeat = -1;
         document.body.classList.add("party-active");
-        document.getElementById("six-seat-bg").classList.remove("hidden");
-        document.getElementById("six-seat-overlay").classList.remove("hidden");
+        document.getElementById("seat-grid-wrap").classList.remove("hidden");
         if (seatSyncTimer) clearInterval(seatSyncTimer);
-        seatSyncTimer = setInterval(syncPartyVideos, 250);
+        seatSyncTimer = setInterval(syncSeats, 250);
         zp.joinRoom({
           container: document.getElementById("live-container"),
           scenario: { mode: ZegoUIKitPrebuilt.GroupCall },
           showPreJoinView: false,
           turnOnCameraWhenJoining: true,
           turnOnMicrophoneWhenJoining: true,
-          maxUsers: 6,
+          maxUsers: 12,
           layout: "Grid",
           showLayoutButton: false,
           showScreenSharingButton: false,
@@ -517,8 +651,7 @@
         isPartyMode = false;
         spotlightSeat = -1;
         document.body.classList.remove("party-active");
-        document.getElementById("six-seat-bg").classList.add("hidden");
-        document.getElementById("six-seat-overlay").classList.add("hidden");
+        document.getElementById("seat-grid-wrap").classList.add("hidden");
         if (seatSyncTimer) clearInterval(seatSyncTimer);
         zp.joinRoom({
           container: document.getElementById("live-container"),
