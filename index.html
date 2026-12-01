@@ -85,6 +85,10 @@
   .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 125px; background: linear-gradient(to bottom, rgba(0,0,0,0.68), transparent); z-index: 2; pointer-events: none; }
   .live-gradient-bottom { position: fixed; bottom: 0; left: 0; right: 0; height: 230px; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent); z-index: 2; pointer-events: none; }
 
+  /* Camera OFF Placeholder */
+  .cam-off-overlay { position: absolute; inset: 0; background: #141724; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; z-index: 2; }
+  #soloCamOffState { position: fixed; inset: 0; background: radial-gradient(circle at center, #231938, #0b0c10 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; z-index: 1; }
+
   /* Top Bar */
   .live-top-bar { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 15; display: flex; align-items: center; justify-content: space-between; }
   .host-pill { display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.48); backdrop-filter: blur(8px); padding: 5px 10px 5px 6px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.15); }
@@ -162,6 +166,7 @@
     border-radius: 8px;
     font-size: 11px;
     font-weight: 700;
+    z-index: 4;
   }
   .pk-vs-badge {
     position: absolute;
@@ -187,50 +192,38 @@
   .pk-bar-wrap { height: 11px; border-radius: 99px; background: #2563eb; overflow: hidden; display: flex; margin-top: 4px; }
   .pk-left-fill { background: var(--pink); height: 100%; transition: width 0.3s; }
 
-  /* PARTY ROOM: AUTO-FIT RESPONSIVE BOXES FOR 3 (LARGE), 6 (MEDIUM), 9 (COMPACT) */
-  #partyGridOverlay {
+  /* HYBRID PARTY ROOM: TOP VIDEO BOXES (3 / 6 / 9) + BOTTOM AUDIO-ONLY VOICE SEATS */
+  #partyStageWrapper {
     position: fixed;
-    top: 104px;
+    top: 102px;
     left: 12px;
     right: 12px;
     z-index: 10;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  #partyGridOverlay {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: 7px;
   }
-  /* 3 Seats = Large Boxes fitting phone screen */
+  /* 3 Video Boxes = Clean natural card height (NOT stretched tall) */
   #partyGridOverlay.seats-3 {
-    height: calc(100vh - 340px);
-    min-height: 220px;
-    max-height: 330px;
+    grid-template-rows: 148px;
   }
-  #partyGridOverlay.seats-3 .party-seat {
-    height: 100%;
-  }
-  /* 6 Seats = Medium Boxes (2 rows x 3 cols) */
+  /* 6 Video Boxes = 2 rows x 3 cols */
   #partyGridOverlay.seats-6 {
-    height: calc(100vh - 335px);
-    min-height: 240px;
-    max-height: 350px;
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 118px);
   }
-  #partyGridOverlay.seats-6 .party-seat {
-    height: 100%;
-  }
-  /* 9 Seats = Compact Boxes (3 rows x 3 cols) */
+  /* 9 Video Boxes = 3 rows x 3 cols */
   #partyGridOverlay.seats-9 {
-    height: calc(100vh - 330px);
-    min-height: 260px;
-    max-height: 365px;
-    grid-template-rows: repeat(3, 1fr);
-  }
-  #partyGridOverlay.seats-9 .party-seat {
-    height: 100%;
+    grid-template-rows: repeat(3, 92px);
   }
 
   .party-seat {
     position: relative;
-    background: rgba(24, 27, 40, 0.88);
+    background: rgba(24, 27, 40, 0.9);
     border: 1.5px solid rgba(255,255,255,0.18);
     border-radius: 14px;
     overflow: hidden;
@@ -256,25 +249,66 @@
     bottom: 5px;
     left: 5px;
     right: 5px;
-    background: rgba(0,0,0,0.68);
+    background: rgba(0,0,0,0.7);
     border-radius: 6px;
-    padding: 2px 5px;
+    padding: 2px 4px;
     font-size: 10px;
     text-align: center;
-    z-index: 2;
+    z-index: 4;
   }
+
+  /* AUDIO-ONLY VOICE SEATS ROW (CAMERA ALWAYS OFF FOR AUDIO JOINERS) */
+  .audio-seats-panel {
+    background: rgba(19, 22, 34, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 10px 10px 8px;
+  }
+  .audio-seats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .audio-seat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+  .audio-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--card-2);
+    border: 1.5px dashed rgba(255,255,255,0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    position: relative;
+  }
+  .audio-circle.active-voice {
+    border: 2px solid var(--green);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.6);
+    animation: voicePulse 1.4s infinite;
+  }
+  @keyframes voicePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 
   /* Premium Room Lock Overlay */
   .premium-lock-overlay { position: fixed; inset: 0; background: rgba(10,11,18,0.92); backdrop-filter: blur(18px); z-index: 45; display: flex; align-items: center; justify-content: center; padding: 20px; }
 
   /* Transparent Floating Chat & Bottom Controls */
-  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 145px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
+  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 140px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
   .solo-chat-margin { right: 96px; }
   .chat-msg { background: rgba(0,0,0,0.52); backdrop-filter: blur(4px); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; }
-  .live-bottom-bar { position: fixed; bottom: 12px; left: 12px; right: 12px; z-index: 15; display: flex; align-items: center; gap: 8px; }
-  .live-chat-input { flex: 1; background: rgba(0,0,0,0.52); backdrop-filter: blur(8px); color: #fff; padding: 10px 14px; border-radius: 99px; font-size: 13px; border: 1px solid rgba(255,255,255,0.18); }
-  .round-ctrl { width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,0.52); backdrop-filter: blur(8px); color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; }
-  .gift-trigger-btn { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ff2e74); color: #fff; font-size: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(255,46,116,0.55); cursor: pointer; }
+  .live-bottom-bar { position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 15; display: flex; align-items: center; gap: 6px; }
+  .live-chat-input { flex: 1; min-width: 75px; background: rgba(0,0,0,0.52); backdrop-filter: blur(8px); color: #fff; padding: 10px 12px; border-radius: 99px; font-size: 13px; border: 1px solid rgba(255,255,255,0.18); }
+  .round-ctrl { width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; flex-shrink: 0; }
+  .round-ctrl.off-state { background: rgba(239, 68, 68, 0.85); border-color: #f87171; }
+  .gift-trigger-btn { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ff2e74); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 16px rgba(255,46,116,0.55); cursor: pointer; flex-shrink: 0; }
 
   /* 3-Level Gift Animations */
   #giftAnimStage { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
@@ -363,7 +397,6 @@
   </div>
 </div>
 
-<!-- Global Hidden File Input for Gallery Photo Upload -->
 <input id="globalPhotoFileInput" type="file" accept="image/*" class="hidden" onchange="handlePhotoSelected(event)" />
 
 <!-- 5. DAILY WELCOME BONUS POPUP -->
@@ -439,13 +472,8 @@
       <div class="mode-opt" onclick="selectLiveMode('VIP', this)">👑 VIP Room</div>
     </div>
 
-    <div id="partySizeRow" class="hidden" style="margin-bottom:12px;">
-      <p style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">Party Room Seats (Auto-Fit Phone Screen)</p>
-      <select id="partySeatsSelect" class="input-box" style="margin:0;">
-        <option value="3">3 Seats (Large Boxes)</option>
-        <option value="6" selected>6 Seats (Medium Boxes)</option>
-        <option value="9">9 Seats (Compact Boxes)</option>
-      </select>
+    <div id="partyInfoBanner" class="hidden" style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);border-radius:12px;padding:10px;margin-bottom:12px;font-size:12px;color:#e5e7eb;">
+      🎙️ <strong>Hybrid Party Room:</strong> Starts with <strong>3 Video Boxes</strong> on top + <strong>4 Audio-Only Voice Seats</strong> below, and auto-expands to 6 or 9 boxes as viewers grow!
     </div>
 
     <div class="preview-box">
@@ -470,7 +498,6 @@
       <div id="preLiveTargetGrid" class="target-grid"></div>
     </div>
 
-    <!-- CLEAN 3-LINE ENGLISH SAFETY NOTICE -->
     <div class="safety-notice">
       <div style="font-weight:800;color:#34d399;">🛡️ Auto-Pilot Safety Notice</div>
       <ul>
@@ -619,6 +646,11 @@
 <!-- 11. LIVE ROOM -->
 <div id="liveRoomScreen" class="hidden">
   <video id="soloCameraVideo" autoplay muted playsinline></video>
+  <div id="soloCamOffState" class="hidden">
+    <div class="avatar-circle" style="width:92px;height:92px;font-size:36px;" id="soloCamOffAvatar">A</div>
+    <div style="font-size:15px;font-weight:800;">Camera Turned Off</div>
+    <div style="font-size:12px;color:var(--muted);">Audio Voice Mode Active</div>
+  </div>
   <div id="soloGradTop" class="live-gradient-top"></div>
   <div id="soloGradBot" class="live-gradient-bottom"></div>
 
@@ -648,7 +680,7 @@
   <div class="live-sub-pills">
     <div class="sub-pill" id="autoPilotBadge" style="color:#34d399;border-color:rgba(52,211,153,0.4);">🛡️ Auto-Pilot ON</div>
     <button id="hostStartPremiumBtn" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
-    <button id="partySeatsSwitchBtn" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="cyclePartySeats()">🎙️ Seats: 6</button>
+    <button id="partyAutoExpandBtn" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="simulateViewerGrowthExpand()">📈 Video Grid: 3 Boxes</button>
     <div class="sub-pill" style="color:var(--cyan);">💎 <span id="liveGemsEarned">0</span></div>
     <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
   </div>
@@ -666,6 +698,10 @@
     <div class="pk-boxes-row">
       <div class="pk-video-box">
         <video id="pkHostVideo" autoplay muted playsinline></video>
+        <div id="pkCamOffBox" class="cam-off-overlay hidden">
+          <div style="font-size:32px;">📷</div>
+          <div style="font-size:11px;color:var(--muted);">Camera Off</div>
+        </div>
         <div class="pk-box-label" id="pkLeftHostName">👑 Host</div>
       </div>
       <div class="pk-vs-badge">VS</div>
@@ -688,8 +724,17 @@
     </div>
   </div>
 
-  <!-- PARTY ROOM: 3 (LARGE) / 6 (MEDIUM) / 9 (COMPACT) AUTO-FIT BOXES -->
-  <div id="partyGridOverlay" class="hidden"></div>
+  <!-- HYBRID PARTY ROOM: TOP 3/6/9 VIDEO BOXES + BOTTOM AUDIO-ONLY VOICE SEATS -->
+  <div id="partyStageWrapper" class="hidden">
+    <div id="partyGridOverlay"></div>
+    <div class="audio-seats-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;font-weight:800;color:#93c5fd;">🎧 Audio Voice Seats (Camera Off • Voice Only)</span>
+        <span style="font-size:10px;color:var(--muted);">Tap to Join / Manage</span>
+      </div>
+      <div id="audioSeatsGrid" class="audio-seats-grid"></div>
+    </div>
+  </div>
 
   <!-- Viewer Premium Lock Overlay -->
   <div id="viewerPremiumLock" class="premium-lock-overlay hidden">
@@ -711,9 +756,10 @@
   <div class="live-bottom-bar">
     <input id="liveChatInput" type="text" class="live-chat-input" placeholder="Say something..." onkeydown="if(event.key==='Enter') sendLiveChat()" />
     <button class="round-ctrl" onclick="sendLiveChat()">➤</button>
-    <button class="round-ctrl" id="micToggleBtn" onclick="toggleMic()">🎤</button>
-    <button class="round-ctrl" onclick="toggleBeauty()">✨</button>
-    <button class="round-ctrl" onclick="flipCamera()">🔄</button>
+    <button class="round-ctrl" id="camToggleBtn" onclick="toggleCamera()" title="Camera On/Off">📹</button>
+    <button class="round-ctrl" id="micToggleBtn" onclick="toggleMic()" title="Mic On/Off">🎤</button>
+    <button class="round-ctrl" onclick="toggleBeauty()" title="Beauty Filter">✨</button>
+    <button class="round-ctrl" onclick="flipCamera()" title="Flip Camera">🔄</button>
     <button class="gift-trigger-btn" onclick="openGiftStore()">🎁</button>
   </div>
 </div>
@@ -776,7 +822,7 @@
   const SAMPLE_ROOMS = [
     { id: 1, host: 'Sophia', flag: '🇺🇸', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃' },
     { id: 2, host: 'Aarav', flag: '🇮🇳', mode: 'PK', viewers: 1290, target: '1v1 PK Match', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸' },
-    { id: 3, host: 'Layla', flag: '🇦🇪', mode: 'PARTY', viewers: 615, target: '6-Seat Party', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️' },
+    { id: 3, host: 'Layla', flag: '🇦🇪', mode: 'PARTY', viewers: 615, target: '3 Video + 4 Audio', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️' },
     { id: 4, host: 'Chloe', flag: '🇬🇧', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑' }
   ];
 
@@ -790,7 +836,13 @@
     gems: 0,
     liveSeconds: 0,
     selectedMode: 'SOLO',
-    partySeatsCount: 6,
+    partyVideoSeats: 3, // Starts at 3 video boxes, auto-expands to 6 or 9 as viewers grow
+    audioSeats: [
+      { id: 1, occupied: true, name: 'Riya', icon: '👩' },
+      { id: 2, occupied: false, name: 'Audio 2', icon: '🎤' },
+      { id: 3, occupied: false, name: 'Audio 3', icon: '🎤' },
+      { id: 4, occupied: false, name: 'Audio 4', icon: '🎤' }
+    ],
     targetGift: GIFTS[5],
     targetQty: 1,
     targetReceived: 0,
@@ -799,10 +851,12 @@
     sheetPurpose: 'SEND',
     isHostOwnRoom: true,
     beautyOn: true,
+    camOn: true,
     micOn: true,
     facingMode: 'user',
     stream: null,
     timerInterval: null,
+    viewersCount: 128,
     pkMyScore: 0,
     pkRivalScore: 120
   };
@@ -855,7 +909,6 @@
     document.getElementById('welcomeBonusModal').classList.remove('hidden');
   }
 
-  // GALLERY PHOTO UPLOAD & EDIT PROFILE
   function triggerPhotoPicker() {
     document.getElementById('globalPhotoFileInput').click();
   }
@@ -931,10 +984,10 @@
     renderAvatarElement('profAvatar');
     renderAvatarElement('setupAvatarPreview');
     renderAvatarElement('editAvatarPreview');
+    renderAvatarElement('soloCamOffAvatar');
     if (state.isHostOwnRoom) renderAvatarElement('liveHostAvatar');
   }
 
-  // NAVIGATION
   function switchTab(screenId) {
     document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
     document.getElementById(screenId).classList.remove('hidden');
@@ -944,7 +997,6 @@
     if (screenId !== 'preLiveScreen') stopCameraStream();
   }
 
-  // SHOW PAGE
   function renderRooms(filter) {
     const grid = document.getElementById('roomsGrid');
     const list = filter === 'ALL' ? SAMPLE_ROOMS : SAMPLE_ROOMS.filter(r => r.mode === filter);
@@ -971,7 +1023,6 @@
     renderRooms(mode);
   }
 
-  // 1-ON-1 CALLS
   function renderCallHosts() {
     const container = document.getElementById('callHostsList');
     container.innerHTML = SAMPLE_ROOMS.map(r => `
@@ -1003,8 +1054,8 @@
     alert(`Connecting 1-on-1 encrypted video call with ${hostName}... (300 Coins/Min)`);
   }
 
-  // PRE-LIVE SETUP
   async function openPreLive() {
+    state.camOn = true;
     switchTab('preLiveScreen');
     await attachCameraToElement('preLivePreview');
   }
@@ -1013,7 +1064,7 @@
     state.selectedMode = mode;
     document.querySelectorAll('.mode-opt').forEach(m => m.classList.remove('active'));
     el.classList.add('active');
-    document.getElementById('partySizeRow').classList.toggle('hidden', mode !== 'PARTY');
+    document.getElementById('partyInfoBanner').classList.toggle('hidden', mode !== 'PARTY');
     document.getElementById('preLiveWishSection').classList.toggle('hidden', mode === 'PK' || mode === 'PARTY');
   }
 
@@ -1042,6 +1093,7 @@
           audio: true
         });
       }
+      state.stream.getVideoTracks().forEach(t => t.enabled = state.camOn);
       const vid = document.getElementById(videoElementId);
       if (vid) {
         vid.srcObject = state.stream;
@@ -1057,11 +1109,12 @@
     }
   }
 
-  // START HOST LIVE BROADCAST
   async function startLiveBroadcast() {
     state.isHostOwnRoom = true;
+    state.camOn = true;
+    state.partyVideoSeats = 3; // Always opens with 3 Video Boxes + 4 Audio Seats
+    state.viewersCount = 128;
     state.targetQty = parseInt(document.getElementById('targetQtySelect').value, 10);
-    state.partySeatsCount = parseInt(document.getElementById('partySeatsSelect').value, 10);
     state.targetReceived = 0;
     state.premiumLocked = state.selectedMode === 'VIP';
     state.pkMyScore = 0;
@@ -1075,14 +1128,18 @@
     document.getElementById('viewerReportBtn').classList.add('hidden');
     document.getElementById('viewerBlockBtn').classList.add('hidden');
     document.getElementById('hostStartPremiumBtn').classList.toggle('hidden', state.selectedMode === 'PK' || state.selectedMode === 'PARTY');
-    document.getElementById('partySeatsSwitchBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
+    document.getElementById('partyAutoExpandBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
+    document.getElementById('camToggleBtn').classList.remove('hidden');
 
     document.getElementById('liveHostName').textContent = state.userName;
+    document.getElementById('liveViewersCount').textContent = state.viewersCount;
     renderAvatarElement('liveHostAvatar');
+    renderAvatarElement('soloCamOffAvatar');
     document.getElementById('liveHostCountry').textContent = state.country.split(' ')[0];
     document.getElementById('liveModeSubtitle').textContent = `${state.selectedMode} • ${state.premiumLocked ? 'Premium' : 'Public'}`;
     document.getElementById('pkLeftHostName').textContent = `👑 ${state.userName}`;
 
+    updateCameraButtonUI();
     updatePremiumBadgeUI();
     updateWishStickerUI();
     await configureLiveStageLayout();
@@ -1092,12 +1149,13 @@
     startLiveTimer();
   }
 
-  // JOIN OTHER HOST ROOM (VIEWER)
   async function joinOtherRoom(roomId) {
     const room = SAMPLE_ROOMS.find(r => r.id === roomId);
     state.isHostOwnRoom = false;
+    state.camOn = true;
     state.selectedMode = room.mode;
-    state.partySeatsCount = 6;
+    state.partyVideoSeats = 3;
+    state.viewersCount = room.viewers;
     state.targetGift = GIFTS[5];
     state.targetQty = 1;
     state.targetReceived = 0;
@@ -1111,7 +1169,8 @@
     document.getElementById('viewerReportBtn').classList.remove('hidden');
     document.getElementById('viewerBlockBtn').classList.remove('hidden');
     document.getElementById('hostStartPremiumBtn').classList.add('hidden');
-    document.getElementById('partySeatsSwitchBtn').classList.add('hidden');
+    document.getElementById('partyAutoExpandBtn').classList.add('hidden');
+    document.getElementById('camToggleBtn').classList.add('hidden');
 
     document.getElementById('liveHostName').textContent = room.host;
     document.getElementById('liveHostAvatar').textContent = room.host[0];
@@ -1136,71 +1195,149 @@
     startLiveTimer();
   }
 
-  // CYCLE PARTY SEATS LIVE (3 LARGE -> 6 MEDIUM -> 9 COMPACT)
-  async function cyclePartySeats() {
-    if (state.partySeatsCount === 3) state.partySeatsCount = 6;
-    else if (state.partySeatsCount === 6) state.partySeatsCount = 9;
-    else state.partySeatsCount = 3;
+  // AUTO-EXPAND VIDEO GRID AS VIEWERS INCREASE (3 -> 6 -> 9)
+  async function simulateViewerGrowthExpand() {
+    if (state.partyVideoSeats === 3) {
+      state.partyVideoSeats = 6;
+      state.viewersCount += 250;
+    } else if (state.partyVideoSeats === 6) {
+      state.partyVideoSeats = 9;
+      state.viewersCount += 450;
+    } else {
+      state.partyVideoSeats = 3;
+      state.viewersCount = 128;
+    }
+    document.getElementById('liveViewersCount').textContent = state.viewersCount;
     await configureLiveStageLayout();
+    appendChat('System', `📈 Viewers updated (${state.viewersCount}) — Party grid auto-adjusted to ${state.partyVideoSeats} video boxes + 4 audio seats.`);
   }
 
   async function configureLiveStageLayout() {
     const soloVid = document.getElementById('soloCameraVideo');
+    const soloCamOff = document.getElementById('soloCamOffState');
     const soloGradTop = document.getElementById('soloGradTop');
     const soloGradBot = document.getElementById('soloGradBot');
     const wishCard = document.getElementById('floatingWishCard');
     const pkStage = document.getElementById('pkStageContainer');
+    const partyWrapper = document.getElementById('partyStageWrapper');
     const partyGrid = document.getElementById('partyGridOverlay');
     const chatArea = document.getElementById('liveChatArea');
 
     soloVid.classList.add('hidden');
+    soloCamOff.classList.add('hidden');
     soloGradTop.classList.add('hidden');
     soloGradBot.classList.add('hidden');
     wishCard.classList.add('hidden');
     pkStage.classList.add('hidden');
-    partyGrid.classList.add('hidden');
+    partyWrapper.classList.add('hidden');
     chatArea.classList.remove('solo-chat-margin');
 
     if (state.selectedMode === 'PK') {
       pkStage.classList.remove('hidden');
+      document.getElementById('pkCamOffBox').classList.toggle('hidden', state.camOn);
       await attachCameraToElement('pkHostVideo');
     } else if (state.selectedMode === 'PARTY') {
-      const seats = state.partySeatsCount;
-      document.getElementById('partySeatsSwitchBtn').textContent = `🎙️ Seats: ${seats}`;
+      const seats = state.partyVideoSeats;
+      document.getElementById('partyAutoExpandBtn').textContent = `📈 Video Grid: ${seats} Boxes`;
       partyGrid.className = `seats-${seats}`;
       partyGrid.innerHTML = Array.from({ length: seats }, (_, i) => {
         if (i === 0) {
           return `
             <div class="party-seat host-seat">
               <video id="partyHostVideo" autoplay muted playsinline></video>
+              <div id="partyCamOffBox" class="cam-off-overlay ${state.camOn ? 'hidden' : ''}">
+                <div style="font-size:22px;">📷</div>
+                <div style="font-size:10px;color:var(--muted);">Cam Off</div>
+              </div>
               <div class="seat-tag">👑 ${state.isHostOwnRoom ? state.userName : 'Host'}</div>
             </div>
           `;
         }
         return `
-          <div class="party-seat" onclick="requestPartySeat(${i + 1})">
-            <div style="font-size:${seats === 3 ? '28px' : '20px'};color:var(--muted);">➕</div>
-            <div class="seat-tag">Seat ${i + 1}</div>
+          <div class="party-seat" onclick="requestVideoSeat(${i + 1})">
+            <div style="font-size:18px;color:var(--muted);">📹</div>
+            <div class="seat-tag">Video ${i + 1}</div>
           </div>
         `;
       }).join('');
-      partyGrid.classList.remove('hidden');
+      renderAudioOnlySeats();
+      partyWrapper.classList.remove('hidden');
       await attachCameraToElement('partyHostVideo');
     } else {
-      soloVid.classList.remove('hidden');
       soloGradTop.classList.remove('hidden');
       soloGradBot.classList.remove('hidden');
       wishCard.classList.remove('hidden');
       chatArea.classList.add('solo-chat-margin');
-      await attachCameraToElement('soloCameraVideo');
+      if (state.camOn) {
+        soloVid.classList.remove('hidden');
+        await attachCameraToElement('soloCameraVideo');
+      } else {
+        soloCamOff.classList.remove('hidden');
+      }
     }
   }
 
-  function requestPartySeat(seatNum) {
-    if (state.isHostOwnRoom) {
-      alert(`Seat ${seatNum} is open. Incoming guest requests will appear for your Accept / Reject approval.`);
+  // RENDER AUDIO-ONLY VOICE SEATS (NO CAMERA)
+  function renderAudioOnlySeats() {
+    const container = document.getElementById('audioSeatsGrid');
+    container.innerHTML = state.audioSeats.map(seat => `
+      <div class="audio-seat-item" onclick="handleAudioSeatTap(${seat.id})">
+        <div class="audio-circle ${seat.occupied ? 'active-voice' : ''}">
+          ${seat.icon}
+        </div>
+        <div style="font-size:10px;font-weight:700;color:${seat.occupied ? '#34d399' : '#9ca3af'};">${seat.name}</div>
+      </div>
+    `).join('');
+  }
+
+  function handleAudioSeatTap(seatId) {
+    const seat = state.audioSeats.find(s => s.id === seatId);
+    if (seat.occupied) {
+      if (state.isHostOwnRoom) {
+        seat.occupied = false;
+        seat.name = `Audio ${seat.id}`;
+        seat.icon = '🎤';
+        renderAudioOnlySeats();
+        appendChat('System', `Host cleared Audio Seat ${seat.id}.`);
+      } else {
+        alert(`${seat.name} is speaking in Audio-Only mode (Camera OFF).`);
+      }
     } else {
-      alert(`Seat request sent to Host for Seat ${seatNum}. Waiting for Host approval.`);
+      seat.occupied = true;
+      seat.name = state.isHostOwnRoom ? 'Guest ' + seat.id : state.userName;
+      seat.icon = '🗣️';
+      renderAudioOnlySeats();
+      appendChat('System', `🎧 ${seat.name} joined Audio Seat ${seat.id} (Voice Only • Camera OFF).`);
+    }
+  }
+
+  function requestVideoSeat(seatNum) {
+    if (state.isHostOwnRoom) {
+      alert(`Video Seat ${seatNum} is open. Incoming guest requests will appear for your Accept / Reject approval.`);
+    } else {
+      alert(`Video seat request sent to Host for Seat ${seatNum}.`);
+    }
+  }
+
+  // CAMERA ON / OFF TOGGLE
+  function toggleCamera() {
+    state.camOn = !state.camOn;
+    if (state.stream) {
+      state.stream.getVideoTracks().forEach(t => t.enabled = state.camOn);
+    }
+    updateCameraButtonUI();
+    configureLiveStageLayout();
+    appendChat('System', state.camOn ? 'Host turned camera ON.' : 'Host turned camera OFF (Voice Mode).');
+  }
+
+  function updateCameraButtonUI() {
+    const btn = document.getElementById('camToggleBtn');
+    if (state.camOn) {
+      btn.textContent = '📹';
+      btn.classList.remove('off-state');
+    } else {
+      btn.textContent = '🚫';
+      btn.classList.add('off-state');
     }
   }
 
@@ -1264,6 +1401,19 @@
       const mins = Math.floor(state.liveSeconds / 60);
       document.getElementById('dailyMinText').textContent = `${mins} / 60 Min`;
       document.getElementById('dailyMinBar').style.width = `${Math.min(100, (mins / 60) * 100)}%`;
+
+      // Auto-expand Party Video Grid when viewers cross thresholds
+      if (state.selectedMode === 'PARTY' && sec % 15 === 0) {
+        state.viewersCount += 120;
+        document.getElementById('liveViewersCount').textContent = state.viewersCount;
+        if (state.viewersCount >= 500 && state.partyVideoSeats < 9) {
+          state.partyVideoSeats = 9;
+          configureLiveStageLayout();
+        } else if (state.viewersCount >= 250 && state.partyVideoSeats < 6) {
+          state.partyVideoSeats = 6;
+          configureLiveStageLayout();
+        }
+      }
     }, 1000);
   }
 
@@ -1275,7 +1425,6 @@
     switchTab('homeScreen');
   }
 
-  // AUTO-PILOT CHAT FILTER
   function filterAutoPilotText(rawText) {
     if (state.premiumLocked) return { text: rawText, censored: false };
     let clean = rawText;
@@ -1314,7 +1463,9 @@
 
   function toggleMic() {
     state.micOn = !state.micOn;
-    document.getElementById('micToggleBtn').textContent = state.micOn ? '🎤' : '🔇';
+    const btn = document.getElementById('micToggleBtn');
+    btn.textContent = state.micOn ? '🎤' : '🔇';
+    btn.classList.toggle('off-state', !state.micOn);
   }
 
   function toggleBeauty() {
@@ -1348,7 +1499,6 @@
     endLiveRoom();
   }
 
-  // GIFT STORE / WISH PICKER / PREMIUM ENTRY PICKER
   function openGiftStore() {
     openGiftSheet('SEND', '🎁 Send Live Gift', `Balance: 🪙 ${state.coins.toLocaleString()} Coins`);
   }
@@ -1432,70 +1582,4 @@
         p.className = 'floating-particle';
         p.textContent = gift.icon;
         p.style.left = (15 + Math.random() * 70) + '%';
-        p.style.animationDelay = (i * 0.1) + 's';
-        stage.appendChild(p);
-      }
-    }
-
-    if (gift.tier === 2) {
-      stage.innerHTML = `
-        <div class="center-luxury-anim">
-          <div class="center-luxury-icon">${gift.icon}</div>
-          <div style="background:rgba(0,0,0,0.75);padding:6px 14px;border-radius:99px;font-weight:800;color:var(--gold);margin-top:6px;">
-            ${state.userName} sent ${gift.name}!
-          </div>
-        </div>
-      `;
-    }
-
-    if (gift.tier === 3) {
-      stage.innerHTML = `
-        <div class="vip-banner">👑 VIP GIFT: ${state.userName} sent ${gift.icon} ${gift.name} (${gift.coins.toLocaleString()} Coins)!</div>
-        <div class="center-luxury-anim">
-          <div class="center-luxury-icon" style="font-size:120px;">${gift.icon}</div>
-          <div style="font-size:18px;font-weight:900;color:var(--gold);text-shadow:0 2px 10px #000;">🎆 MEGA LUXURY CELEBRATION 🎆</div>
-        </div>
-      `;
-    }
-
-    setTimeout(() => { stage.innerHTML = ''; }, gift.tier === 3 ? 4500 : 2600);
-  }
-
-  // PROFILE & BANKING
-  function topUpCoins() {
-    state.coins += 5000;
-    updateProfileUI();
-    alert('+5,000 Coins added to your wallet!');
-  }
-
-  function copyInvite() {
-    navigator.clipboard?.writeText('MAJA7860');
-    alert('Invite Code MAJA7860 copied! Earn +100 Coins per friend.');
-  }
-
-  function bindAgency() {
-    const code = document.getElementById('agencyCodeInput').value.trim();
-    if (!code) {
-      alert('Please enter a valid Agent Code.');
-      return;
-    }
-    document.getElementById('agencyStatusText').textContent = `Bound to Agency: ${code.toUpperCase()} (10% Commission Active)`;
-    alert(`Successfully bound to Agency ${code.toUpperCase()}!`);
-  }
-
-  function requestWithdrawal() {
-    const acc = document.getElementById('bankAccountInput').value.trim();
-    if (state.gems < 10000) {
-      alert('Minimum withdrawal is 10,000 Gems (₹1,000 / $12). Keep streaming & collecting gifts!');
-      return;
-    }
-    if (!acc) {
-      alert('Please enter your Bank Account / IBAN / PayPal details first.');
-      return;
-    }
-    const method = document.getElementById('payoutMethodSelect').value;
-    alert(`Withdrawal request submitted via ${method}! Processing within 24–48 hours.`);
-  }
-</script>
-</body>
-</html>
+        p.style.animationDelay = (i * 0.1
