@@ -79,7 +79,7 @@
   .close-live-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
 
   .live-sub-pills { position: fixed; top: 62px; left: 12px; right: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-  .sub-pill { background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; }
+  .sub-pill { background: rgba(0,0,0,0.5); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; color: #fff; }
 
   .floating-wish-card { position: fixed; right: 12px; top: 145px; z-index: 16; width: 76px; background: rgba(15,17,26,0.75); border: 1.5px solid rgba(251,191,36,0.75); border-radius: 16px; padding: 6px 4px; text-align: center; cursor: pointer; }
   .wish-tag { background: linear-gradient(90deg, var(--gold), #f59e0b); color: #000; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 99px; display: inline-block; }
@@ -98,7 +98,7 @@
   .pk-bar-wrap { height: 11px; border-radius: 99px; background: #2563eb; overflow: hidden; display: flex; margin-top: 4px; }
   .pk-left-fill { background: var(--pink); height: 100%; transition: width 0.3s; }
 
-  /* LARGER PARTY BOXES FOR 3, 6, AND 9 SEATS */
+  /* HOST-CONTROLLED PARTY BOXES (3, 6, OR 9) */
   #partyStageWrapper { position: fixed; top: 102px; left: 10px; right: 10px; z-index: 10; display: flex; flex-direction: column; gap: 12px; }
   #partyGridOverlay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
   #partyGridOverlay.seats-3 { grid-template-rows: 210px; }
@@ -109,7 +109,6 @@
   .party-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
   .seat-tag { position: absolute; bottom: 6px; left: 5px; right: 5px; background: rgba(0,0,0,0.72); border-radius: 6px; padding: 3px 4px; font-size: 10px; text-align: center; z-index: 4; }
 
-  /* Larger Audio Seats Panel (3-Box Mode Only) */
   .audio-seats-panel { background: rgba(19,22,34,0.9); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 10px; }
   .audio-seats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
   .audio-seat-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; }
@@ -286,7 +285,7 @@
     </div>
 
     <div id="partyInfoBanner" class="hidden" style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);border-radius:12px;padding:10px;margin-bottom:12px;font-size:12px;color:#e5e7eb;">
-      🎙️ <strong>Hybrid Party Room:</strong> Starts with <strong>3 Large Video Boxes + 4 Audio Voice Seats</strong> (Audio seats appear only in 3-box mode, and hide in 6 or 9 boxes).
+      🎙️ <strong>Hybrid Party Room:</strong> Opens with <strong>3 Large Video Boxes + 4 Audio Voice Seats</strong>. Only the Host can manually switch the layout between 3, 6, or 9 boxes anytime.
     </div>
 
     <div class="preview-box">
@@ -488,7 +487,7 @@
   <div class="live-sub-pills">
     <div class="sub-pill" id="autoPilotBadge" style="color:#34d399;border-color:rgba(52,211,153,0.4);">🛡️ Auto-Pilot ON</div>
     <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
-    <button id="partyAutoExpandBtn" type="button" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="simulateViewerGrowthExpand()">📈 Video Grid: 3 Boxes</button>
+    <button id="partyHostLayoutBtn" type="button" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="hostSwitchPartyLayout()">🎛️ Layout: 3 Boxes</button>
     <div class="sub-pill" style="color:var(--cyan);">💎 <span id="liveGemsEarned">0</span></div>
     <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
   </div>
@@ -820,7 +819,7 @@
     document.getElementById('viewerPremiumLock').classList.add('hidden');
     ['viewerFollowBtn','viewerReportBtn','viewerBlockBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
     document.getElementById('hostStartPremiumBtn').classList.toggle('hidden', state.selectedMode === 'PK' || state.selectedMode === 'PARTY');
-    document.getElementById('partyAutoExpandBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
+    document.getElementById('partyHostLayoutBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
     document.getElementById('camToggleBtn').classList.remove('hidden');
 
     document.getElementById('liveHostName').textContent = state.userName;
@@ -848,7 +847,7 @@
     document.getElementById('liveRoomScreen').classList.remove('hidden');
     document.getElementById('bottomNavBar').classList.add('hidden');
     ['viewerFollowBtn','viewerReportBtn','viewerBlockBtn'].forEach(id => document.getElementById(id).classList.remove('hidden'));
-    ['hostStartPremiumBtn','partyAutoExpandBtn','camToggleBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    ['hostStartPremiumBtn','partyHostLayoutBtn','camToggleBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
 
     document.getElementById('liveHostName').textContent = room.host;
     document.getElementById('liveHostAvatar').textContent = room.host[0];
@@ -870,15 +869,16 @@
     startLiveTimer();
   }
 
-  async function simulateViewerGrowthExpand() {
-    if (state.partyVideoSeats === 3) { state.partyVideoSeats = 6; state.viewersCount += 250; }
-    else if (state.partyVideoSeats === 6) { state.partyVideoSeats = 9; state.viewersCount += 450; }
-    else { state.partyVideoSeats = 3; state.viewersCount = 128; }
-    document.getElementById('liveViewersCount').textContent = state.viewersCount;
+  // MANUAL HOST-ONLY BOX SWITCH (3 -> 6 -> 9) — NEVER CHANGES AUTOMATICALLY
+  async function hostSwitchPartyLayout() {
+    if (!state.isHostOwnRoom) return;
+    if (state.partyVideoSeats === 3) state.partyVideoSeats = 6;
+    else if (state.partyVideoSeats === 6) state.partyVideoSeats = 9;
+    else state.partyVideoSeats = 3;
     await configureLiveStageLayout();
     appendChat('System', state.partyVideoSeats === 3
-      ? `📈 3-Box Mode: 3 Large Video Boxes + 4 Audio Voice Seats active.`
-      : `📈 ${state.partyVideoSeats}-Box Mode: Large Video Grid active (Audio seats hidden).`);
+      ? `🎛️ Host switched to 3-Box Mode (3 Video Boxes + 4 Audio Voice Seats).`
+      : `🎛️ Host switched to ${state.partyVideoSeats}-Box Video Grid.`);
   }
 
   async function configureLiveStageLayout() {
@@ -891,7 +891,7 @@
       await attachCameraToElement('pkHostVideo');
     } else if (state.selectedMode === 'PARTY') {
       const seats = state.partyVideoSeats;
-      document.getElementById('partyAutoExpandBtn').textContent = `📈 Video Grid: ${seats} Boxes`;
+      document.getElementById('partyHostLayoutBtn').textContent = `🎛️ Layout: ${seats} Boxes`;
       const grid = document.getElementById('partyGridOverlay');
       grid.className = `seats-${seats}`;
       grid.innerHTML = Array.from({ length: seats }, (_, i) => i === 0 ? `
@@ -990,6 +990,7 @@
     document.getElementById('viewerPremiumLock').classList.add('hidden');
   }
 
+  // TIMER ONLY TRACKS LIVE DURATION (NO AUTOMATIC BOX CHANGING)
   function startLiveTimer() {
     clearInterval(state.timerInterval);
     let sec = 0;
@@ -999,12 +1000,6 @@
       const mins = Math.floor(state.liveSeconds / 60);
       document.getElementById('dailyMinText').textContent = `${mins} / 60 Min`;
       document.getElementById('dailyMinBar').style.width = `${Math.min(100, (mins / 60) * 100)}%`;
-      if (state.selectedMode === 'PARTY' && sec % 15 === 0) {
-        state.viewersCount += 120;
-        document.getElementById('liveViewersCount').textContent = state.viewersCount;
-        if (state.viewersCount >= 500 && state.partyVideoSeats < 9) { state.partyVideoSeats = 9; configureLiveStageLayout(); }
-        else if (state.viewersCount >= 250 && state.partyVideoSeats < 6) { state.partyVideoSeats = 6; configureLiveStageLayout(); }
-      }
     }, 1000);
   }
 
