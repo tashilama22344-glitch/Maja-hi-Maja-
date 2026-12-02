@@ -16,7 +16,8 @@
   .hidden { display: none !important; }
 
   .screen { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow-y: auto; padding-bottom: 84px; }
-  .center-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 120; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
+  .full-overlay-screen { position: fixed; inset: 0; background: var(--bg); z-index: 135; overflow-y: auto; display: flex; flex-direction: column; }
+  .center-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 145; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
   .modal-box { background: var(--card); border: 1px solid rgba(255,255,255,0.15); border-radius: 22px; padding: 20px; width: 100%; max-width: 410px; text-align: center; max-height: 90vh; overflow-y: auto; }
 
   #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #2a1038, #0b0c10 70%); z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
@@ -60,6 +61,8 @@
 
   .leaderboard-strip { margin: 10px 14px 0; background: linear-gradient(135deg, rgba(251,191,36,0.14), rgba(124,58,237,0.16)); border: 1px solid rgba(251,191,36,0.35); border-radius: 16px; padding: 10px 12px; cursor: pointer; }
   .lb-mini-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; font-size: 11px; }
+  .lb-box-btn { background: rgba(0,0,0,0.42); padding: 7px 8px; border-radius: 10px; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
+  .lb-box-btn:active { border-color: var(--gold); }
 
   .rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 12px 14px; }
   .room-card { position: relative; height: 220px; border-radius: 18px; overflow: hidden; background: var(--card2); cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
@@ -75,10 +78,17 @@
   .nav-item.active { color: var(--pink); }
   .go-live-btn { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; margin-top: -22px; box-shadow: 0 6px 20px rgba(255,46,116,0.55); border: 3px solid var(--bg); cursor: pointer; }
 
-  /* PROFILE STATS & MOMENTS GRID */
-  .stats-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; background: var(--card2); border-radius: 14px; padding: 10px 6px; margin: 12px 0; text-align: center; }
-  .stat-cell { cursor: pointer; padding: 4px; border-radius: 10px; }
+  /* PROFILE MENU LIST (LIKE REFERENCE SCREENSHOT) */
+  .stats-quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 12px 4px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; }
+  .stat-cell { cursor: pointer; padding: 4px 2px; border-radius: 10px; }
   .stat-cell:active { background: rgba(255,255,255,0.08); }
+  .prof-menu-list { margin: 8px 14px 16px; background: var(--card); border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
+  .prof-menu-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer; font-size: 14px; font-weight: 600; }
+  .prof-menu-item:last-child { border-bottom: none; }
+  .prof-menu-item:active { background: rgba(255,255,255,0.05); }
+  .prof-menu-left { display: flex; align-items: center; gap: 12px; }
+  .prof-menu-icon { font-size: 19px; width: 24px; text-align: center; }
+
   .moments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
   .moment-tile { position: relative; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; background: var(--card2); cursor: pointer; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
   .moment-tile img, .moment-tile video { width: 100%; height: 100%; object-fit: cover; }
@@ -95,22 +105,23 @@
   .tango-tag { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: var(--pink); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
   .tango-price-btn { margin-top: 8px; background: #2b2f42; color: #fff; font-weight: 800; font-size: 12px; padding: 6px 4px; border-radius: 8px; }
 
-  /* PRE-LIVE & LIVE ROOM */
-  .prelive-wrap { padding: 14px 16px; max-width: 480px; margin: 0 auto; }
-  .mode-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
-  .mode-opt { padding: 11px 4px; border-radius: 14px; background: var(--card2); text-align: center; font-size: 11px; font-weight: 800; cursor: pointer; border: 2px solid transparent; color: var(--muted); }
-  .mode-opt.active { border-color: var(--pink); background: rgba(255,46,116,0.18); color: #fff; }
-  .preview-box { position: relative; height: 180px; border-radius: 18px; overflow: hidden; background: #141622; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.1); }
-  .preview-box video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
-  .target-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 145px; overflow-y: auto; margin-bottom: 12px; }
+  /* FULL-SCREEN PRE-LIVE SETUP (NO SCROLLING NEEDED, FULL FACE CAMERA, SIDE ICONS) */
+  #preLiveScreen { position: fixed; inset: 0; background: #090a0f; z-index: 75; overflow: hidden; padding: 0; }
+  #preLivePreview { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; transform: scaleX(-1); z-index: 1; }
+  .prelive-overlay { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 14px 20px; background: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, transparent 25%, transparent 65%, rgba(0,0,0,0.88) 100%); }
+  .prelive-side-tools { position: fixed; right: 12px; top: 120px; z-index: 8; display: flex; flex-direction: column; gap: 10px; }
+  .side-tool-btn { width: 54px; background: rgba(15,17,26,0.72); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 7px 4px; text-align: center; color: #fff; cursor: pointer; backdrop-filter: blur(6px); }
+  .side-tool-btn span { display: block; font-size: 9px; font-weight: 700; margin-top: 2px; }
+  .mode-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+  .mode-opt { padding: 9px 4px; border-radius: 12px; background: rgba(21,23,34,0.82); text-align: center; font-size: 11px; font-weight: 800; cursor: pointer; border: 1.5px solid rgba(255,255,255,0.12); color: #d1d5db; }
+  .mode-opt.active { border-color: var(--pink); background: rgba(255,46,116,0.32); color: #fff; }
+  .target-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-height: 220px; overflow-y: auto; margin: 10px 0; }
   .gift-pick { background: var(--card2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer; }
-  .gift-pick.active { border-color: var(--gold); background: rgba(251,191,36,0.18); }
-  .safety-notice { background: rgba(16,185,129,0.1); border: 1px solid rgba(16,185,129,0.35); border-radius: 14px; padding: 11px; text-align: left; margin-bottom: 14px; font-size: 12px; line-height: 1.45; }
-  .safety-notice ul { padding-left: 18px; margin: 5px 0; color: #e5e7eb; }
+  .gift-pick.active { border-color: var(--gold); background: rgba(251,191,36,0.2); }
 
+  /* LIVE ROOM */
   #liveRoomScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #1b152c, #090a0f 75%); z-index: 80; overflow: hidden; }
   #soloCameraVideo { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; transform: scaleX(-1); z-index: 1; }
-  .beauty-on { filter: brightness(1.08) contrast(1.05) saturate(1.12); }
   .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 120px; background: linear-gradient(to bottom, rgba(0,0,0,0.68), transparent); z-index: 2; pointer-events: none; }
   .live-gradient-bottom { position: fixed; bottom: 0; left: 0; right: 0; height: 220px; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent); z-index: 2; pointer-events: none; }
 
@@ -190,7 +201,7 @@
   .floating-particle { position: fixed; bottom: 80px; font-size: 30px; animation: floatUp 2.3s ease-out forwards; }
   @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-380px); opacity: 0; } }
 
-  .bottom-sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 18px 16px 24px; z-index: 95; border-top: 1px solid rgba(255,255,255,0.14); max-height: 72vh; overflow-y: auto; }
+  .bottom-sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 18px 16px 24px; z-index: 150; border-top: 1px solid rgba(255,255,255,0.14); max-height: 72vh; overflow-y: auto; }
   .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
   .store-card { background: var(--card2); border-radius: 14px; padding: 10px 6px; text-align: center; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
 
@@ -244,7 +255,7 @@
   </div>
 </div>
 
-<!-- 4. PROFILE SETUP MODAL (1. NAME -> 2. DOB -> 3. MALE/FEMALE + AUTO COUNTRY & CONTEST) -->
+<!-- 4. PROFILE SETUP MODAL -->
 <div id="profileSetupModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <h2 style="font-size:19px;font-weight:800;margin-bottom:4px;text-align:center;">Complete Your Profile</h2>
@@ -286,7 +297,7 @@
 <input id="globalPhotoFileInput" type="file" accept="image/*" class="hidden" onchange="openDpCropper(event)" />
 <input id="momentMediaInput" type="file" accept="image/*,video/*" class="hidden" onchange="handleMomentSelected(event)" />
 
-<!-- DP CIRCLE CROPPER MODAL (DRAG + ZOOM) -->
+<!-- DP CIRCLE CROPPER MODAL -->
 <div id="dpCropperModal" class="center-modal hidden">
   <div class="modal-box">
     <h3 style="font-size:17px;font-weight:800;">✂️ Adjust Profile Photo</h3>
@@ -325,7 +336,7 @@
   </div>
 </div>
 
-<!-- 5C. ONE-TIME PURCHASE OFFER POPUP (OPENS COIN STORE DIRECTLY) -->
+<!-- 5C. ONE-TIME PURCHASE OFFER POPUP -->
 <div id="oneTimeOfferModal" class="center-modal hidden">
   <div class="modal-box" style="border-color:var(--gold);">
     <div style="background:var(--pink);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:99px;display:inline-block;margin-bottom:8px;">⚡ ONE-TIME NEW USER OFFER</div>
@@ -337,18 +348,17 @@
   </div>
 </div>
 
-<!-- TANGO-STYLE COIN PURCHASE STORE MODAL (₹119.99 TO ₹2,339.99) -->
+<!-- TANGO-STYLE COIN PURCHASE STORE MODAL -->
 <div id="coinStoreModal" class="center-modal hidden">
   <div class="modal-box" style="max-width:430px;text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <div style="display:flex;align-items:center;gap:8px;">
-        <span style="font-size:16px;font-weight:900;">🪙 Coin Store</span>
+        <span style="font-size:16px;font-weight:900;">🪙 Purchase Coins</span>
         <span class="wallet-pill" style="padding:3px 9px;">🪙 <span id="storeModalCoins">0</span></span>
       </div>
       <button type="button" class="icon-pill" onclick="document.getElementById('coinStoreModal').classList.add('hidden')">✕</button>
     </div>
 
-    <!-- VIP Progress Bar like Screenshot -->
     <div style="background:var(--card2);padding:10px 12px;border-radius:14px;margin-bottom:12px;border:1px solid rgba(251,191,36,0.3);">
       <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
         <span id="vipProgressLabel" style="color:var(--gold);">👑 Recharge to unlock Level & VIP</span>
@@ -357,7 +367,7 @@
       <div class="progress-track"><div id="vipProgressBar" class="progress-fill" style="width:0%;"></div></div>
     </div>
 
-    <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Welcome & Standard Packs (₹)</div>
+    <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Coin Packs (₹)</div>
     <div class="tango-grid">
       <div class="tango-card" onclick="buyCoinPack(150, 119.99)">
         <div style="font-size:14px;font-weight:900;color:var(--gold);">🪙 150</div>
@@ -380,7 +390,7 @@
       </div>
       <div class="tango-card" onclick="buyCoinPack(2000, 1169.99)">
         <div style="font-size:14px;font-weight:900;color:var(--gold);">🪙 2,000</div>
-        <div style="font-size:10px;color:#93c5fd;margin:2px 0;">+Rookie VIP</div>
+        <div style="font-size:10px;color:#93c5fd;margin:2px 0;">+Level 5</div>
         <div style="font-size:26px;">🎖️</div>
         <div class="tango-price-btn">₹1,169.99</div>
       </div>
@@ -401,7 +411,7 @@
   </div>
 </div>
 
-<!-- 6. SHOW PAGE (WITH DUAL LEADERBOARDS) -->
+<!-- 6. SHOW PAGE -->
 <div id="homeScreen" class="screen">
   <div class="top-header">
     <div class="brand-row">
@@ -411,7 +421,7 @@
           <span>🪙 <span id="topCoinsDisplay">0</span></span>
           <span style="color:var(--gold);">+</span>
         </div>
-        <div class="wallet-pill" style="border-color:rgba(6,182,212,0.45);" onclick="openDiamondWithdrawModal()">
+        <div class="wallet-pill" style="border-color:rgba(6,182,212,0.45);" onclick="openMoneyTransferModal()">
           <span>💎 <span id="topGemsDisplay">0</span></span>
         </div>
       </div>
@@ -425,19 +435,19 @@
     </div>
   </div>
 
-  <!-- DUAL TOP 1,2,3 LEADERBOARD STRIP -->
-  <div class="leaderboard-strip" onclick="openLeaderboardModal()">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
+  <!-- CLICKABLE TOP EARNING HOSTS & TOP GIFT SENDERS -->
+  <div class="leaderboard-strip">
+    <div style="display:flex;justify-content:space-between;align-items:center;" onclick="openLeaderboardModal('HOSTS')">
       <span style="font-size:12px;font-weight:900;color:var(--gold);">🏆 Live Top 1, 2, 3 Rankings</span>
-      <span style="font-size:10px;color:#d1d5db;">Tap for Full Board ›</span>
+      <span style="font-size:10px;color:#d1d5db;">Tap to View All ›</span>
     </div>
     <div class="lb-mini-row">
-      <div style="background:rgba(0,0,0,0.35);padding:6px 8px;border-radius:10px;">
-        <div style="color:var(--cyan);font-weight:800;margin-bottom:2px;">💎 Top Earning Hosts</div>
-        <div>🥇 Sophia • 🥈 Aarav • 🥉 Layla</div>
+      <div class="lb-box-btn" onclick="openLeaderboardModal('HOSTS')">
+        <div style="color:var(--cyan);font-weight:800;margin-bottom:2px;">💎 Top Earning Hosts ›</div>
+        <div id="miniHostBoard">🥇 Sophia • 🥈 Aarav • 🥉 Layla</div>
       </div>
-      <div style="background:rgba(0,0,0,0.35);padding:6px 8px;border-radius:10px;">
-        <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">🎁 Top Gift Senders</div>
+      <div class="lb-box-btn" onclick="openLeaderboardModal('SENDERS')">
+        <div style="color:var(--gold);font-weight:800;margin-bottom:2px;">🎁 Top Gift Senders ›</div>
         <div id="miniSenderBoard">🥇 Sultan • 🥈 Vikram • 🥉 Alex</div>
       </div>
     </div>
@@ -446,7 +456,7 @@
   <div id="roomsGrid" class="rooms-grid"></div>
 </div>
 
-<!-- 7. 1-ON-1 CALLS & HOSTS DIRECTORY -->
+<!-- 7. 1-ON-1 CALLS -->
 <div id="callsScreen" class="screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -470,110 +480,141 @@
   <div id="callHostsList"></div>
 </div>
 
-<!-- 8. PRE-LIVE SETUP -->
+<!-- 8. FULL-SCREEN PRE-LIVE SETUP (FULL FACE CAMERA, SIDE ICONS, NO SCROLLING NEEDED) -->
 <div id="preLiveScreen" class="screen hidden">
-  <div class="top-header">
-    <div class="brand-row" style="margin:0;">
-      <div class="brand-title">Pre-Live Setup</div>
-      <button type="button" class="icon-pill" onclick="switchTab('homeScreen')">✕ Close</button>
+  <video id="preLivePreview" autoplay muted playsinline></video>
+
+  <!-- Side Tool Icons (Wish Gift + Beauty Filter) -->
+  <div class="prelive-side-tools">
+    <div id="preWishSideBtn" class="side-tool-btn" onclick="openPreLiveWishPicker()">
+      <div style="font-size:22px;" id="preSideWishIcon">🎯</div>
+      <span id="preSideWishText">Wish Gift</span>
+    </div>
+    <div class="side-tool-btn" onclick="openBeautyFilterSheet()">
+      <div style="font-size:22px;">✨</div>
+      <span>Beauty</span>
+    </div>
+    <div class="side-tool-btn" onclick="flipPreLiveCamera()">
+      <div style="font-size:22px;">🔄</div>
+      <span>Flip</span>
     </div>
   </div>
-  <div class="prelive-wrap">
-    <p style="font-size:12px;font-weight:700;color:var(--muted);margin-bottom:6px;">1. Choose Broadcast Mode</p>
-    <div class="mode-selector">
-      <div class="mode-opt active" onclick="selectLiveMode('SOLO', this)">🎥 Live Stream</div>
-      <div class="mode-opt" onclick="selectLiveMode('PK', this)">⚔️ PK Battle</div>
-      <div class="mode-opt" onclick="selectLiveMode('PARTY', this)">🎙️ Party Room</div>
-      <div class="mode-opt" onclick="selectLiveMode('VIP', this)">👑 VIP Room</div>
+
+  <div class="prelive-overlay">
+    <!-- Top Header -->
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="mode-badge" id="previewCountryBadge" style="font-size:12px;padding:6px 12px;">🇮🇳 India</span>
+      <button type="button" class="icon-pill" onclick="switchTab('homeScreen')">✕ Close</button>
     </div>
 
-    <div id="partyInfoBanner" class="hidden" style="background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.4);border-radius:12px;padding:10px;margin-bottom:12px;font-size:12px;color:#e5e7eb;">
-      🎙️ <strong>Hybrid Party Room:</strong> Opens with <strong>3 Large Video Boxes + 4 Audio Voice Seats</strong>. Only the Host can switch layout between 3, 6, or 9 boxes.
-    </div>
+    <!-- Bottom Controls Directly Visible Without Scrolling -->
+    <div style="max-width:460px;width:100%;margin:0 auto;">
+      <input id="roomTitleInput" type="text" class="input-box" style="background:rgba(21,23,34,0.82);margin-bottom:8px;" placeholder="Enter Room Title" value="Welcome to My Live Room!" />
 
-    <div class="preview-box">
-      <video id="preLivePreview" autoplay muted playsinline></video>
-      <div style="position:absolute;bottom:10px;left:10px;right:10px;display:flex;justify-content:space-between;align-items:center;">
-        <span class="mode-badge" id="previewCountryBadge">🇮🇳 India</span>
-        <button type="button" class="icon-pill" onclick="toggleBeauty()">✨ Beauty: <span id="preBeautyText">ON</span></button>
+      <div class="mode-selector">
+        <div class="mode-opt active" onclick="selectLiveMode('SOLO', this)">🎥 Live</div>
+        <div class="mode-opt" onclick="selectLiveMode('PK', this)">⚔️ PK</div>
+        <div class="mode-opt" onclick="selectLiveMode('PARTY', this)">🎙️ Party</div>
+        <div class="mode-opt" onclick="selectLiveMode('VIP', this)">👑 VIP</div>
       </div>
-    </div>
 
-    <input id="roomTitleInput" type="text" class="input-box" placeholder="Enter Room Title" value="Welcome to My Live Room!" />
-
-    <div id="preLiveWishSection">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-        <p style="font-size:12px;font-weight:700;color:var(--gold);">2. Set Screen Wish Gift Sticker (Solo Live)</p>
-        <select id="targetQtySelect" style="background:var(--card2);color:#fff;padding:4px 8px;border-radius:8px;font-size:11px;">
-          <option value="1">Qty: 1x</option>
-          <option value="5">Qty: 5x</option>
-          <option value="10">Qty: 10x</option>
-        </select>
+      <div id="partyInfoBanner" class="hidden" style="background:rgba(124,58,237,0.35);border:1px solid rgba(124,58,237,0.6);border-radius:10px;padding:7px 10px;margin-bottom:8px;font-size:11px;">
+        🎙️ Opens with 3 Video Boxes + 4 Audio Seats (Host can switch 3/6/9).
       </div>
-      <div id="preLiveTargetGrid" class="target-grid"></div>
-    </div>
 
-    <div class="safety-notice">
-      <div style="font-weight:800;color:#34d399;">🛡️ Auto-Pilot Safety Notice</div>
-      <ul>
-        <li><strong>24/7 AI Protection:</strong> Public Live, PK Battle, and Party rooms are automatically monitored.</li>
-        <li><strong>Camera Guard:</strong> Nudity or inappropriate visuals will immediately terminate the stream.</li>
-      </ul>
-      <div style="font-size:11px;color:var(--muted);">By tapping <strong>Start Live</strong>, you confirm you are 18+ and agree to our Community Guidelines.</div>
-    </div>
+      <div style="font-size:10px;color:#d1d5db;text-align:center;margin-bottom:8px;">
+        🛡️ 18+ Auto-Pilot Safety Active • Tap Start Live to broadcast
+      </div>
 
-    <button type="button" class="btn-primary" onclick="startLiveBroadcast()">Start Live</button>
+      <button type="button" class="btn-primary" style="font-size:16px;padding:14px;" onclick="startLiveBroadcast()">🔴 Start Live</button>
+    </div>
   </div>
 </div>
 
-<!-- 9. INBOX / MESSAGES (WITH REAL CHAT TRANSLATE) & AGENCY -->
+<!-- PRE-LIVE WISH GIFT PICKER MODAL (ONLY OPENS WHEN SIDE ICON IS CLICKED; ONLY SETS WHEN CONFIRMED) -->
+<div id="preLiveWishModal" class="center-modal hidden">
+  <div class="modal-box" style="text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 style="font-size:16px;font-weight:800;color:var(--gold);">🎯 Choose Screen Wish Gift</h3>
+      <button type="button" class="icon-pill" onclick="document.getElementById('preLiveWishModal').classList.add('hidden')">✕</button>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:8px;">Select a gift & tap Confirm to show it on your live screen:</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span style="font-size:12px;font-weight:700;">Target Quantity:</span>
+      <select id="targetQtySelect" style="background:var(--card2);color:#fff;padding:5px 10px;border-radius:8px;font-size:12px;">
+        <option value="1">1x</option>
+        <option value="5">5x</option>
+        <option value="10">10x</option>
+      </select>
+    </div>
+    <div id="preLiveTargetGrid" class="target-grid"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button type="button" class="btn-secondary" onclick="clearWishSticker()">Remove Wish</button>
+      <button type="button" class="btn-primary" onclick="confirmWishSticker()">✓ Confirm Wish</button>
+    </div>
+  </div>
+</div>
+
+<!-- BEAUTY & FILTER DRAWER (SLIDERS + COLOR PRESETS LIKE TOP LIVE APPS) -->
+<div id="beautyFilterSheet" class="bottom-sheet hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+    <h3 style="font-size:16px;font-weight:800;">✨ Beauty & Camera Filters</h3>
+    <button type="button" class="icon-pill" onclick="document.getElementById('beautyFilterSheet').classList.add('hidden')">Done</button>
+  </div>
+  <div style="margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>🌸 Smooth & Glow</span><span id="valSmooth">60%</span></div>
+    <input id="sliderSmooth" type="range" min="0" max="100" value="60" style="width:100%;" oninput="applyCameraFilters()" />
+  </div>
+  <div style="margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>☀️ Brightness</span><span id="valBright">55%</span></div>
+    <input id="sliderBright" type="range" min="30" max="100" value="55" style="width:100%;" oninput="applyCameraFilters()" />
+  </div>
+  <div style="margin-bottom:12px;">
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>🌹 Rosy Tone</span><span id="valRosy">50%</span></div>
+    <input id="sliderRosy" type="range" min="20" max="100" value="50" style="width:100%;" oninput="applyCameraFilters()" />
+  </div>
+  <div style="font-size:12px;font-weight:700;margin-bottom:6px;">🎨 Color Filters</div>
+  <div style="display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;">
+    <button type="button" class="tab-chip active" onclick="setFilterPreset('none', this)">Natural</button>
+    <button type="button" class="tab-chip" onclick="setFilterPreset('warm', this)">Warm Glow</button>
+    <button type="button" class="tab-chip" onclick="setFilterPreset('peach', this)">Pink Peach</button>
+    <button type="button" class="tab-chip" onclick="setFilterPreset('cool', this)">Cool Clear</button>
+    <button type="button" class="tab-chip" onclick="setFilterPreset('golden', this)">Golden Hour</button>
+  </div>
+</div>
+
+<!-- 9. INBOX / MESSAGES ONLY (INVITE & AGENCY REMOVED + TOP HEADPHONE CUSTOMER SUPPORT ICON) -->
 <div id="inboxScreen" class="screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
-      <div class="brand-title">Messages & Agency</div>
-      <button type="button" class="icon-pill" style="color:#67e8f9;" onclick="toggleAutoTranslate()">🌐 Auto-Translate: <span id="inboxAutoTransState">ON</span></button>
+      <div class="brand-title">Messages</div>
+      <div style="display:flex;align-items:center;gap:7px;">
+        <button type="button" class="icon-pill" style="color:#67e8f9;font-size:11px;" onclick="toggleAutoTranslate()">🌐 Auto-Translate: <span id="inboxAutoTransState">ON</span></button>
+        <button type="button" class="icon-pill" style="background:rgba(16,185,129,0.2);border-color:rgba(16,185,129,0.5);font-size:14px;" title="24/7 Customer Support" onclick="openFullSupportScreen()">🎧</button>
+      </div>
     </div>
   </div>
 
-  <!-- PRIVATE MESSAGES INBOX -->
   <div class="section-card">
     <h3 style="font-size:15px;margin-bottom:8px;">💬 Direct Host Messages</h3>
     <div id="inboxThreadsList"></div>
   </div>
-
-  <!-- INVITE & AGENCY -->
-  <div class="section-card">
-    <h3 style="font-size:15px;margin-bottom:6px;">🤝 Invite Friends (+100 Coins)</h3>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Share your personal invite code. Earn +100 Coins per active friend.</p>
-    <div style="display:flex;gap:8px;">
-      <input id="myInviteCode" type="text" readonly value="MAJA7860" class="input-box" style="margin:0;font-weight:800;color:var(--gold);" />
-      <button type="button" class="btn-primary" style="width:auto;padding:0 16px;" onclick="copyInvite()">Copy</button>
-    </div>
-  </div>
-  <div class="section-card">
-    <h3 style="font-size:15px;margin-bottom:6px;">🏢 Agency Center (10% Commission)</h3>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">Join an Agency or recruit hosts under your Agent Code to earn 10% commission on their Gems.</p>
-    <div style="display:flex;gap:8px;margin-bottom:8px;">
-      <input id="agencyCodeInput" type="text" placeholder="Enter Agent Code (e.g. AGENT10)" class="input-box" style="margin:0;" />
-      <button type="button" class="btn-secondary" style="width:auto;padding:0 16px;" onclick="bindAgency()">Bind</button>
-    </div>
-    <p id="agencyStatusText" style="font-size:12px;color:var(--green);font-weight:700;">Agent Status: Active (10% Team Bonus Enabled)</p>
-  </div>
 </div>
 
-<!-- 10. MY PROFILE (NO VIDEO CALL BUTTON HERE, FANS/FOLLOWING/FRIENDS + MOMENTS + SETTINGS) -->
+<!-- 10. PROFILE TAB (CLEAN VERTICAL MENU LIST LIKE REFERENCE SCREENSHOT) -->
 <div id="profileScreen" class="screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
-      <div class="brand-title">My Profile</div>
-      <div style="display:flex;align-items:center;gap:8px;">
-        <span id="ownerBadge" class="mode-badge hidden" style="background:var(--gold);color:#000;">👑 OWNER</span>
-        <button type="button" class="icon-pill" onclick="openSettingsModal()">⚙️ Settings</button>
+      <div style="font-size:12px;color:var(--muted);font-weight:700;">ID: 882910 <span id="ownerBadge" class="mode-badge hidden" style="background:var(--gold);color:#000;margin-left:6px;">👑 OWNER</span></div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" class="icon-pill" onclick="openEditProfileModal()">✏️ Edit</button>
+        <button type="button" class="icon-pill" onclick="copyInvite()">📤 Share</button>
       </div>
     </div>
   </div>
 
-  <div class="section-card">
+  <!-- Top User Summary Card -->
+  <div class="section-card" style="margin-bottom:8px;">
     <div style="display:flex;align-items:center;gap:14px;">
       <div id="profAvatarFrame" class="dp-frame-wrap">
         <div class="avatar-circle" style="width:68px;height:68px;font-size:26px;" id="profAvatar" onclick="document.getElementById('globalPhotoFileInput').click()">U</div>
@@ -583,64 +624,285 @@
           <h3 style="font-size:18px;font-weight:800;" id="profName">App Owner</h3>
           <span id="profLevelBadge"></span>
         </div>
-        <p style="font-size:12px;color:var(--muted);margin-top:3px;" id="profMeta">ID: 882910 • 🇮🇳 India • Male</p>
+        <p style="font-size:12px;color:var(--muted);margin-top:3px;" id="profMeta">🇮🇳 India • Male</p>
         <p style="font-size:12px;color:#d1d5db;margin-top:3px;" id="profBio">Global Live Host on Maja hi Maja</p>
       </div>
     </div>
 
-    <!-- FANS / FOLLOWING / FRIENDS (SEPARATE CLICKABLE TABS) -->
-    <div class="stats-trio">
+    <!-- 4 Counters: Fans | Following | Friends | Received Gems -->
+    <div class="stats-quad">
       <div class="stat-cell" onclick="openSocialListModal('FANS')">
-        <div style="font-size:16px;font-weight:900;" id="countFans">3</div>
+        <div style="font-size:15px;font-weight:900;" id="countFans">3</div>
         <div style="font-size:11px;color:var(--muted);">Fans</div>
       </div>
       <div class="stat-cell" onclick="openSocialListModal('FOLLOWING')">
-        <div style="font-size:16px;font-weight:900;" id="countFollowing">2</div>
+        <div style="font-size:15px;font-weight:900;" id="countFollowing">2</div>
         <div style="font-size:11px;color:var(--muted);">Following</div>
       </div>
       <div class="stat-cell" onclick="openSocialListModal('FRIENDS')">
-        <div style="font-size:16px;font-weight:900;" id="countFriends">1</div>
+        <div style="font-size:15px;font-weight:900;" id="countFriends">1</div>
         <div style="font-size:11px;color:var(--muted);">Friends</div>
       </div>
-    </div>
-
-    <!-- DP CHANGE / DELETE / EDIT PROFILE (NO VIDEO CALL BUTTON ON OWN PROFILE) -->
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;">
-      <button type="button" class="btn-secondary" style="padding:9px 4px;font-size:12px;" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Change DP</button>
-      <button type="button" class="btn-danger" style="padding:9px 4px;font-size:12px;" onclick="deleteProfileDp()">🗑️ Delete DP</button>
-      <button type="button" class="btn-primary" style="padding:9px 4px;font-size:12px;" onclick="openEditProfileModal()">✏️ Edit Info</button>
+      <div class="stat-cell" onclick="openMoneyTransferModal()">
+        <div style="font-size:15px;font-weight:900;color:var(--cyan);">💎 <span id="profGems">0</span></div>
+        <div style="font-size:11px;color:var(--muted);">Received</div>
+      </div>
     </div>
   </div>
 
-  <!-- PHOTO & VIDEO POST (MOMENTS) SECTION BELOW FANS/FOLLOWING/FRIENDS -->
+  <!-- Clean Vertical Menu List (Like Reference Screenshot) -->
+  <div class="prof-menu-list">
+    <div class="prof-menu-item" onclick="openMyProfilePostsScreen()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">🖼️</span><span>My Profile</span></div>
+      <span style="font-size:11px;color:var(--muted);">Posts & DP ›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openFamiliesScreen()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">⭐</span><span>Families</span></div>
+      <span style="font-size:11px;color:var(--gold);">Lv.5+ Create ›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openCoinStoreModal()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">🪙</span><span>Purchase Coins</span></div>
+      <span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 <span id="profCoins">0</span> ›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openPrivilegesCenterModal()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">👑</span><span>VIP & Royal VIP</span></div>
+      <span style="font-size:11px;color:var(--pink);font-weight:800;">Upgrade Now ›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openPrivilegesCenterModal()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">🎖️</span><span>User Level</span></div>
+      <span style="font-size:11px;color:#7dd3fc;" id="menuUserLevelText">Lv.0 ›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openLeaderboardModal('HOSTS')">
+      <div class="prof-menu-left"><span class="prof-menu-icon">🏆</span><span>Top Gifters & Hosts</span></div>
+      <span style="color:var(--muted);">›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openAgencyScreen()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">🏢</span><span>Agency - Earn Extra Diamonds</span></div>
+      <span style="color:var(--muted);">›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openEarningsTargetsModal()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">📊</span><span>Earnings & Statistics</span></div>
+      <span style="color:var(--muted);">›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openMoneyTransferModal()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">🏦</span><span>Money Transfer</span></div>
+      <span style="font-size:11px;color:#34d399;">Withdraw ›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openFullSupportScreen()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">🎧</span><span>24/7 Customer Support</span></div>
+      <span style="color:var(--muted);">›</span>
+    </div>
+    <div class="prof-menu-item" onclick="openSettingsModal()">
+      <div class="prof-menu-left"><span class="prof-menu-icon">⚙️</span><span>Settings</span></div>
+      <span style="color:var(--muted);">›</span>
+    </div>
+  </div>
+</div>
+
+<!-- FULL-SCREEN "MY PROFILE" (DP CHANGE/DELETE + PHOTO & VIDEO POSTS GRID) -->
+<div id="myProfilePostsScreen" class="full-overlay-screen hidden">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('myProfilePostsScreen').classList.add('hidden')">← Back</button>
+      <div class="brand-title">My Profile</div>
+      <button type="button" class="icon-pill" onclick="openEditProfileModal()">✏️ Edit</button>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+      <div id="subProfAvatarFrame" class="dp-frame-wrap">
+        <div class="avatar-circle" style="width:68px;height:68px;font-size:26px;" id="subProfAvatar">U</div>
+      </div>
+      <div style="flex:1;">
+        <h3 style="font-size:18px;font-weight:800;" id="subProfName">App Owner</h3>
+        <p style="font-size:12px;color:var(--muted);margin-top:2px;" id="subProfMeta">🇮🇳 India • Male</p>
+        <p style="font-size:12px;color:#d1d5db;margin-top:3px;" id="subProfBio">Global Live Host on Maja hi Maja</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="btn-secondary" style="padding:9px;font-size:12px;" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Change DP</button>
+      <button type="button" class="btn-danger" style="padding:9px;font-size:12px;" onclick="deleteProfileDp()">🗑️ Delete DP</button>
+    </div>
+  </div>
+
   <div class="section-card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="font-size:15px;">📸 My Photos & Videos</h3>
+      <h3 style="font-size:15px;">📸 Photos & Videos</h3>
       <button type="button" class="icon-pill" style="background:var(--pink);" onclick="document.getElementById('momentMediaInput').click()">+ Post Photo / Video</button>
     </div>
     <div id="myMomentsGrid" class="moments-grid"></div>
   </div>
+</div>
 
-  <!-- WALLET & VIP PRIVILEGES -->
-  <div class="section-card">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-      <div style="background:var(--card2);padding:12px;border-radius:14px;">
-        <p style="font-size:11px;color:var(--muted);">My Coins (Gifting)</p>
-        <h3 style="font-size:18px;color:var(--gold);margin:4px 0;">🪙 <span id="profCoins">0</span></h3>
-        <button type="button" class="btn-primary" style="padding:6px;font-size:11px;" onclick="openCoinStoreModal()">+ Buy Coins</button>
-      </div>
-      <div style="background:var(--card2);padding:12px;border-radius:14px;cursor:pointer;" onclick="openDiamondWithdrawModal()">
-        <p style="font-size:11px;color:var(--muted);">My Gems (Tap to Withdraw)</p>
-        <h3 style="font-size:18px;color:var(--cyan);margin:4px 0;">💎 <span id="profGems">0</span></h3>
-        <p style="font-size:10px;color:#34d399;font-weight:700;">10,000 Gems = ₹1,000 ›</p>
-      </div>
+<!-- FULL-SCREEN FAMILIES CENTER (LEVEL 5+ REQUIRED TO CREATE FAMILY) -->
+<div id="familiesScreen" class="full-overlay-screen hidden">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('familiesScreen').classList.add('hidden')">← Back</button>
+      <div class="brand-title">⭐ Families</div>
+      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="handleCreateFamilyClick()">+ Create Family</button>
     </div>
-    <button type="button" class="btn-secondary" style="border-color:rgba(251,191,36,0.45);color:var(--gold);" onclick="openPrivilegesCenterModal()">👑 VIP & Level Privileges Center (Auto-Play Frames)</button>
   </div>
 
-  <!-- HOST TASKS & PAYOUT TARGETS -->
+  <div class="section-card" style="background:linear-gradient(135deg,rgba(251,191,36,0.14),rgba(255,46,116,0.14));border-color:rgba(251,191,36,0.4);">
+    <div style="font-size:13px;font-weight:800;color:var(--gold);">👑 Family Creation Rule</div>
+    <p style="font-size:12px;color:#e5e7eb;margin-top:4px;">Anyone can join a Family, but you must reach <strong>Level 5 or higher</strong> to create your own Family. (Your current level: <strong id="familyUserLevelLabel">Lv.0</strong>)</p>
+  </div>
+
+  <div id="myCreatedFamilyCard" class="section-card hidden" style="border-color:var(--green);">
+    <div style="font-size:11px;color:var(--green);font-weight:800;">✓ YOUR FAMILY (CAPTAIN)</div>
+    <h3 id="myFamilyNameTitle" style="font-size:17px;margin:4px 0;">Royal Stars</h3>
+    <p id="myFamilyBioText" style="font-size:12px;color:var(--muted);">Top global live family</p>
+  </div>
+
   <div class="section-card">
-    <h3 style="font-size:15px;margin-bottom:10px;">🎯 Host Tasks & Payout Targets</h3>
+    <h3 style="font-size:15px;margin-bottom:10px;">🔥 Top Active Families</h3>
+    <div id="familiesListContainer"></div>
+  </div>
+</div>
+
+<!-- CREATE FAMILY FORM MODAL (ONLY OPENS AT LEVEL 5+) -->
+<div id="createFamilyModal" class="center-modal hidden">
+  <div class="modal-box" style="text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-size:17px;font-weight:800;color:var(--gold);">⭐ Create New Family</h3>
+      <button type="button" class="icon-pill" onclick="document.getElementById('createFamilyModal').classList.add('hidden')">✕</button>
+    </div>
+    <input id="newFamilyNameInput" type="text" class="input-box" placeholder="Enter Family Name (e.g. Royal Lions)" />
+    <select id="newFamilyBadgeInput" class="input-box">
+      <option value="🦁">🦁 Golden Lion Badge</option>
+      <option value="👑">👑 Royal Crown Badge</option>
+      <option value="🔥">🔥 Fire Legends Badge</option>
+      <option value="💎">💎 Diamond Squad Badge</option>
+    </select>
+    <input id="newFamilyBioInput" type="text" class="input-box" placeholder="Family Motto / Description" />
+    <button type="button" class="btn-primary" onclick="submitNewFamily()">Create Family Now</button>
+  </div>
+</div>
+
+<!-- FULL-SCREEN 24/7 CUSTOMER SUPPORT (ENGLISH SUPPORT TEAM, NO QUICK BUTTONS) -->
+<div id="fullSupportScreen" class="full-overlay-screen hidden">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('fullSupportScreen').classList.add('hidden')">← Back</button>
+      <div class="brand-title">🎧 24/7 Customer Support</div>
+      <span style="font-size:11px;color:#34d399;font-weight:800;">● Online</span>
+    </div>
+  </div>
+
+  <div id="supportChatBox" style="flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;">
+    <div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;">
+      <strong style="color:#34d399;">Support Team:</strong> Welcome to Maja hi Maja 24/7 Customer Support! How can we help you today? Please describe your question or issue below and our Support Team will assist you right away.
+    </div>
+  </div>
+
+  <div style="padding:12px;background:var(--card);border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:8px;">
+    <input id="supportInput" type="text" class="input-box" style="margin:0;" placeholder="Write your message to Support Team..." onkeydown="if(event.key==='Enter') sendSupportQuery()" />
+    <button type="button" class="btn-primary" style="width:auto;padding:0 18px;" onclick="sendSupportQuery()">Send</button>
+  </div>
+</div>
+
+<!-- FULL-SCREEN OTHER HOST PROFILE (OPENS WHEN TAPPING PROFILE ICON ON SHOW CARDS OR LIVE ROOM) -->
+<div id="otherUserProfileModal" class="full-overlay-screen hidden">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('otherUserProfileModal').classList.add('hidden')">← Back</button>
+      <div class="brand-title">Host Profile</div>
+      <button type="button" class="icon-pill" onclick="alert('Profile link copied!')">📤</button>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div style="display:flex;align-items:center;gap:14px;">
+      <div id="otherAvatarFrame" class="dp-frame-wrap frame-vip">
+        <div id="otherProfAvatar" class="avatar-circle" style="width:72px;height:72px;font-size:28px;">S</div>
+      </div>
+      <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:6px;">
+          <h3 id="otherProfName" style="font-size:19px;font-weight:800;">Sophia</h3>
+          <span class="lvl-badge badge-vip">👑 VIP</span>
+        </div>
+        <p id="otherProfMeta" style="font-size:12px;color:var(--muted);margin-top:3px;">🇺🇸 United States • Online</p>
+        <p id="otherProfBio" style="font-size:12px;color:#d1d5db;margin-top:3px;">Live dancer & global host</p>
+      </div>
+    </div>
+
+    <div class="stats-quad" style="grid-template-columns:repeat(3,1fr);">
+      <div class="stat-cell" onclick="openSocialListModal('FANS', currentViewedHost.host)">
+        <div style="font-size:15px;font-weight:900;">1,240</div>
+        <div style="font-size:11px;color:var(--muted);">Fans</div>
+      </div>
+      <div class="stat-cell" onclick="openSocialListModal('FOLLOWING', currentViewedHost.host)">
+        <div style="font-size:15px;font-weight:900;">85</div>
+        <div style="font-size:11px;color:var(--muted);">Following</div>
+      </div>
+      <div class="stat-cell" onclick="openSocialListModal('FRIENDS', currentViewedHost.host)">
+        <div style="font-size:15px;font-weight:900;">42</div>
+        <div style="font-size:11px;color:var(--muted);">Friends</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:10px;">
+      <button id="otherFollowBtn" type="button" class="btn-secondary" style="padding:10px 4px;font-size:12px;" onclick="toggleOtherHostFollow()">+ Follow</button>
+      <button type="button" class="btn-secondary" style="padding:10px 4px;font-size:12px;" onclick="openPrivateChat(currentViewedHost.host)">💬 Message</button>
+      <button type="button" class="btn-primary" style="padding:10px 4px;font-size:12px;" onclick="startCoinVideoCall(currentViewedHost.host)">📹 Call (🪙50/m)</button>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <h3 style="font-size:15px;margin-bottom:6px;">📸 Posted Photos & Videos</h3>
+    <div id="otherMomentsGrid" class="moments-grid"></div>
+  </div>
+</div>
+
+<!-- FULL DUAL LEADERBOARD MODAL (CLICKABLE FROM SHOW PAGE TOP EARNING HOSTS & TOP GIFT SENDERS) -->
+<div id="leaderboardModal" class="center-modal hidden">
+  <div class="modal-box" style="text-align:left;max-width:420px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-size:17px;font-weight:900;color:var(--gold);">🏆 Top 1, 2, 3 Leaderboard</h3>
+      <button type="button" class="icon-pill" onclick="document.getElementById('leaderboardModal').classList.add('hidden')">✕</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <button id="lbTabHosts" type="button" class="tab-chip active" onclick="switchLeaderboardTab('HOSTS')">💎 Top Earning Hosts</button>
+      <button id="lbTabSenders" type="button" class="tab-chip" onclick="switchLeaderboardTab('SENDERS')">🎁 Top Gift Senders</button>
+    </div>
+    <div id="leaderboardContentBox"></div>
+  </div>
+</div>
+
+<!-- AGENCY & INVITE MODAL (OPENED FROM PROFILE MENU) -->
+<div id="agencyModal" class="center-modal hidden">
+  <div class="modal-box" style="text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-size:17px;font-weight:800;">🏢 Agency & Invite Center</h3>
+      <button type="button" class="icon-pill" onclick="document.getElementById('agencyModal').classList.add('hidden')">✕</button>
+    </div>
+    <div style="background:var(--card2);padding:12px;border-radius:14px;margin-bottom:10px;">
+      <div style="font-size:13px;font-weight:800;margin-bottom:4px;">🤝 Invite Friends (+100 Coins)</div>
+      <div style="display:flex;gap:8px;margin-top:6px;">
+        <input id="myInviteCode" type="text" readonly value="MAJA7860" class="input-box" style="margin:0;font-weight:800;color:var(--gold);" />
+        <button type="button" class="btn-primary" style="width:auto;padding:0 16px;" onclick="copyInvite()">Copy</button>
+      </div>
+    </div>
+    <div style="background:var(--card2);padding:12px;border-radius:14px;">
+      <div style="font-size:13px;font-weight:800;margin-bottom:4px;">🏢 Agency Center (10% Commission)</div>
+      <div style="display:flex;gap:8px;margin:8px 0;">
+        <input id="agencyCodeInput" type="text" placeholder="Enter Agent Code (e.g. AGENT10)" class="input-box" style="margin:0;" />
+        <button type="button" class="btn-secondary" style="width:auto;padding:0 16px;" onclick="bindAgency()">Bind</button>
+      </div>
+      <p id="agencyStatusText" style="font-size:11px;color:var(--green);font-weight:700;">Agent Status: Active (10% Team Bonus Enabled)</p>
+    </div>
+  </div>
+</div>
+
+<!-- EARNINGS & HOST TARGETS MODAL -->
+<div id="earningsTargetsModal" class="center-modal hidden">
+  <div class="modal-box" style="text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-size:17px;font-weight:800;">📊 Earnings & Host Targets</h3>
+      <button type="button" class="icon-pill" onclick="document.getElementById('earningsTargetsModal').classList.add('hidden')">✕</button>
+    </div>
     <div style="margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;font-size:12px;">
         <span>Daily Live Mission (60 Min)</span>
@@ -648,23 +910,25 @@
       </div>
       <div class="progress-track"><div id="dailyMinBar" class="progress-fill" style="width:5%;"></div></div>
     </div>
-    <div style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:12px;">
-        <span>Starter Target (10 Valid Days • 15 Hours)</span>
-        <span id="targetHoursText">0 / 15 Hrs</span>
-      </div>
-      <div class="progress-track"><div id="targetHoursBar" class="progress-fill" style="width:4%;"></div></div>
-    </div>
-    <div style="background:var(--card2);padding:10px;border-radius:12px;font-size:11px;color:var(--muted);line-height:1.5;">
+    <div style="background:var(--card2);padding:11px;border-radius:12px;font-size:12px;color:var(--muted);line-height:1.6;">
       <div>• <strong>Starter:</strong> 15 Hrs (10 Valid Days) + 10,000 Gems = ₹1,000 / $12</div>
       <div>• <strong>Silver:</strong> 30 Hrs (15 Valid Days) + 30,000 Gems = ₹3,000 / $36</div>
       <div>• <strong>Gold VIP:</strong> 45 Hrs (20 Valid Days) + 100,000 Gems = ₹10,000 / $120</div>
     </div>
   </div>
+</div>
 
-  <!-- GLOBAL PAYOUT & BANKING -->
-  <div class="section-card">
-    <h3 style="font-size:15px;margin-bottom:8px;">🏦 Global Payout & Banking</h3>
+<!-- MONEY TRANSFER / DIAMOND WITHDRAWAL MODAL -->
+<div id="moneyTransferModal" class="center-modal hidden">
+  <div class="modal-box" style="text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-size:17px;font-weight:800;">🏦 Money Transfer (Withdraw Gems)</h3>
+      <button type="button" class="icon-pill" onclick="document.getElementById('moneyTransferModal').classList.add('hidden')">✕</button>
+    </div>
+    <div style="background:var(--card2);padding:10px;border-radius:12px;margin-bottom:10px;font-size:12px;">
+      Available Balance: <strong style="color:var(--cyan);">💎 <span id="withdrawModalGems">0</span> Gems</strong><br/>
+      <span style="color:var(--muted);font-size:11px;">Rate: 10,000 Gems = ₹1,000 ($12)</span>
+    </div>
     <select id="payoutMethodSelect" class="input-box">
       <option value="India Bank (IMPS / NEFT / UPI)">🇮🇳 India Bank (IMPS / NEFT / UPI)</option>
       <option value="Global Bank (IBAN / SWIFT)">🌍 Global Bank (IBAN / SWIFT)</option>
@@ -672,83 +936,11 @@
     </select>
     <input id="bankAccountInput" type="text" class="input-box" placeholder="Account Number / IBAN / PayPal Email" />
     <input id="bankCodeInput" type="text" class="input-box" placeholder="IFSC / SWIFT / Routing Code" />
-    <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw Gems (10,000 = ₹1,000)</button>
-  </div>
-
-  <!-- 24/7 SMART AUTO-REPLY CUSTOMER SUPPORT -->
-  <div class="section-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="font-size:15px;">🎧 24/7 Customer Support</h3>
-      <span style="font-size:10px;color:#34d399;font-weight:800;">● Auto-Reply Online</span>
-    </div>
-    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;">
-      <button type="button" class="tab-chip" onclick="sendSupportQuery('Coin recharge problem')">🪙 Coin Issue</button>
-      <button type="button" class="tab-chip" onclick="sendSupportQuery('Diamond withdrawal help')">💎 Withdrawal</button>
-      <button type="button" class="tab-chip" onclick="sendSupportQuery('How to get VIP level?')">👑 VIP Info</button>
-      <button type="button" class="tab-chip" onclick="sendSupportQuery('Video call problem')">📹 Video Call</button>
-    </div>
-    <div id="supportChatBox" style="background:var(--card2);border-radius:12px;padding:10px;max-height:150px;overflow-y:auto;font-size:12px;margin-bottom:8px;display:flex;flex-direction:column;gap:6px;">
-      <div style="background:rgba(16,185,129,0.16);padding:7px 9px;border-radius:10px;">
-        <strong style="color:#34d399;">Support Bot:</strong> Namaste! Maja hi Maja Help Center mein swagat hai. Apna sawal likhein ya upar button dabayein.
-      </div>
-    </div>
-    <div style="display:flex;gap:8px;">
-      <input id="supportInput" type="text" class="input-box" style="margin:0;" placeholder="Type your problem here..." onkeydown="if(event.key==='Enter') sendSupportQuery()" />
-      <button type="button" class="btn-primary" style="width:auto;padding:0 16px;" onclick="sendSupportQuery()">Send</button>
-    </div>
+    <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw Gems</button>
   </div>
 </div>
 
-<!-- OTHER USER / HOST PUBLIC PROFILE MODAL (HAS COIN VIDEO CALL + MESSAGE + SEPARATE FANS/FOLLOWING/FRIENDS + MOMENTS) -->
-<div id="otherUserProfileModal" class="center-modal hidden">
-  <div class="modal-box" style="text-align:left;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span style="font-size:13px;font-weight:800;color:var(--gold);">Host Profile</span>
-      <button type="button" class="icon-pill" onclick="document.getElementById('otherUserProfileModal').classList.add('hidden')">✕</button>
-    </div>
-    <div style="display:flex;align-items:center;gap:12px;">
-      <div id="otherAvatarFrame" class="dp-frame-wrap frame-vip">
-        <div id="otherProfAvatar" class="avatar-circle" style="width:64px;height:64px;font-size:26px;">S</div>
-      </div>
-      <div style="flex:1;">
-        <div style="display:flex;align-items:center;gap:6px;">
-          <h3 id="otherProfName" style="font-size:18px;font-weight:800;">Sophia</h3>
-          <span class="lvl-badge badge-vip">👑 VIP</span>
-        </div>
-        <p id="otherProfMeta" style="font-size:12px;color:var(--muted);margin-top:2px;">🇺🇸 United States • Online</p>
-        <p id="otherProfBio" style="font-size:12px;color:#d1d5db;margin-top:2px;">Live dancer & global host</p>
-      </div>
-    </div>
-
-    <!-- SEPARATE FANS / FOLLOWING / FRIENDS FOR OTHER USER -->
-    <div class="stats-trio">
-      <div class="stat-cell" onclick="openSocialListModal('FANS', currentViewedHost.name)">
-        <div style="font-size:15px;font-weight:900;" id="otherFansCount">1,240</div>
-        <div style="font-size:11px;color:var(--muted);">Fans</div>
-      </div>
-      <div class="stat-cell" onclick="openSocialListModal('FOLLOWING', currentViewedHost.name)">
-        <div style="font-size:15px;font-weight:900;" id="otherFollowingCount">85</div>
-        <div style="font-size:11px;color:var(--muted);">Following</div>
-      </div>
-      <div class="stat-cell" onclick="openSocialListModal('FRIENDS', currentViewedHost.name)">
-        <div style="font-size:15px;font-weight:900;" id="otherFriendsCount">42</div>
-        <div style="font-size:11px;color:var(--muted);">Friends</div>
-      </div>
-    </div>
-
-    <!-- ACTION BUTTONS: FOLLOW + MESSAGE + COIN VIDEO CALL (ONLY ON OTHER PROFILES) -->
-    <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:7px;margin-bottom:12px;">
-      <button id="otherFollowBtn" type="button" class="btn-secondary" style="padding:9px 4px;font-size:12px;" onclick="toggleOtherHostFollow()">+ Follow</button>
-      <button type="button" class="btn-secondary" style="padding:9px 4px;font-size:12px;" onclick="openPrivateChat(currentViewedHost.name)">💬 Message</button>
-      <button type="button" class="btn-primary" style="padding:9px 4px;font-size:12px;" onclick="startCoinVideoCall(currentViewedHost.name)">📹 Call (🪙50/m)</button>
-    </div>
-
-    <div style="font-size:12px;font-weight:800;margin-bottom:6px;">📸 Posted Photos & Videos</div>
-    <div id="otherMomentsGrid" class="moments-grid"></div>
-  </div>
-</div>
-
-<!-- SEPARATE FANS / FOLLOWING / FRIENDS LIST MODAL (NEVER MIXED TOGETHER) -->
+<!-- SEPARATE FANS / FOLLOWING / FRIENDS LIST MODAL -->
 <div id="socialListModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -764,7 +956,7 @@
   </div>
 </div>
 
-<!-- MOMENT VIEWER MODAL (LIKE, COMMENT, GIFT, DELETE) -->
+<!-- MOMENT VIEWER MODAL -->
 <div id="momentViewerModal" class="center-modal hidden">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -797,22 +989,22 @@
   </div>
 </div>
 
-<!-- VIP & LEVEL PRIVILEGES CENTER (AUTO-PLAYING FRAMES + ENTRY PREVIEW) -->
+<!-- VIP & LEVEL PRIVILEGES CENTER -->
 <div id="privilegesCenterModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;max-width:420px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <h3 style="font-size:16px;font-weight:900;color:var(--gold);">👑 VIP & Level Privileges</h3>
       <button type="button" class="icon-pill" onclick="document.getElementById('privilegesCenterModal').classList.add('hidden')">✕</button>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">All DP frames auto-play continuously. Tap Preview Entry to see room effect:</p>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">All DP frames auto-play continuously. Tap Entry to preview room effect:</p>
 
     <div style="display:flex;flex-direction:column;gap:10px;">
       <div style="background:var(--card2);padding:10px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:12px;">
-          <div class="dp-frame-wrap frame-lv1"><div class="avatar-circle" style="width:44px;height:44px;">L1</div></div>
+          <div class="dp-frame-wrap frame-lv1"><div class="avatar-circle" style="width:44px;height:44px;">L5</div></div>
           <div>
-            <div style="font-size:13px;font-weight:800;color:#7dd3fc;">Lv.1 – Lv.19 Starter</div>
-            <div style="font-size:10px;color:var(--muted);">Any Recharge (150+ Coins)</div>
+            <div style="font-size:13px;font-weight:800;color:#7dd3fc;">Lv.1 – Lv.19 (Lv.5 Unlocks Families)</div>
+            <div style="font-size:10px;color:var(--muted);">Recharge 150+ Coins</div>
           </div>
         </div>
         <button type="button" class="icon-pill" onclick="previewEntryEffect('lv')">▶️ Entry</button>
@@ -854,39 +1046,13 @@
   </div>
 </div>
 
-<!-- FULL DUAL LEADERBOARD MODAL -->
-<div id="leaderboardModal" class="center-modal hidden">
-  <div class="modal-box" style="text-align:left;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="font-size:17px;font-weight:900;color:var(--gold);">🏆 Global Top 1, 2, 3</h3>
-      <button type="button" class="icon-pill" onclick="document.getElementById('leaderboardModal').classList.add('hidden')">✕</button>
-    </div>
-    <div style="background:var(--card2);padding:11px;border-radius:14px;margin-bottom:10px;">
-      <div style="font-size:13px;font-weight:800;color:var(--cyan);margin-bottom:6px;">💎 Top 3 Earning Hosts</div>
-      <div style="font-size:12px;line-height:1.8;">
-        <div>🥇 <strong>Sophia 🇺🇸</strong> — 1,42,500 Gems</div>
-        <div>🥈 <strong>Aarav 🇮🇳</strong> — 98,200 Gems</div>
-        <div>🥉 <strong>Layla 🇦🇪</strong> — 76,400 Gems</div>
-      </div>
-    </div>
-    <div style="background:var(--card2);padding:11px;border-radius:14px;">
-      <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px;">🎁 Top 3 Gift Senders</div>
-      <div id="fullSenderLeaderboard" style="font-size:12px;line-height:1.8;">
-        <div>🥇 <strong>Sultan 🇦🇪</strong> — 2,50,000 Coins</div>
-        <div>🥈 <strong>Vikram 🇮🇳</strong> — 1,15,000 Coins</div>
-        <div>🥉 <strong>Alex 🇺🇸</strong> — 64,000 Coins</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- PRIVATE 1-ON-1 CHAT MODAL (WITH 🌐 TRANSLATE & AUTO-TRANSLATE) -->
+<!-- PRIVATE 1-ON-1 CHAT MODAL -->
 <div id="privateChatModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <div>
         <h3 id="privateChatPartnerName" style="font-size:16px;font-weight:800;">Sophia</h3>
-        <span style="font-size:10px;color:#67e8f9;">🌐 Translating to <span id="chatTargetLangLabel">Hindi / English</span></span>
+        <span style="font-size:10px;color:#67e8f9;">🌐 Real-Time Chat Translation</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="icon-pill" style="font-size:10px;" onclick="toggleAutoTranslate()">Auto: <span id="modalAutoTransState">ON</span></button>
@@ -901,7 +1067,7 @@
   </div>
 </div>
 
-<!-- SETTINGS MODAL (6 OPTIONS: ACCOUNT SETTINGS -> ONLY DELETE ACCOUNT, BLOCKED, PRIVACY, TERMS, UPDATES, LOGOUT) -->
+<!-- SETTINGS MODAL (6 OPTIONS: ACCOUNT SETTINGS -> ONLY DELETE ACCOUNT) -->
 <div id="settingsModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -914,14 +1080,14 @@
     <div class="settings-row" onclick="openBlockedAccountsModal()">
       <span>🚫 Blocked Accounts</span><span style="color:var(--muted);">›</span>
     </div>
-    <div class="settings-row" onclick="openLegalDocModal('🔒 Privacy Policy', 'Maja hi Maja protects your personal data, camera/mic permissions, and payment records. Camera & microphone are active only during live broadcasts or 1-on-1 calls with your permission. We never sell user data to third parties.')">
+    <div class="settings-row" onclick="openLegalDocModal('🔒 Privacy Policy', 'Maja hi Maja protects your personal data, camera/mic permissions, and payment records. Camera & microphone are active only during live broadcasts or 1-on-1 calls with your permission.')">
       <span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="openLegalDocModal('📜 Terms of Service', '1. Users must be 18+ years old.\n2. Nudity, hate speech, or fraud leads to instant permanent ban.\n3. Welcome Free Coins are limited to 1 claim per device.\n4. Host withdrawal rate is 10,000 Gems = ₹1,000 ($12).')">
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v2.6.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v2.7.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -952,7 +1118,7 @@
   </div>
 </div>
 
-<!-- LEGAL DOC MODAL (PRIVACY / TERMS) -->
+<!-- LEGAL DOC MODAL -->
 <div id="legalDocModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1013,7 +1179,7 @@
     </div>
 
     <div class="top-actions">
-      <div class="icon-pill" onclick="openLeaderboardModal()">🏆 Top</div>
+      <div class="icon-pill" onclick="openLeaderboardModal('HOSTS')">🏆 Top</div>
       <div class="icon-pill">👁 <span id="liveViewersCount">128</span></div>
       <button id="viewerReportBtn" type="button" class="icon-pill hidden" onclick="reportRoom()">⚠️</button>
       <button id="viewerBlockBtn" type="button" class="icon-pill hidden" onclick="blockRoom()">🚫</button>
@@ -1026,11 +1192,12 @@
     <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
     <button id="partyHostLayoutBtn" type="button" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="hostSwitchPartyLayout()">🎛️ Layout: 3 Boxes</button>
     <button type="button" class="sub-pill" style="color:#67e8f9;" onclick="toggleAutoTranslate()">🌐 Trans: <span id="liveAutoTransState">ON</span></button>
-    <div class="sub-pill" style="color:var(--cyan);" onclick="openDiamondWithdrawModal()">💎 <span id="liveGemsEarned">0</span></div>
+    <div class="sub-pill" style="color:var(--cyan);" onclick="openMoneyTransferModal()">💎 <span id="liveGemsEarned">0</span></div>
     <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
   </div>
 
-  <div id="floatingWishCard" class="floating-wish-card" onclick="handleWishStickerTap()">
+  <!-- WISH STICKER ONLY APPEARS WHEN HOST EXPLICITLY CONFIRMED IT -->
+  <div id="floatingWishCard" class="floating-wish-card hidden" onclick="handleWishStickerTap()">
     <div class="wish-tag">WISH</div>
     <div class="wish-icon" id="screenWishIcon">👑</div>
     <div class="wish-prog" id="screenWishProg">0 / 1</div>
@@ -1089,14 +1256,14 @@
 
   <div id="entryBannerStage"></div>
   <div id="giftAnimStage"></div>
-  <div id="liveChatArea" class="live-chat-area solo-chat-margin"></div>
+  <div id="liveChatArea" class="live-chat-area"></div>
 
   <div class="live-bottom-bar">
     <input id="liveChatInput" type="text" class="live-chat-input" placeholder="Say something..." onkeydown="if(event.key==='Enter') sendLiveChat()" />
     <button type="button" class="round-ctrl" onclick="sendLiveChat()">➤</button>
     <button type="button" class="round-ctrl" id="camToggleBtn" onclick="toggleCamera()">📹</button>
     <button type="button" class="round-ctrl" id="micToggleBtn" onclick="toggleMic()">🎤</button>
-    <button type="button" class="round-ctrl" onclick="toggleBeauty()">✨</button>
+    <button type="button" class="round-ctrl" onclick="openBeautyFilterSheet()">✨</button>
     <button type="button" class="round-ctrl" onclick="flipCamera()">🔄</button>
     <button type="button" class="gift-trigger-btn" onclick="openGiftStore()">🎁</button>
   </div>
@@ -1167,6 +1334,12 @@
     { id: 4, host: 'Chloe', flag: '🇬🇧', country: '🇬🇧 United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host' }
   ];
 
+  const SAMPLE_FAMILIES = [
+    { id: 1, badge: '👑', name: 'Royal Empire', captain: 'Sophia 🇺🇸', members: 148, bio: 'Top global VIP streaming family' },
+    { id: 2, badge: '🦁', name: 'Mumbai Lions', captain: 'Aarav 🇮🇳', members: 96, bio: 'PK champions & music lovers' },
+    { id: 3, badge: '💎', name: 'Dubai Diamonds', captain: 'Layla 🇦🇪', members: 112, bio: 'Party room & chill squad' }
+  ];
+
   const CONTEST_BY_COUNTRY = {
     '🇮🇳 India': 'India Super Star Contest',
     '🇺🇸 United States': 'USA Crown League',
@@ -1185,6 +1358,8 @@
     fansList: ['Sophia 🇺🇸', 'Aarav 🇮🇳', 'Riya 🇮🇳'],
     followingList: ['Sophia 🇺🇸', 'Layla 🇦🇪'],
     blockedUsers: [],
+    joinedFamilyId: 1,
+    myCreatedFamily: null,
     myMoments: [
       { id: 101, type: 'emoji', icon: '🌅', caption: 'First day on Maja hi Maja!', likes: 24, owner: 'Me' },
       { id: 102, type: 'emoji', icon: '🎤', caption: 'Late night singing session', likes: 41, owner: 'Me' }
@@ -1203,9 +1378,14 @@
       { id: 3, occupied: false, name: 'Audio 3', icon: '🎤' },
       { id: 4, occupied: false, name: 'Audio 4', icon: '🎤' }
     ],
+    // WISH STICKER IS OFF BY DEFAULT UNTIL CONFIRMED BY HOST
+    wishConfirmed: false,
+    pendingWishGift: GIFTS[5],
     targetGift: GIFTS[5], targetQty: 1, targetReceived: 0,
     premiumLocked: false, premiumEntryGift: GIFTS[5], sheetPurpose: 'SEND',
-    isHostOwnRoom: true, beautyOn: true, camOn: true, micOn: true,
+    isHostOwnRoom: true,
+    beautySmooth: 60, beautyBright: 55, beautyRosy: 50, filterPreset: 'none',
+    camOn: true, micOn: true,
     facingMode: 'user', stream: null, timerInterval: null, viewersCount: 128,
     pkMyScore: 0, pkRivalScore: 120
   };
@@ -1228,6 +1408,7 @@
   renderPreLiveTargets();
   renderMyMoments();
   renderInboxThreads();
+  renderFamiliesList();
 
   // --- LOGIN & DEVICE-BASED 1-TIME WELCOME BONUS ---
   function loginAsUser(provider) {
@@ -1266,7 +1447,6 @@
     state.country = document.getElementById('setupCountryInput').value;
     document.getElementById('profileSetupModal').classList.add('hidden');
 
-    // CHECK DEVICE FLAG: FIRST LOGIN COINS ONLY ONCE PER DEVICE
     const alreadyClaimedOnDevice = localStorage.getItem('maja_device_bonus_claimed') === 'true';
     if (!alreadyClaimedOnDevice) {
       state.coins = 0;
@@ -1288,18 +1468,17 @@
       document.getElementById('processingModal').classList.add('hidden');
       state.coins += 200;
       updateProfileUI();
-      // ONE-TIME PURCHASE OFFER POPUP AFTER PROCESSING
       document.getElementById('oneTimeOfferModal').classList.remove('hidden');
     }, 1500);
   }
 
-  // --- TANGO COIN STORE & LEVEL / VIP / ROYAL VIP TIER SYSTEM ---
+  // --- LEVEL / VIP / ROYAL VIP SYSTEM ---
   function getUserTierInfo() {
     const r = state.totalRechargedCoins;
     if (r >= 200000) return { level: 50, frame: 'frame-royal', badgeClass: 'badge-royal', badgeText: '💎 ROYAL VIP', entryType: 'royal' };
     if (r >= 50000) return { level: Math.min(45, 31 + Math.floor((r - 50000) / 10000)), frame: 'frame-vip', badgeClass: 'badge-vip', badgeText: '👑 VIP', entryType: 'vip' };
     if (r >= 10000) return { level: Math.min(30, 20 + Math.floor((r - 10000) / 4000)), frame: 'frame-lv20', badgeClass: 'badge-lv', badgeText: 'Lv.' + Math.min(30, 20 + Math.floor((r - 10000) / 4000)), entryType: 'lv' };
-    if (r > 0) return { level: Math.max(1, Math.min(19, Math.ceil(r / 500))), frame: 'frame-lv1', badgeClass: 'badge-lv', badgeText: 'Lv.' + Math.max(1, Math.min(19, Math.ceil(r / 500))), entryType: 'lv' };
+    if (r > 0) return { level: Math.max(1, Math.min(19, Math.ceil(r / 400))), frame: 'frame-lv1', badgeClass: 'badge-lv', badgeText: 'Lv.' + Math.max(1, Math.min(19, Math.ceil(r / 400))), entryType: 'lv' };
     return { level: 0, frame: '', badgeClass: '', badgeText: '', entryType: 'none' };
   }
 
@@ -1321,12 +1500,57 @@
     const newTier = getUserTierInfo();
     alert(`✅ Payment of ₹${priceInr} Successful!\n+${coinsAdded.toLocaleString()} Coins added to your wallet.`);
     if (newTier.level > prevTier) {
-      alert(`🎉 LEVEL UP! You are now ${newTier.badgeText}! Your animated DP frame is now active!`);
+      alert(`🎉 LEVEL UP! You are now ${newTier.badgeText}!`);
     }
     openCoinStoreModal();
   }
 
-  // --- DP CIRCLE CROPPER (DRAG & ZOOM) + CHANGE / DELETE ---
+  // --- FAMILIES (LEVEL 5+ REQUIRED TO CREATE) ---
+  function openFamiliesScreen() {
+    const lv = getUserTierInfo().level;
+    document.getElementById('familyUserLevelLabel').textContent = 'Lv.' + lv;
+    renderFamiliesList();
+    document.getElementById('familiesScreen').classList.remove('hidden');
+  }
+
+  function handleCreateFamilyClick() {
+    const lv = getUserTierInfo().level;
+    if (lv < 5) {
+      if (confirm(`🔒 Level 5 Required!\n\nYou are currently Level ${lv}. You must reach at least Level 5 to create a Family.\n\nWould you like to recharge coins now to reach Level 5?`)) {
+        openCoinStoreModal();
+      }
+      return;
+    }
+    document.getElementById('createFamilyModal').classList.remove('hidden');
+  }
+
+  function submitNewFamily() {
+    const name = document.getElementById('newFamilyNameInput').value.trim();
+    const badge = document.getElementById('newFamilyBadgeInput').value;
+    const bio = document.getElementById('newFamilyBioInput').value.trim() || 'Official Maja hi Maja Family';
+    if (!name) { alert('Please enter a Family Name.'); return; }
+    state.myCreatedFamily = { badge, name, bio };
+    document.getElementById('myCreatedFamilyCard').classList.remove('hidden');
+    document.getElementById('myFamilyNameTitle').textContent = `${badge} ${name}`;
+    document.getElementById('myFamilyBioText').textContent = bio;
+    document.getElementById('createFamilyModal').classList.add('hidden');
+    alert(`🎉 Congratulations! Your Family "${badge} ${name}" has been created!`);
+  }
+
+  function renderFamiliesList() {
+    const box = document.getElementById('familiesListContainer');
+    if (!box) return;
+    box.innerHTML = SAMPLE_FAMILIES.map(f => `
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <div>
+          <div style="font-size:14px;font-weight:800;">${f.badge} ${f.name}</div>
+          <div style="font-size:11px;color:var(--muted);">Captain: ${f.captain} • ${f.members} Members</div>
+        </div>
+        <button type="button" class="icon-pill" style="background:${state.joinedFamilyId === f.id ? 'var(--green)' : 'var(--pink)'};" onclick="state.joinedFamilyId=${f.id};renderFamiliesList();">${state.joinedFamilyId === f.id ? '✓ Joined' : '+ Join'}</button>
+      </div>`).join('');
+  }
+
+  // --- DP CIRCLE CROPPER ---
   function openDpCropper(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -1407,27 +1631,37 @@
     document.getElementById('profGems').textContent = state.gems.toLocaleString();
     document.getElementById('profName').textContent = state.userName;
     document.getElementById('profBio').textContent = state.bio;
-    document.getElementById('profMeta').textContent = `ID: 882910 • ${state.country} • ${state.gender}`;
+    document.getElementById('profMeta').textContent = `${state.country} • ${state.gender}`;
     document.getElementById('previewCountryBadge').textContent = state.country;
 
-    // Tier Frame & Badge
-    const tier = getUserTierInfo();
-    const frameWrap = document.getElementById('profAvatarFrame');
-    frameWrap.className = 'dp-frame-wrap ' + tier.frame;
-    const badgeEl = document.getElementById('profLevelBadge');
-    badgeEl.innerHTML = tier.badgeText ? `<span class="lvl-badge ${tier.badgeClass}">${tier.badgeText}</span>` : '';
+    if (document.getElementById('subProfName')) {
+      document.getElementById('subProfName').textContent = state.userName;
+      document.getElementById('subProfMeta').textContent = `${state.country} • ${state.gender}`;
+      document.getElementById('subProfBio').textContent = state.bio;
+    }
 
-    // Fans / Following / Friends Counters
+    const tier = getUserTierInfo();
+    document.getElementById('profAvatarFrame').className = 'dp-frame-wrap ' + tier.frame;
+    if (document.getElementById('subProfAvatarFrame')) document.getElementById('subProfAvatarFrame').className = 'dp-frame-wrap ' + tier.frame;
+    document.getElementById('profLevelBadge').innerHTML = tier.badgeText ? `<span class="lvl-badge ${tier.badgeClass}">${tier.badgeText}</span>` : '';
+    document.getElementById('menuUserLevelText').textContent = `Lv.${tier.level} ›`;
+
     const friends = state.fansList.filter(u => state.followingList.includes(u));
     document.getElementById('countFans').textContent = state.fansList.length;
     document.getElementById('countFollowing').textContent = state.followingList.length;
     document.getElementById('countFriends').textContent = friends.length;
 
-    ['profAvatar','setupAvatarPreview','editAvatarPreview','soloCamOffAvatar'].forEach(renderAvatarElement);
+    ['profAvatar','subProfAvatar','setupAvatarPreview','editAvatarPreview','soloCamOffAvatar'].forEach(renderAvatarElement);
     if (state.isHostOwnRoom) renderAvatarElement('liveHostAvatar');
   }
 
-  // --- SEPARATE FANS / FOLLOWING / FRIENDS LISTS (NEVER MIXED) ---
+  function openMyProfilePostsScreen() {
+    updateProfileUI();
+    renderMyMoments();
+    document.getElementById('myProfilePostsScreen').classList.remove('hidden');
+  }
+
+  // --- SEPARATE FANS / FOLLOWING / FRIENDS ---
   function openSocialListModal(tab, hostOwnerName = null) {
     document.getElementById('socialListModal').classList.remove('hidden');
     switchSocialTab(tab, hostOwnerName);
@@ -1472,7 +1706,7 @@
     }).join('');
   }
 
-  // --- PHOTO & VIDEO POSTS (MOMENTS) ---
+  // --- MOMENTS (PHOTO & VIDEO POSTS) ---
   function handleMomentSelected(e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -1496,6 +1730,7 @@
 
   function renderMyMoments() {
     const grid = document.getElementById('myMomentsGrid');
+    if (!grid) return;
     grid.innerHTML = state.myMoments.map(m => `
       <div class="moment-tile" onclick="openMomentViewer(${m.id}, true)">
         ${m.type === 'image' ? `<img src="${m.src}" alt="Post" />` : m.type === 'video' ? `<video src="${m.src}" muted></video><span class="moment-badge">▶️ Video</span>` : `<div style="font-size:34px;">${m.icon}</div>`}
@@ -1544,7 +1779,7 @@
     document.getElementById('momentViewerModal').classList.add('hidden');
   }
 
-  // --- OTHER USER PROFILE & COIN-BASED 1-ON-1 VIDEO CALL ---
+  // --- FULL-SCREEN OTHER HOST PROFILE & COIN VIDEO CALL ---
   function openOtherUserProfile(hostName) {
     const found = SAMPLE_ROOMS.find(r => r.host === hostName) || { host: hostName, flag: '🌍', country: '🌍 Global', bio: 'Verified Maja hi Maja Creator' };
     currentViewedHost = found;
@@ -1553,8 +1788,7 @@
     document.getElementById('otherProfMeta').textContent = `${found.country || found.flag} • Online`;
     document.getElementById('otherProfBio').textContent = found.bio || 'Live host on Maja hi Maja';
     const isFollowing = state.followingList.some(x => x.startsWith(found.host));
-    const fBtn = document.getElementById('otherFollowBtn');
-    fBtn.textContent = isFollowing ? '✓ Following' : '+ Follow';
+    document.getElementById('otherFollowBtn').textContent = isFollowing ? '✓ Following' : '+ Follow';
     document.getElementById('otherMomentsGrid').innerHTML = ['💃','🎶','✨'].map((ic, idx) => `
       <div class="moment-tile" onclick="openMomentViewer(${idx}, false)">
         <div style="font-size:32px;">${ic}</div>
@@ -1608,7 +1842,46 @@
     document.getElementById('coinVideoCallScreen').classList.add('hidden');
   }
 
-  // --- REAL CHAT TRANSLATE (LIVE ROOM + PRIVATE MESSAGES ONLY) ---
+  // --- CLICKABLE LEADERBOARD (TOP EARNING HOSTS & TOP GIFT SENDERS) ---
+  function openLeaderboardModal(tab = 'HOSTS') {
+    document.getElementById('leaderboardModal').classList.remove('hidden');
+    switchLeaderboardTab(tab);
+  }
+
+  function switchLeaderboardTab(tab) {
+    document.getElementById('lbTabHosts').classList.toggle('active', tab === 'HOSTS');
+    document.getElementById('lbTabSenders').classList.toggle('active', tab === 'SENDERS');
+    const box = document.getElementById('leaderboardContentBox');
+    if (tab === 'HOSTS') {
+      const hosts = [
+        { rank: '🥇 #1', name: 'Sophia', flag: '🇺🇸', score: (142500 + (state.isHostOwnRoom ? state.gems : 0)).toLocaleString() + ' Gems' },
+        { rank: '🥈 #2', name: 'Aarav', flag: '🇮🇳', score: '98,200 Gems' },
+        { rank: '🥉 #3', name: 'Layla', flag: '🇦🇪', score: '76,400 Gems' },
+        { rank: '#4', name: 'Chloe', flag: '🇬🇧', score: '54,100 Gems' }
+      ];
+      box.innerHTML = hosts.map(h => `
+        <div style="background:var(--card2);padding:10px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;cursor:pointer;" onclick="document.getElementById('leaderboardModal').classList.add('hidden');openOtherUserProfile('${h.name}')">
+          <div><strong style="color:var(--gold);margin-right:6px;">${h.rank}</strong> <strong>${h.name} ${h.flag}</strong></div>
+          <span style="font-size:12px;color:var(--cyan);font-weight:800;">💎 ${h.score}</span>
+        </div>`).join('');
+    } else {
+      const senders = [
+        { rank: '🥇 #1', name: 'Sultan', flag: '🇦🇪', score: '2,50,000 Coins' },
+        { rank: '🥈 #2', name: 'Vikram', flag: '🇮🇳', score: '1,15,000 Coins' },
+        { rank: '🥉 #3', name: 'Alex', flag: '🇺🇸', score: '64,000 Coins' }
+      ];
+      if (state.totalRechargedCoins > 0) {
+        senders.unshift({ rank: '🔥 VIP', name: state.userName, flag: state.country.split(' ')[0], score: state.totalRechargedCoins.toLocaleString() + ' Coins' });
+      }
+      box.innerHTML = senders.map(s => `
+        <div style="background:var(--card2);padding:10px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;">
+          <div><strong style="color:var(--gold);margin-right:6px;">${s.rank}</strong> <strong>${s.name} ${s.flag}</strong></div>
+          <span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 ${s.score}</span>
+        </div>`).join('');
+    }
+  }
+
+  // --- REAL CHAT TRANSLATE ---
   function getTranslatedText(raw) {
     const dict = {
       'hello': 'नमस्ते (Hello)',
@@ -1684,51 +1957,56 @@
     renderInboxThreads();
   }
 
-  // --- DIAMOND CLICK WITHDRAWAL ---
-  function openDiamondWithdrawModal() {
-    switchTab('profileScreen');
-    setTimeout(() => {
-      alert(`💎 Your Gems Balance: ${state.gems.toLocaleString()} Gems\nExchange Rate: 10,000 Gems = ₹1,000 ($12)\n\nFill your Bank / UPI / PayPal details below to withdraw!`);
-    }, 150);
+  // --- FULL-SCREEN 24/7 CUSTOMER SUPPORT (ENGLISH SUPPORT TEAM ONLY) ---
+  function openFullSupportScreen() {
+    document.getElementById('fullSupportScreen').classList.remove('hidden');
   }
 
-  // --- VIP PRIVILEGES ENTRY EFFECT PREVIEW ---
-  function previewEntryEffect(type) {
-    const st = document.getElementById('entryBannerStage');
-    document.getElementById('privilegesCenterModal').classList.add('hidden');
-    if (type === 'royal') {
-      st.innerHTML = `<div class="entry-slide entry-royal">💎✨ ROYAL VIP ${state.userName} ENTERED THE ROOM! ✨💎</div>`;
-    } else if (type === 'vip') {
-      st.innerHTML = `<div class="entry-slide entry-vip">👑 VIP ${state.userName} joined with Golden Aura!</div>`;
-    } else {
-      st.innerHTML = `<div class="entry-slide entry-lv">⚡ Lv.15 ${state.userName} entered the live room!</div>`;
-    }
-    setTimeout(() => { st.innerHTML = ''; }, 3500);
-  }
-
-  // --- 24/7 SMART AUTO-REPLY CUSTOMER SUPPORT ---
-  function sendSupportQuery(preset = null) {
+  function sendSupportQuery() {
     const inp = document.getElementById('supportInput');
-    const msg = preset || inp.value.trim();
+    const msg = inp.value.trim();
     if (!msg) return;
     const box = document.getElementById('supportChatBox');
-    box.innerHTML += `<div style="background:rgba(255,46,116,0.2);padding:7px 9px;border-radius:10px;align-self:flex-end;"><strong>You:</strong> ${msg}</div>`;
-    if (!preset) inp.value = '';
+    box.innerHTML += `<div style="background:rgba(255,46,116,0.22);padding:10px 12px;border-radius:14px;align-self:flex-end;max-width:85%;"><strong>You:</strong> ${msg}</div>`;
+    inp.value = '';
 
-    let reply = 'Thank you! Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' created. Our support team will reply within 24 hours.';
+    let reply = 'Thank you for contacting Maja hi Maja Support. Your Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' has been logged, and our Support Team will review it shortly.';
     const low = msg.toLowerCase();
-    if (low.includes('coin') || low.includes('recharge')) reply = '🪙 Coins turant wallet mein add hote hain. Agar payment kat gaya hai toh 5 min wait karein ya apna Order ID yahan bhejein.';
-    else if (low.includes('withdraw') || low.includes('diamond') || low.includes('gem')) reply = '💎 Minimum 10,000 Gems = ₹1,000 ($12). Profile mein apna Bank/UPI ya PayPal dal kar Withdraw dabayein (24-48 hrs mein transfer hoga).';
-    else if (low.includes('vip') || low.includes('level')) reply = '👑 Koi bhi coin pack kharidne par Lv.1 shuru hota hai. 50,000+ Coins par VIP Crown aur 2,00,000+ Coins par Royal VIP milta hai!';
-    else if (low.includes('call') || low.includes('video')) reply = '📹 Kisi bhi doosre host ki profile khol kar "Call (🪙50/m)" button dabayein. Apni profile par call button nahi dikhta.';
+    if (low.includes('coin') || low.includes('recharge') || low.includes('payment')) {
+      reply = 'Coins are credited instantly after payment confirmation. If your balance has not updated yet, please wait 5 minutes or share your transaction ID here.';
+    } else if (low.includes('withdraw') || low.includes('diamond') || low.includes('gem') || low.includes('money')) {
+      reply = 'The minimum withdrawal threshold is 10,000 Gems (₹1,000 / $12). Please submit your Bank, UPI, or PayPal details under Money Transfer in your Profile.';
+    } else if (low.includes('vip') || low.includes('level') || low.includes('family')) {
+      reply = 'Recharging any coin pack activates your User Level. Reaching Level 5 unlocks Family creation, while 50,000+ Coins unlocks VIP status.';
+    } else if (low.includes('call') || low.includes('video')) {
+      reply = 'You can start a 1-on-1 video call from any host profile at 50 Coins per minute.';
+    }
 
     setTimeout(() => {
-      box.innerHTML += `<div style="background:rgba(16,185,129,0.16);padding:7px 9px;border-radius:10px;"><strong style="color:#34d399;">Support Bot:</strong> ${reply}</div>`;
+      box.innerHTML += `<div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;"><strong style="color:#34d399;">Support Team:</strong> ${reply}</div>`;
       box.scrollTop = box.scrollHeight;
     }, 450);
   }
 
-  // --- SETTINGS (6 OPTIONS, ACCOUNT SETTINGS -> ONLY DELETE ACCOUNT) ---
+  // --- PROFILE SUB-MODALS ---
+  function openAgencyScreen() { document.getElementById('agencyModal').classList.remove('hidden'); }
+  function openEarningsTargetsModal() { document.getElementById('earningsTargetsModal').classList.remove('hidden'); }
+  function openMoneyTransferModal() {
+    document.getElementById('withdrawModalGems').textContent = state.gems.toLocaleString();
+    document.getElementById('moneyTransferModal').classList.remove('hidden');
+  }
+  function openPrivilegesCenterModal() { document.getElementById('privilegesCenterModal').classList.remove('hidden'); }
+
+  function previewEntryEffect(type) {
+    const st = document.getElementById('entryBannerStage');
+    document.getElementById('privilegesCenterModal').classList.add('hidden');
+    if (type === 'royal') st.innerHTML = `<div class="entry-slide entry-royal">💎✨ ROYAL VIP ${state.userName} ENTERED THE ROOM! ✨💎</div>`;
+    else if (type === 'vip') st.innerHTML = `<div class="entry-slide entry-vip">👑 VIP ${state.userName} joined with Golden Aura!</div>`;
+    else st.innerHTML = `<div class="entry-slide entry-lv">⚡ Lv.${Math.max(1, getUserTierInfo().level)} ${state.userName} entered the live room!</div>`;
+    setTimeout(() => { st.innerHTML = ''; }, 3500);
+  }
+
+  // --- SETTINGS (6 OPTIONS) ---
   function openSettingsModal() { document.getElementById('settingsModal').classList.remove('hidden'); }
   function openAccountSettingsSubModal() {
     document.getElementById('settingsModal').classList.add('hidden');
@@ -1763,9 +2041,7 @@
     document.getElementById('legalDocBody').textContent = body;
     document.getElementById('legalDocModal').classList.remove('hidden');
   }
-  function checkForAppUpdates() {
-    alert('✅ Maja hi Maja is up to date! (Current Version: v2.6.0 Latest)');
-  }
+  function checkForAppUpdates() { alert('✅ Maja hi Maja is up to date! (Current Version: v2.7.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
@@ -1792,6 +2068,7 @@
   function switchTab(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
     document.getElementById(id).classList.remove('hidden');
+    document.getElementById('bottomNavBar').classList.toggle('hidden', id === 'preLiveScreen');
     document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
     const nav = document.getElementById('nav-' + id);
     if (nav) nav.classList.add('active');
@@ -1810,7 +2087,7 @@
             <div class="target-tag">🎯 ${r.target}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
               <span style="font-size:13px;font-weight:800;">${r.host} ${r.flag}</span>
-              <button type="button" style="background:rgba(255,255,255,0.2);color:#fff;padding:3px 7px;border-radius:8px;font-size:10px;font-weight:700;" onclick="event.stopPropagation();openOtherUserProfile('${r.host}')">👤 Profile</button>
+              <button type="button" style="background:rgba(255,255,255,0.22);color:#fff;padding:4px 8px;border-radius:8px;font-size:10px;font-weight:700;" onclick="event.stopPropagation();openOtherUserProfile('${r.host}')">👤 Profile</button>
             </div>
           </div>
         </div>
@@ -1841,8 +2118,13 @@
 
   function saveCallRate() { alert(`Rate updated to ${document.getElementById('hostCallRateSelect').value} Coins/Min.`); }
 
+  // --- FULL-SCREEN PRE-LIVE & SIDE WISH GIFT PICKER (NO AUTO-SET) ---
   async function openPreLive() {
-    state.camOn = true; switchTab('preLiveScreen');
+    state.camOn = true;
+    state.wishConfirmed = false;
+    document.getElementById('preSideWishIcon').textContent = '🎯';
+    document.getElementById('preSideWishText').textContent = 'Wish Gift';
+    switchTab('preLiveScreen');
     await attachCameraToElement('preLivePreview');
   }
 
@@ -1851,21 +2133,83 @@
     document.querySelectorAll('.mode-opt').forEach(m => m.classList.remove('active'));
     el.classList.add('active');
     document.getElementById('partyInfoBanner').classList.toggle('hidden', mode !== 'PARTY');
-    document.getElementById('preLiveWishSection').classList.toggle('hidden', mode === 'PK' || mode === 'PARTY');
+    document.getElementById('preWishSideBtn').classList.toggle('hidden', mode === 'PK' || mode === 'PARTY');
+  }
+
+  function openPreLiveWishPicker() {
+    renderPreLiveTargets();
+    document.getElementById('preLiveWishModal').classList.remove('hidden');
   }
 
   function renderPreLiveTargets() {
     document.getElementById('preLiveTargetGrid').innerHTML = GIFTS.map(g => `
-      <div class="gift-pick ${g.id === state.targetGift.id ? 'active' : ''}" onclick="pickPreLiveTarget('${g.id}', this)">
+      <div class="gift-pick ${g.id === state.pendingWishGift.id ? 'active' : ''}" onclick="pickPreLiveTarget('${g.id}', this)">
         <div style="font-size:22px;">${g.icon}</div><div style="font-size:11px;font-weight:700;">${g.name}</div>
         <div style="font-size:10px;color:var(--gold);">🪙 ${g.coins.toLocaleString()}</div>
       </div>`).join('');
   }
 
   function pickPreLiveTarget(id, el) {
-    state.targetGift = GIFTS.find(g => g.id === id);
+    state.pendingWishGift = GIFTS.find(g => g.id === id);
     document.querySelectorAll('.gift-pick').forEach(p => p.classList.remove('active'));
     el.classList.add('active');
+  }
+
+  function confirmWishSticker() {
+    state.targetGift = state.pendingWishGift;
+    state.targetQty = parseInt(document.getElementById('targetQtySelect').value, 10);
+    state.targetReceived = 0;
+    state.wishConfirmed = true;
+    document.getElementById('preSideWishIcon').textContent = state.targetGift.icon;
+    document.getElementById('preSideWishText').textContent = `${state.targetQty}x Set`;
+    document.getElementById('preLiveWishModal').classList.add('hidden');
+  }
+
+  function clearWishSticker() {
+    state.wishConfirmed = false;
+    document.getElementById('preSideWishIcon').textContent = '🎯';
+    document.getElementById('preSideWishText').textContent = 'Wish Gift';
+    document.getElementById('preLiveWishModal').classList.add('hidden');
+  }
+
+  // --- BEAUTY & FILTER SLIDERS ---
+  function openBeautyFilterSheet() { document.getElementById('beautyFilterSheet').classList.remove('hidden'); }
+
+  function setFilterPreset(preset, el) {
+    state.filterPreset = preset;
+    document.querySelectorAll('#beautyFilterSheet .tab-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    applyCameraFilters();
+  }
+
+  function applyCameraFilters() {
+    state.beautySmooth = parseInt(document.getElementById('sliderSmooth').value, 10);
+    state.beautyBright = parseInt(document.getElementById('sliderBright').value, 10);
+    state.beautyRosy = parseInt(document.getElementById('sliderRosy').value, 10);
+    document.getElementById('valSmooth').textContent = state.beautySmooth + '%';
+    document.getElementById('valBright').textContent = state.beautyBright + '%';
+    document.getElementById('valRosy').textContent = state.beautyRosy + '%';
+
+    const brightVal = 0.75 + (state.beautyBright / 100) * 0.55;
+    const satVal = 0.8 + (state.beautyRosy / 100) * 0.65;
+    const contrastVal = 1.08 - (state.beautySmooth / 100) * 0.14;
+    let extra = '';
+    if (state.filterPreset === 'warm') extra = ' sepia(0.22)';
+    else if (state.filterPreset === 'peach') extra = ' hue-rotate(-12deg) saturate(1.2)';
+    else if (state.filterPreset === 'cool') extra = ' hue-rotate(14deg) saturate(1.05)';
+    else if (state.filterPreset === 'golden') extra = ' sepia(0.35) saturate(1.3)';
+
+    const cssFilter = `brightness(${brightVal.toFixed(2)}) contrast(${contrastVal.toFixed(2)}) saturate(${satVal.toFixed(2)})${extra}`;
+    ['preLivePreview','soloCameraVideo','pkHostVideo','partyHostVideo'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.filter = cssFilter;
+    });
+  }
+
+  async function flipPreLiveCamera() {
+    state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+    stopCameraStream();
+    await attachCameraToElement('preLivePreview');
   }
 
   async function attachCameraToElement(videoId) {
@@ -1873,7 +2217,7 @@
       if (!state.stream) state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.facingMode }, audio: true });
       state.stream.getVideoTracks().forEach(t => t.enabled = state.camOn);
       const vid = document.getElementById(videoId);
-      if (vid) { vid.srcObject = state.stream; vid.classList.toggle('beauty-on', state.beautyOn); }
+      if (vid) { vid.srcObject = state.stream; applyCameraFilters(); }
     } catch (e) {}
   }
 
@@ -1883,7 +2227,6 @@
 
   async function startLiveBroadcast() {
     state.isHostOwnRoom = true; state.camOn = true; state.partyVideoSeats = 3; state.viewersCount = 128;
-    state.targetQty = parseInt(document.getElementById('targetQtySelect').value, 10);
     state.targetReceived = 0; state.premiumLocked = state.selectedMode === 'VIP';
     state.pkMyScore = 0; state.pkRivalScore = 120;
 
@@ -1916,6 +2259,7 @@
     const room = SAMPLE_ROOMS.find(r => r.id === roomId);
     state.isHostOwnRoom = false; state.camOn = true; state.selectedMode = room.mode;
     state.partyVideoSeats = 3; state.viewersCount = room.viewers;
+    state.wishConfirmed = (room.mode === 'SOLO');
     state.targetGift = GIFTS[5]; state.targetQty = 1; state.targetReceived = 0;
     state.premiumLocked = room.mode === 'VIP'; state.premiumEntryGift = GIFTS[5];
 
@@ -1996,8 +2340,11 @@
     } else {
       document.getElementById('soloGradTop').classList.remove('hidden');
       document.getElementById('soloGradBot').classList.remove('hidden');
-      document.getElementById('floatingWishCard').classList.remove('hidden');
-      document.getElementById('liveChatArea').classList.add('solo-chat-margin');
+      // ONLY SHOW FLOATING WISH STICKER IF CONFIRMED
+      if (state.wishConfirmed) {
+        document.getElementById('floatingWishCard').classList.remove('hidden');
+        document.getElementById('liveChatArea').classList.add('solo-chat-margin');
+      }
       if (state.camOn) { document.getElementById('soloCameraVideo').classList.remove('hidden'); await attachCameraToElement('soloCameraVideo'); }
       else document.getElementById('soloCamOffState').classList.remove('hidden');
     }
@@ -2126,14 +2473,6 @@
     b.textContent = state.micOn ? '🎤' : '🔇'; b.classList.toggle('off-state', !state.micOn);
   }
 
-  function toggleBeauty() {
-    state.beautyOn = !state.beautyOn;
-    document.getElementById('preBeautyText').textContent = state.beautyOn ? 'ON' : 'OFF';
-    ['soloCameraVideo','pkHostVideo','partyHostVideo','preLivePreview'].forEach(id => {
-      const el = document.getElementById(id); if (el) el.classList.toggle('beauty-on', state.beautyOn);
-    });
-  }
-
   async function flipCamera() {
     state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
     stopCameraStream(); await configureLiveStageLayout();
@@ -2171,7 +2510,7 @@
 
   function handleGiftSheetClick(id) {
     const g = GIFTS.find(x => x.id === id);
-    if (state.sheetPurpose === 'WISH_PICK') { state.targetGift = g; state.targetReceived = 0; updateWishStickerUI(); closeGiftStore(); return; }
+    if (state.sheetPurpose === 'WISH_PICK') { state.targetGift = g; state.wishConfirmed = true; state.targetReceived = 0; updateWishStickerUI(); configureLiveStageLayout(); closeGiftStore(); return; }
     if (state.sheetPurpose === 'PREMIUM_PICK') { state.premiumEntryGift = g; state.premiumLocked = true; updatePremiumBadgeUI(); closeGiftStore(); return; }
     sendGift(id);
   }
@@ -2186,7 +2525,7 @@
     }
     state.coins -= g.coins; state.gems += g.coins; updateProfileUI();
     document.getElementById('liveGemsEarned').textContent = state.gems.toLocaleString();
-    if (g.id === state.targetGift.id) { state.targetReceived++; updateWishStickerUI(); }
+    if (state.wishConfirmed && g.id === state.targetGift.id) { state.targetReceived++; updateWishStickerUI(); }
     if (state.selectedMode === 'PK') {
       state.pkMyScore += g.coins;
       document.getElementById('pkMyScore').textContent = state.pkMyScore.toLocaleString();
