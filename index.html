@@ -994,4 +994,1235 @@
   <div id="soloCamOffState" class="hidden">
     <div class="avatar-circle" style="width:92px;height:92px;font-size:36px;" id="soloCamOffAvatar">A</div>
     <div style="font-size:15px;font-weight:800;">Camera Turned Off</div>
-    <div style="font-size:12
+    <div style="font-size:12px;color:var(--muted);">Audio Voice Mode Active</div>
+  </div>
+  <div id="soloGradTop" class="live-gradient-top"></div>
+  <div id="soloGradBot" class="live-gradient-bottom"></div>
+
+  <div class="live-top-bar">
+    <div class="host-pill" onclick="if(!state.isHostOwnRoom) openOtherUserProfile(document.getElementById('liveHostName').textContent)">
+      <div class="avatar-circle" style="width:34px;height:34px;font-size:14px;" id="liveHostAvatar">A</div>
+      <div>
+        <div style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:4px;">
+          <span id="liveHostName">App Owner</span>
+          <span id="liveHostCountry">🇮🇳</span>
+        </div>
+        <div style="font-size:10px;color:#d1d5db;" id="liveModeSubtitle">SOLO • Public</div>
+      </div>
+      <button id="viewerFollowBtn" type="button" class="hidden" style="background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:4px;cursor:pointer;" onclick="event.stopPropagation();toggleFollow()">+ Follow</button>
+    </div>
+
+    <div class="top-actions">
+      <div class="icon-pill" onclick="openLeaderboardModal()">🏆 Top</div>
+      <div class="icon-pill">👁 <span id="liveViewersCount">128</span></div>
+      <button id="viewerReportBtn" type="button" class="icon-pill hidden" onclick="reportRoom()">⚠️</button>
+      <button id="viewerBlockBtn" type="button" class="icon-pill hidden" onclick="blockRoom()">🚫</button>
+      <button type="button" class="close-live-btn" onclick="endLiveRoom()">✕</button>
+    </div>
+  </div>
+
+  <div class="live-sub-pills">
+    <div class="sub-pill" id="autoPilotBadge" style="color:#34d399;border-color:rgba(52,211,153,0.4);">🛡️ Auto-Pilot ON</div>
+    <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
+    <button id="partyHostLayoutBtn" type="button" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="hostSwitchPartyLayout()">🎛️ Layout: 3 Boxes</button>
+    <button type="button" class="sub-pill" style="color:#67e8f9;" onclick="toggleAutoTranslate()">🌐 Trans: <span id="liveAutoTransState">ON</span></button>
+    <div class="sub-pill" style="color:var(--cyan);" onclick="openDiamondWithdrawModal()">💎 <span id="liveGemsEarned">0</span></div>
+    <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
+  </div>
+
+  <div id="floatingWishCard" class="floating-wish-card" onclick="handleWishStickerTap()">
+    <div class="wish-tag">WISH</div>
+    <div class="wish-icon" id="screenWishIcon">👑</div>
+    <div class="wish-prog" id="screenWishProg">0 / 1</div>
+    <div class="wish-cost" id="screenWishCost">🪙 500</div>
+  </div>
+
+  <div id="pkStageContainer" class="hidden">
+    <div class="pk-boxes-row">
+      <div class="pk-video-box">
+        <video id="pkHostVideo" autoplay muted playsinline></video>
+        <div id="pkCamOffBox" class="cam-off-overlay hidden">
+          <div style="font-size:32px;">📷</div>
+          <div style="font-size:11px;color:var(--muted);">Camera Off</div>
+        </div>
+        <div class="pk-box-label" id="pkLeftHostName">👑 Host</div>
+      </div>
+      <div class="pk-vs-badge">VS</div>
+      <div class="pk-video-box rival">
+        <div style="font-size:48px;margin-bottom:6px;">🔥</div>
+        <div style="font-size:14px;font-weight:800;">Rival Star</div>
+        <div style="font-size:11px;color:var(--muted);">Live Challenger</div>
+        <div class="pk-box-label">⚔️ Challenger</div>
+      </div>
+    </div>
+    <div class="pk-score-panel">
+      <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+        <span style="color:#ff7aa8;">My Score: <span id="pkMyScore">0</span></span>
+        <span style="color:var(--gold);">1v1 PK BATTLE</span>
+        <span style="color:#93c5fd;">Rival: <span id="pkRivalScore">120</span></span>
+      </div>
+      <div class="pk-bar-wrap">
+        <div id="pkProgressFill" class="pk-left-fill" style="width:50%;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="partyStageWrapper" class="hidden">
+    <div id="partyGridOverlay"></div>
+    <div id="audioSeatsPanel" class="audio-seats-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;font-weight:800;color:#93c5fd;">🎧 Audio Voice Seats (3-Box Mode Only • Voice Only)</span>
+        <span style="font-size:10px;color:var(--muted);">Tap to Join</span>
+      </div>
+      <div id="audioSeatsGrid" class="audio-seats-grid"></div>
+    </div>
+  </div>
+
+  <div id="viewerPremiumLock" class="premium-lock-overlay hidden">
+    <div class="modal-box">
+      <div style="font-size:46px;margin-bottom:8px;">👑</div>
+      <h2 style="font-size:19px;font-weight:800;color:var(--gold);margin-bottom:6px;">Premium VIP Room</h2>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:16px;" id="premiumLockDesc">Send Crown (500 Coins) to unlock & watch this live stream.</p>
+      <button type="button" class="btn-primary" onclick="unlockPremiumWithGift()">🎁 Send Gift & Unlock</button>
+    </div>
+  </div>
+
+  <div id="entryBannerStage"></div>
+  <div id="giftAnimStage"></div>
+  <div id="liveChatArea" class="live-chat-area solo-chat-margin"></div>
+
+  <div class="live-bottom-bar">
+    <input id="liveChatInput" type="text" class="live-chat-input" placeholder="Say something..." onkeydown="if(event.key==='Enter') sendLiveChat()" />
+    <button type="button" class="round-ctrl" onclick="sendLiveChat()">➤</button>
+    <button type="button" class="round-ctrl" id="camToggleBtn" onclick="toggleCamera()">📹</button>
+    <button type="button" class="round-ctrl" id="micToggleBtn" onclick="toggleMic()">🎤</button>
+    <button type="button" class="round-ctrl" onclick="toggleBeauty()">✨</button>
+    <button type="button" class="round-ctrl" onclick="flipCamera()">🔄</button>
+    <button type="button" class="gift-trigger-btn" onclick="openGiftStore()">🎁</button>
+  </div>
+</div>
+
+<!-- 12. GIFT STORE SHEET -->
+<div id="giftStoreSheet" class="bottom-sheet hidden">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div>
+      <h3 style="font-size:16px;font-weight:800;" id="giftSheetTitle">🎁 Send Live Gift</h3>
+      <p style="font-size:11px;color:var(--gold);" id="giftSheetSub">Balance: 🪙 <span id="sheetCoinsBalance">0</span> Coins</p>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="closeGiftStore();openCoinStoreModal();">+ Recharge</button>
+      <button type="button" class="icon-pill" onclick="closeGiftStore()">✕</button>
+    </div>
+  </div>
+  <div id="giftStoreGrid" class="store-grid"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div id="bottomNavBar" class="bottom-nav">
+  <div class="nav-item active" id="nav-homeScreen" onclick="switchTab('homeScreen')">
+    <span style="font-size:19px;">🏠</span>
+    <span>Show</span>
+  </div>
+  <div class="nav-item" id="nav-callsScreen" onclick="switchTab('callsScreen')">
+    <span style="font-size:19px;">📹</span>
+    <span>1-on-1</span>
+  </div>
+  <div class="go-live-btn" onclick="openPreLive()">+</div>
+  <div class="nav-item" id="nav-inboxScreen" onclick="switchTab('inboxScreen')">
+    <span style="font-size:19px;">💬</span>
+    <span>Inbox</span>
+  </div>
+  <div class="nav-item" id="nav-profileScreen" onclick="switchTab('profileScreen')">
+    <span style="font-size:19px;">👤</span>
+    <span>Profile</span>
+  </div>
+</div>
+
+<script>
+  const GIFTS = [
+    { id: 'rose', icon: '🌹', name: 'Rose', coins: 1, tier: 1 },
+    { id: 'coffee', icon: '☕', name: 'Coffee', coins: 10, tier: 1 },
+    { id: 'heart', icon: '❤️', name: 'Heart', coins: 50, tier: 1 },
+    { id: 'bouquet', icon: '💐', name: 'Bouquet', coins: 100, tier: 2 },
+    { id: 'ring', icon: '💍', name: 'Diamond Ring', coins: 300, tier: 2 },
+    { id: 'crown', icon: '👑', name: 'Crown', coins: 500, tier: 2 },
+    { id: 'bike', icon: '🏍️', name: 'Superbike', coins: 1000, tier: 3 },
+    { id: 'car', icon: '🏎️', name: 'Sports Car', coins: 2500, tier: 3 },
+    { id: 'heli', icon: '🚁', name: 'Helicopter', coins: 5000, tier: 3 },
+    { id: 'yacht', icon: '🛳️', name: 'Luxury Yacht', coins: 10000, tier: 3 },
+    { id: 'castle', icon: '🏰', name: 'Royal Castle', coins: 25000, tier: 3 },
+    { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3 }
+  ];
+
+  const BLOCKED_WORDS = [
+    'fuck','fucking','shit','bitch','asshole','bastard','dick','cock','pussy',
+    'boobs','tits','nude','nudes','naked','sex','porn','xxx','whore','slut',
+    'madarchod','bhenchod','bhosdike','chutiya','gandu','randi','harami','kamina'
+  ];
+
+  const SAMPLE_ROOMS = [
+    { id: 1, host: 'Sophia', flag: '🇺🇸', country: '🇺🇸 United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!' },
+    { id: 2, host: 'Aarav', flag: '🇮🇳', country: '🇮🇳 India', mode: 'PK', viewers: 1290, target: '1v1 PK Match', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai' },
+    { id: 3, host: 'Layla', flag: '🇦🇪', country: '🇦🇪 UAE', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host' },
+    { id: 4, host: 'Chloe', flag: '🇬🇧', country: '🇬🇧 United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host' }
+  ];
+
+  const CONTEST_BY_COUNTRY = {
+    '🇮🇳 India': 'India Super Star Contest',
+    '🇺🇸 United States': 'USA Crown League',
+    '🇬🇧 United Kingdom': 'UK Royal Cup',
+    '🇦🇪 UAE': 'Arabian Gold Contest',
+    '🇸🇦 Saudi Arabia': 'Riyadh VIP Cup',
+    '🇵🇭 Philippines': 'Manila Idol Battle'
+  };
+
+  let state = {
+    userName: 'App Owner', dob: '2000-05-15', gender: 'Male',
+    bio: 'Global Live Host on Maja hi Maja', country: '🇮🇳 India',
+    photoDataUrl: '', isOwner: false,
+    coins: 0, totalRechargedCoins: 0, gems: 0, liveSeconds: 0,
+    autoTranslate: true,
+    fansList: ['Sophia 🇺🇸', 'Aarav 🇮🇳', 'Riya 🇮🇳'],
+    followingList: ['Sophia 🇺🇸', 'Layla 🇦🇪'],
+    blockedUsers: [],
+    myMoments: [
+      { id: 101, type: 'emoji', icon: '🌅', caption: 'First day on Maja hi Maja!', likes: 24, owner: 'Me' },
+      { id: 102, type: 'emoji', icon: '🎤', caption: 'Late night singing session', likes: 41, owner: 'Me' }
+    ],
+    privateChats: {
+      'Sophia': [{ sender: 'Sophia', text: 'Hello! Welcome to my live room 😊' }],
+      'Aarav': [{ sender: 'Aarav', text: 'Bhai aaj PK match khelenge?' }],
+      'Layla': [{ sender: 'Layla', text: 'Marhaba! Join my party room tonight!' }],
+      'Chloe': [{ sender: 'Chloe', text: 'Hi there! Thanks for visiting my profile 👑' }]
+    },
+    activeChatPartner: 'Sophia',
+    selectedMode: 'SOLO', partyVideoSeats: 3,
+    audioSeats: [
+      { id: 1, occupied: true, name: 'Riya', icon: '👩' },
+      { id: 2, occupied: false, name: 'Audio 2', icon: '🎤' },
+      { id: 3, occupied: false, name: 'Audio 3', icon: '🎤' },
+      { id: 4, occupied: false, name: 'Audio 4', icon: '🎤' }
+    ],
+    targetGift: GIFTS[5], targetQty: 1, targetReceived: 0,
+    premiumLocked: false, premiumEntryGift: GIFTS[5], sheetPurpose: 'SEND',
+    isHostOwnRoom: true, beautyOn: true, camOn: true, micOn: true,
+    facingMode: 'user', stream: null, timerInterval: null, viewersCount: 128,
+    pkMyScore: 0, pkRivalScore: 120
+  };
+
+  let currentViewedHost = SAMPLE_ROOMS[0];
+  let currentMomentItem = null;
+  let videoCallTimer = null;
+  let cropState = { zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0 };
+
+  setTimeout(() => {
+    const sp = document.getElementById('splashScreen');
+    if (sp && !sp.classList.contains('hidden')) {
+      sp.classList.add('hidden');
+      document.getElementById('ageGateModal').classList.remove('hidden');
+    }
+  }, 1000);
+
+  renderRooms('ALL');
+  renderCallHosts();
+  renderPreLiveTargets();
+  renderMyMoments();
+  renderInboxThreads();
+
+  // --- LOGIN & DEVICE-BASED 1-TIME WELCOME BONUS ---
+  function loginAsUser(provider) {
+    state.isOwner = false;
+    state.userName = provider + ' User';
+    document.getElementById('loginModal').classList.add('hidden');
+    document.getElementById('profileSetupModal').classList.remove('hidden');
+  }
+
+  function loginOwner() {
+    state.isOwner = true;
+    state.userName = 'App Owner';
+    state.coins = 50000;
+    state.totalRechargedCoins = 200000;
+    document.getElementById('ownerBadge').classList.remove('hidden');
+    document.getElementById('loginModal').classList.add('hidden');
+    updateProfileUI();
+  }
+
+  function updateDetectedContest() {
+    const c = document.getElementById('setupCountryInput').value;
+    document.getElementById('autoContestInfo').textContent = '🏆 Active Contest: ' + (CONTEST_BY_COUNTRY[c] || 'Global Star Contest');
+  }
+
+  function finishProfileSetup() {
+    const name = document.getElementById('setupNameInput').value.trim();
+    const dob = document.getElementById('setupDobInput').value;
+    if (!name) { alert('Please enter your Name first.'); return; }
+    if (dob) {
+      const age = Math.floor((Date.now() - new Date(dob).getTime()) / (365.25 * 24 * 3600 * 1000));
+      if (age < 18) { alert('You must be 18+ years old to register.'); return; }
+      state.dob = dob;
+    }
+    state.userName = name;
+    state.gender = document.getElementById('setupGenderInput').value;
+    state.country = document.getElementById('setupCountryInput').value;
+    document.getElementById('profileSetupModal').classList.add('hidden');
+
+    // CHECK DEVICE FLAG: FIRST LOGIN COINS ONLY ONCE PER DEVICE
+    const alreadyClaimedOnDevice = localStorage.getItem('maja_device_bonus_claimed') === 'true';
+    if (!alreadyClaimedOnDevice) {
+      state.coins = 0;
+      updateProfileUI();
+      document.getElementById('welcomeBonusModal').classList.remove('hidden');
+    } else {
+      state.coins = 0;
+      updateProfileUI();
+      alert('ℹ️ Welcome Free Coins have already been claimed on this device (0 Coins).');
+    }
+  }
+
+  function claimWelcomeBonusWithProcessing() {
+    document.getElementById('welcomeBonusModal').classList.add('hidden');
+    document.getElementById('processingModal').classList.remove('hidden');
+    localStorage.setItem('maja_device_bonus_claimed', 'true');
+
+    setTimeout(() => {
+      document.getElementById('processingModal').classList.add('hidden');
+      state.coins += 200;
+      updateProfileUI();
+      // ONE-TIME PURCHASE OFFER POPUP AFTER PROCESSING
+      document.getElementById('oneTimeOfferModal').classList.remove('hidden');
+    }, 1500);
+  }
+
+  // --- TANGO COIN STORE & LEVEL / VIP / ROYAL VIP TIER SYSTEM ---
+  function getUserTierInfo() {
+    const r = state.totalRechargedCoins;
+    if (r >= 200000) return { level: 50, frame: 'frame-royal', badgeClass: 'badge-royal', badgeText: '💎 ROYAL VIP', entryType: 'royal' };
+    if (r >= 50000) return { level: Math.min(45, 31 + Math.floor((r - 50000) / 10000)), frame: 'frame-vip', badgeClass: 'badge-vip', badgeText: '👑 VIP', entryType: 'vip' };
+    if (r >= 10000) return { level: Math.min(30, 20 + Math.floor((r - 10000) / 4000)), frame: 'frame-lv20', badgeClass: 'badge-lv', badgeText: 'Lv.' + Math.min(30, 20 + Math.floor((r - 10000) / 4000)), entryType: 'lv' };
+    if (r > 0) return { level: Math.max(1, Math.min(19, Math.ceil(r / 500))), frame: 'frame-lv1', badgeClass: 'badge-lv', badgeText: 'Lv.' + Math.max(1, Math.min(19, Math.ceil(r / 500))), entryType: 'lv' };
+    return { level: 0, frame: '', badgeClass: '', badgeText: '', entryType: 'none' };
+  }
+
+  function openCoinStoreModal() {
+    document.getElementById('storeModalCoins').textContent = state.coins.toLocaleString();
+    const pct = Math.min(100, Math.round((state.totalRechargedCoins / 50000) * 100));
+    document.getElementById('vipProgressPct').textContent = pct + '%';
+    document.getElementById('vipProgressBar').style.width = pct + '%';
+    document.getElementById('vipProgressLabel').textContent = state.totalRechargedCoins >= 50000 ? '👑 VIP Unlocked!' : `👑 ${Math.max(0, 50000 - state.totalRechargedCoins).toLocaleString()} Coins to VIP`;
+    document.getElementById('coinStoreModal').classList.remove('hidden');
+  }
+
+  function buyCoinPack(coinsAdded, priceInr) {
+    const prevTier = getUserTierInfo().level;
+    state.coins += coinsAdded;
+    state.totalRechargedCoins += coinsAdded;
+    updateProfileUI();
+    document.getElementById('storeModalCoins').textContent = state.coins.toLocaleString();
+    const newTier = getUserTierInfo();
+    alert(`✅ Payment of ₹${priceInr} Successful!\n+${coinsAdded.toLocaleString()} Coins added to your wallet.`);
+    if (newTier.level > prevTier) {
+      alert(`🎉 LEVEL UP! You are now ${newTier.badgeText}! Your animated DP frame is now active!`);
+    }
+    openCoinStoreModal();
+  }
+
+  // --- DP CIRCLE CROPPER (DRAG & ZOOM) + CHANGE / DELETE ---
+  function openDpCropper(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = document.getElementById('cropTargetImg');
+      img.src = ev.target.result;
+      cropState = { zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0 };
+      document.getElementById('cropZoomSlider').value = 1;
+      img.onload = () => {
+        img.style.width = '230px';
+        img.style.height = 'auto';
+        updateCropTransform();
+        document.getElementById('dpCropperModal').classList.remove('hidden');
+      };
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function updateCropTransform() {
+    cropState.zoom = parseFloat(document.getElementById('cropZoomSlider').value);
+    const img = document.getElementById('cropTargetImg');
+    img.style.transform = `translate(calc(-50% + ${cropState.x}px), calc(-50% + ${cropState.y}px)) scale(${cropState.zoom})`;
+  }
+
+  const cropStageEl = document.getElementById('cropStage');
+  cropStageEl.addEventListener('pointerdown', e => {
+    cropState.dragging = true;
+    cropState.startX = e.clientX - cropState.x;
+    cropState.startY = e.clientY - cropState.y;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!cropState.dragging) return;
+    cropState.x = e.clientX - cropState.startX;
+    cropState.y = e.clientY - cropState.startY;
+    updateCropTransform();
+  });
+  window.addEventListener('pointerup', () => { cropState.dragging = false; });
+
+  function applyCroppedDp() {
+    const img = document.getElementById('cropTargetImg');
+    const canvas = document.createElement('canvas');
+    canvas.width = 240; canvas.height = 240;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, 240, 240);
+    const scaleRatio = 240 / 210;
+    const drawW = 230 * cropState.zoom * scaleRatio;
+    const drawH = (img.naturalHeight / img.naturalWidth) * drawW;
+    const dx = 120 + (cropState.x * scaleRatio) - drawW / 2;
+    const dy = 120 + (cropState.y * scaleRatio) - drawH / 2;
+    ctx.drawImage(img, dx, dy, drawW, drawH);
+    state.photoDataUrl = canvas.toDataURL('image/jpeg', 0.9);
+    updateProfileUI();
+    document.getElementById('dpCropperModal').classList.add('hidden');
+  }
+
+  function deleteProfileDp() {
+    if (!state.photoDataUrl) { alert('No profile photo to delete.'); return; }
+    state.photoDataUrl = '';
+    updateProfileUI();
+    alert('🗑️ Profile photo deleted.');
+  }
+
+  function renderAvatarElement(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (state.photoDataUrl) el.innerHTML = `<img src="${state.photoDataUrl}" alt="Profile" />`;
+    else el.textContent = (state.userName || 'U')[0].toUpperCase();
+  }
+
+  function updateProfileUI() {
+    document.getElementById('topCoinsDisplay').textContent = state.coins.toLocaleString();
+    document.getElementById('topGemsDisplay').textContent = state.gems.toLocaleString();
+    document.getElementById('callCoinsDisplay').textContent = state.coins.toLocaleString();
+    document.getElementById('profCoins').textContent = state.coins.toLocaleString();
+    document.getElementById('profGems').textContent = state.gems.toLocaleString();
+    document.getElementById('profName').textContent = state.userName;
+    document.getElementById('profBio').textContent = state.bio;
+    document.getElementById('profMeta').textContent = `ID: 882910 • ${state.country} • ${state.gender}`;
+    document.getElementById('previewCountryBadge').textContent = state.country;
+
+    // Tier Frame & Badge
+    const tier = getUserTierInfo();
+    const frameWrap = document.getElementById('profAvatarFrame');
+    frameWrap.className = 'dp-frame-wrap ' + tier.frame;
+    const badgeEl = document.getElementById('profLevelBadge');
+    badgeEl.innerHTML = tier.badgeText ? `<span class="lvl-badge ${tier.badgeClass}">${tier.badgeText}</span>` : '';
+
+    // Fans / Following / Friends Counters
+    const friends = state.fansList.filter(u => state.followingList.includes(u));
+    document.getElementById('countFans').textContent = state.fansList.length;
+    document.getElementById('countFollowing').textContent = state.followingList.length;
+    document.getElementById('countFriends').textContent = friends.length;
+
+    ['profAvatar','setupAvatarPreview','editAvatarPreview','soloCamOffAvatar'].forEach(renderAvatarElement);
+    if (state.isHostOwnRoom) renderAvatarElement('liveHostAvatar');
+  }
+
+  // --- SEPARATE FANS / FOLLOWING / FRIENDS LISTS (NEVER MIXED) ---
+  function openSocialListModal(tab, hostOwnerName = null) {
+    document.getElementById('socialListModal').classList.remove('hidden');
+    switchSocialTab(tab, hostOwnerName);
+  }
+
+  function switchSocialTab(tab, hostOwnerName = null) {
+    ['FANS','FOLLOWING','FRIENDS'].forEach(t => {
+      document.getElementById('tabBtn' + t).classList.toggle('active', t === tab);
+    });
+    const container = document.getElementById('socialListContainer');
+    let list = [];
+    if (hostOwnerName) {
+      document.getElementById('socialModalTitle').textContent = `${hostOwnerName}'s ${tab === 'FANS' ? 'Fans' : tab === 'FOLLOWING' ? 'Following' : 'Friends'}`;
+      if (tab === 'FANS') list = ['Vikram 🇮🇳', 'Sultan 🇦🇪', 'Rohan 🇮🇳', 'Emma 🇬🇧'];
+      else if (tab === 'FOLLOWING') list = ['Aarav 🇮🇳', 'Layla 🇦🇪'];
+      else list = ['Aarav 🇮🇳'];
+    } else {
+      document.getElementById('socialModalTitle').textContent = tab === 'FANS' ? 'My Fans (Followers)' : tab === 'FOLLOWING' ? 'My Following' : 'My Friends (Mutual)';
+      if (tab === 'FANS') list = state.fansList;
+      else if (tab === 'FOLLOWING') list = state.followingList;
+      else list = state.fansList.filter(u => state.followingList.includes(u));
+    }
+
+    if (!list.length) {
+      container.innerHTML = `<p style="color:var(--muted);font-size:12px;text-align:center;padding:18px;">No users in ${tab.toLowerCase()} list yet.</p>`;
+      return;
+    }
+
+    container.innerHTML = list.map(person => {
+      const cleanName = person.split(' ')[0];
+      return `
+        <div style="background:var(--card2);padding:9px 11px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;">
+          <div style="display:flex;align-items:center;gap:9px;">
+            <div class="avatar-circle" style="width:36px;height:36px;font-size:14px;">${cleanName[0]}</div>
+            <div style="font-size:13px;font-weight:700;">${person}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="icon-pill" style="font-size:11px;" onclick="document.getElementById('socialListModal').classList.add('hidden');openPrivateChat('${cleanName}')">💬</button>
+            ${tab === 'FRIENDS' ? `<button type="button" class="icon-pill" style="background:var(--pink);font-size:11px;" onclick="document.getElementById('socialListModal').classList.add('hidden');startCoinVideoCall('${cleanName}')">📹 Call</button>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  // --- PHOTO & VIDEO POSTS (MOMENTS) ---
+  function handleMomentSelected(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const caption = prompt('Enter a short caption for your post:', 'Feeling awesome today! ✨') || '';
+    const isVid = file.type.startsWith('video/');
+    const reader = new FileReader();
+    reader.onload = ev => {
+      state.myMoments.unshift({
+        id: Date.now(),
+        type: isVid ? 'video' : 'image',
+        src: ev.target.result,
+        caption,
+        likes: 1,
+        owner: 'Me'
+      });
+      renderMyMoments();
+    };
+    reader.readAsDataURL(file);
+    e.target.value = '';
+  }
+
+  function renderMyMoments() {
+    const grid = document.getElementById('myMomentsGrid');
+    grid.innerHTML = state.myMoments.map(m => `
+      <div class="moment-tile" onclick="openMomentViewer(${m.id}, true)">
+        ${m.type === 'image' ? `<img src="${m.src}" alt="Post" />` : m.type === 'video' ? `<video src="${m.src}" muted></video><span class="moment-badge">▶️ Video</span>` : `<div style="font-size:34px;">${m.icon}</div>`}
+        <span class="moment-badge" style="top:auto;bottom:4px;left:4px;right:auto;">❤️ ${m.likes}</span>
+      </div>`).join('');
+  }
+
+  function openMomentViewer(id, isOwn) {
+    const m = isOwn ? state.myMoments.find(x => x.id === id) : { id, type: 'emoji', icon: '💃', caption: 'Live backstage moments!', likes: 89, owner: currentViewedHost.host };
+    if (!m) return;
+    currentMomentItem = { ...m, isOwn };
+    document.getElementById('momentOwnerLabel').textContent = isOwn ? state.userName : currentViewedHost.host;
+    document.getElementById('momentCaptionText').textContent = m.caption;
+    document.getElementById('momentLikesCount').textContent = m.likes;
+    document.getElementById('deleteMomentBtn').classList.toggle('hidden', !isOwn);
+
+    const stage = document.getElementById('momentMediaStage');
+    if (m.type === 'image') stage.innerHTML = `<img src="${m.src}" style="width:100%;height:100%;object-fit:contain;" />`;
+    else if (m.type === 'video') stage.innerHTML = `<video src="${m.src}" controls autoplay style="width:100%;height:100%;"></video>`;
+    else stage.innerHTML = `<div style="font-size:74px;">${m.icon}</div>`;
+
+    document.getElementById('momentViewerModal').classList.remove('hidden');
+  }
+
+  function likeCurrentMoment() {
+    if (!currentMomentItem) return;
+    currentMomentItem.likes++;
+    document.getElementById('momentLikesCount').textContent = currentMomentItem.likes;
+    if (currentMomentItem.isOwn) {
+      const orig = state.myMoments.find(x => x.id === currentMomentItem.id);
+      if (orig) orig.likes = currentMomentItem.likes;
+      renderMyMoments();
+    }
+  }
+
+  function sendGiftOnMoment() {
+    if (state.coins < 1) { openCoinStoreModal(); return; }
+    state.coins -= 1; updateProfileUI();
+    alert('🌹 Sent 1 Rose gift on this post!');
+  }
+
+  function deleteCurrentMoment() {
+    if (!currentMomentItem || !currentMomentItem.isOwn) return;
+    state.myMoments = state.myMoments.filter(x => x.id !== currentMomentItem.id);
+    renderMyMoments();
+    document.getElementById('momentViewerModal').classList.add('hidden');
+  }
+
+  // --- OTHER USER PROFILE & COIN-BASED 1-ON-1 VIDEO CALL ---
+  function openOtherUserProfile(hostName) {
+    const found = SAMPLE_ROOMS.find(r => r.host === hostName) || { host: hostName, flag: '🌍', country: '🌍 Global', bio: 'Verified Maja hi Maja Creator' };
+    currentViewedHost = found;
+    document.getElementById('otherProfName').textContent = found.host;
+    document.getElementById('otherProfAvatar').textContent = found.host[0];
+    document.getElementById('otherProfMeta').textContent = `${found.country || found.flag} • Online`;
+    document.getElementById('otherProfBio').textContent = found.bio || 'Live host on Maja hi Maja';
+    const isFollowing = state.followingList.some(x => x.startsWith(found.host));
+    const fBtn = document.getElementById('otherFollowBtn');
+    fBtn.textContent = isFollowing ? '✓ Following' : '+ Follow';
+    document.getElementById('otherMomentsGrid').innerHTML = ['💃','🎶','✨'].map((ic, idx) => `
+      <div class="moment-tile" onclick="openMomentViewer(${idx}, false)">
+        <div style="font-size:32px;">${ic}</div>
+        <span class="moment-badge" style="top:auto;bottom:4px;left:4px;right:auto;">❤️ ${45 + idx * 19}</span>
+      </div>`).join('');
+    document.getElementById('otherUserProfileModal').classList.remove('hidden');
+  }
+
+  function toggleOtherHostFollow() {
+    const label = `${currentViewedHost.host} ${currentViewedHost.flag || '🌍'}`;
+    const idx = state.followingList.findIndex(x => x.startsWith(currentViewedHost.host));
+    if (idx >= 0) state.followingList.splice(idx, 1);
+    else state.followingList.push(label);
+    updateProfileUI();
+    openOtherUserProfile(currentViewedHost.host);
+  }
+
+  function startCoinVideoCall(hostName) {
+    if (state.coins < 50) {
+      alert('🪙 You need at least 50 Coins for a 1-on-1 Video Call! Opening Coin Store...');
+      openCoinStoreModal();
+      return;
+    }
+    state.coins -= 50;
+    updateProfileUI();
+    document.getElementById('otherUserProfileModal').classList.add('hidden');
+    document.getElementById('activeCallHostName').textContent = hostName;
+    document.getElementById('activeCallCoinsLeft').textContent = state.coins.toLocaleString();
+    document.getElementById('coinVideoCallScreen').classList.remove('hidden');
+
+    let callSec = 0;
+    clearInterval(videoCallTimer);
+    videoCallTimer = setInterval(() => {
+      callSec++;
+      document.getElementById('activeCallTimer').textContent = `${String(Math.floor(callSec/60)).padStart(2,'0')}:${String(callSec%60).padStart(2,'0')} • 50 Coins/Min`;
+      if (callSec % 60 === 0) {
+        if (state.coins < 50) {
+          alert('🪙 Coins finished! Call ended.');
+          endCoinVideoCall();
+        } else {
+          state.coins -= 50;
+          updateProfileUI();
+          document.getElementById('activeCallCoinsLeft').textContent = state.coins.toLocaleString();
+        }
+      }
+    }, 1000);
+  }
+
+  function endCoinVideoCall() {
+    clearInterval(videoCallTimer);
+    document.getElementById('coinVideoCallScreen').classList.add('hidden');
+  }
+
+  // --- REAL CHAT TRANSLATE (LIVE ROOM + PRIVATE MESSAGES ONLY) ---
+  function getTranslatedText(raw) {
+    const dict = {
+      'hello': 'नमस्ते (Hello)',
+      'hi': 'हाय (Hi)',
+      'how are you': 'आप कैसे हैं? (How are you?)',
+      'nice': 'बहुत बढ़िया (Nice)',
+      'love you': 'प्यार (Love you)',
+      'welcome': 'स्वागत है (Welcome)'
+    };
+    const low = raw.toLowerCase().trim();
+    if (dict[low]) return dict[low];
+    const isHindiInput = /[\u0900-\u097F]/.test(raw) || /\b(kya|kaise|bhai|haan|nahi|acha|mast)\b/i.test(raw);
+    return isHindiInput ? `[EN]: ${raw}` : `[हिंदी]: ${raw}`;
+  }
+
+  function toggleAutoTranslate() {
+    state.autoTranslate = !state.autoTranslate;
+    const txt = state.autoTranslate ? 'ON' : 'OFF';
+    ['liveAutoTransState','inboxAutoTransState','modalAutoTransState'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = txt;
+    });
+  }
+
+  function renderInboxThreads() {
+    const box = document.getElementById('inboxThreadsList');
+    box.innerHTML = Object.keys(state.privateChats).map(name => {
+      const msgs = state.privateChats[name];
+      const last = msgs[msgs.length - 1];
+      return `
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;" onclick="openPrivateChat('${name}')">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar-circle" style="width:40px;height:40px;">${name[0]}</div>
+            <div>
+              <div style="font-size:13px;font-weight:800;">${name}</div>
+              <div style="font-size:11px;color:var(--muted);">${last ? last.text : 'Tap to message'}</div>
+            </div>
+          </div>
+          <span class="icon-pill" style="font-size:11px;">💬 Chat</span>
+        </div>`;
+    }).join('');
+  }
+
+  function openPrivateChat(partnerName) {
+    state.activeChatPartner = partnerName;
+    if (!state.privateChats[partnerName]) state.privateChats[partnerName] = [{ sender: partnerName, text: 'Hi! Nice to meet you on Maja hi Maja!' }];
+    document.getElementById('privateChatPartnerName').textContent = partnerName;
+    document.getElementById('otherUserProfileModal').classList.add('hidden');
+    renderPrivateChatMessages();
+    document.getElementById('privateChatModal').classList.remove('hidden');
+  }
+
+  function renderPrivateChatMessages() {
+    const list = state.privateChats[state.activeChatPartner] || [];
+    const box = document.getElementById('privateChatMessages');
+    box.innerHTML = list.map((m, i) => `
+      <div style="background:${m.sender === 'Me' ? 'rgba(255,46,116,0.22)' : 'rgba(255,255,255,0.08)'};padding:7px 10px;border-radius:11px;align-self:${m.sender === 'Me' ? 'flex-end' : 'flex-start'};max-width:85%;">
+        <div><strong>${m.sender === 'Me' ? state.userName : m.sender}:</strong> ${m.text}
+          <button type="button" class="trans-btn" onclick="document.getElementById('pmTrans_${i}').classList.toggle('hidden')">🌐</button>
+        </div>
+        <span id="pmTrans_${i}" class="trans-sub ${state.autoTranslate ? '' : 'hidden'}">🌐 ${getTranslatedText(m.text)}</span>
+      </div>`).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function sendPrivateMessage() {
+    const inp = document.getElementById('privateChatInput');
+    const txt = inp.value.trim();
+    if (!txt) return;
+    state.privateChats[state.activeChatPartner].push({ sender: 'Me', text: txt });
+    inp.value = '';
+    renderPrivateChatMessages();
+    renderInboxThreads();
+  }
+
+  // --- DIAMOND CLICK WITHDRAWAL ---
+  function openDiamondWithdrawModal() {
+    switchTab('profileScreen');
+    setTimeout(() => {
+      alert(`💎 Your Gems Balance: ${state.gems.toLocaleString()} Gems\nExchange Rate: 10,000 Gems = ₹1,000 ($12)\n\nFill your Bank / UPI / PayPal details below to withdraw!`);
+    }, 150);
+  }
+
+  // --- VIP PRIVILEGES ENTRY EFFECT PREVIEW ---
+  function previewEntryEffect(type) {
+    const st = document.getElementById('entryBannerStage');
+    document.getElementById('privilegesCenterModal').classList.add('hidden');
+    if (type === 'royal') {
+      st.innerHTML = `<div class="entry-slide entry-royal">💎✨ ROYAL VIP ${state.userName} ENTERED THE ROOM! ✨💎</div>`;
+    } else if (type === 'vip') {
+      st.innerHTML = `<div class="entry-slide entry-vip">👑 VIP ${state.userName} joined with Golden Aura!</div>`;
+    } else {
+      st.innerHTML = `<div class="entry-slide entry-lv">⚡ Lv.15 ${state.userName} entered the live room!</div>`;
+    }
+    setTimeout(() => { st.innerHTML = ''; }, 3500);
+  }
+
+  // --- 24/7 SMART AUTO-REPLY CUSTOMER SUPPORT ---
+  function sendSupportQuery(preset = null) {
+    const inp = document.getElementById('supportInput');
+    const msg = preset || inp.value.trim();
+    if (!msg) return;
+    const box = document.getElementById('supportChatBox');
+    box.innerHTML += `<div style="background:rgba(255,46,116,0.2);padding:7px 9px;border-radius:10px;align-self:flex-end;"><strong>You:</strong> ${msg}</div>`;
+    if (!preset) inp.value = '';
+
+    let reply = 'Thank you! Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' created. Our support team will reply within 24 hours.';
+    const low = msg.toLowerCase();
+    if (low.includes('coin') || low.includes('recharge')) reply = '🪙 Coins turant wallet mein add hote hain. Agar payment kat gaya hai toh 5 min wait karein ya apna Order ID yahan bhejein.';
+    else if (low.includes('withdraw') || low.includes('diamond') || low.includes('gem')) reply = '💎 Minimum 10,000 Gems = ₹1,000 ($12). Profile mein apna Bank/UPI ya PayPal dal kar Withdraw dabayein (24-48 hrs mein transfer hoga).';
+    else if (low.includes('vip') || low.includes('level')) reply = '👑 Koi bhi coin pack kharidne par Lv.1 shuru hota hai. 50,000+ Coins par VIP Crown aur 2,00,000+ Coins par Royal VIP milta hai!';
+    else if (low.includes('call') || low.includes('video')) reply = '📹 Kisi bhi doosre host ki profile khol kar "Call (🪙50/m)" button dabayein. Apni profile par call button nahi dikhta.';
+
+    setTimeout(() => {
+      box.innerHTML += `<div style="background:rgba(16,185,129,0.16);padding:7px 9px;border-radius:10px;"><strong style="color:#34d399;">Support Bot:</strong> ${reply}</div>`;
+      box.scrollTop = box.scrollHeight;
+    }, 450);
+  }
+
+  // --- SETTINGS (6 OPTIONS, ACCOUNT SETTINGS -> ONLY DELETE ACCOUNT) ---
+  function openSettingsModal() { document.getElementById('settingsModal').classList.remove('hidden'); }
+  function openAccountSettingsSubModal() {
+    document.getElementById('settingsModal').classList.add('hidden');
+    document.getElementById('accountSettingsSubModal').classList.remove('hidden');
+  }
+  function confirmDeleteAccount() {
+    if (confirm('⚠️ Are you sure you want to permanently DELETE your account?')) {
+      document.getElementById('accountSettingsSubModal').classList.add('hidden');
+      state.coins = 0; state.gems = 0; state.totalRechargedCoins = 0; state.photoDataUrl = '';
+      updateProfileUI();
+      document.getElementById('loginModal').classList.remove('hidden');
+      alert('🗑️ Your account has been deleted.');
+    }
+  }
+  function openBlockedAccountsModal() {
+    document.getElementById('settingsModal').classList.add('hidden');
+    const box = document.getElementById('blockedAccountsList');
+    if (!state.blockedUsers.length) {
+      box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:16px;">No blocked accounts.</p>';
+    } else {
+      box.innerHTML = state.blockedUsers.map((u, idx) => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--card2);border-radius:10px;margin-bottom:6px;">
+          <span>🚫 ${u}</span>
+          <button type="button" class="icon-pill" onclick="state.blockedUsers.splice(${idx},1);openBlockedAccountsModal();">Unblock</button>
+        </div>`).join('');
+    }
+    document.getElementById('blockedAccountsModal').classList.remove('hidden');
+  }
+  function openLegalDocModal(title, body) {
+    document.getElementById('settingsModal').classList.add('hidden');
+    document.getElementById('legalDocTitle').textContent = title;
+    document.getElementById('legalDocBody').textContent = body;
+    document.getElementById('legalDocModal').classList.remove('hidden');
+  }
+  function checkForAppUpdates() {
+    alert('✅ Maja hi Maja is up to date! (Current Version: v2.6.0 Latest)');
+  }
+  function logoutUser() {
+    document.getElementById('settingsModal').classList.add('hidden');
+    document.getElementById('loginModal').classList.remove('hidden');
+  }
+
+  function openEditProfileModal() {
+    document.getElementById('editNameInput').value = state.userName;
+    document.getElementById('editBioInput').value = state.bio;
+    document.getElementById('editCountryInput').value = state.country;
+    renderAvatarElement('editAvatarPreview');
+    document.getElementById('editProfileModal').classList.remove('hidden');
+  }
+
+  function saveEditedProfile() {
+    const n = document.getElementById('editNameInput').value.trim();
+    const b = document.getElementById('editBioInput').value.trim();
+    if (n) state.userName = n;
+    if (b) state.bio = b;
+    state.country = document.getElementById('editCountryInput').value;
+    updateProfileUI();
+    document.getElementById('editProfileModal').classList.add('hidden');
+  }
+
+  function switchTab(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    const nav = document.getElementById('nav-' + id);
+    if (nav) nav.classList.add('active');
+    if (id !== 'preLiveScreen') stopCameraStream();
+  }
+
+  function renderRooms(filter) {
+    const grid = document.getElementById('roomsGrid');
+    const list = filter === 'ALL' ? SAMPLE_ROOMS : SAMPLE_ROOMS.filter(r => r.mode === filter);
+    grid.innerHTML = list.map(r => `
+      <div class="room-card" onclick="joinOtherRoom(${r.id})">
+        <div class="room-bg" style="background:${r.bg};">${r.emoji}</div>
+        <div class="room-overlay">
+          <div class="badge-row"><span class="mode-badge">${r.mode}</span><span class="viewers-badge">👁 ${r.viewers}</span></div>
+          <div>
+            <div class="target-tag">🎯 ${r.target}</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:13px;font-weight:800;">${r.host} ${r.flag}</span>
+              <button type="button" style="background:rgba(255,255,255,0.2);color:#fff;padding:3px 7px;border-radius:8px;font-size:10px;font-weight:700;" onclick="event.stopPropagation();openOtherUserProfile('${r.host}')">👤 Profile</button>
+            </div>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function filterRooms(mode, el) {
+    document.querySelectorAll('.tab-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active'); renderRooms(mode);
+  }
+
+  function renderCallHosts() {
+    document.getElementById('callHostsList').innerHTML = SAMPLE_ROOMS.map(r => `
+      <div class="section-card" style="display:flex;align-items:center;justify-content:space-between;">
+        <div style="display:flex;align-items:center;gap:12px;cursor:pointer;" onclick="openOtherUserProfile('${r.host}')">
+          <div class="avatar-circle" style="width:44px;height:44px;">${r.host[0]}</div>
+          <div>
+            <div style="font-weight:800;font-size:14px;">${r.host} ${r.flag}</div>
+            <div style="font-size:11px;color:var(--green);">● Online • 50 Coins/Min</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="icon-pill" onclick="openPrivateChat('${r.host}')">💬</button>
+          <button type="button" class="btn-primary" style="width:auto;padding:8px 13px;font-size:12px;" onclick="startCoinVideoCall('${r.host}')">📹 Call</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function saveCallRate() { alert(`Rate updated to ${document.getElementById('hostCallRateSelect').value} Coins/Min.`); }
+
+  async function openPreLive() {
+    state.camOn = true; switchTab('preLiveScreen');
+    await attachCameraToElement('preLivePreview');
+  }
+
+  function selectLiveMode(mode, el) {
+    state.selectedMode = mode;
+    document.querySelectorAll('.mode-opt').forEach(m => m.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('partyInfoBanner').classList.toggle('hidden', mode !== 'PARTY');
+    document.getElementById('preLiveWishSection').classList.toggle('hidden', mode === 'PK' || mode === 'PARTY');
+  }
+
+  function renderPreLiveTargets() {
+    document.getElementById('preLiveTargetGrid').innerHTML = GIFTS.map(g => `
+      <div class="gift-pick ${g.id === state.targetGift.id ? 'active' : ''}" onclick="pickPreLiveTarget('${g.id}', this)">
+        <div style="font-size:22px;">${g.icon}</div><div style="font-size:11px;font-weight:700;">${g.name}</div>
+        <div style="font-size:10px;color:var(--gold);">🪙 ${g.coins.toLocaleString()}</div>
+      </div>`).join('');
+  }
+
+  function pickPreLiveTarget(id, el) {
+    state.targetGift = GIFTS.find(g => g.id === id);
+    document.querySelectorAll('.gift-pick').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  async function attachCameraToElement(videoId) {
+    try {
+      if (!state.stream) state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.facingMode }, audio: true });
+      state.stream.getVideoTracks().forEach(t => t.enabled = state.camOn);
+      const vid = document.getElementById(videoId);
+      if (vid) { vid.srcObject = state.stream; vid.classList.toggle('beauty-on', state.beautyOn); }
+    } catch (e) {}
+  }
+
+  function stopCameraStream() {
+    if (state.stream) { state.stream.getTracks().forEach(t => t.stop()); state.stream = null; }
+  }
+
+  async function startLiveBroadcast() {
+    state.isHostOwnRoom = true; state.camOn = true; state.partyVideoSeats = 3; state.viewersCount = 128;
+    state.targetQty = parseInt(document.getElementById('targetQtySelect').value, 10);
+    state.targetReceived = 0; state.premiumLocked = state.selectedMode === 'VIP';
+    state.pkMyScore = 0; state.pkRivalScore = 120;
+
+    document.getElementById('liveRoomScreen').classList.remove('hidden');
+    document.getElementById('bottomNavBar').classList.add('hidden');
+    document.getElementById('viewerPremiumLock').classList.add('hidden');
+    ['viewerFollowBtn','viewerReportBtn','viewerBlockBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('hostStartPremiumBtn').classList.toggle('hidden', state.selectedMode === 'PK' || state.selectedMode === 'PARTY');
+    document.getElementById('partyHostLayoutBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
+    document.getElementById('camToggleBtn').classList.remove('hidden');
+
+    document.getElementById('liveHostName').textContent = state.userName;
+    document.getElementById('liveViewersCount').textContent = state.viewersCount;
+    renderAvatarElement('liveHostAvatar'); renderAvatarElement('soloCamOffAvatar');
+    document.getElementById('liveHostCountry').textContent = state.country.split(' ')[0];
+    document.getElementById('liveModeSubtitle').textContent = `${state.selectedMode} • ${state.premiumLocked ? 'Premium' : 'Public'}`;
+    document.getElementById('pkLeftHostName').textContent = `👑 ${state.userName}`;
+
+    updateCameraButtonUI(); updatePremiumBadgeUI(); updateWishStickerUI();
+    await configureLiveStageLayout();
+
+    document.getElementById('liveChatArea').innerHTML = '';
+    const tier = getUserTierInfo();
+    if (tier.entryType !== 'none') previewEntryEffect(tier.entryType);
+    appendChat('System', `${state.userName} started the ${state.selectedMode} stream.`);
+    startLiveTimer();
+  }
+
+  async function joinOtherRoom(roomId) {
+    const room = SAMPLE_ROOMS.find(r => r.id === roomId);
+    state.isHostOwnRoom = false; state.camOn = true; state.selectedMode = room.mode;
+    state.partyVideoSeats = 3; state.viewersCount = room.viewers;
+    state.targetGift = GIFTS[5]; state.targetQty = 1; state.targetReceived = 0;
+    state.premiumLocked = room.mode === 'VIP'; state.premiumEntryGift = GIFTS[5];
+
+    document.getElementById('liveRoomScreen').classList.remove('hidden');
+    document.getElementById('bottomNavBar').classList.add('hidden');
+    ['viewerFollowBtn','viewerReportBtn','viewerBlockBtn'].forEach(id => document.getElementById(id).classList.remove('hidden'));
+    ['hostStartPremiumBtn','partyHostLayoutBtn','camToggleBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
+
+    document.getElementById('liveHostName').textContent = room.host;
+    document.getElementById('liveHostAvatar').textContent = room.host[0];
+    document.getElementById('liveHostCountry').textContent = room.flag;
+    document.getElementById('liveViewersCount').textContent = room.viewers;
+    document.getElementById('liveModeSubtitle').textContent = `${room.mode} • Live`;
+    document.getElementById('pkLeftHostName').textContent = `👑 ${room.host}`;
+
+    if (state.premiumLocked) {
+      document.getElementById('premiumLockDesc').textContent = `Send ${state.premiumEntryGift.icon} ${state.premiumEntryGift.name} (${state.premiumEntryGift.coins.toLocaleString()} Coins) to unlock.`;
+      document.getElementById('viewerPremiumLock').classList.remove('hidden');
+    } else document.getElementById('viewerPremiumLock').classList.add('hidden');
+
+    updatePremiumBadgeUI(); updateWishStickerUI();
+    await configureLiveStageLayout();
+
+    document.getElementById('liveChatArea').innerHTML = '';
+    const tier = getUserTierInfo();
+    if (tier.entryType !== 'none') previewEntryEffect(tier.entryType);
+    appendChat('System', `${state.userName} joined ${room.host}'s room.`);
+    startLiveTimer();
+  }
+
+  async function hostSwitchPartyLayout() {
+    if (!state.isHostOwnRoom) return;
+    if (state.partyVideoSeats === 3) state.partyVideoSeats = 6;
+    else if (state.partyVideoSeats === 6) state.partyVideoSeats = 9;
+    else state.partyVideoSeats = 3;
+    await configureLiveStageLayout();
+    appendChat('System', state.partyVideoSeats === 3
+      ? `🎛️ Host switched to 3-Box Mode (3 Video Boxes + 4 Audio Voice Seats).`
+      : `🎛️ Host switched to ${state.partyVideoSeats}-Box Video Grid.`);
+  }
+
+  async function configureLiveStageLayout() {
+    ['soloCameraVideo','soloCamOffState','soloGradTop','soloGradBot','floatingWishCard','pkStageContainer','partyStageWrapper'].forEach(id => document.getElementById(id).classList.add('hidden'));
+    document.getElementById('liveChatArea').classList.remove('solo-chat-margin');
+
+    if (state.selectedMode === 'PK') {
+      document.getElementById('pkStageContainer').classList.remove('hidden');
+      document.getElementById('pkCamOffBox').classList.toggle('hidden', state.camOn);
+      await attachCameraToElement('pkHostVideo');
+    } else if (state.selectedMode === 'PARTY') {
+      const seats = state.partyVideoSeats;
+      document.getElementById('partyHostLayoutBtn').textContent = `🎛️ Layout: ${seats} Boxes`;
+      const grid = document.getElementById('partyGridOverlay');
+      grid.className = `seats-${seats}`;
+      grid.innerHTML = Array.from({ length: seats }, (_, i) => i === 0 ? `
+        <div class="party-seat host-seat">
+          <video id="partyHostVideo" autoplay muted playsinline></video>
+          <div id="partyCamOffBox" class="cam-off-overlay ${state.camOn ? 'hidden' : ''}">
+            <div style="font-size:20px;">📷</div><div style="font-size:10px;color:var(--muted);">Cam Off</div>
+          </div>
+          <div class="seat-tag">👑 ${state.isHostOwnRoom ? state.userName : 'Host'}</div>
+        </div>` : `
+        <div class="party-seat" onclick="requestVideoSeat(${i + 1})">
+          <div style="font-size:20px;color:var(--muted);">📹</div>
+          <div class="seat-tag">Video ${i + 1}</div>
+        </div>`).join('');
+
+      const audioPanel = document.getElementById('audioSeatsPanel');
+      if (seats === 3) {
+        audioPanel.classList.remove('hidden');
+        renderAudioOnlySeats();
+      } else {
+        audioPanel.classList.add('hidden');
+      }
+
+      document.getElementById('partyStageWrapper').classList.remove('hidden');
+      await attachCameraToElement('partyHostVideo');
+    } else {
+      document.getElementById('soloGradTop').classList.remove('hidden');
+      document.getElementById('soloGradBot').classList.remove('hidden');
+      document.getElementById('floatingWishCard').classList.remove('hidden');
+      document.getElementById('liveChatArea').classList.add('solo-chat-margin');
+      if (state.camOn) { document.getElementById('soloCameraVideo').classList.remove('hidden'); await attachCameraToElement('soloCameraVideo'); }
+      else document.getElementById('soloCamOffState').classList.remove('hidden');
+    }
+  }
+
+  function renderAudioOnlySeats() {
+    document.getElementById('audioSeatsGrid').innerHTML = state.audioSeats.map(s => `
+      <div class="audio-seat-item" onclick="handleAudioSeatTap(${s.id})">
+        <div class="audio-circle ${s.occupied ? 'active-voice' : ''}">${s.icon}</div>
+        <div style="font-size:11px;font-weight:700;color:${s.occupied ? '#34d399' : '#9ca3af'};">${s.name}</div>
+      </div>`).join('');
+  }
+
+  function handleAudioSeatTap(id) {
+    const s = state.audioSeats.find(x => x.id === id);
+    if (s.occupied) {
+      if (state.isHostOwnRoom) { s.occupied = false; s.name = `Audio ${s.id}`; s.icon = '🎤'; renderAudioOnlySeats(); appendChat('System', `Cleared Audio Seat ${s.id}.`); }
+      else alert(`${s.name} is on Voice-Only Audio (Camera OFF).`);
+    } else {
+      s.occupied = true; s.name = state.isHostOwnRoom ? 'Guest ' + s.id : state.userName; s.icon = '🗣️';
+      renderAudioOnlySeats();
+      appendChat('System', `🎧 ${s.name} joined Audio Seat ${s.id} (Camera OFF • Voice Only).`);
+    }
+  }
+
+  function requestVideoSeat(n) { alert(state.isHostOwnRoom ? `Video Seat ${n} open for guest approval.` : `Video seat request sent for Seat ${n}.`); }
+
+  function toggleCamera() {
+    state.camOn = !state.camOn;
+    if (state.stream) state.stream.getVideoTracks().forEach(t => t.enabled = state.camOn);
+    updateCameraButtonUI(); configureLiveStageLayout();
+    appendChat('System', state.camOn ? 'Camera ON.' : 'Camera OFF (Voice Mode).');
+  }
+
+  function updateCameraButtonUI() {
+    const b = document.getElementById('camToggleBtn');
+    b.textContent = state.camOn ? '📹' : '🚫';
+    b.classList.toggle('off-state', !state.camOn);
+  }
+
+  function updateWishStickerUI() {
+    document.getElementById('screenWishIcon').textContent = state.targetGift.icon;
+    document.getElementById('screenWishProg').textContent = `${state.targetReceived} / ${state.targetQty}`;
+    document.getElementById('screenWishCost').textContent = `🪙 ${state.targetGift.coins.toLocaleString()}`;
+  }
+
+  function handleWishStickerTap() {
+    if (state.isHostOwnRoom) openGiftSheet('WISH_PICK', '🎯 Select Screen Wish Gift', 'Pin a gift on your live screen');
+    else sendGift(state.targetGift.id);
+  }
+
+  function openPremiumSetupModal() {
+    if (state.premiumLocked) { state.premiumLocked = false; updatePremiumBadgeUI(); appendChat('System', 'Switched to Public Live.'); return; }
+    openGiftSheet('PREMIUM_PICK', '👑 Set Premium Entry Gift', 'Viewers send this gift to unlock');
+  }
+
+  function updatePremiumBadgeUI() {
+    const a = document.getElementById('autoPilotBadge'), p = document.getElementById('hostStartPremiumBtn');
+    if (state.premiumLocked) { a.textContent = `👑 Entry: ${state.premiumEntryGift.icon} ${state.premiumEntryGift.coins}`; a.style.color = '#fbbf24'; p.textContent = '🔓 Public Mode'; }
+    else { a.textContent = '🛡️ Auto-Pilot ON'; a.style.color = '#34d399'; p.textContent = '👑 Start Premium'; }
+  }
+
+  function unlockPremiumWithGift() {
+    if (state.coins < state.premiumEntryGift.coins) { openCoinStoreModal(); return; }
+    sendGift(state.premiumEntryGift.id);
+    document.getElementById('viewerPremiumLock').classList.add('hidden');
+  }
+
+  function startLiveTimer() {
+    clearInterval(state.timerInterval);
+    let sec = 0;
+    state.timerInterval = setInterval(() => {
+      sec++; state.liveSeconds++;
+      document.getElementById('liveTimerText').textContent = `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`;
+      const mins = Math.floor(state.liveSeconds / 60);
+      document.getElementById('dailyMinText').textContent = `${mins} / 60 Min`;
+      document.getElementById('dailyMinBar').style.width = `${Math.min(100, (mins / 60) * 100)}%`;
+    }, 1000);
+  }
+
+  function endLiveRoom() {
+    clearInterval(state.timerInterval); stopCameraStream();
+    document.getElementById('liveRoomScreen').classList.add('hidden');
+    document.getElementById('bottomNavBar').classList.remove('hidden');
+    switchTab('homeScreen');
+  }
+
+  function filterAutoPilotText(raw) {
+    if (state.premiumLocked) return { text: raw, censored: false };
+    let clean = raw, censored = false;
+    BLOCKED_WORDS.forEach(w => {
+      const rx = new RegExp(`\\b${w}\\b`, 'gi');
+      if (rx.test(clean)) { censored = true; clean = clean.replace(rx, '*'.repeat(w.length)); }
+    });
+    return { text: clean, censored };
+  }
+
+  function appendChat(sender, text, isGift = false) {
+    const box = document.getElementById('liveChatArea');
+    const div = document.createElement('div');
+    const tier = getUserTierInfo();
+    div.className = 'chat-msg' + (sender === state.userName && tier.level >= 31 ? ' vip-msg' : '');
+    if (isGift) div.style.border = '1px solid rgba(251,191,36,0.55)';
+    const uid = 'tr_' + Date.now() + Math.floor(Math.random() * 999);
+    const badgeTag = (sender === state.userName && tier.badgeText) ? `<span class="lvl-badge ${tier.badgeClass}" style="margin-right:4px;">${tier.badgeText}</span>` : '';
+    const canTranslate = sender !== 'System' && !isGift;
+    div.innerHTML = `${badgeTag}<strong style="color:${sender === 'System' ? '#34d399' : '#fbbf24'};">${sender}:</strong> ${text}
+      ${canTranslate ? `<button type="button" class="trans-btn" onclick="document.getElementById('${uid}').classList.toggle('hidden')">🌐</button>
+      <span id="${uid}" class="trans-sub ${state.autoTranslate ? '' : 'hidden'}">🌐 ${getTranslatedText(text)}</span>` : ''}`;
+    box.appendChild(div); box.scrollTop = box.scrollHeight;
+  }
+
+  function sendLiveChat() {
+    const inp = document.getElementById('liveChatInput');
+    const raw = inp.value.trim();
+    if (!raw) return;
+    const res = filterAutoPilotText(raw);
+    appendChat(state.userName, res.text);
+    if (res.censored) appendChat('System', '🛡️ Auto-Pilot censored inappropriate language.');
+    inp.value = '';
+  }
+
+  function toggleMic() {
+    state.micOn = !state.micOn;
+    const b = document.getElementById('micToggleBtn');
+    b.textContent = state.micOn ? '🎤' : '🔇'; b.classList.toggle('off-state', !state.micOn);
+  }
+
+  function toggleBeauty() {
+    state.beautyOn = !state.beautyOn;
+    document.getElementById('preBeautyText').textContent = state.beautyOn ? 'ON' : 'OFF';
+    ['soloCameraVideo','pkHostVideo','partyHostVideo','preLivePreview'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.classList.toggle('beauty-on', state.beautyOn);
+    });
+  }
+
+  async function flipCamera() {
+    state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+    stopCameraStream(); await configureLiveStageLayout();
+  }
+
+  function toggleFollow() {
+    const b = document.getElementById('viewerFollowBtn');
+    const f = b.textContent === 'Following';
+    b.textContent = f ? '+ Follow' : 'Following'; b.style.background = f ? '#ff2e74' : '#10b981';
+  }
+
+  function reportRoom() { alert('Flagged for 24/7 Safety Review.'); }
+  function blockRoom() {
+    const h = document.getElementById('liveHostName').textContent;
+    if (!state.blockedUsers.includes(h)) state.blockedUsers.push(h);
+    alert(`🚫 ${h} blocked.`);
+    endLiveRoom();
+  }
+
+  function openGiftStore() { openGiftSheet('SEND', '🎁 Send Live Gift', `Balance: 🪙 ${state.coins.toLocaleString()} Coins`); }
+
+  function openGiftSheet(purpose, title, sub) {
+    state.sheetPurpose = purpose;
+    document.getElementById('giftSheetTitle').textContent = title;
+    document.getElementById('giftSheetSub').textContent = sub;
+    document.getElementById('giftStoreGrid').innerHTML = GIFTS.map(g => `
+      <div class="store-card" onclick="handleGiftSheetClick('${g.id}')">
+        <div style="font-size:28px;">${g.icon}</div><div style="font-size:12px;font-weight:700;margin:2px 0;">${g.name}</div>
+        <div style="font-size:11px;color:var(--gold);font-weight:700;">🪙 ${g.coins.toLocaleString()}</div>
+      </div>`).join('');
+    document.getElementById('giftStoreSheet').classList.remove('hidden');
+  }
+
+  function closeGiftStore() { document.getElementById('giftStoreSheet').classList.add('hidden'); }
+
+  function handleGiftSheetClick(id) {
+    const g = GIFTS.find(x => x.id === id);
+    if (state.sheetPurpose === 'WISH_PICK') { state.targetGift = g; state.targetReceived = 0; updateWishStickerUI(); closeGiftStore(); return; }
+    if (state.sheetPurpose === 'PREMIUM_PICK') { state.premiumEntryGift = g; state.premiumLocked = true; updatePremiumBadgeUI(); closeGiftStore(); return; }
+    sendGift(id);
+  }
+
+  function sendGift(id) {
+    const g = GIFTS.find(x => x.id === id);
+    if (state.coins < g.coins) {
+      closeGiftStore();
+      alert('🪙 Not enough Coins! Opening Coin Store...');
+      openCoinStoreModal();
+      return;
+    }
+    state.coins -= g.coins; state.gems += g.coins; updateProfileUI();
+    document.getElementById('liveGemsEarned').textContent = state.gems.toLocaleString();
+    if (g.id === state.targetGift.id) { state.targetReceived++; updateWishStickerUI(); }
+    if (state.selectedMode === 'PK') {
+      state.pkMyScore += g.coins;
+      document.getElementById('pkMyScore').textContent = state.pkMyScore.toLocaleString();
+      const pct = Math.min(92, Math.max(8, (state.pkMyScore / (state.pkMyScore + state.pkRivalScore)) * 100));
+      document.getElementById('pkProgressFill').style.width = pct + '%';
+    }
+    appendChat('🎁 Gift', `${state.userName} sent ${g.icon} ${g.name} (${g.coins.toLocaleString()} Coins)!`, true);
+    closeGiftStore(); playGiftAnimation(g);
+  }
+
+  function playGiftAnimation(g) {
+    const st = document.getElementById('giftAnimStage'); st.innerHTML = '';
+    if (g.tier === 1) {
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div'); p.className = 'floating-particle'; p.textContent = g.icon;
+        p.style.left = (10 + Math.random() * 80) + '%'; p.style.animationDelay = (i * 0.09) + 's'; st.appendChild(p);
+      }
+    } else if (g.tier === 2) {
+      st.innerHTML = `<div class="center-luxury-anim"><div class="center-luxury-icon">${g.icon}</div><div style="background:rgba(0,0,0,0.8);padding:7px 16px;border-radius:99px;font-weight:800;color:var(--gold);margin-top:6px;">✨ ${state.userName} sent ${g.name}! ✨</div></div>`;
+    } else {
+      st.innerHTML = `<div class="vip-banner">👑 MEGA GIFT: ${state.userName} sent ${g.icon} ${g.name} (${g.coins.toLocaleString()} Coins)!</div><div class="center-luxury-anim"><div class="center-luxury-icon" style="font-size:128px;">${g.icon}</div><div style="font-size:18px;font-weight:900;color:var(--gold);">🎆 ROYAL LUXURY CELEBRATION 🎆</div></div>`;
+    }
+    setTimeout(() => { st.innerHTML = ''; }, g.tier === 3 ? 4200 : 2600);
+  }
+
+  function copyInvite() { navigator.clipboard?.writeText('MAJA7860'); alert('Invite Code MAJA7860 copied!'); }
+  function bindAgency() {
+    const c = document.getElementById('agencyCodeInput').value.trim();
+    if (!c) return;
+    document.getElementById('agencyStatusText').textContent = `Bound to Agency: ${c.toUpperCase()} (10% Commission Active)`;
+  }
+  function requestWithdrawal() {
+    if (state.gems < 10000) { alert('Minimum withdrawal is 10,000 Gems (₹1,000 / $12).'); return; }
+    if (!document.getElementById('bankAccountInput').value.trim()) { alert('Enter Bank Account / IBAN / PayPal details.'); return; }
+    alert(`✅ Withdrawal of ${state.gems.toLocaleString()} Gems submitted via ${document.getElementById('payoutMethodSelect').value}!`);
+  }
+</script>
+</body>
+</html>
