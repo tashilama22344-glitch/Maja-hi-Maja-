@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Maja hi Maja - Global Live Stream</title>
+<title>Maja Live - Global Live Stream</title>
 <style>
   :root {
     --bg: #0b0c10; --card: #151722; --card2: #1e2130;
@@ -259,7 +259,7 @@
 <!-- 1. SPLASH SCREEN -->
 <div id="splashScreen" onclick="this.classList.add('hidden');document.getElementById('ageGateModal').classList.remove('hidden');">
   <div class="logo-orb">🔥</div>
-  <h1 style="font-size:26px;font-weight:900;">Maja hi Maja</h1>
+  <h1 style="font-size:26px;font-weight:900;">Maja Live</h1>
   <p style="color:var(--muted);font-size:13px;margin:6px 0 22px;">Global Live Streaming & Party</p>
   <button type="button" class="btn-primary" style="max-width:220px;">Enter App</button>
 </div>
@@ -270,7 +270,7 @@
     <div style="font-size:44px;margin-bottom:10px;">🔞</div>
     <h2 style="font-size:20px;font-weight:800;margin-bottom:8px;">18+ Age Verification</h2>
     <p style="color:var(--muted);font-size:13px;line-height:1.5;margin-bottom:18px;">
-      You must be 18 years or older to enter Maja hi Maja. By continuing, you agree to our Terms of Service and Community Safety Policy.
+      You must be 18 years or older to enter Maja Live. By continuing, you agree to our Terms of Service and Community Safety Policy.
     </p>
     <button type="button" class="btn-primary" onclick="document.getElementById('ageGateModal').classList.add('hidden');document.getElementById('loginModal').classList.remove('hidden');">I am 18+ & Agree</button>
   </div>
@@ -280,7 +280,7 @@
 <div id="loginModal" class="center-modal hidden">
   <div class="modal-box">
     <div style="font-size:38px;margin-bottom:8px;">🌍</div>
-    <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;">Sign In to Maja hi Maja</h2>
+    <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;">Sign In to Maja Live</h2>
     <p style="color:var(--muted);font-size:12px;margin-bottom:16px;">Connect with global hosts & earn live rewards</p>
     <button type="button" class="btn-primary" style="margin-bottom:10px;" onclick="loginAsUser('Google')">Continue with Google</button>
     <button type="button" class="btn-secondary" style="margin-bottom:10px;" onclick="loginAsUser('Facebook')">Continue with Facebook</button>
@@ -427,7 +427,7 @@
 <div id="homeScreen" class="screen">
   <div class="top-header">
     <div class="brand-row">
-      <div class="brand-title">Maja hi Maja</div>
+      <div class="brand-title">Maja Live</div>
       <div style="display:flex;align-items:center;gap:5px;">
         <div class="curr-switch">
           <button type="button" class="curr-opt active" id="currBtnINR" onclick="setGlobalCurrency('INR')">₹ INR</button>
@@ -500,7 +500,6 @@
 <div id="preLiveScreen" class="screen hidden">
   <video id="preLivePreview" autoplay muted playsinline></video>
 
-  <!-- Side Tool Icons (Wish Gift + Beauty + 1-on-1 Call Setup + Flip) -->
   <div class="prelive-side-tools">
     <div id="preWishSideBtn" class="side-tool-btn" onclick="openPreLiveWishPicker()">
       <div style="font-size:21px;" id="preSideWishIcon">🎯</div>
@@ -600,7 +599,7 @@
   </div>
 </div>
 
-<!-- BEAUTY EFFECTS & IMAGE QUALITY PANEL (WITH CLEAN "Reset" BUTTON) -->
+<!-- BEAUTY EFFECTS & IMAGE QUALITY PANEL -->
 <div id="beautyFilterSheet" class="bottom-sheet hidden">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
     <div style="display:flex;gap:14px;">
@@ -620,7 +619,7 @@
   <div id="beautyIconsRow" class="beauty-icons-row"></div>
 </div>
 
-<!-- 9. INBOX / MESSAGES (WITH RED UNREAD BADGES & GIFT-LOCKED BLUR PHOTOS) -->
+<!-- 9. INBOX / MESSAGES -->
 <div id="inboxScreen" class="screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -662,7 +661,7 @@
           <span id="profLevelBadge"></span>
         </div>
         <p style="font-size:12px;color:var(--muted);margin-top:3px;" id="profMeta">🇮🇳 India • Male</p>
-        <p style="font-size:12px;color:#d1d5db;margin-top:3px;" id="profBio">Global Live Host on Maja hi Maja</p>
+        <p style="font-size:12px;color:#d1d5db;margin-top:3px;" id="profBio">Global Live Host on Maja Live</p>
       </div>
     </div>
 
@@ -753,7 +752,7 @@
       <div style="flex:1;">
         <h3 style="font-size:18px;font-weight:800;" id="subProfName">App Owner</h3>
         <p style="font-size:12px;color:var(--muted);margin-top:2px;" id="subProfMeta">🇮🇳 India • Male</p>
-        <p style="font-size:12px;color:#d1d5db;margin-top:3px;" id="subProfBio">Global Live Host on Maja hi Maja</p>
+        <p style="font-size:12px;color:#d1d5db;margin-top:3px;" id="subProfBio">Global Live Host on Maja Live</p>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
@@ -829,7 +828,7 @@
 
   <div id="supportChatBox" style="flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;">
     <div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;">
-      <strong style="color:#34d399;">Support Team:</strong> Welcome to Maja hi Maja 24/7 Customer Support! How can we help you today? Please describe your question or issue below and our Support Team will assist you right away.
+      <strong style="color:#34d399;">Support Team:</strong> Welcome to Maja Live 24/7 Customer Support! How can we help you today? Please describe your question or issue below and our Support Team will assist you right away.
     </div>
   </div>
 
@@ -892,7 +891,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN TOP 1, 2, 3 LEADERBOARD (SEPARATE HOSTS & GIFTERS + ROUND DPs) -->
+<!-- FULL-SCREEN TOP 1, 2, 3 LEADERBOARD -->
 <div id="leaderboardModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -930,7 +929,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN AGENCY DASHBOARD (0 MEMBERS INITIALLY; ONLY JOINING CODE RECRUITS) -->
+<!-- FULL-SCREEN AGENCY DASHBOARD -->
 <div id="agencyModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -958,7 +957,7 @@
       <div style="display:flex;gap:8px;margin-top:6px;">
         <input id="myInviteCode" type="text" readonly value="MAJA-8829" class="input-box" style="margin:0;font-weight:900;color:var(--gold);" />
         <button type="button" class="icon-pill" onclick="copyInvite()">Copy</button>
-        <button type="button" class="btn-primary" style="width:auto;padding:0 14px;background:var(--green);color:#000;" onclick="shareWhatsApp('Join my official agency on Maja hi Maja using Joining Code: MAJA-8829')">Share</button>
+        <button type="button" class="btn-primary" style="width:auto;padding:0 14px;background:var(--green);color:#000;" onclick="shareWhatsApp('Join my official agency on Maja Live using Joining Code: MAJA-8829')">Share</button>
       </div>
     </div>
 
@@ -977,7 +976,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN EARNINGS & STATISTICS (PERFORMANCE + 4 SUB-PAGES) -->
+<!-- FULL-SCREEN EARNINGS & STATISTICS -->
 <div id="earningsTargetsModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -987,7 +986,6 @@
     </div>
   </div>
 
-  <!-- Main Performance Dashboard -->
   <div id="statsOverviewContainer" style="padding:14px;">
     <div style="font-size:14px;font-weight:800;">03 December Thursday</div>
     <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Earnings and stats are calculated based on the (UTC+0) time zone.</div>
@@ -1024,7 +1022,7 @@
     <button type="button" class="btn-primary" onclick="alert('📊 Host Payout Chart:\n• Host Share: 50% Diamonds\n• Agency Commission: 14%\n• Rate: ₹1 = 1 Diamond | $1 USD = 93 Diamonds\n• Minimum Withdrawal: 10,000 Gems (₹10,000 / $107.50)')">VIEW PAYOUT CHART</button>
   </div>
 
-  <!-- 4 Sub-Pages (Daily / Weekly / Monthly Tabs + 7-Bar Chart) -->
+  <!-- 4 Sub-Pages -->
   <div id="statsDetailContainer" class="hidden" style="padding:14px;">
     <div class="period-tabs">
       <button type="button" class="period-btn active" id="periodTabDaily" onclick="switchStatPeriod('Daily')">Daily</button>
@@ -1096,7 +1094,7 @@
   </div>
 </div>
 
-<!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN (WITH BLURRED PUBLIC VIEWER NOTICE) -->
+<!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN -->
 <div id="coinVideoCallScreen" class="center-modal hidden" style="background:#07080c;z-index:160;">
   <div class="modal-box" style="border-color:var(--pink);">
     <div style="font-size:11px;color:#34d399;font-weight:800;margin-bottom:6px;">🔒 Encrypted 1-on-1 Private Video Call</div>
@@ -1113,7 +1111,7 @@
   </div>
 </div>
 
-<!-- INCOMING 1-ON-1 CALL POPUP (REJECT & ACCEPT) -->
+<!-- INCOMING 1-ON-1 CALL POPUP -->
 <div id="incomingCallAlertModal" class="center-modal hidden" style="z-index:165;">
   <div class="modal-box" style="border-color:var(--green);">
     <div style="font-size:44px;margin-bottom:6px;">📹</div>
@@ -1183,7 +1181,7 @@
   </div>
 </div>
 
-<!-- PRIVATE 1-ON-1 CHAT MODAL (WITH NORMAL & GIFT-LOCKED BLUR PHOTO) -->
+<!-- PRIVATE 1-ON-1 CHAT MODAL -->
 <div id="privateChatModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -1221,7 +1219,7 @@
     <div class="settings-row" onclick="openBlockedAccountsModal()">
       <span>🚫 Blocked Accounts</span><span style="color:var(--muted);">›</span>
     </div>
-    <div class="settings-row" onclick="openLegalDocModal('🔒 Privacy Policy', 'Maja hi Maja protects your personal data, camera/mic permissions, and payment records. Camera & microphone are active only during live broadcasts or 1-on-1 calls with your permission.')">
+    <div class="settings-row" onclick="openLegalDocModal('🔒 Privacy Policy', 'Maja Live protects your personal data, camera/mic permissions, and payment records. Camera & microphone are active only during live broadcasts or 1-on-1 calls with your permission.')">
       <span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="openLegalDocModal('📜 Terms of Service', '1. Users must be 18+ years old.\n2. Nudity, hate speech, or fraud leads to instant permanent ban.\n3. Welcome Free Coins are limited to 1 claim per device.\n4. Host share is 50% Diamonds (1 Coin = ₹1 | $1 = 93 Coins).')">
@@ -1291,7 +1289,7 @@
   </div>
 </div>
 
-<!-- 11. LIVE ROOM (DOUBLE-TAP HEARTS, CLEAN SUBTITLE WITHOUT "SOLO •", NO TOP 🏆, NO 🌐 TRANS PILL, NO BOTTOM ✨ BEAUTY) -->
+<!-- 11. LIVE ROOM -->
 <div id="liveRoomScreen" class="hidden" onclick="handleLiveTapHeart(event)">
   <video id="soloCameraVideo" autoplay muted playsinline></video>
   <div id="soloCamOffState" class="hidden">
@@ -1406,7 +1404,7 @@
   </div>
 </div>
 
-<!-- WATCHING NOW MODAL (ONLY ACTIVE VIEWERS DURING LIVE) -->
+<!-- WATCHING NOW MODAL -->
 <div id="watchingNowModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1417,7 +1415,7 @@
   </div>
 </div>
 
-<!-- LIVE END SUMMARY MODAL (DURATION, GEMS & ALL GIFT CONTRIBUTORS) -->
+<!-- LIVE END SUMMARY MODAL -->
 <div id="liveEndSummaryModal" class="center-modal hidden">
   <div class="modal-box">
     <div style="font-size:42px;margin-bottom:6px;">🎉</div>
@@ -1438,7 +1436,7 @@
   </div>
 </div>
 
-<!-- HALF-SCREEN DUAL INVITE BOTTOM SHEET (WHATSAPP + MUTUAL FRIENDS INBOX) -->
+<!-- HALF-SCREEN DUAL INVITE BOTTOM SHEET -->
 <div id="halfInviteBackdrop" class="half-invite-backdrop hidden" onclick="if(event.target===this) this.classList.add('hidden')">
   <div class="half-invite-sheet">
     <div style="width:42px;height:4px;background:#4b5563;border-radius:99px;margin:0 auto 10px;"></div>
@@ -1451,7 +1449,7 @@
         <div style="font-size:13px;font-weight:800;color:var(--green);">Share Room on WhatsApp</div>
         <div style="font-size:11px;color:var(--muted);">Invite friends outside the app</div>
       </div>
-      <button type="button" class="icon-pill" style="background:var(--green);color:#000;border:none;" onclick="shareWhatsApp('Join my Live Room on Maja hi Maja right now!')">WhatsApp</button>
+      <button type="button" class="icon-pill" style="background:var(--green);color:#000;border:none;" onclick="shareWhatsApp('Join my Live Room on Maja Live right now!')">WhatsApp</button>
     </div>
     <div style="font-size:11px;font-weight:800;color:var(--muted);margin-bottom:8px;">MUTUAL FOLLOW FRIENDS (TAP PROFILE TO MESSAGE)</div>
     <div id="mutualInviteFriendsList"></div>
@@ -1486,7 +1484,7 @@
   <div id="giftStoreGrid" class="store-grid"></div>
 </div>
 
-<!-- BOTTOM NAV (WITH RED UNREAD BADGES ON INBOX & PROFILE) -->
+<!-- BOTTOM NAV -->
 <div id="bottomNavBar" class="bottom-nav">
   <div class="nav-item active" id="nav-homeScreen" onclick="switchTab('homeScreen')">
     <span style="font-size:19px;">🏠</span>
@@ -1510,6 +1508,12 @@
 </div>
 
 <script>
+  // --- ZEGOCLOUD SAFE CONFIG (NO SERVER SECRET EXPOSED) ---
+  const ZEGOCLOUD_CONFIG = {
+    appID: 1341462995,
+    appName: 'Maja Live'
+  };
+
   const USD_RATE = 93; // $1 USD = ₹93 / 93 Coins
   let globalCurrency = 'INR';
   let preLiveCallEnabled = false;
@@ -1572,7 +1576,7 @@
 
   let state = {
     userName: 'App Owner', dob: '2000-05-15', gender: 'Male',
-    bio: 'Global Live Host on Maja hi Maja', country: '🇮🇳 India',
+    bio: 'Global Live Host on Maja Live', country: '🇮🇳 India',
     photoDataUrl: '', isOwner: false,
     coins: 0, totalRechargedCoins: 0, gems: 0, liveSeconds: 0,
     autoTranslate: true,
@@ -1585,7 +1589,7 @@
     joinedFamilyId: 1,
     myCreatedFamily: null,
     myMoments: [
-      { id: 101, type: 'emoji', icon: '🌅', caption: 'First day on Maja hi Maja!', likes: 24, owner: 'Me' },
+      { id: 101, type: 'emoji', icon: '🌅', caption: 'First day on Maja Live!', likes: 24, owner: 'Me' },
       { id: 102, type: 'emoji', icon: '🎤', caption: 'Late night singing session', likes: 41, owner: 'Me' }
     ],
     privateChats: {
@@ -1800,7 +1804,7 @@
   function submitNewFamily() {
     const name = document.getElementById('newFamilyNameInput').value.trim();
     const badge = document.getElementById('newFamilyBadgeInput').value;
-    const bio = document.getElementById('newFamilyBioInput').value.trim() || 'Official Maja hi Maja Family';
+    const bio = document.getElementById('newFamilyBioInput').value.trim() || 'Official Maja Live Family';
     if (!name) { alert('Please enter a Family Name.'); return; }
     state.myCreatedFamily = { badge, name, bio };
     document.getElementById('myCreatedFamilyCard').classList.remove('hidden');
@@ -2074,12 +2078,12 @@
 
   // --- OTHER HOST PROFILE & 1-ON-1 CALL ---
   function openOtherUserProfile(hostName) {
-    const found = SAMPLE_ROOMS.find(r => r.host === hostName) || { host: hostName, flag: '🌍', country: '🌍 Global', bio: 'Verified Maja hi Maja Creator' };
+    const found = SAMPLE_ROOMS.find(r => r.host === hostName) || { host: hostName, flag: '🌍', country: '🌍 Global', bio: 'Verified Maja Live Creator' };
     currentViewedHost = found;
     document.getElementById('otherProfName').textContent = found.host;
     document.getElementById('otherProfAvatar').textContent = found.host[0];
     document.getElementById('otherProfMeta').textContent = `${found.country || found.flag} • Online`;
-    document.getElementById('otherProfBio').textContent = found.bio || 'Live host on Maja hi Maja';
+    document.getElementById('otherProfBio').textContent = found.bio || 'Live host on Maja Live';
     const isFollowing = state.followingList.some(x => x.startsWith(found.host));
     document.getElementById('otherFollowBtn').textContent = isFollowing ? '✓ Following' : '+ Follow';
     document.getElementById('otherMomentsGrid').innerHTML = ['💃','🎶','✨'].map((ic, idx) => `
@@ -2136,7 +2140,7 @@
     document.getElementById('coinVideoCallScreen').classList.add('hidden');
   }
 
-  // --- FULL-SCREEN TOP 1, 2, 3 LEADERBOARD (SEPARATE HOSTS & GIFTERS + ROUND DPs) ---
+  // --- FULL-SCREEN TOP 1, 2, 3 LEADERBOARD ---
   function openLeaderboardModal(tab = 'HOSTS') {
     document.getElementById('leaderboardModal').classList.remove('hidden');
     switchLeaderboardTab(tab);
@@ -2235,7 +2239,7 @@
     state.unreadByPartner[partnerName] = 0;
     updateProfileUI();
     renderInboxThreads();
-    if (!state.privateChats[partnerName]) state.privateChats[partnerName] = [{ sender: partnerName, type: 'text', text: 'Hi! Nice to meet you on Maja hi Maja!' }];
+    if (!state.privateChats[partnerName]) state.privateChats[partnerName] = [{ sender: partnerName, type: 'text', text: 'Hi! Nice to meet you on Maja Live!' }];
     document.getElementById('privateChatPartnerName').textContent = partnerName;
     document.getElementById('otherUserProfileModal').classList.add('hidden');
     renderPrivateChatMessages();
@@ -2293,7 +2297,7 @@
       label: isLocked ? 'VIP Gift Photo (50 Coins)' : 'Normal Free Photo'
     });
     if (isLocked) {
-      state.gems += 25; // 50% Host Share
+      state.gems += 25;
       updateProfileUI();
     }
     renderPrivateChatMessages();
@@ -2321,7 +2325,7 @@
     box.innerHTML += `<div style="background:rgba(255,46,116,0.22);padding:10px 12px;border-radius:14px;align-self:flex-end;max-width:85%;"><strong>You:</strong> ${msg}</div>`;
     inp.value = '';
 
-    let reply = 'Thank you for contacting Maja hi Maja Support. Your Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' has been logged, and our Support Team will review it shortly.';
+    let reply = 'Thank you for contacting Maja Live Support. Your Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' has been logged, and our Support Team will review it shortly.';
     const low = msg.toLowerCase();
     if (low.includes('coin') || low.includes('recharge') || low.includes('payment')) {
       reply = 'Coins are credited instantly after payment confirmation (1 Coin = ₹1 | $1 USD = 93 Coins).';
@@ -2461,7 +2465,7 @@
     document.getElementById('legalDocBody').textContent = body;
     document.getElementById('legalDocModal').classList.remove('hidden');
   }
-  function checkForAppUpdates() { alert('✅ Maja hi Maja is up to date! (Current Version: v2.7.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v2.7.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
@@ -2637,7 +2641,7 @@
     document.getElementById('preLiveWishModal').classList.add('hidden');
   }
 
-  /* BEAUTY EFFECTS (4 ICONS) & IMAGE QUALITY (5 ICONS) + RESET BUTTON */
+  /* BEAUTY EFFECTS & IMAGE QUALITY + RESET BUTTON */
   function openBeautyFilterSheet() {
     document.getElementById('beautyFilterSheet').classList.remove('hidden');
     switchBeautyDrawerTab(beautyTabMode);
@@ -2736,10 +2740,8 @@
     document.getElementById('partyHostLayoutBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
     document.getElementById('camToggleBtn').classList.remove('hidden');
 
-    // Solo mode hides Flip Camera button
     document.getElementById('flipCamLiveBtn').classList.toggle('hidden', state.selectedMode === 'SOLO');
 
-    // Calling pills shown ONLY if enabled in Pre-Live
     document.getElementById('liveCallActivePill').classList.toggle('hidden', !preLiveCallEnabled);
     document.getElementById('viewerLiveCallBtn').classList.toggle('hidden', !preLiveCallEnabled);
     document.getElementById('liveCallRateTxt').textContent = preLiveCallRate;
@@ -2749,20 +2751,17 @@
     renderAvatarElement('liveHostAvatar'); renderAvatarElement('soloCamOffAvatar');
     document.getElementById('liveHostCountry').textContent = state.country.split(' ')[0];
 
-    // Clean subtitle: no "SOLO •" prefix
     document.getElementById('liveModeSubtitle').textContent = state.premiumLocked ? 'Premium' : (state.selectedMode === 'SOLO' ? 'Public' : `${state.selectedMode} • Public`);
     document.getElementById('pkLeftHostName').textContent = `👑 ${state.userName}`;
 
     updateCameraButtonUI(); updatePremiumBadgeUI(); updateWishStickerUI();
     await configureLiveStageLayout();
 
-    // Clean welcome line (no "System:" word)
     document.getElementById('liveChatArea').innerHTML = `<div class="chat-msg" style="color:var(--gold);border:1px solid rgba(251,191,36,0.35);">✨ Welcome to ${state.userName}'s Live Room! Say hi, send gifts & enjoy the show 🎉</div>`;
     const tier = getUserTierInfo();
     if (tier.entryType !== 'none') previewEntryEffect(tier.entryType);
     startLiveTimer();
 
-    // Viewer entry sound + auto-hide notification after 3.5s
     setTimeout(() => announceViewerEntry('Riya Sharma 🇮🇳'), 1300);
   }
 
@@ -3132,7 +3131,7 @@
       openCoinStoreModal();
       return;
     }
-    const hostShare = Math.max(1, Math.floor(g.coins * 0.5)); // 50% Host Payout
+    const hostShare = Math.max(1, Math.floor(g.coins * 0.5));
     state.coins -= g.coins;
     state.gems += hostShare;
     updateProfileUI();
