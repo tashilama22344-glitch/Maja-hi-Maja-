@@ -28,12 +28,11 @@
   .btn-danger { width: 100%; padding: 12px; border-radius: 14px; background: rgba(239,68,68,0.16); color: #f87171; font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid rgba(239,68,68,0.45); }
   .input-box { width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--card2); color: #fff; border: 1px solid rgba(255,255,255,0.14); font-size: 14px; margin-bottom: 11px; }
 
-  /* ULTRA-HD 13-TIER 3D GLOSSY CRYSTAL, GLASS REFLECTION & SPARKLE ENGINE */
+  /* UNIQUE PER-TIER 3D SVG FRAMES */
   .dp-frame-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
   .avatar-circle { border-radius: 50%; background: radial-gradient(circle at 30% 25%, #373f5e, #090b12); display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; position: relative; z-index: 2; box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), inset 0 -4px 8px rgba(0,0,0,0.85); }
   .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* Glass Reflection Gleam Sweep Across Avatar */
   .avatar-circle::after {
     content: ''; position: absolute; top: -50%; left: -75%; width: 55%; height: 200%;
     background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
@@ -51,12 +50,12 @@
   .svg-sparkle-twinkle2 { animation: sparklePulse 1.9s ease-in-out infinite alternate-reverse; }
   .svg-inline-badge { display: inline-flex; align-items: center; vertical-align: middle; line-height: 1; }
 
-  .frame-t1::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #cbd5e1; box-shadow: 0 0 14px rgba(203,213,225,0.9); z-index: 1; }
-  .frame-t2::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid #f1f5f9; box-shadow: 0 0 16px rgba(241,245,249,0.95); z-index: 1; }
+  .frame-t1::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #cbd5e1; box-shadow: 0 0 12px rgba(203,213,225,0.85); z-index: 1; }
+  .frame-t2::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px dashed #f1f5f9; box-shadow: 0 0 15px rgba(241,245,249,0.9); z-index: 1; }
   .frame-t3::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid #f97316; box-shadow: 0 0 18px rgba(249,115,22,0.95); z-index: 1; }
-  .frame-t4::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid #38bdf8; box-shadow: 0 0 18px rgba(56,189,248,0.95); z-index: 1; }
+  .frame-t4::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 3px double #38bdf8; box-shadow: 0 0 18px rgba(56,189,248,0.95); z-index: 1; }
   .frame-t5::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #fbbf24; box-shadow: 0 0 20px rgba(251,191,36,0.98); z-index: 1; }
-  .frame-t6::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #10b981; box-shadow: 0 0 20px rgba(16,185,129,0.98); z-index: 1; }
+  .frame-t6::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #10b981; box-shadow: 0 0 22px rgba(16,185,129,0.98); z-index: 1; }
   .frame-t7::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #d946ef; box-shadow: 0 0 22px rgba(217,70,239,0.98); z-index: 1; }
   .frame-t8::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #94a3b8; box-shadow: 0 0 22px rgba(148,163,184,0.98); z-index: 1; }
   .frame-t9::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #f43f5e; box-shadow: 0 0 24px rgba(244,63,94,0.98); z-index: 1; }
@@ -1152,14 +1151,14 @@
   </div>
 </div>
 
-<!-- 13-TIER 3D GLOSSY CRYSTAL & WINGED LEVEL PRIVILEGES CENTER -->
+<!-- 13-TIER DISTINCT FRAMES PRIVILEGES CENTER -->
 <div id="privilegesCenterModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;max-width:430px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="font-size:16px;font-weight:900;color:var(--gold);">👑 13-Tier 3D Crystal Levels</h3>
+      <h3 style="font-size:16px;font-weight:900;color:var(--gold);">👑 13-Tier Unique 3D Frames</h3>
       <button type="button" class="icon-pill" onclick="document.getElementById('privilegesCenterModal').classList.add('hidden')">✕</button>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">3D Specular Glass Lighting + Orbiting Sparkles + Layered Wings. Tap Entry:</p>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Har tier ka wing, crown, border aur crest shape alag-alag hai. Tap Entry:</p>
     <div id="all13TiersListBox" style="display:flex;flex-direction:column;gap:12px;max-height:66vh;overflow-y:auto;padding:6px 2px;"></div>
   </div>
 </div>
@@ -1209,7 +1208,7 @@
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.1.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.2.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1510,7 +1509,7 @@
     }
   }
 
-  const USD_RATE = 93; // $1 USD = ₹93 / 93 Coins
+  const USD_RATE = 93;
   let globalCurrency = 'INR';
   let preLiveCallEnabled = false;
   let preLiveCallRate = 100;
@@ -1528,22 +1527,173 @@
     Temperature: 50, Tone: 50, Saturation: 55, Brightness: 55, Contrast: 50
   };
 
-  // --- 13-TIER 3D GLOSSY CRYSTAL, SPECULAR LIGHTING & SPARKLING WINGED SVG ENGINE ---
+  // --- 13-TIER DISTINCT SHAPES, WINGS, CROWNS & CRESTS ---
   const LEVEL_TIERS = [
-    { tier: 1, minLv: 1, maxLv: 1, minCoins: 1, name: 'Rookie Star', frame: 'frame-t1', c1: '#ffffff', c2: '#cbd5e1', c3: '#475569', crest: 'star', wings: 0, entryType: 'lv' },
-    { tier: 2, minLv: 2, maxLv: 2, minCoins: 500, name: 'Silver Spark', frame: 'frame-t2', c1: '#ffffff', c2: '#94a3b8', c3: '#1e293b', crest: 'shield', wings: 1, entryType: 'lv' },
-    { tier: 3, minLv: 3, maxLv: 5, minCoins: 1500, name: 'Bronze Wing', frame: 'frame-t3', c1: '#fef08a', c2: '#ea580c', c3: '#7c2d12', crest: 'crown', wings: 2, entryType: 'lv' },
-    { tier: 4, minLv: 6, maxLv: 9, minCoins: 3500, name: 'Platinum Wing', frame: 'frame-t4', c1: '#e0f2fe', c2: '#0284c7', c3: '#0c4a6e', crest: 'crown', wings: 2, entryType: 'lv' },
-    { tier: 5, minLv: 10, maxLv: 14, minCoins: 7000, name: 'Golden Crown', frame: 'frame-t5', c1: '#fef9c3', c2: '#f59e0b', c3: '#78350f', crest: 'crown', wings: 2, entryType: 'lv' },
-    { tier: 6, minLv: 15, maxLv: 19, minCoins: 12000, name: 'Emerald Star', frame: 'frame-t6', c1: '#a7f3d0', c2: '#059669', c3: '#022c22', crest: 'crown', wings: 3, entryType: 'lv' },
-    { tier: 7, minLv: 20, maxLv: 24, minCoins: 20000, name: 'Amethyst Royal', frame: 'frame-t7', c1: '#f5d0fe', c2: '#c026d3', c3: '#4a044e', crest: 'crown', wings: 3, entryType: 'lv' },
-    { tier: 8, minLv: 25, maxLv: 29, minCoins: 32000, name: 'Obsidian Knight', frame: 'frame-t8', c1: '#f8fafc', c2: '#475569', c3: '#020617', crest: 'crown', wings: 3, entryType: 'vip' },
-    { tier: 9, minLv: 30, maxLv: 34, minCoins: 48000, name: 'Ruby Phoenix', frame: 'frame-t9', c1: '#fecdd3', c2: '#e11d48', c3: '#4c0519', crest: 'crown', wings: 3, entryType: 'vip' },
-    { tier: 10, minLv: 35, maxLv: 39, minCoins: 70000, name: 'Sapphire Angel', frame: 'frame-t10', c1: '#dbeafe', c2: '#2563eb', c3: '#172554', crest: 'crown', wings: 3, entryType: 'vip' },
-    { tier: 11, minLv: 40, maxLv: 44, minCoins: 100000, name: 'Black Diamond', frame: 'frame-t11', c1: '#e2e8f0', c2: '#334155', c3: '#000000', crest: 'crown', wings: 3, entryType: 'vip' },
-    { tier: 12, minLv: 45, maxLv: 49, minCoins: 145000, name: 'Thunder Sovereign', frame: 'frame-t12', c1: '#fef9c3', c2: '#eab308', c3: '#713f12', crest: 'crown', wings: 3, entryType: 'royal' },
-    { tier: 13, minLv: 50, maxLv: 99, minCoins: 200000, name: 'Imperial Legend', frame: 'frame-t13', c1: '#fef08a', c2: '#e11d48', c3: '#581c87', crest: 'crown', wings: 3, entryType: 'royal' }
+    { tier: 1, minLv: 1, maxLv: 1, minCoins: 1, name: 'Rookie Star', frame: 'frame-t1', c1: '#ffffff', c2: '#cbd5e1', c3: '#475569', wingStyle: 'none', crownStyle: 'none', crestStyle: 'star', ringStyle: 'thin', entryType: 'lv' },
+    { tier: 2, minLv: 2, maxLv: 2, minCoins: 500, name: 'Silver Spark', frame: 'frame-t2', c1: '#ffffff', c2: '#94a3b8', c3: '#1e293b', wingStyle: 'mini', crownStyle: 'tiara', crestStyle: 'pill', ringStyle: 'dashed', entryType: 'lv' },
+    { tier: 3, minLv: 3, maxLv: 5, minCoins: 1500, name: 'Bronze Wing', frame: 'frame-t3', c1: '#fef08a', c2: '#ea580c', c3: '#7c2d12', wingStyle: 'blade', crownStyle: 'spike', crestStyle: 'diamond', ringStyle: 'solid', entryType: 'lv' },
+    { tier: 4, minLv: 6, maxLv: 9, minCoins: 3500, name: 'Platinum Wing', frame: 'frame-t4', c1: '#e0f2fe', c2: '#0284c7', c3: '#0c4a6e', wingStyle: 'sweep', crownStyle: 'halo', crestStyle: 'hex', ringStyle: 'double', entryType: 'lv' },
+    { tier: 5, minLv: 10, maxLv: 14, minCoins: 7000, name: 'Golden Crown', frame: 'frame-t5', c1: '#fef9c3', c2: '#f59e0b', c3: '#78350f', wingStyle: 'feathered', crownStyle: 'royal3', crestStyle: 'shield', ringStyle: 'studded', entryType: 'lv' },
+    { tier: 6, minLv: 15, maxLv: 19, minCoins: 12000, name: 'Emerald Star', frame: 'frame-t6', c1: '#a7f3d0', c2: '#059669', c3: '#022c22', wingStyle: 'curved', crownStyle: 'gem', crestStyle: 'starShield', ringStyle: 'solid', entryType: 'lv' },
+    { tier: 7, minLv: 20, maxLv: 24, minCoins: 20000, name: 'Amethyst Royal', frame: 'frame-t7', c1: '#f5d0fe', c2: '#c026d3', c3: '#4a044e', wingStyle: 'layered2', crownStyle: 'royal5', crestStyle: 'boltShield', ringStyle: 'studded', entryType: 'lv' },
+    { tier: 8, minLv: 25, maxLv: 29, minCoins: 32000, name: 'Obsidian Knight', frame: 'frame-t8', c1: '#f8fafc', c2: '#475569', c3: '#020617', wingStyle: 'iron', crownStyle: 'knight', crestStyle: 'ironShield', ringStyle: 'double', entryType: 'vip' },
+    { tier: 9, minLv: 30, maxLv: 34, minCoins: 48000, name: 'Ruby Phoenix', frame: 'frame-t9', c1: '#fecdd3', c2: '#e11d48', c3: '#4c0519', wingStyle: 'flame', crownStyle: 'flameCrown', crestStyle: 'rubyGem', ringStyle: 'solid', entryType: 'vip' },
+    { tier: 10, minLv: 35, maxLv: 39, minCoins: 70000, name: 'Sapphire Angel', frame: 'frame-t10', c1: '#dbeafe', c2: '#2563eb', c3: '#172554', wingStyle: 'angel', crownStyle: 'angelCrown', crestStyle: 'sapphireGem', ringStyle: 'studded', entryType: 'vip' },
+    { tier: 11, minLv: 40, maxLv: 44, minCoins: 100000, name: 'Black Diamond', frame: 'frame-t11', c1: '#e2e8f0', c2: '#334155', c3: '#000000', wingStyle: 'razor', crownStyle: 'darkCrown', crestStyle: 'blackDiamond', ringStyle: 'double', entryType: 'vip' },
+    { tier: 12, minLv: 45, maxLv: 49, minCoins: 145000, name: 'Thunder Sovereign', frame: 'frame-t12', c1: '#fef9c3', c2: '#eab308', c3: '#713f12', wingStyle: 'thunder', crownStyle: 'sovereign', crestStyle: 'boltShield', ringStyle: 'studded', entryType: 'royal' },
+    { tier: 13, minLv: 50, maxLv: 99, minCoins: 200000, name: 'Imperial Legend', frame: 'frame-t13', c1: '#fef08a', c2: '#e11d48', c3: '#581c87', wingStyle: 'imperial', crownStyle: 'imperial', crestStyle: 'legendCrownCrest', ringStyle: 'double', entryType: 'royal' }
   ];
+
+  function buildWingSvgByStyle(style, gid, glossId, c1) {
+    if (style === 'none') return '';
+    if (style === 'mini') {
+      return `<path d="M18 53 L7 48 L12 54 L8 58 L20 58 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.6"/>
+              <path d="M82 53 L93 48 L88 54 L92 58 L80 58 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.6"/>`;
+    }
+    if (style === 'blade') {
+      return `<path d="M18 48 L-3 36 L6 46 L-1 51 L19 54 Z M20 58 L5 58 L11 64 L22 63 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>
+              <path d="M82 48 L103 36 L94 46 L101 51 L81 54 Z M80 58 L95 58 L89 64 L78 63 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
+    }
+    if (style === 'sweep') {
+      return `<path d="M18 46 C4 34 -5 24 0 18 C7 28 13 36 21 43 Z M17 55 C3 48 -4 40 1 35 C8 43 13 48 21 53 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>
+              <path d="M82 46 C96 34 105 24 100 18 C93 28 87 36 79 43 Z M83 55 C97 48 104 40 99 35 C92 43 87 48 79 53 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
+    }
+    if (style === 'feathered') {
+      return `<path d="M18 47 L-4 28 L5 41 L-2 46 L19 52 Z M17 56 L-1 49 L6 57 L0 62 L20 62 Z M21 65 L7 67 L13 72 L24 70 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>
+              <path d="M82 47 L104 28 L95 41 L102 46 L81 52 Z M83 56 L101 49 L94 57 L100 62 L80 62 Z M79 65 L93 67 L87 72 L76 70 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>`;
+    }
+    if (style === 'curved') {
+      return `<path d="M18 45 C2 32 -6 18 2 12 C9 24 14 33 22 41 Z M17 55 C1 46 -5 35 2 29 C9 38 14 45 21 52 Z M21 64 C7 60 1 52 6 47 C12 53 16 57 23 61 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>
+              <path d="M82 45 C98 32 106 18 98 12 C91 24 86 33 78 41 Z M83 55 C99 46 105 35 98 29 C91 38 86 45 79 52 Z M79 64 C93 60 99 52 94 47 C88 53 84 57 77 61 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>`;
+    }
+    if (style === 'layered2') {
+      return `<path d="M19 44 L-8 18 L3 35 L-6 39 L18 49 Z M18 54 L-5 44 L4 53 L-4 58 L20 60 Z M22 64 L5 64 L12 71 L25 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
+              <path d="M16 42 L-3 24 L5 36 Z M84 42 L103 24 L95 36 Z" fill="url(#${glossId})" opacity="0.75"/>
+              <path d="M81 44 L108 18 L97 35 L106 39 L82 49 Z M82 54 L105 44 L96 53 L104 58 L80 60 Z M78 64 L95 64 L88 71 L75 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    }
+    if (style === 'iron') {
+      return `<path d="M18 45 L-6 27 L3 39 L-5 44 L18 51 Z M17 54 L-5 47 L2 55 L-4 60 L19 61 Z M21 63 L4 66 L10 72 L24 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
+              <path d="M82 45 L106 27 L97 39 L105 44 L82 51 Z M83 54 L105 47 L98 55 L104 60 L81 61 Z M79 63 L96 66 L90 72 L76 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    }
+    if (style === 'flame') {
+      return `<path d="M19 45 C7 34 3 21 9 12 C11 22 15 29 21 36 C18 25 19 16 24 10 C24 21 23 30 24 41 Z M18 55 C5 49 1 39 7 32 C10 40 14 45 21 50 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>
+              <path d="M81 45 C93 34 97 21 91 12 C89 22 85 29 79 36 C82 25 81 16 76 10 C76 21 77 30 76 41 Z M82 55 C95 49 99 39 93 32 C90 40 86 45 79 50 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
+    }
+    if (style === 'angel') {
+      return `<path d="M19 43 C3 28 -5 14 3 6 C10 19 15 30 22 39 Z M17 53 C1 43 -6 31 2 24 C9 34 14 42 21 49 Z M20 62 C5 57 -1 48 6 42 C12 49 16 54 22 59 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
+              <path d="M81 43 C97 28 105 14 97 6 C90 19 85 30 78 39 Z M83 53 C99 43 106 31 98 24 C91 34 86 42 79 49 Z M80 62 C95 57 101 48 94 42 C88 49 84 54 78 59 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    }
+    if (style === 'razor') {
+      return `<path d="M19 44 L-9 20 L1 35 L-8 38 L18 49 Z M17 53 L-8 43 L2 52 L-7 57 L19 59 Z M20 62 L-3 61 L5 68 L-2 73 L22 68 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
+              <path d="M81 44 L109 20 L99 35 L108 38 L82 49 Z M83 53 L108 43 L98 52 L107 57 L81 59 Z M80 62 L103 61 L95 68 L102 73 L78 68 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    }
+    if (style === 'thunder') {
+      return `<path d="M19 44 L-8 19 L2 35 L-6 39 L18 49 Z M17 54 L-6 45 L3 53 L-5 58 L20 60 Z M22 63 L5 65 L12 72 L25 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
+              <path d="M81 44 L108 19 L98 35 L106 39 L82 49 Z M83 54 L106 45 L97 53 L105 58 L80 60 Z M78 63 L95 65 L88 72 L75 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    }
+    // imperial (Tier 13 - biggest multi-layer wings)
+    return `<path d="M19 42 L-11 12 L1 32 L-9 36 L18 48 Z M17 51 L-9 39 L1 50 L-8 55 L19 58 Z M19 60 L-4 58 L5 66 L-2 72 L22 67 Z M24 69 L8 74 L15 80 L28 75 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.85"/>
+            <path d="M81 42 L111 12 L99 32 L109 36 L82 48 Z M83 51 L109 39 L99 50 L108 55 L81 58 Z M81 60 L104 58 L95 66 L102 72 L78 67 Z M76 69 L92 74 L85 80 L72 75 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.85"/>`;
+  }
+
+  function buildCrownSvgByStyle(style, gid, goldId, c1, c2, c3) {
+    if (style === 'none') return '';
+    if (style === 'tiara') {
+      return `<path d="M38 14 L36 7 L44 11 L50 5 L56 11 L64 7 L62 14 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    }
+    if (style === 'spike') {
+      return `<path d="M34 15 L31 3 L41 11 L50 1 L59 11 L69 3 L66 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    }
+    if (style === 'halo') {
+      return `<ellipse cx="50" cy="8" rx="18" ry="4" fill="none" stroke="url(#${goldId})" stroke-width="2.2"/>
+              <path d="M36 15 L35 8 L43 12 L50 6 L57 12 L65 8 L64 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
+    }
+    if (style === 'royal3') {
+      return `<path d="M34 15 L31 4 L42 11 L50 1 L58 11 L69 4 L66 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/>
+              <circle cx="50" cy="1" r="2" fill="#fff"/><circle cx="31" cy="4" r="1.5" fill="#fff"/><circle cx="69" cy="4" r="1.5" fill="#fff"/>`;
+    }
+    if (style === 'gem') {
+      return `<path d="M33 15 L30 4 L40 11 L45 3 L50 10 L55 3 L60 11 L70 4 L67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/>
+              <polygon points="50,9 53,12 50,15 47,12" fill="${c2}"/>`;
+    }
+    if (style === 'royal5') {
+      return `<path d="M31 15 L27 5 L37 11 L43 2 L50 10 L57 2 L63 11 L73 5 L69 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/>
+              <rect x="31" y="13.5" width="38" height="3" rx="1.5" fill="${c2}"/>`;
+    }
+    if (style === 'knight') {
+      return `<path d="M34 15 L32 4 L42 10 L50 2 L58 10 L68 4 L66 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/>
+              <rect x="34" y="13" width="32" height="3.5" rx="1" fill="${c3}" stroke="${c1}" stroke-width="0.6"/>`;
+    }
+    if (style === 'flameCrown') {
+      return `<path d="M33 15 C30 8 28 3 32 1 C35 6 38 9 41 11 C42 5 45 1 50 0 C55 1 58 5 59 11 C62 9 65 6 68 1 C72 3 70 8 67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/>
+              <circle cx="50" cy="11" r="2.2" fill="#f43f5e"/>`;
+    }
+    if (style === 'angelCrown') {
+      return `<path d="M33 15 L30 4 L41 11 L50 1 L59 11 L70 4 L67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.9"/>
+              <circle cx="50" cy="1" r="2.2" fill="#38bdf8"/><circle cx="50" cy="11" r="2" fill="#fff"/>`;
+    }
+    if (style === 'darkCrown') {
+      return `<path d="M32 15 L28 3 L39 11 L50 0 L61 11 L72 3 L68 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/>
+              <polygon points="50,7 53.5,11.5 50,15 46.5,11.5" fill="#a5b4fc"/>`;
+    }
+    if (style === 'sovereign') {
+      return `<path d="M32 15 L29 3 L40 11 L50 0 L60 11 L71 3 L68 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.9"/>
+              <rect x="32" y="13.5" width="36" height="3.5" rx="1.5" fill="#f59e0b" stroke="#fff" stroke-width="0.6"/>
+              <circle cx="50" cy="0" r="2.4" fill="#fff"/>`;
+    }
+    // imperial (Tier 13)
+    return `<path d="M30 15 L26 2 L38 10 L44 1 L50 9 L56 1 L62 10 L74 2 L70 15 Z" fill="url(#${goldId})" stroke="#fff" stroke-width="0.95"/>
+            <rect x="30" y="13" width="40" height="4" rx="2" fill="url(#${gid})" stroke="#fff" stroke-width="0.7"/>
+            <circle cx="50" cy="1" r="2.5" fill="#fff"/><circle cx="26" cy="2" r="2" fill="#fde047"/><circle cx="74" cy="2" r="2" fill="#fde047"/>`;
+  }
+
+  function buildCrestSvgByStyle(style, levelNum, gid, goldId, c1, c2, c3) {
+    if (style === 'star') {
+      return `<polygon points="50,75 53.2,82.5 61.5,83 55,88.2 57,96 50,91.8 43,96 45,88.2 38.5,83 46.8,82.5" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/>
+              <text x="50" y="88.5" text-anchor="middle" fill="#090b12" font-size="6.2" font-weight="900" font-family="sans-serif">L${levelNum}</text>`;
+    }
+    if (style === 'pill') {
+      return `<rect x="32" y="81" width="36" height="12" rx="6" fill="#0d0f18" stroke="url(#${gid})" stroke-width="1.5"/>
+              <text x="50" y="89.5" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    }
+    if (style === 'diamond') {
+      return `<polygon points="50,74 63,85 50,98 37,85" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/>
+              <text x="50" y="87.5" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    }
+    if (style === 'hex') {
+      return `<polygon points="36,78 50,73 64,78 62,92 50,98 38,92" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/>
+              <text x="50" y="88" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    }
+    if (style === 'shield') {
+      return `<path d="M38 75 L50 71 L62 75 L60 89 C59 95 50 99 50 99 C50 99 41 95 40 89 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/>
+              <text x="50" y="88" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    }
+    if (style === 'starShield') {
+      return `<path d="M37 75 L50 71 L63 75 L61 89 C60 95 50 99.5 50 99.5 C50 99.5 40 95 39 89 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/>
+              <polygon points="50,74 51.8,78 56,78 52.6,80.5 53.8,84.5 50,82 46.2,84.5 47.4,80.5 44,78 48.2,78" fill="#fde047"/>
+              <text x="50" y="92.5" text-anchor="middle" fill="#fff" font-size="7" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    }
+    if (style === 'boltShield') {
+      return `<path d="M34 83 L21 80 L24 87 L20 93 L35 91 Z M66 83 L79 80 L76 87 L80 93 L65 91 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.7"/>
+              <path d="M38 74 L50 70 L62 74 L60 88.5 C59 95 50 99 50 99 C50 99 41 95 40 88.5 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.15"/>
+              <polygon points="51,73 46,81 50,81 48,87 55,79 51,79" fill="#fde047"/>
+              <text x="50" y="94.5" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    }
+    if (style === 'ironShield') {
+      return `<path d="M37 74 L50 70 L63 74 L61 89 C60 95 50 99 50 99 C50 99 40 95 39 89 Z" fill="url(#${gid})" stroke="#fff" stroke-width="1.1"/>
+              <rect x="42" y="76" width="16" height="6" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.7"/>
+              <text x="50" y="91" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    }
+    if (style === 'rubyGem' || style === 'sapphireGem' || style === 'blackDiamond') {
+      return `<polygon points="50,72 64,82 58,98 42,98 36,82" fill="url(#${gid})" stroke="#fff" stroke-width="1.1"/>
+              <text x="50" y="88.5" text-anchor="middle" fill="#fff" font-size="7.3" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    }
+    // legendCrownCrest (Tier 13)
+    return `<path d="M33 83 L18 79 L23 87 L18 94 L35 92 Z M67 83 L82 79 L77 87 L82 94 L65 92 Z" fill="url(#${goldId})" stroke="#fff" stroke-width="0.75"/>
+            <path d="M37 74 L50 69 L63 74 L61 89.5 C60 95.5 50 100 50 100 C50 100 40 95.5 39 89.5 Z" fill="url(#${gid})" stroke="#fde047" stroke-width="1.2"/>
+            <polygon points="50,72 52.2,76.5 57,76.5 53.2,79.5 54.6,84 50,81 45.4,84 46.8,79.5 43,76.5 47.8,76.5" fill="#fef08a"/>
+            <text x="50" y="93.5" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+  }
 
   function buildDpSvgRing(tierObj, levelNum) {
     if (!tierObj || levelNum <= 0) return '';
@@ -1552,70 +1702,30 @@
     const goldId = 'au_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
     const sid = 'sh_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
 
-    // Multi-layered Sharp Feathered Wings with Inner Gloss Bevel
-    let wingSvg = '';
-    if (tierObj.wings === 1) {
-      wingSvg = `
-        <path d="M18 52 L1 41 L9 49 L3 55 L19 57 Z M20 60 L6 59 L12 65 L22 65 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.7"/>
-        <path d="M82 52 L99 41 L91 49 L97 55 L81 57 Z M80 60 L94 59 L88 65 L78 65 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.7"/>`;
-    } else if (tierObj.wings === 2) {
-      wingSvg = `
-        <path d="M18 47 L-4 28 L5 41 L-2 46 L19 52 Z M17 56 L-1 49 L6 57 L0 62 L20 62 Z M21 65 L7 67 L13 72 L24 70 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.75"/>
-        <path d="M16 45 L0 32 L7 42 Z M84 45 L100 32 L93 42 Z" fill="url(#${glossId})" opacity="0.7"/>
-        <path d="M82 47 L104 28 L95 41 L102 46 L81 52 Z M83 56 L101 49 L94 57 L100 62 L80 62 Z M79 65 L93 67 L87 72 L76 70 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.75"/>`;
-    } else if (tierObj.wings >= 3) {
-      wingSvg = `
-        <path d="M19 44 L-9 16 L2 34 L-7 38 L18 49 Z M17 53 L-7 42 L2 52 L-6 57 L19 59 Z M19 62 L-2 60 L6 67 L0 72 L22 68 Z M24 70 L9 74 L15 79 L27 75 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.8"/>
-        <path d="M17 42 L-5 21 L4 35 Z M15 52 L-3 44 L4 52 Z M83 42 L105 21 L96 35 Z M85 52 L103 44 L96 52 Z" fill="url(#${glossId})" opacity="0.85"/>
-        <path d="M81 44 L109 16 L98 34 L107 38 L82 49 Z M83 53 L107 42 L98 52 L106 57 L81 59 Z M81 62 L102 60 L94 67 L100 72 L78 68 Z M76 70 L91 74 L85 79 L73 75 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.8"/>`;
-    }
+    const wingSvg = buildWingSvgByStyle(tierObj.wingStyle, gid, glossId, tierObj.c1);
+    const topCrown = buildCrownSvgByStyle(tierObj.crownStyle, gid, goldId, tierObj.c1, tierObj.c2, tierObj.c3);
+    const bottomCrest = buildCrestSvgByStyle(tierObj.crestStyle, levelNum, gid, goldId, tierObj.c1, tierObj.c2, tierObj.c3);
 
-    // Top 3D Jeweled Royal Crown with Specular Glass Highlight
-    let topCrown = '';
-    if (tierObj.tier >= 3) {
-      topCrown = `
-        <g transform="translate(0, -3)">
-          <path d="M32 18 L29 4 L40 12 L50 0 L60 12 L71 4 L68 18 Z" fill="url(#${goldId})" stroke="${tierObj.c1}" stroke-width="0.9"/>
-          <path d="M35 16 L32 7 L41 13 L50 3 L50 16 Z" fill="#fff" opacity="0.32"/>
-          <rect x="32" y="16.5" width="36" height="4" rx="2" fill="${tierObj.c1}" stroke="${tierObj.c3}" stroke-width="0.6"/>
-          <circle cx="50" cy="0" r="2.3" fill="#fff"/><circle cx="29" cy="4" r="1.8" fill="#fff"/><circle cx="71" cy="4" r="1.8" fill="#fff"/>
-          <polygon points="50,8 53,12 50,16 47,12" fill="${tierObj.c2}"/>
-        </g>`;
-    } else if (tierObj.tier === 2) {
-      topCrown = `
-        <path d="M38 14 L36 6 L44 10 L50 3 L56 10 L64 6 L62 14 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.8"/>`;
-    }
-
-    // Bottom 3D Faceted Diamond / Shield Crest with Glass Reflection
-    let bottomCrest = '';
-    if (tierObj.crest === 'star') {
-      bottomCrest = `
-        <polygon points="50,74 53.5,82 62,82.5 55.5,88 57.5,96 50,91.5 42.5,96 44.5,88 38,82.5 46.5,82" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.9"/>
-        <rect x="34" y="92" width="32" height="10" rx="5" fill="#0d0f18" stroke="url(#${gid})" stroke-width="1.3"/>
-        <text x="50" y="99.2" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    let ringExtra = '';
+    if (tierObj.ringStyle === 'dashed') {
+      ringExtra = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${tierObj.c1}" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+    } else if (tierObj.ringStyle === 'double') {
+      ringExtra = `<circle cx="50" cy="50" r="42" fill="none" stroke="url(#${gid})" stroke-width="1.5"/>
+                   <circle cx="50" cy="50" r="36.5" fill="none" stroke="#fff" stroke-width="1"/>`;
+    } else if (tierObj.ringStyle === 'studded') {
+      ringExtra = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 7" stroke-linecap="round"/>
+                   <circle cx="50" cy="50" r="36.5" fill="none" stroke="url(#${glossId})" stroke-width="1"/>`;
     } else {
-      bottomCrest = `
-        <path d="M34 83 L20 80 L24 87 L19 93 L35 91 Z M66 83 L80 80 L76 87 L81 93 L65 91 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="0.75"/>
-        <path d="M38 74 L50 69.5 L62 74 L60 88.5 C59 95 50 99.5 50 99.5 C50 99.5 41 95 40 88.5 Z" fill="url(#${gid})" stroke="${tierObj.c1}" stroke-width="1.2"/>
-        <polygon points="50,71 59,75 50,96 41,75" fill="url(#${glossId})" opacity="0.55"/>
-        <polygon points="50,74 52,78 56,78 52.8,80.5 54,84.5 50,82 46,84.5 47.2,80.5 44,78 48,78" fill="#fff"/>
-        <text x="50" y="92.8" text-anchor="middle" fill="#fff" font-size="7.4" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+      ringExtra = `<circle cx="50" cy="50" r="36.5" fill="none" stroke="url(#${glossId})" stroke-width="1.1"/>`;
     }
 
-    // Animated Glowing Sparkles Around the Frame
-    const sparklesSvg = `
+    const sparklesSvg = tierObj.tier >= 4 ? `
       <g class="svg-sparkle-twinkle" style="transform-origin:10px 24px;">
         <polygon points="10,19 11.4,22.6 15,24 11.4,25.4 10,29 8.6,25.4 5,24 8.6,22.6" fill="#fff"/>
       </g>
       <g class="svg-sparkle-twinkle2" style="transform-origin:90px 22px;">
         <polygon points="90,17 91.4,20.6 95,22 91.4,23.4 90,27 88.6,23.4 85,22 88.6,20.6" fill="${tierObj.c1}"/>
-      </g>
-      <g class="svg-sparkle-twinkle2" style="transform-origin:14px 78px;">
-        <circle cx="14" cy="78" r="1.8" fill="#fff"/>
-      </g>
-      <g class="svg-sparkle-twinkle" style="transform-origin:87px 76px;">
-        <circle cx="87" cy="76" r="2" fill="${tierObj.c1}"/>
-      </g>`;
+      </g>` : '';
 
     return `
       <svg viewBox="-12 -8 124 118" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible;">
@@ -1626,7 +1736,7 @@
             <stop offset="100%" stop-color="${tierObj.c3}"/>
           </linearGradient>
           <linearGradient id="${glossId}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
             <stop offset="50%" stop-color="#ffffff" stop-opacity="0.1"/>
             <stop offset="100%" stop-color="#000000" stop-opacity="0.45"/>
           </linearGradient>
@@ -1636,18 +1746,15 @@
             <stop offset="100%" stop-color="#78350f"/>
           </linearGradient>
           <filter id="${sid}" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="2.5" stdDeviation="2.4" flood-color="${tierObj.c2}" flood-opacity="0.55"/>
+            <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="${tierObj.c2}" flood-opacity="0.5"/>
             <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000" flood-opacity="0.9"/>
           </filter>
         </defs>
         <g filter="url(#${sid})">
           <g class="svg-wing-pulse">${wingSvg}</g>
-          <!-- Deep 3D Glossy Crystal Ring with Glass Specular Rim -->
-          <circle cx="50" cy="50" r="39.5" fill="none" stroke="${tierObj.c3}" stroke-width="6.2"/>
-          <circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${gid})" stroke-width="4.4"/>
-          <circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${glossId})" stroke-width="2.2"/>
-          <circle cx="50" cy="50" r="39.5" fill="none" stroke="${tierObj.c1}" stroke-width="1.3" stroke-dasharray="6 4" opacity="0.95"/>
-          <circle cx="50" cy="50" r="36.5" fill="none" stroke="#fff" stroke-width="1" opacity="0.9"/>
+          <circle cx="50" cy="50" r="39.5" fill="none" stroke="${tierObj.c3}" stroke-width="6"/>
+          <circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${gid})" stroke-width="4.2"/>
+          ${ringExtra}
           ${topCrown}
           ${bottomCrest}
           ${sparklesSvg}
@@ -1658,10 +1765,10 @@
   function buildInlineLevelPillSvg(tierObj, levelNum) {
     if (!tierObj || levelNum <= 0) return '';
     const gid = 'p3d_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
-    const wingPath = tierObj.wings > 0
+    const wingPath = tierObj.wingStyle !== 'none'
       ? `<path d="M13 13 L1 6 L5 12 L0 15 L13 18 Z M67 13 L79 6 L75 12 L80 15 L67 18 Z" fill="url(#${gid})"/>`
       : '';
-    const iconMark = tierObj.crest === 'star' ? '★' : tierObj.crest === 'shield' ? '🛡️' : '👑';
+    const iconMark = tierObj.crownStyle === 'none' ? '★' : '👑';
     return `
       <span class="svg-inline-badge" title="${tierObj.name}">
         <svg width="68" height="22" viewBox="0 0 80 24" xmlns="http://www.w3.org/2000/svg">
@@ -2702,7 +2809,7 @@
     document.getElementById('legalDocBody').textContent = body;
     document.getElementById('legalDocModal').classList.remove('hidden');
   }
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.1.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.2.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
