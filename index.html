@@ -28,27 +28,37 @@
   .btn-danger { width: 100%; padding: 12px; border-radius: 14px; background: rgba(239,68,68,0.16); color: #f87171; font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid rgba(239,68,68,0.45); }
   .input-box { width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--card2); color: #fff; border: 1px solid rgba(255,255,255,0.14); font-size: 14px; margin-bottom: 11px; }
 
-  /* AVATAR & AUTO-PLAYING LEVEL / VIP / ROYAL VIP DP FRAMES */
+  /* ULTRA-HD 13-TIER SVG WINGED LEVEL FRAMES & BADGES (ZERO BLUR / NEVER PIXELATES) */
   .dp-frame-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
   .avatar-circle { border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--gold)); display: flex; align-items: center; justify-content: center; font-weight: 800; overflow: hidden; flex-shrink: 0; position: relative; z-index: 2; }
   .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-  .frame-lv1::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid #38bdf8; box-shadow: 0 0 12px #38bdf8; animation: pulseRing 1.8s infinite ease-in-out; z-index: 1; }
-  .frame-lv10::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid #06b6d4; box-shadow: 0 0 15px #06b6d4; animation: pulseRing 1.5s infinite ease-in-out; z-index: 1; }
-  .frame-lv20::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(#a855f7, #ec4899, #38bdf8, #a855f7); animation: spinFrame 3s linear infinite; z-index: 1; }
-  .frame-vip::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(#fbbf24, #f59e0b, #fef08a, #d97706, #fbbf24); box-shadow: 0 0 18px rgba(251,191,36,0.85); animation: spinFrame 2.4s linear infinite; z-index: 1; }
-  .frame-vip::after { content: '👑'; position: absolute; top: -11px; font-size: 15px; z-index: 4; filter: drop-shadow(0 2px 4px #000); animation: floatCrown 1.8s ease-in-out infinite; }
-  .frame-royal::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(#38bdf8, #fbbf24, #ff2e74, #e0f2fe, #fbbf24, #38bdf8); box-shadow: 0 0 22px rgba(56,189,248,0.95); animation: spinFrame 1.8s linear infinite; z-index: 1; }
-  .frame-royal::after { content: '💎'; position: absolute; top: -12px; font-size: 16px; z-index: 4; filter: drop-shadow(0 2px 5px #000); animation: floatCrown 1.4s ease-in-out infinite; }
+  .svg-dp-ring { position: absolute; inset: -13px; width: calc(100% + 26px); height: calc(100% + 26px); pointer-events: none; z-index: 4; overflow: visible; }
+  .svg-ring-spin { transform-origin: 50px 50px; animation: spinFrame 9s linear infinite; }
+  .svg-wing-pulse { transform-origin: 50px 88px; animation: wingFloat 2.2s ease-in-out infinite; }
+  .svg-inline-badge { display: inline-flex; align-items: center; vertical-align: middle; line-height: 1; }
+
+  .frame-t1::before { content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid #cbd5e1; box-shadow: 0 0 10px rgba(203,213,225,0.7); z-index: 1; }
+  .frame-t2::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid #e2e8f0; box-shadow: 0 0 13px rgba(226,232,240,0.85); z-index: 1; }
+  .frame-t3::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid #d97706; box-shadow: 0 0 14px rgba(217,119,6,0.85); z-index: 1; }
+  .frame-t4::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2.5px solid #7dd3fc; box-shadow: 0 0 15px rgba(125,211,252,0.85); z-index: 1; }
+  .frame-t5::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #fbbf24; box-shadow: 0 0 16px rgba(251,191,36,0.9); z-index: 1; }
+  .frame-t6::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #10b981; box-shadow: 0 0 16px rgba(16,185,129,0.9); z-index: 1; }
+  .frame-t7::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #a855f7; box-shadow: 0 0 17px rgba(168,85,247,0.9); z-index: 1; }
+  .frame-t8::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #94a3b8; box-shadow: 0 0 17px rgba(148,163,184,0.95); z-index: 1; }
+  .frame-t9::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #f43f5e; box-shadow: 0 0 18px rgba(244,63,94,0.95); z-index: 1; }
+  .frame-t10::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; border: 3px solid #3b82f6; box-shadow: 0 0 18px rgba(59,130,246,0.95); z-index: 1; }
+  .frame-t11::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; background: conic-gradient(#312e81, #818cf8, #e0e7ff, #312e81); box-shadow: 0 0 20px rgba(129,140,248,0.95); animation: spinFrame 4s linear infinite; z-index: 1; }
+  .frame-t12::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(#fbbf24, #fef08a, #f59e0b, #fbbf24); box-shadow: 0 0 22px rgba(251,191,36,0.95); animation: spinFrame 3s linear infinite; z-index: 1; }
+  .frame-t13::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(#a855f7, #fbbf24, #ff2e74, #fef08a, #7c3aed, #a855f7); box-shadow: 0 0 25px rgba(251,191,36,0.95); animation: spinFrame 2.2s linear infinite; z-index: 1; }
 
   @keyframes spinFrame { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-  @keyframes pulseRing { 0%, 100% { transform: scale(1); opacity: 0.9; } 50% { transform: scale(1.09); opacity: 0.45; } }
-  @keyframes floatCrown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes wingFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.5px) scale(1.03); } }
 
   .lvl-badge { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border-radius: 99px; font-size: 10px; font-weight: 800; }
   .badge-lv { background: rgba(56,189,248,0.2); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.45); }
   .badge-vip { background: linear-gradient(90deg, #fbbf24, #f59e0b); color: #000; }
-  .badge-royal { background: linear-gradient(90deg, #38bdf8, #fbbf24, #ff2e74); color: #000; }
+  .badge-royal { background: linear-gradient(90deg, #a855f7, #fbbf24, #ff2e74); color: #000; }
 
   /* HEADER, DUAL CURRENCY & LEADERBOARD */
   .top-header { position: sticky; top: 0; z-index: 30; background: rgba(11,12,16,0.96); padding: 12px 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -83,7 +93,7 @@
   .go-live-btn { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; margin-top: -22px; box-shadow: 0 6px 20px rgba(255,46,116,0.55); border: 3px solid var(--bg); cursor: pointer; }
 
   /* PROFILE MENU LIST */
-  .stats-quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 12px 4px; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; }
+  .stats-quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 12px 4px; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; }
   .stat-cell { position: relative; cursor: pointer; padding: 4px 2px; border-radius: 10px; }
   .stat-cell:active { background: rgba(255,255,255,0.08); }
   .prof-menu-list { margin: 8px 14px 16px; background: var(--card); border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
@@ -185,10 +195,10 @@
 
   .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 135px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
   .solo-chat-margin { right: 94px; }
-  .chat-msg { background: rgba(0,0,0,0.58); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; }
+  .chat-msg { background: rgba(0,0,0,0.58); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
   .chat-msg.vip-msg { background: linear-gradient(90deg, rgba(251,191,36,0.28), rgba(255,46,116,0.28)); border: 1px solid rgba(251,191,36,0.65); }
-  .trans-btn { background: rgba(255,255,255,0.14); color: #93c5fd; border-radius: 6px; padding: 1px 5px; font-size: 10px; margin-left: 6px; cursor: pointer; }
-  .trans-sub { display: block; color: #67e8f9; font-size: 11px; margin-top: 3px; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 2px; }
+  .trans-btn { background: rgba(255,255,255,0.14); color: #93c5fd; border-radius: 6px; padding: 1px 5px; font-size: 10px; margin-left: 4px; cursor: pointer; }
+  .trans-sub { display: block; width: 100%; color: #67e8f9; font-size: 11px; margin-top: 3px; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 2px; }
 
   /* EPHEMERAL ENTRY / TAP-TAP LIKE BANNER + FLOATING HEARTS */
   .ephemeral-toast-pill { position: fixed; bottom: 212px; left: 12px; z-index: 25; background: linear-gradient(90deg, rgba(255,46,116,0.92), rgba(124,58,237,0.92)); padding: 6px 13px; border-radius: 99px; font-size: 11px; font-weight: 800; box-shadow: 0 4px 14px rgba(0,0,0,0.5); }
@@ -210,7 +220,7 @@
   .entry-slide { padding: 9px 14px; border-radius: 14px; font-size: 12px; font-weight: 800; text-align: center; animation: slideBanner 3.4s ease forwards; box-shadow: 0 8px 25px rgba(0,0,0,0.6); }
   .entry-lv { background: linear-gradient(90deg, #0284c7, #7c3aed); color: #fff; }
   .entry-vip { background: linear-gradient(90deg, #fbbf24, #f59e0b, #ff2e74); color: #000; border: 1.5px solid #fff; }
-  .entry-royal { background: linear-gradient(90deg, #38bdf8, #fbbf24, #ff2e74); color: #000; font-size: 14px; padding: 13px; border: 2px solid #fff; }
+  .entry-royal { background: linear-gradient(90deg, #a855f7, #fbbf24, #ff2e74); color: #000; font-size: 14px; padding: 13px; border: 2px solid #fff; }
   @keyframes slideBanner { 0% { transform: translateX(110%); opacity: 0; } 15% { transform: translateX(0); opacity: 1; } 85% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-110%); opacity: 0; } }
 
   #giftAnimStage { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
@@ -288,8 +298,8 @@
     <div style="border-top:1px solid rgba(255,255,255,0.1);padding-top:12px;">
       <p style="font-size:11px;color:var(--gold);margin-bottom:8px;font-weight:700;">👑 Owner / Admin VIP Access</p>
       <div style="display:flex;gap:8px;">
-        <input id="ownerPinInput" type="password" maxlength="4" placeholder="Enter PIN" class="input-box" style="margin:0;text-align:center;" />
-        <button type="button" class="btn-primary" style="width:auto;padding:0 18px;" onclick="if(document.getElementById('ownerPinInput').value.trim()==='7860'){loginOwner();}else{alert('Invalid PIN');}">Unlock</button>
+        <input id="ownerPinInput" type="password" maxlength="4" placeholder="Enter PIN" class="input-box" style="margin:0;text-align:center;" onkeydown="if(event.key==='Enter') verifyOwnerPin();" />
+        <button type="button" class="btn-primary" style="width:auto;padding:0 18px;" onclick="verifyOwnerPin()">Unlock</button>
       </div>
     </div>
   </div>
@@ -414,9 +424,9 @@
     <div class="tango-grid" id="expandedStoreGrid"></div>
 
     <div style="background:var(--card);padding:14px;border-radius:16px;margin-top:12px;border:1px solid rgba(255,255,255,0.08);">
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Custom Coin Top-Up</div>
+      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Custom Coin Top-Up (Min 50 Coins)</div>
       <div style="display:flex;gap:8px;">
-        <input id="customCoinsTopupInput" type="number" class="input-box" style="margin:0;" placeholder="Enter Coins (e.g. 25000)" />
+        <input id="customCoinsTopupInput" type="number" min="50" class="input-box" style="margin:0;" placeholder="Enter Coins (Min 50)" />
         <button type="button" class="btn-primary" style="width:auto;padding:0 18px;" onclick="buyCustomCoinsAmount()">Buy</button>
       </div>
     </div>
@@ -650,10 +660,11 @@
     </div>
   </div>
 
-  <div class="section-card" style="margin-bottom:8px;">
-    <div style="display:flex;align-items:center;gap:14px;">
+  <div class="section-card" style="margin-bottom:8px;padding-top:20px;">
+    <div style="display:flex;align-items:center;gap:18px;">
       <div id="profAvatarFrame" class="dp-frame-wrap">
         <div class="avatar-circle" style="width:68px;height:68px;font-size:26px;" id="profAvatar" onclick="document.getElementById('globalPhotoFileInput').click()">U</div>
+        <div id="profAvatarSvgOverlay" class="svg-dp-ring"></div>
       </div>
       <div style="flex:1;">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
@@ -704,7 +715,7 @@
       <span style="font-size:11px;color:var(--pink);font-weight:800;">Upgrade Now ›</span>
     </div>
     <div class="prof-menu-item" onclick="openPrivilegesCenterModal()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">🎖️</span><span>User Level</span></div>
+      <div class="prof-menu-left"><span class="prof-menu-icon">🎖️</span><span>User Level (13 Tiers)</span></div>
       <span style="font-size:11px;color:#7dd3fc;" id="menuUserLevelText">Lv.0 ›</span>
     </div>
     <div class="prof-menu-item" onclick="openLeaderboardModal('HOSTS')">
@@ -744,10 +755,11 @@
     </div>
   </div>
 
-  <div class="section-card">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">
+  <div class="section-card" style="padding-top:20px;">
+    <div style="display:flex;align-items:center;gap:18px;margin-bottom:14px;">
       <div id="subProfAvatarFrame" class="dp-frame-wrap">
         <div class="avatar-circle" style="width:68px;height:68px;font-size:26px;" id="subProfAvatar">U</div>
+        <div id="subProfAvatarSvgOverlay" class="svg-dp-ring"></div>
       </div>
       <div style="flex:1;">
         <h3 style="font-size:18px;font-weight:800;" id="subProfName">App Owner</h3>
@@ -848,15 +860,16 @@
     </div>
   </div>
 
-  <div class="section-card">
-    <div style="display:flex;align-items:center;gap:14px;">
-      <div id="otherAvatarFrame" class="dp-frame-wrap frame-vip">
+  <div class="section-card" style="padding-top:20px;">
+    <div style="display:flex;align-items:center;gap:18px;">
+      <div id="otherAvatarFrame" class="dp-frame-wrap frame-t12">
         <div id="otherProfAvatar" class="avatar-circle" style="width:72px;height:72px;font-size:28px;">S</div>
+        <div id="otherProfSvgOverlay" class="svg-dp-ring"></div>
       </div>
       <div style="flex:1;">
         <div style="display:flex;align-items:center;gap:6px;">
           <h3 id="otherProfName" style="font-size:19px;font-weight:800;">Sophia</h3>
-          <span class="lvl-badge badge-vip">👑 VIP</span>
+          <span id="otherProfBadgeSpan"></span>
         </div>
         <p id="otherProfMeta" style="font-size:12px;color:var(--muted);margin-top:3px;">🇺🇸 United States • Online</p>
         <p id="otherProfBio" style="font-size:12px;color:#d1d5db;margin-top:3px;">Live dancer & global host</p>
@@ -987,7 +1000,7 @@
   </div>
 
   <div id="statsOverviewContainer" style="padding:14px;">
-    <div style="font-size:14px;font-weight:800;">03 December Thursday</div>
+    <div id="liveStatsDateHeader" style="font-size:14px;font-weight:800;">05 December Saturday</div>
     <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Earnings and stats are calculated based on the (UTC+0) time zone.</div>
 
     <div class="prof-menu-list" style="margin:0 0 14px;">
@@ -1030,7 +1043,7 @@
       <button type="button" class="period-btn" id="periodTabMonthly" onclick="switchStatPeriod('Monthly')">Monthly</button>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);padding:12px;border-radius:14px;text-align:center;border:1px solid rgba(255,255,255,0.08);">
-      <div><div style="font-size:11px;color:var(--muted);" id="stLbl1">03 Dec</div><div style="font-size:14px;font-weight:800;margin-top:3px;" id="stVal1">0</div></div>
+      <div><div style="font-size:11px;color:var(--muted);" id="stLbl1">05 Dec</div><div style="font-size:14px;font-weight:800;margin-top:3px;" id="stVal1">0</div></div>
       <div><div style="font-size:11px;color:var(--muted);" id="stLbl2">Previous Day</div><div style="font-size:14px;font-weight:800;margin-top:3px;" id="stVal2">0</div></div>
       <div><div style="font-size:11px;color:var(--muted);" id="stLbl3">Daily Average</div><div style="font-size:14px;font-weight:800;margin-top:3px;" id="stVal3">0</div></div>
     </div>
@@ -1039,7 +1052,7 @@
   </div>
 </div>
 
-<!-- MONEY TRANSFER / DIAMOND WITHDRAWAL MODAL -->
+<!-- MONEY TRANSFER / DIAMOND WITHDRAWAL MODAL (AMOUNT + HISTORY) -->
 <div id="moneyTransferModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1048,16 +1061,22 @@
     </div>
     <div style="background:var(--card2);padding:10px;border-radius:12px;margin-bottom:10px;font-size:12px;">
       Available Balance: <strong style="color:var(--cyan);">💎 <span id="withdrawModalGems">0</span> Gems (<span id="withdrawModalMoney">₹0</span>)</strong><br/>
-      <span style="color:var(--muted);font-size:11px;">Global Rate: ₹1 = 1 Diamond | $1 USD = 93 Diamonds</span>
+      <span style="color:var(--muted);font-size:11px;">Minimum Withdrawal: 10,000 Gems (₹10,000 / $107.50)</span>
     </div>
     <select id="payoutMethodSelect" class="input-box">
       <option value="India Bank (IMPS / NEFT / UPI)">🇮🇳 India Bank (IMPS / NEFT / UPI)</option>
       <option value="Global Bank (IBAN / SWIFT)">🌍 Global Bank (IBAN / SWIFT)</option>
       <option value="PayPal / USDT International">💳 PayPal / USDT International</option>
     </select>
+    <input id="withdrawAmountInput" type="number" min="10000" class="input-box" placeholder="Enter Gems to Withdraw (Min 10,000)" />
     <input id="bankAccountInput" type="text" class="input-box" placeholder="Account Number / IBAN / PayPal / USDT" />
     <input id="bankCodeInput" type="text" class="input-box" placeholder="IFSC / SWIFT / Routing Code" />
     <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw Gems</button>
+
+    <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
+      <div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:6px;">📜 Withdrawal History</div>
+      <div id="withdrawalHistoryBox" style="max-height:110px;overflow-y:auto;font-size:11px;color:var(--muted);">No withdrawals submitted yet.</div>
+    </div>
   </div>
 </div>
 
@@ -1124,60 +1143,15 @@
   </div>
 </div>
 
-<!-- VIP & LEVEL PRIVILEGES CENTER -->
+<!-- 13-TIER SVG WINGED LEVEL & VIP PRIVILEGES CENTER -->
 <div id="privilegesCenterModal" class="center-modal hidden">
-  <div class="modal-box" style="text-align:left;max-width:420px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="font-size:16px;font-weight:900;color:var(--gold);">👑 VIP & Level Privileges</h3>
+  <div class="modal-box" style="text-align:left;max-width:430px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 style="font-size:16px;font-weight:900;color:var(--gold);">👑 13-Tier Winged Levels & VIP</h3>
       <button type="button" class="icon-pill" onclick="document.getElementById('privilegesCenterModal').classList.add('hidden')">✕</button>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">All DP frames auto-play continuously. Tap Entry to preview room effect:</p>
-
-    <div style="display:flex;flex-direction:column;gap:10px;">
-      <div style="background:var(--card2);padding:10px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="dp-frame-wrap frame-lv1"><div class="avatar-circle" style="width:44px;height:44px;">L5</div></div>
-          <div>
-            <div style="font-size:13px;font-weight:800;color:#7dd3fc;">Lv.1 – Lv.19 (Lv.5 Unlocks Families)</div>
-            <div style="font-size:10px;color:var(--muted);">Recharge 150+ Coins</div>
-          </div>
-        </div>
-        <button type="button" class="icon-pill" onclick="previewEntryEffect('lv')">▶️ Entry</button>
-      </div>
-
-      <div style="background:var(--card2);padding:10px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="dp-frame-wrap frame-lv20"><div class="avatar-circle" style="width:44px;height:44px;">L20</div></div>
-          <div>
-            <div style="font-size:13px;font-weight:800;color:#d8b4fe;">Lv.20 – Lv.30 Pro Aura</div>
-            <div style="font-size:10px;color:var(--muted);">10,000+ Coins Recharged</div>
-          </div>
-        </div>
-        <button type="button" class="icon-pill" onclick="previewEntryEffect('lv')">▶️ Entry</button>
-      </div>
-
-      <div style="background:var(--card2);padding:10px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(251,191,36,0.45);">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="dp-frame-wrap frame-vip"><div class="avatar-circle" style="width:44px;height:44px;">VIP</div></div>
-          <div>
-            <div style="font-size:13px;font-weight:800;color:var(--gold);">👑 VIP (Lv.31 – Lv.45)</div>
-            <div style="font-size:10px;color:var(--muted);">50,000+ Coins • Golden Crown</div>
-          </div>
-        </div>
-        <button type="button" class="icon-pill" style="background:var(--gold);color:#000;" onclick="previewEntryEffect('vip')">▶️ Entry</button>
-      </div>
-
-      <div style="background:var(--card2);padding:10px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(56,189,248,0.6);">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="dp-frame-wrap frame-royal"><div class="avatar-circle" style="width:44px;height:44px;">R50</div></div>
-          <div>
-            <div style="font-size:13px;font-weight:800;color:#67e8f9;">💎 ROYAL VIP (Lv.50)</div>
-            <div style="font-size:10px;color:var(--muted);">2,00,000+ Coins • Diamond Aura</div>
-          </div>
-        </div>
-        <button type="button" class="icon-pill" style="background:var(--cyan);color:#000;" onclick="previewEntryEffect('royal')">▶️ Entry</button>
-      </div>
-    </div>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Ultra-HD SVG Vector Wings & Frames (Zero Blur). Tap Entry to preview:</p>
+    <div id="all13TiersListBox" style="display:flex;flex-direction:column;gap:10px;max-height:66vh;overflow-y:auto;padding:4px 2px;"></div>
   </div>
 </div>
 
@@ -1226,7 +1200,7 @@
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v2.7.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v2.8.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1514,12 +1488,33 @@
     appName: 'Maja Live'
   };
 
+  // --- ENCRYPTED OWNER PIN HASH (NO PLAIN-TEXT PIN IN CODE) ---
+  const OWNER_PIN_SHA256 = '48d85535129cf476645a468c8974212767b589c80eb94f75101a0b6c6137b4b7';
+
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function verifyOwnerPin() {
+    const val = document.getElementById('ownerPinInput').value.trim();
+    if (!val) { alert('Enter Owner PIN'); return; }
+    const hash = await sha256Hex(val);
+    if (hash === OWNER_PIN_SHA256) {
+      document.getElementById('ownerPinInput').value = '';
+      loginOwner();
+    } else {
+      alert('❌ Invalid Owner PIN');
+    }
+  }
+
   const USD_RATE = 93; // $1 USD = ₹93 / 93 Coins
   let globalCurrency = 'INR';
   let preLiveCallEnabled = false;
   let preLiveCallRate = 100;
   let sessionTapLikes = 0;
   let sessionGiftContributors = [];
+  let withdrawalHistory = [];
   let ephemeralHideTimeout = null;
   let selectedInviteFriendName = 'Sophia';
   let activeStatMetricTitle = 'Earnings';
@@ -1530,6 +1525,82 @@
     Buffing: 50, Toning: 40, Sharpen: 30, Clarity: 45,
     Temperature: 50, Tone: 50, Saturation: 55, Brightness: 55, Contrast: 50
   };
+
+  // --- 13-TIER CUSTOM WINGED SVG ENGINE (ULTRA-HD NON-BLUR VECTOR) ---
+  const LEVEL_TIERS = [
+    { tier: 1, minLv: 1, maxLv: 4, minCoins: 1, name: 'Rookie Star', frame: 'frame-t1', c1: '#e2e8f0', c2: '#94a3b8', gem: '#ffffff', wings: 0, entryType: 'lv' },
+    { tier: 2, minLv: 5, maxLv: 8, minCoins: 1500, name: 'Silver Spark', frame: 'frame-t2', c1: '#f8fafc', c2: '#64748b', gem: '#e2e8f0', wings: 0, entryType: 'lv' },
+    { tier: 3, minLv: 9, maxLv: 12, minCoins: 3500, name: 'Bronze Wing', frame: 'frame-t3', c1: '#f59e0b', c2: '#92400e', gem: '#fde68a', wings: 1, entryType: 'lv' },
+    { tier: 4, minLv: 13, maxLv: 16, minCoins: 6000, name: 'Platinum Wing', frame: 'frame-t4', c1: '#bae6fd', c2: '#0284c7', gem: '#e0f2fe', wings: 1, entryType: 'lv' },
+    { tier: 5, minLv: 17, maxLv: 20, minCoins: 10000, name: 'Golden Crown', frame: 'frame-t5', c1: '#fde047', c2: '#b45309', gem: '#fef08a', wings: 1, entryType: 'lv' },
+    { tier: 6, minLv: 21, maxLv: 24, minCoins: 18000, name: 'Emerald Star', frame: 'frame-t6', c1: '#34d399', c2: '#065f46', gem: '#10b981', wings: 2, entryType: 'lv' },
+    { tier: 7, minLv: 25, maxLv: 28, minCoins: 30000, name: 'Amethyst Royal', frame: 'frame-t7', c1: '#d8b4fe', c2: '#6b21a8', gem: '#a855f7', wings: 2, entryType: 'lv' },
+    { tier: 8, minLv: 29, maxLv: 32, minCoins: 45000, name: 'Obsidian Knight', frame: 'frame-t8', c1: '#cbd5e1', c2: '#1e293b', gem: '#0f172a', wings: 2, entryType: 'vip' },
+    { tier: 9, minLv: 33, maxLv: 36, minCoins: 65000, name: 'Ruby Phoenix', frame: 'frame-t9', c1: '#fda4af', c2: '#9f1239', gem: '#f43f5e', wings: 2, entryType: 'vip' },
+    { tier: 10, minLv: 37, maxLv: 40, minCoins: 90000, name: 'Sapphire Angel', frame: 'frame-t10', c1: '#93c5fd', c2: '#1d4ed8', gem: '#3b82f6', wings: 3, entryType: 'vip' },
+    { tier: 11, minLv: 41, maxLv: 44, minCoins: 120000, name: 'Black Diamond', frame: 'frame-t11', c1: '#a5b4fc', c2: '#312e81', gem: '#1e1b4b', wings: 3, entryType: 'vip' },
+    { tier: 12, minLv: 45, maxLv: 49, minCoins: 160000, name: 'Thunder Sovereign', frame: 'frame-t12', c1: '#fef08a', c2: '#d97706', gem: '#fbbf24', wings: 3, entryType: 'royal' },
+    { tier: 13, minLv: 50, maxLv: 99, minCoins: 200000, name: 'Imperial Legend', frame: 'frame-t13', c1: '#fde047', c2: '#7e22ce', gem: '#a855f7', wings: 3, entryType: 'royal' }
+  ];
+
+  function buildDpSvgRing(tierObj, levelNum) {
+    if (!tierObj || levelNum <= 0) return '';
+    const gid = 'g_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
+    const wingSvg = tierObj.wings === 0 ? '' : tierObj.wings === 1 ? `
+      <path d="M35 88 C18 85 10 73 12 63 C20 71 27 77 36 80 Z" fill="url(#${gid})" stroke="#fff" stroke-width="0.6"/>
+      <path d="M65 88 C82 85 90 73 88 63 C80 71 73 77 64 80 Z" fill="url(#${gid})" stroke="#fff" stroke-width="0.6"/>
+    ` : tierObj.wings === 2 ? `
+      <path d="M35 88 C14 86 5 70 8 56 C16 66 25 73 36 77 Z M33 93 C17 93 10 83 12 75 C20 81 26 85 35 87 Z" fill="url(#${gid})" stroke="#fff" stroke-width="0.6"/>
+      <path d="M65 88 C86 86 95 70 92 56 C84 66 75 73 64 77 Z M67 93 C83 93 90 83 88 75 C80 81 74 85 65 87 Z" fill="url(#${gid})" stroke="#fff" stroke-width="0.6"/>
+    ` : `
+      <path d="M35 88 C10 86 2 67 6 50 C15 62 24 70 36 75 Z M33 93 C13 94 6 81 9 70 C17 78 25 83 35 86 Z M36 97 C20 99 14 91 16 84 C23 89 29 92 37 94 Z" fill="url(#${gid})" stroke="#fff" stroke-width="0.6"/>
+      <path d="M65 88 C90 86 98 67 94 50 C85 62 76 70 64 75 Z M67 93 C87 94 94 81 91 70 C83 78 75 83 65 86 Z M64 97 C80 99 86 91 84 84 C77 89 71 92 63 94 Z" fill="url(#${gid})" stroke="#fff" stroke-width="0.6"/>
+    `;
+    const topOrnament = tierObj.tier >= 12
+      ? `<polygon points="50,1 55,9 63,4 59,13 41,13 37,4 45,9" fill="url(#${gid})" stroke="#fff" stroke-width="0.7"/>`
+      : tierObj.tier >= 5
+      ? `<polygon points="50,2 54,10 61,6 57,13 43,13 39,6 46,10" fill="url(#${gid})"/>`
+      : `<polygon points="50,3 52,8 57,8 53,11 54,16 50,13 46,16 47,11 43,8 48,8" fill="url(#${gid})"/>`;
+
+    return `
+      <svg viewBox="0 0 100 104" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible;">
+        <defs>
+          <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${tierObj.c1}"/><stop offset="100%" stop-color="${tierObj.c2}"/>
+          </linearGradient>
+        </defs>
+        <g class="${tierObj.tier >= 11 ? 'svg-ring-spin' : ''}">
+          <circle cx="50" cy="50" r="43" fill="none" stroke="url(#${gid})" stroke-width="${tierObj.tier >= 10 ? 3.4 : 2.5}" stroke-dasharray="${tierObj.tier >= 11 ? '18 4' : 'none'}"/>
+        </g>
+        ${topOrnament}
+        <g class="svg-wing-pulse">
+          ${wingSvg}
+          <rect x="33" y="83" width="34" height="14" rx="7" fill="${tierObj.gem}" stroke="url(#${gid})" stroke-width="1.5"/>
+          <text x="50" y="92.5" text-anchor="middle" fill="${tierObj.tier <= 5 || tierObj.tier === 12 ? '#0b0c10' : '#ffffff'}" font-size="8.5" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>
+        </g>
+      </svg>`;
+  }
+
+  function buildInlineLevelPillSvg(tierObj, levelNum) {
+    if (!tierObj || levelNum <= 0) return '';
+    const gid = 'p_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
+    const wingPath = tierObj.wings > 0
+      ? `<path d="M12 14 L2 7 L5 13 L1 15 L12 18 Z M66 14 L76 7 L73 13 L77 15 L66 18 Z" fill="url(#${gid})"/>`
+      : '';
+    return `
+      <span class="svg-inline-badge" title="${tierObj.name}">
+        <svg width="64" height="20" viewBox="0 0 78 24" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="${tierObj.c1}"/><stop offset="100%" stop-color="${tierObj.c2}"/>
+            </linearGradient>
+          </defs>
+          ${wingPath}
+          <rect x="11" y="4" width="56" height="16" rx="8" fill="${tierObj.gem}" stroke="url(#${gid})" stroke-width="1.6"/>
+          <text x="39" y="15" text-anchor="middle" fill="${tierObj.tier <= 5 || tierObj.tier === 12 ? '#0b0c10' : '#ffffff'}" font-size="10" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>
+        </svg>
+      </span>`;
+  }
 
   const GIFTS = [
     { id: 'rose', icon: '🌹', name: 'Rose', coins: 1, tier: 1 },
@@ -1553,10 +1624,10 @@
   ];
 
   const SAMPLE_ROOMS = [
-    { id: 1, host: 'Sophia', flag: '🇺🇸', country: '🇺🇸 United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!' },
-    { id: 2, host: 'Aarav', flag: '🇮🇳', country: '🇮🇳 India', mode: 'PK', viewers: 1290, target: '1v1 PK Match', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai' },
-    { id: 3, host: 'Layla', flag: '🇦🇪', country: '🇦🇪 UAE', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host' },
-    { id: 4, host: 'Chloe', flag: '🇬🇧', country: '🇬🇧 United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host' }
+    { id: 1, host: 'Sophia', flag: '🇺🇸', country: '🇺🇸 United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50 },
+    { id: 2, host: 'Aarav', flag: '🇮🇳', country: '🇮🇳 India', mode: 'PK', viewers: 1290, target: '1v1 PK Match', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai', tierIdx: 9, lv: 38 },
+    { id: 3, host: 'Layla', flag: '🇦🇪', country: '🇦🇪 UAE', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host', tierIdx: 6, lv: 26 },
+    { id: 4, host: 'Chloe', flag: '🇬🇧', country: '🇬🇧 United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host', tierIdx: 4, lv: 18 }
   ];
 
   const SAMPLE_FAMILIES = [
@@ -1625,6 +1696,18 @@
   let videoCallTimer = null;
   let cropState = { zoom: 1, x: 0, y: 0, dragging: false, startX: 0, startY: 0 };
 
+  function updateLiveDateHeaders() {
+    const now = new Date();
+    const dayNum = String(now.getDate()).padStart(2, '0');
+    const monthFull = now.toLocaleDateString('en-US', { month: 'long' });
+    const monthShort = now.toLocaleDateString('en-US', { month: 'short' });
+    const weekday = now.toLocaleDateString('en-US', { weekday: 'long' });
+    const hdr = document.getElementById('liveStatsDateHeader');
+    if (hdr) hdr.textContent = `${dayNum} ${monthFull} ${weekday}`;
+    const lbl1 = document.getElementById('stLbl1');
+    if (lbl1) lbl1.textContent = `${dayNum} ${monthShort}`;
+  }
+
   function formatMoney(inrVal) {
     if (globalCurrency === 'INR') return '₹' + Math.round(inrVal).toLocaleString('en-IN');
     return '$' + (inrVal / USD_RATE).toFixed(2);
@@ -1646,6 +1729,7 @@
     }
   }, 1000);
 
+  updateLiveDateHeaders();
   renderRooms('ALL');
   renderCallHosts();
   renderPreLiveTargets();
@@ -1653,6 +1737,7 @@
   renderInboxThreads();
   renderFamiliesList();
   renderExpandedCoinPacks();
+  render13TiersCatalog();
   updateProfileUI();
 
   // --- LOGIN & DEVICE BONUS ---
@@ -1717,14 +1802,54 @@
     }, 1500);
   }
 
-  // --- LEVEL / VIP / ROYAL VIP SYSTEM ---
+  // --- 13-TIER LEVEL / VIP / ROYAL VIP SYSTEM ---
   function getUserTierInfo() {
     const r = state.totalRechargedCoins;
-    if (r >= 200000) return { level: 50, frame: 'frame-royal', badgeClass: 'badge-royal', badgeText: '💎 ROYAL VIP', entryType: 'royal' };
-    if (r >= 50000) return { level: Math.min(45, 31 + Math.floor((r - 50000) / 10000)), frame: 'frame-vip', badgeClass: 'badge-vip', badgeText: '👑 VIP', entryType: 'vip' };
-    if (r >= 10000) return { level: Math.min(30, 20 + Math.floor((r - 10000) / 4000)), frame: 'frame-lv20', badgeClass: 'badge-lv', badgeText: 'Lv.' + Math.min(30, 20 + Math.floor((r - 10000) / 4000)), entryType: 'lv' };
-    if (r > 0) return { level: Math.max(1, Math.min(19, Math.ceil(r / 400))), frame: 'frame-lv1', badgeClass: 'badge-lv', badgeText: 'Lv.' + Math.max(1, Math.min(19, Math.ceil(r / 400))), entryType: 'lv' };
-    return { level: 0, frame: '', badgeClass: '', badgeText: '', entryType: 'none' };
+    if (r <= 0) return { level: 0, tierObj: null, frame: '', badgeHtml: '', entryType: 'none' };
+    let activeTier = LEVEL_TIERS[0];
+    for (let i = 0; i < LEVEL_TIERS.length; i++) {
+      if (r >= LEVEL_TIERS[i].minCoins) activeTier = LEVEL_TIERS[i];
+    }
+    const nextTier = LEVEL_TIERS[activeTier.tier] || null;
+    let level = activeTier.minLv;
+    if (nextTier) {
+      const spanCoins = nextTier.minCoins - activeTier.minCoins;
+      const spanLv = activeTier.maxLv - activeTier.minLv + 1;
+      const offset = Math.floor(((r - activeTier.minCoins) / spanCoins) * spanLv);
+      level = Math.min(activeTier.maxLv, activeTier.minLv + offset);
+    } else {
+      level = 50;
+    }
+    return {
+      level,
+      tierObj: activeTier,
+      frame: activeTier.frame,
+      badgeHtml: buildInlineLevelPillSvg(activeTier, level),
+      entryType: activeTier.entryType
+    };
+  }
+
+  function render13TiersCatalog() {
+    const box = document.getElementById('all13TiersListBox');
+    if (!box) return;
+    box.innerHTML = LEVEL_TIERS.map(t => `
+      <div style="background:var(--card2);padding:12px 10px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,0.08);">
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div class="dp-frame-wrap ${t.frame}" style="margin-left:4px;">
+            <div class="avatar-circle" style="width:46px;height:46px;font-size:13px;">L${t.minLv}</div>
+            <div class="svg-dp-ring">${buildDpSvgRing(t, t.minLv)}</div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;">
+              <span>${t.name}</span>
+              ${buildInlineLevelPillSvg(t, t.minLv)}
+            </div>
+            <div style="font-size:10px;color:var(--muted);margin-top:3px;">Lv.${t.minLv}${t.maxLv < 99 ? ' – Lv.' + t.maxLv : '+'} • ${t.minCoins.toLocaleString()}+ Coins</div>
+          </div>
+        </div>
+        <button type="button" class="icon-pill" style="font-size:11px;" onclick="previewEntryEffect('${t.entryType}')">▶️ Entry</button>
+      </div>
+    `).join('');
   }
 
   // --- FULL-SCREEN EXPANDED COIN STORE ---
@@ -1754,10 +1879,10 @@
   function openCoinStoreModal() {
     renderExpandedCoinPacks();
     document.getElementById('storeModalCoins').textContent = state.coins.toLocaleString();
-    const pct = Math.min(100, Math.round((state.totalRechargedCoins / 50000) * 100));
+    const pct = Math.min(100, Math.round((state.totalRechargedCoins / 45000) * 100));
     document.getElementById('vipProgressPct').textContent = pct + '%';
     document.getElementById('vipProgressBar').style.width = pct + '%';
-    document.getElementById('vipProgressLabel').textContent = state.totalRechargedCoins >= 50000 ? '👑 VIP & Royal VIP Unlocked!' : `👑 ${Math.max(0, 50000 - state.totalRechargedCoins).toLocaleString()} Coins to VIP`;
+    document.getElementById('vipProgressLabel').textContent = state.totalRechargedCoins >= 45000 ? '👑 VIP & Royal VIP Unlocked!' : `👑 ${Math.max(0, 45000 - state.totalRechargedCoins).toLocaleString()} Coins to VIP`;
     document.getElementById('coinStoreModal').classList.remove('hidden');
   }
 
@@ -1770,14 +1895,14 @@
     const newTier = getUserTierInfo();
     alert(`✅ Payment of ${formatMoney(coinsAdded)} Successful!\n+${coinsAdded.toLocaleString()} Coins added to your wallet.`);
     if (newTier.level > prevTier) {
-      alert(`🎉 LEVEL UP! You are now ${newTier.badgeText}!`);
+      alert(`🎉 LEVEL UP! You are now Lv.${newTier.level} (${newTier.tierObj.name})!`);
     }
     openCoinStoreModal();
   }
 
   function buyCustomCoinsAmount() {
     const val = parseInt(document.getElementById('customCoinsTopupInput').value, 10);
-    if (!val || val <= 0) { alert('Enter a valid coin amount.'); return; }
+    if (!val || val < 50) { alert('⚠️ Minimum custom top-up is 50 Coins.'); return; }
     document.getElementById('customCoinsTopupInput').value = '';
     buyCoinPack(val);
   }
@@ -1937,10 +2062,15 @@
     }
 
     const tier = getUserTierInfo();
+    const svgFrameHtml = tier.tierObj ? buildDpSvgRing(tier.tierObj, tier.level) : '';
     document.getElementById('profAvatarFrame').className = 'dp-frame-wrap ' + tier.frame;
-    if (document.getElementById('subProfAvatarFrame')) document.getElementById('subProfAvatarFrame').className = 'dp-frame-wrap ' + tier.frame;
-    document.getElementById('profLevelBadge').innerHTML = tier.badgeText ? `<span class="lvl-badge ${tier.badgeClass}">${tier.badgeText}</span>` : '';
-    document.getElementById('menuUserLevelText').textContent = `Lv.${tier.level} ›`;
+    document.getElementById('profAvatarSvgOverlay').innerHTML = svgFrameHtml;
+    if (document.getElementById('subProfAvatarFrame')) {
+      document.getElementById('subProfAvatarFrame').className = 'dp-frame-wrap ' + tier.frame;
+      document.getElementById('subProfAvatarSvgOverlay').innerHTML = svgFrameHtml;
+    }
+    document.getElementById('profLevelBadge').innerHTML = tier.badgeHtml;
+    document.getElementById('menuUserLevelText').textContent = tier.tierObj ? `Lv.${tier.level} (${tier.tierObj.name}) ›` : 'Lv.0 ›';
 
     const friends = state.fansList.filter(u => state.followingList.includes(u));
     document.getElementById('countFans').textContent = state.fansList.length;
@@ -2078,8 +2208,12 @@
 
   // --- OTHER HOST PROFILE & 1-ON-1 CALL ---
   function openOtherUserProfile(hostName) {
-    const found = SAMPLE_ROOMS.find(r => r.host === hostName) || { host: hostName, flag: '🌍', country: '🌍 Global', bio: 'Verified Maja Live Creator' };
+    const found = SAMPLE_ROOMS.find(r => r.host === hostName) || { host: hostName, flag: '🌍', country: '🌍 Global', bio: 'Verified Maja Live Creator', tierIdx: 6, lv: 25 };
     currentViewedHost = found;
+    const tObj = LEVEL_TIERS[found.tierIdx || 6];
+    document.getElementById('otherAvatarFrame').className = 'dp-frame-wrap ' + tObj.frame;
+    document.getElementById('otherProfSvgOverlay').innerHTML = buildDpSvgRing(tObj, found.lv || 25);
+    document.getElementById('otherProfBadgeSpan').innerHTML = buildInlineLevelPillSvg(tObj, found.lv || 25);
     document.getElementById('otherProfName').textContent = found.host;
     document.getElementById('otherProfAvatar').textContent = found.host[0];
     document.getElementById('otherProfMeta').textContent = `${found.country || found.flag} • Online`;
@@ -2152,36 +2286,54 @@
     const box = document.getElementById('leaderboardContentBox');
     if (tab === 'HOSTS') {
       const hosts = [
-        { rank: '🥇 #1', name: 'Sophia', flag: '🇺🇸', frame: 'frame-royal', score: (142500 + (state.isHostOwnRoom ? state.gems : 0)).toLocaleString() + ' Gems' },
-        { rank: '🥈 #2', name: 'Aarav', flag: '🇮🇳', frame: 'frame-vip', score: '98,200 Gems' },
-        { rank: '🥉 #3', name: 'Layla', flag: '🇦🇪', frame: 'frame-lv20', score: '76,400 Gems' },
-        { rank: '#4', name: 'Chloe', flag: '🇬🇧', frame: 'frame-lv10', score: '54,100 Gems' }
+        { rank: '🥇 #1', name: 'Sophia', flag: '🇺🇸', tierIdx: 12, lv: 50, score: (142500 + (state.isHostOwnRoom ? state.gems : 0)).toLocaleString() + ' Gems' },
+        { rank: '🥈 #2', name: 'Aarav', flag: '🇮🇳', tierIdx: 9, lv: 38, score: '98,200 Gems' },
+        { rank: '🥉 #3', name: 'Layla', flag: '🇦🇪', tierIdx: 6, lv: 26, score: '76,400 Gems' },
+        { rank: '#4', name: 'Chloe', flag: '🇬🇧', tierIdx: 4, lv: 18, score: '54,100 Gems' }
       ];
-      box.innerHTML = hosts.map(h => `
-        <div style="background:var(--card2);padding:11px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;cursor:pointer;" onclick="document.getElementById('leaderboardModal').classList.add('hidden');openOtherUserProfile('${h.name}')">
-          <div style="display:flex;align-items:center;gap:12px;">
+      box.innerHTML = hosts.map(h => {
+        const tObj = LEVEL_TIERS[h.tierIdx];
+        return `
+        <div style="background:var(--card2);padding:12px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;cursor:pointer;" onclick="document.getElementById('leaderboardModal').classList.add('hidden');openOtherUserProfile('${h.name}')">
+          <div style="display:flex;align-items:center;gap:14px;">
             <strong style="color:var(--gold);width:38px;">${h.rank}</strong>
-            <div class="dp-frame-wrap ${h.frame}"><div class="avatar-circle" style="width:40px;height:40px;font-size:16px;">${h.name[0]}</div></div>
-            <strong>${h.name} ${h.flag}</strong>
+            <div class="dp-frame-wrap ${tObj.frame}">
+              <div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${h.name[0]}</div>
+              <div class="svg-dp-ring">${buildDpSvgRing(tObj, h.lv)}</div>
+            </div>
+            <div>
+              <strong style="display:block;margin-bottom:2px;">${h.name} ${h.flag}</strong>
+              ${buildInlineLevelPillSvg(tObj, h.lv)}
+            </div>
           </div>
           <span style="font-size:12px;color:var(--cyan);font-weight:800;">💎 ${h.score}</span>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     } else {
       const senders = [
-        { rank: '🥇 #1', name: 'Sultan', flag: '🇦🇪', frame: 'frame-royal', score: '2,50,000 Coins' },
-        { rank: '🥈 #2', name: 'Vikram', flag: '🇮🇳', frame: 'frame-vip', score: '1,15,000 Coins' },
-        { rank: '🥉 #3', name: 'Alex', flag: '🇺🇸', frame: 'frame-lv20', score: '64,000 Coins' },
-        { rank: '#4', name: 'Liam', flag: '🇬🇧', frame: 'frame-lv10', score: '42,000 Coins' }
+        { rank: '🥇 #1', name: 'Sultan', flag: '🇦🇪', tierIdx: 12, lv: 50, score: '2,50,000 Coins' },
+        { rank: '🥈 #2', name: 'Vikram', flag: '🇮🇳', tierIdx: 8, lv: 35, score: '1,15,000 Coins' },
+        { rank: '🥉 #3', name: 'Alex', flag: '🇺🇸', tierIdx: 5, lv: 22, score: '64,000 Coins' },
+        { rank: '#4', name: 'Liam', flag: '🇬🇧', tierIdx: 3, lv: 14, score: '42,000 Coins' }
       ];
-      box.innerHTML = senders.map(s => `
-        <div style="background:var(--card2);padding:11px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;">
-          <div style="display:flex;align-items:center;gap:12px;">
+      box.innerHTML = senders.map(s => {
+        const tObj = LEVEL_TIERS[s.tierIdx];
+        return `
+        <div style="background:var(--card2);padding:12px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="display:flex;align-items:center;gap:14px;">
             <strong style="color:var(--gold);width:38px;">${s.rank}</strong>
-            <div class="dp-frame-wrap ${s.frame}"><div class="avatar-circle" style="width:40px;height:40px;font-size:16px;">${s.name[0]}</div></div>
-            <strong>${s.name} ${s.flag}</strong>
+            <div class="dp-frame-wrap ${tObj.frame}">
+              <div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${s.name[0]}</div>
+              <div class="svg-dp-ring">${buildDpSvgRing(tObj, s.lv)}</div>
+            </div>
+            <div>
+              <strong style="display:block;margin-bottom:2px;">${s.name} ${s.flag}</strong>
+              ${buildInlineLevelPillSvg(tObj, s.lv)}
+            </div>
           </div>
           <span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 ${s.score}</span>
-        </div>`).join('');
+        </div>`;
+      }).join('');
     }
   }
 
@@ -2345,6 +2497,7 @@
   }
 
   function openEarningsTargetsModal() {
+    updateLiveDateHeaders();
     document.getElementById('statsCurrBadge').textContent = globalCurrency === 'INR' ? 'INR (₹)' : 'USD ($)';
     document.getElementById('statsOverviewContainer').classList.remove('hidden');
     document.getElementById('statsDetailContainer').classList.add('hidden');
@@ -2372,10 +2525,13 @@
 
   function switchStatPeriod(period) {
     ['Daily','Weekly','Monthly'].forEach(p => document.getElementById('periodTab' + p).classList.toggle('active', p === period));
+    const now = new Date();
+    const dayShort = String(now.getDate()).padStart(2, '0') + ' ' + now.toLocaleDateString('en-US', { month: 'short' });
+    const monthFull = now.toLocaleDateString('en-US', { month: 'long' });
     const labels = period === 'Daily' ? ['Fri','Sat','Sun','Mon','Tue','Wed','Today']
                  : period === 'Weekly' ? ['19 Oct','26 Oct','02 Nov','09 Nov','16 Nov','23 Nov','30 Nov']
                  : ['Jun','Jul','Aug','Sept','Oct','Nov','Dec'];
-    document.getElementById('stLbl1').textContent = period === 'Daily' ? '03 Dec' : period === 'Weekly' ? '30 Nov - 06 Dec' : 'December';
+    document.getElementById('stLbl1').textContent = period === 'Daily' ? dayShort : period === 'Weekly' ? 'This Week' : monthFull;
     document.getElementById('stLbl2').textContent = 'Previous ' + (period === 'Daily' ? 'Day' : period === 'Weekly' ? 'Week' : 'Month');
     document.getElementById('stLbl3').textContent = period + ' Average';
 
@@ -2417,16 +2573,22 @@
   function openMoneyTransferModal() {
     document.getElementById('withdrawModalGems').textContent = state.gems.toLocaleString();
     document.getElementById('withdrawModalMoney').textContent = formatMoney(state.gems);
+    document.getElementById('withdrawAmountInput').value = state.gems >= 10000 ? state.gems : '';
+    renderWithdrawalHistory();
     document.getElementById('moneyTransferModal').classList.remove('hidden');
   }
-  function openPrivilegesCenterModal() { document.getElementById('privilegesCenterModal').classList.remove('hidden'); }
+
+  function openPrivilegesCenterModal() {
+    render13TiersCatalog();
+    document.getElementById('privilegesCenterModal').classList.remove('hidden');
+  }
 
   function previewEntryEffect(type) {
     const st = document.getElementById('entryBannerStage');
     document.getElementById('privilegesCenterModal').classList.add('hidden');
-    if (type === 'royal') st.innerHTML = `<div class="entry-slide entry-royal">💎✨ ROYAL VIP ${state.userName} ENTERED THE ROOM! ✨💎</div>`;
-    else if (type === 'vip') st.innerHTML = `<div class="entry-slide entry-vip">👑 VIP ${state.userName} joined with Golden Aura!</div>`;
-    else st.innerHTML = `<div class="entry-slide entry-lv">⚡ Lv.${Math.max(1, getUserTierInfo().level)} ${state.userName} entered the live room!</div>`;
+    if (type === 'royal') st.innerHTML = `<div class="entry-slide entry-royal">👑⚡ IMPERIAL LEGEND ${state.userName} ENTERED THE ROOM! ⚡👑</div>`;
+    else if (type === 'vip') st.innerHTML = `<div class="entry-slide entry-vip">🪽 VIP ${state.userName} joined with Winged Aura!</div>`;
+    else st.innerHTML = `<div class="entry-slide entry-lv">⭐ Lv.${Math.max(1, getUserTierInfo().level)} ${state.userName} entered the live room!</div>`;
     setTimeout(() => { st.innerHTML = ''; }, 3500);
   }
 
@@ -2465,7 +2627,7 @@
     document.getElementById('legalDocBody').textContent = body;
     document.getElementById('legalDocModal').classList.remove('hidden');
   }
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v2.7.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v2.8.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
@@ -2812,9 +2974,9 @@
 
   function openWatchingNowPopup() {
     const active = [
-      { name: 'Riya Sharma 🇮🇳', lv: 'Lv.24' },
-      { name: 'Vikram 🇮🇳', lv: '👑 VIP' },
-      { name: 'Sultan 🇦🇪', lv: '💎 Royal VIP' }
+      { name: 'Riya Sharma 🇮🇳', tierIdx: 5, lv: 24 },
+      { name: 'Vikram 🇮🇳', tierIdx: 8, lv: 35 },
+      { name: 'Sultan 🇦🇪', tierIdx: 12, lv: 50 }
     ];
     document.getElementById('watchingNowRows').innerHTML = active.map(v => `
       <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
@@ -2822,7 +2984,7 @@
           <div class="avatar-circle" style="width:34px;height:34px;font-size:14px;">${v.name[0]}</div>
           <span style="font-size:13px;font-weight:700;">${v.name}</span>
         </div>
-        <span class="lvl-badge badge-vip">${v.lv}</span>
+        ${buildInlineLevelPillSvg(LEVEL_TIERS[v.tierIdx], v.lv)}
       </div>
     `).join('');
     document.getElementById('watchingNowModal').classList.remove('hidden');
@@ -3055,12 +3217,12 @@
     const box = document.getElementById('liveChatArea');
     const div = document.createElement('div');
     const tier = getUserTierInfo();
-    div.className = 'chat-msg' + (sender === state.userName && tier.level >= 31 ? ' vip-msg' : '');
+    div.className = 'chat-msg' + (sender === state.userName && tier.level >= 29 ? ' vip-msg' : '');
     if (isGift) div.style.border = '1px solid rgba(251,191,36,0.55)';
     const uid = 'tr_' + Date.now() + Math.floor(Math.random() * 999);
-    const badgeTag = (sender === state.userName && tier.badgeText) ? `<span class="lvl-badge ${tier.badgeClass}" style="margin-right:4px;">${tier.badgeText}</span>` : '';
+    const badgeTag = (sender === state.userName && tier.badgeHtml) ? tier.badgeHtml : '';
     const canTranslate = !isGift;
-    div.innerHTML = `${badgeTag}<strong style="color:#fbbf24;">${sender}:</strong> ${text}
+    div.innerHTML = `${badgeTag}<strong style="color:#fbbf24;">${sender}:</strong> <span>${text}</span>
       ${canTranslate ? `<button type="button" class="trans-btn" onclick="document.getElementById('${uid}').classList.toggle('hidden')">🌐</button>
       <span id="${uid}" class="trans-sub hidden">🌐 ${getTranslatedText(text)}</span>` : ''}`;
     box.appendChild(div); box.scrollTop = box.scrollHeight;
@@ -3183,10 +3345,47 @@
       </div>
     `).join('');
   }
+
+  function renderWithdrawalHistory() {
+    const box = document.getElementById('withdrawalHistoryBox');
+    if (!box) return;
+    if (!withdrawalHistory.length) {
+      box.innerHTML = 'No withdrawals submitted yet.';
+      return;
+    }
+    box.innerHTML = withdrawalHistory.map(w => `
+      <div style="background:var(--card2);padding:7px 9px;border-radius:9px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong style="color:#fff;">💎 ${w.gems.toLocaleString()} Gems (${w.money})</strong>
+          <div style="font-size:10px;color:var(--muted);">${w.method} • ${w.date}</div>
+        </div>
+        <span style="background:rgba(251,191,36,0.2);color:var(--gold);padding:2px 7px;border-radius:6px;font-weight:800;">${w.status}</span>
+      </div>
+    `).join('');
+  }
+
   function requestWithdrawal() {
-    if (state.gems < 10000) { alert('Minimum withdrawal is 10,000 Gems (₹10,000 / $107.50).'); return; }
-    if (!document.getElementById('bankAccountInput').value.trim()) { alert('Enter Bank Account / IBAN / PayPal details.'); return; }
-    alert(`✅ Withdrawal of ${state.gems.toLocaleString()} Gems submitted via ${document.getElementById('payoutMethodSelect').value}!`);
+    const amt = parseInt(document.getElementById('withdrawAmountInput').value, 10);
+    const acc = document.getElementById('bankAccountInput').value.trim();
+    const method = document.getElementById('payoutMethodSelect').value;
+    if (!amt || amt < 10000) { alert('⚠️ Minimum withdrawal is 10,000 Gems (₹10,000 / $107.50).'); return; }
+    if (amt > state.gems) { alert(`⚠️ Insufficient Gems! Your available balance is 💎 ${state.gems.toLocaleString()} Gems.`); return; }
+    if (!acc) { alert('⚠️ Please enter your Bank Account / IBAN / PayPal / USDT details.'); return; }
+
+    state.gems -= amt;
+    withdrawalHistory.unshift({
+      gems: amt,
+      money: formatMoney(amt),
+      method,
+      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      status: '⏳ Pending'
+    });
+    updateProfileUI();
+    document.getElementById('withdrawModalGems').textContent = state.gems.toLocaleString();
+    document.getElementById('withdrawModalMoney').textContent = formatMoney(state.gems);
+    document.getElementById('withdrawAmountInput').value = '';
+    renderWithdrawalHistory();
+    alert(`✅ Withdrawal of 💎 ${amt.toLocaleString()} Gems (${formatMoney(amt)}) submitted via ${method}!`);
   }
 </script>
 </body>
