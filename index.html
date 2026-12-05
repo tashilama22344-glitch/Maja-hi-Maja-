@@ -1043,11 +1043,11 @@
       </div>
     </div>
 
-    <!-- DIAMOND CALCULATOR WITH INSIDE CURRENCY SYMBOL & BLUE DIAMOND 💎 -->
+    <!-- CURRENCY (LEFT) & DIAMOND CALCULATOR (RIGHT) -->
     <div style="background:var(--card);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);margin-bottom:14px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <span style="font-size:13px;font-weight:800;">Diamond Calculator</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px;">
         <span style="font-size:11px;color:var(--cyan);font-weight:700;" id="calcCurrLabel">Currency: ₹ INR (150 💎 = ₹93)</span>
+        <span style="font-size:13px;font-weight:800;color:#fff;">Diamond Calculator</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;">
         <div class="calc-pill-box">
@@ -1237,7 +1237,7 @@
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.5.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.6.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -2913,7 +2913,7 @@
     document.getElementById('legalDocBody').textContent = body;
     document.getElementById('legalDocModal').classList.remove('hidden');
   }
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.5.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.6.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
