@@ -72,8 +72,8 @@
   .top-header { position: sticky; top: 0; z-index: 30; background: rgba(11,12,16,0.96); padding: 12px 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
   .brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; gap: 6px; }
   .brand-title { font-size: 18px; font-weight: 800; background: linear-gradient(90deg, #ff2e74, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-  .curr-switch { display: inline-flex; background: var(--card2); border-radius: 99px; padding: 2px; border: 1px solid rgba(255,255,255,0.12); }
-  .curr-opt { padding: 3px 7px; border-radius: 99px; font-size: 10px; font-weight: 800; color: var(--muted); background: transparent; cursor: pointer; }
+  .curr-switch { display: inline-flex; background: var(--card2); border-radius: 99px; padding: 2px; border: 1px solid rgba(255,255,255,0.16); }
+  .curr-opt { padding: 4px 8px; border-radius: 99px; font-size: 10px; font-weight: 800; color: var(--muted); background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
   .curr-opt.active { background: var(--pink); color: #fff; }
   .wallet-pill { background: var(--card2); padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(251,191,36,0.35); cursor: pointer; }
   .tabs-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
@@ -394,7 +394,7 @@
     <div style="background:var(--pink);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:99px;display:inline-block;margin-bottom:8px;">⚡ ONE-TIME NEW USER OFFER</div>
     <div style="font-size:44px;margin-bottom:6px;">🪙✨</div>
     <h2 style="font-size:20px;font-weight:800;color:var(--gold);margin-bottom:6px;">Unlock VIP & Extra Coins!</h2>
-    <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Paid coins generate withdrawable gems: <strong style="color:#fff;">1 Coin = ₹1 | $1 USD = 93 Coins</strong>!</p>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Global Diamond Rate: <strong style="color:#fff;">150 Diamonds = $1.00 (₹93)</strong> • Min Withdrawal: <strong>3,000 Diamonds</strong>!</p>
     <button type="button" class="btn-primary" style="margin-bottom:8px;" onclick="document.getElementById('oneTimeOfferModal').classList.add('hidden');openCoinStoreModal();">🛒 Go to Coin Purchase Store</button>
     <button type="button" class="btn-secondary" onclick="document.getElementById('oneTimeOfferModal').classList.add('hidden');">Skip for Now</button>
   </div>
@@ -406,7 +406,13 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('coinStoreModal').classList.add('hidden')">← Back</button>
       <div class="brand-title">🪙 Purchase Coins</div>
-      <span class="wallet-pill" style="padding:4px 9px;">🪙 <span id="storeModalCoins">0</span></span>
+      <div style="display:flex;align-items:center;gap:5px;">
+        <div class="curr-switch">
+          <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">🇮🇳 ₹</button>
+          <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">🇺🇸 $</button>
+        </div>
+        <span class="wallet-pill" style="padding:4px 9px;">🪙 <span id="storeModalCoins">0</span></span>
+      </div>
     </div>
   </div>
 
@@ -442,9 +448,9 @@
     <div class="brand-row">
       <div class="brand-title">Maja Live</div>
       <div style="display:flex;align-items:center;gap:5px;">
-        <div class="curr-switch">
-          <button type="button" class="curr-opt active" id="currBtnINR" onclick="setGlobalCurrency('INR')">₹ INR</button>
-          <button type="button" class="curr-opt" id="currBtnUSD" onclick="setGlobalCurrency('USD')">$ USD</button>
+        <div class="curr-switch" title="Switch Currency ($ USD / ₹ INR)">
+          <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">🇮🇳 ₹ INR</button>
+          <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">🇺🇸 $ USD</button>
         </div>
         <div class="wallet-pill" onclick="openCoinStoreModal()">
           <span>🪙 <span id="topCoinsDisplay">0</span></span>
@@ -655,7 +661,11 @@
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <div style="font-size:12px;color:var(--muted);font-weight:700;">ID: 882910 <span id="ownerBadge" class="mode-badge hidden" style="background:var(--gold);color:#000;margin-left:6px;">👑 OWNER</span></div>
-      <div style="display:flex;align-items:center;gap:10px;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <div class="curr-switch">
+          <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">🇮🇳 ₹</button>
+          <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">🇺🇸 $</button>
+        </div>
         <button type="button" class="icon-pill" onclick="openEditProfileModal()">✏️ Edit</button>
         <button type="button" class="icon-pill" onclick="copyInvite()">📤 Share</button>
       </div>
@@ -734,7 +744,7 @@
     </div>
     <div class="prof-menu-item" onclick="openMoneyTransferModal()">
       <div class="prof-menu-left"><span class="prof-menu-icon">🏦</span><span>Money Transfer</span></div>
-      <span style="font-size:11px;color:#34d399;">Withdraw ›</span>
+      <span style="font-size:11px;color:#34d399;">Min 3,000 💎 ›</span>
     </div>
     <div class="prof-menu-item" onclick="openFullSupportScreen()">
       <div class="prof-menu-left"><span class="prof-menu-icon">🎧</span><span>24/7 Customer Support</span></div>
@@ -937,8 +947,8 @@
     <p style="font-size:12px;color:#e5e7eb;margin-bottom:8px;"><strong style="color:var(--cyan);">14% of the diamonds</strong> earned by each verified livestreamer recruited via your Joining Code will be credited to your Agency Wallet.</p>
     <ol style="padding-left:18px;font-size:12px;color:#d1d5db;line-height:1.6;margin-bottom:14px;">
       <li>Maintain at least <strong>4 active livestreamers</strong> under your Partner Code.</li>
-      <li>At least <strong>4 livestreamers</strong> must cross the <strong>4,000 Diamonds</strong> threshold to unlock payout.</li>
-      <li>Your 14% commission unlocks automatically once a host reaches <strong>4,000 Diamonds</strong>.</li>
+      <li>At least <strong>4 livestreamers</strong> must cross the <strong>3,000 Diamonds</strong> threshold to unlock payout.</li>
+      <li>Your 14% commission unlocks automatically once a host reaches <strong>3,000 Diamonds</strong>.</li>
     </ol>
     <button type="button" class="btn-primary" onclick="document.getElementById('agencyRulesTransparentModal').classList.add('hidden')">Got It — Open Agency Dashboard</button>
   </div>
@@ -997,7 +1007,10 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="handleStatsBackNav()">← Back</button>
       <div class="brand-title" id="statsTopTitle">Earnings & Statistics</div>
-      <span style="font-size:11px;color:var(--cyan);font-weight:800;" id="statsCurrBadge">INR (₹)</span>
+      <div class="curr-switch">
+        <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">🇮🇳 ₹</button>
+        <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">🇺🇸 $</button>
+      </div>
     </div>
   </div>
 
@@ -1025,16 +1038,19 @@
     </div>
 
     <div style="background:var(--card);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);margin-bottom:14px;">
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Diamond Calculator</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:800;">Diamond Calculator</span>
+        <span style="font-size:11px;color:var(--cyan);font-weight:700;" id="calcCurrLabel">Currency: ₹ INR</span>
+      </div>
       <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;">
         <input id="calcMoneyBox" type="number" class="input-box" style="margin:0;" placeholder="₹ / $ Amount" oninput="calcFromMoneyInput()" />
         <span>≈</span>
         <input id="calcGemBox" type="number" class="input-box" style="margin:0;" placeholder="💎 Diamonds" oninput="calcFromGemInput()" />
       </div>
-      <div style="font-size:11px;color:var(--gold);text-align:center;margin-top:8px;">Global Rate: ₹1 = 1 Diamond | $1 USD = 93 Diamonds</div>
+      <div style="font-size:11px;color:var(--gold);text-align:center;margin-top:8px;">Global Payout Rate: 150 Diamonds = $1.00 (₹93) • 3,000 Diamonds = ₹1,860 ($20)</div>
     </div>
 
-    <button type="button" class="btn-primary" onclick="alert('📊 Host Payout Chart:\n• Host Share: 50% Diamonds (Paid Coins Only)\n• Free Trial Bonus (30 Coins): Demo/Test Only, No Payout\n• Agency Commission: 14%\n• Minimum Withdrawal: 10,000 Gems (₹10,000 / $107.50)')">VIEW PAYOUT CHART</button>
+    <button type="button" class="btn-primary" onclick="alert('📊 Host Payout Chart:\n• Global Diamond Rate: 150 Diamonds = $1.00 (₹93)\n• 1 Diamond = ₹0.62 ($0.0067)\n• 3,000 Diamonds = ₹1,860 ($20.00)\n• Minimum Withdrawal: 3,000 Diamonds')">VIEW PAYOUT CHART</button>
   </div>
 
   <!-- 4 Sub-Pages -->
@@ -1054,23 +1070,29 @@
   </div>
 </div>
 
-<!-- MONEY TRANSFER / DIAMOND WITHDRAWAL MODAL (AMOUNT + HISTORY) -->
+<!-- MONEY TRANSFER / DIAMOND WITHDRAWAL MODAL (MIN 3,000 DIAMONDS) -->
 <div id="moneyTransferModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="font-size:17px;font-weight:800;">🏦 Money Transfer (Withdraw Gems)</h3>
-      <button type="button" class="icon-pill" onclick="document.getElementById('moneyTransferModal').classList.add('hidden')">✕</button>
+      <h3 style="font-size:16px;font-weight:800;">🏦 Money Transfer (Withdraw)</h3>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="curr-switch">
+          <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">🇮🇳 ₹</button>
+          <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">🇺🇸 $</button>
+        </div>
+        <button type="button" class="icon-pill" onclick="document.getElementById('moneyTransferModal').classList.add('hidden')">✕</button>
+      </div>
     </div>
     <div style="background:var(--card2);padding:10px;border-radius:12px;margin-bottom:10px;font-size:12px;">
       Withdrawable Balance: <strong style="color:var(--cyan);">💎 <span id="withdrawModalGems">0</span> Gems (<span id="withdrawModalMoney">₹0</span>)</strong><br/>
-      <span style="color:var(--muted);font-size:11px;">Paid gift gems only • Min Withdrawal: 10,000 Gems (₹10,000 / $107.50)</span>
+      <span style="color:var(--muted);font-size:11px;">Rate: 150 💎 = $1 (₹93) • Min Withdrawal: <strong>3,000 Gems (₹1,860 / $20.00)</strong></span>
     </div>
     <select id="payoutMethodSelect" class="input-box">
       <option value="India Bank (IMPS / NEFT / UPI)">🇮🇳 India Bank (IMPS / NEFT / UPI)</option>
       <option value="Global Bank (IBAN / SWIFT)">🌍 Global Bank (IBAN / SWIFT)</option>
       <option value="PayPal / USDT International">💳 PayPal / USDT International</option>
     </select>
-    <input id="withdrawAmountInput" type="number" min="10000" class="input-box" placeholder="Enter Gems to Withdraw (Min 10,000)" />
+    <input id="withdrawAmountInput" type="number" min="3000" class="input-box" placeholder="Enter Gems to Withdraw (Min 3,000)" />
     <input id="bankAccountInput" type="text" class="input-box" placeholder="Account Number / IBAN / PayPal / USDT" />
     <input id="bankCodeInput" type="text" class="input-box" placeholder="IFSC / SWIFT / Routing Code" />
     <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw Gems</button>
@@ -1198,11 +1220,11 @@
     <div class="settings-row" onclick="openLegalDocModal('🔒 Privacy Policy', 'Maja Live protects your personal data, camera/mic permissions, and payment records. Camera & microphone are active only during live broadcasts or 1-on-1 calls with your permission.')">
       <span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span>
     </div>
-    <div class="settings-row" onclick="openLegalDocModal('📜 Terms of Service', '1. Users must be 18+ years old.\n2. Nudity, hate speech, or fraud leads to instant permanent ban.\n3. Welcome Free Coins (30 Coins) are demo/trial only and do not generate withdrawable gems.\n4. Host share is 50% Diamonds on paid coin gifts (1 Coin = ₹1 | $1 = 93 Coins).')">
+    <div class="settings-row" onclick="openLegalDocModal('📜 Terms of Service', '1. Users must be 18+ years old.\n2. Nudity, hate speech, or fraud leads to instant permanent ban.\n3. Welcome Free Coins (30 Coins) are demo/trial only and do not generate withdrawable gems.\n4. Diamond Payout Rate: 150 Diamonds = $1.00 (₹93) | Minimum Withdrawal: 3,000 Diamonds (₹1,860 / $20.00).')">
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.3.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.4.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1484,8 +1506,13 @@
 </div>
 
 <script>
-  const WELCOME_BONUS_COINS = 30; // Free trial coins only (no real payout)
-  const HOST_PAYOUT_SHARE = 0.5; // 50% of paid coin gifts becomes withdrawable gems
+  // --- GLOBAL ECONOMY RATES (150 DIAMONDS = $1.00 = ₹93 | MIN WITHDRAWAL = 3,000 DIAMONDS) ---
+  const WELCOME_BONUS_COINS = 30;
+  const HOST_PAYOUT_SHARE = 0.5;
+  const USD_RATE = 93;                 // $1 USD = ₹93 (and 93 Coins)
+  const DIAMONDS_PER_USD = 150;        // $1 USD = 150 Diamonds (from screenshot)
+  const INR_PER_DIAMOND = USD_RATE / DIAMONDS_PER_USD; // ₹0.62 per Diamond
+  const MIN_WITHDRAW_GEMS = 3000;      // 3,000 Diamonds = $20.00 = ₹1,860
 
   const ZEGOCLOUD_CONFIG = {
     appID: 1341462995,
@@ -1504,7 +1531,6 @@
     }
   }
 
-  const USD_RATE = 93;
   let globalCurrency = 'INR';
   let preLiveCallEnabled = false;
   let preLiveCallRate = 100;
@@ -1879,7 +1905,7 @@
   function saveStateToStorage() {
     try {
       syncTotalCoins();
-      localStorage.setItem('maja_live_wallet_v1', JSON.stringify({
+      localStorage.setItem('maja_live_wallet_v2', JSON.stringify({
         userName: state.userName,
         bio: state.bio,
         country: state.country,
@@ -1895,7 +1921,7 @@
 
   function loadStateFromStorage() {
     try {
-      const raw = localStorage.getItem('maja_live_wallet_v1');
+      const raw = localStorage.getItem('maja_live_wallet_v2');
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (saved.userName) state.userName = saved.userName;
@@ -1940,15 +1966,26 @@
     if (lbl1) lbl1.textContent = `${dayNum} ${monthShort}`;
   }
 
-  function formatMoney(inrVal) {
-    if (globalCurrency === 'INR') return '₹' + Math.round(inrVal).toLocaleString('en-IN');
-    return '$' + (inrVal / USD_RATE).toFixed(2);
+  // Format Coin purchase price (1 Coin = ₹1 | $1 = 93 Coins)
+  function formatCoinPrice(coinsVal) {
+    if (globalCurrency === 'INR') return '₹' + Math.round(coinsVal).toLocaleString('en-IN');
+    return '$' + (coinsVal / USD_RATE).toFixed(2);
+  }
+
+  // Format Diamond payout value (150 Diamonds = $1.00 = ₹93 | 1 Diamond = ₹0.62)
+  function formatGemMoney(gemsVal) {
+    const usdVal = gemsVal / DIAMONDS_PER_USD;
+    if (globalCurrency === 'INR') return '₹' + Math.round(usdVal * USD_RATE).toLocaleString('en-IN');
+    return '$' + usdVal.toFixed(2);
   }
 
   function setGlobalCurrency(curr) {
     globalCurrency = curr;
-    document.getElementById('currBtnINR').classList.toggle('active', curr === 'INR');
-    document.getElementById('currBtnUSD').classList.toggle('active', curr === 'USD');
+    document.querySelectorAll('[data-curr-btn="INR"]').forEach(b => b.classList.toggle('active', curr === 'INR'));
+    document.querySelectorAll('[data-curr-btn="USD"]').forEach(b => b.classList.toggle('active', curr === 'USD'));
+    const calcLbl = document.getElementById('calcCurrLabel');
+    if (calcLbl) calcLbl.textContent = curr === 'INR' ? 'Currency: ₹ INR (150 💎 = ₹93)' : 'Currency: $ USD (150 💎 = $1)';
+    calcFromGemInput();
     renderExpandedCoinPacks();
     updateProfileUI();
   }
@@ -2050,7 +2087,7 @@
     let level = activeTier.minLv;
     if (nextTier) {
       const spanCoins = nextTier.minCoins - activeTier.minCoins;
-      const spanLv = activeTier.maxLv - activeTier.minLv + 1;
+      const spanLv = nextTier.maxLv - activeTier.minLv + 1;
       const offset = Math.floor(((r - activeTier.minCoins) / spanCoins) * spanLv);
       level = Math.min(activeTier.maxLv, activeTier.minLv + offset);
     } else {
@@ -2106,7 +2143,7 @@
         <div class="tango-tag">${p.tag}</div>
         <div style="font-size:14px;font-weight:900;color:var(--gold);margin-top:4px;">🪙 ${p.coins.toLocaleString()}</div>
         <div style="font-size:26px;margin:4px 0;">${p.icon}</div>
-        <div class="tango-price-btn" style="${p.hot ? 'background:var(--pink);' : ''}">${formatMoney(p.coins)}</div>
+        <div class="tango-price-btn" style="${p.hot ? 'background:var(--pink);' : ''}">${formatCoinPrice(p.coins)}</div>
       </div>
     `).join('');
   }
@@ -2133,7 +2170,7 @@
     updateProfileUI();
     document.getElementById('storeModalCoins').textContent = state.coins.toLocaleString();
     const newTier = getUserTierInfo();
-    alert(`✅ Payment of ${formatMoney(coinsAdded)} Successful!\n+${coinsAdded.toLocaleString()} Paid Coins added to your wallet.`);
+    alert(`✅ Payment of ${formatCoinPrice(coinsAdded)} Successful!\n+${coinsAdded.toLocaleString()} Paid Coins added to your wallet.`);
     if (newTier.level > prevTier) {
       alert(`🎉 LEVEL UP! You are now Lv.${newTier.level} (${newTier.tierObj.name})!`);
     }
@@ -2276,9 +2313,9 @@
     document.getElementById('previewCountryBadge').textContent = state.country;
 
     document.getElementById('perfCardGems').textContent = state.gems.toLocaleString();
-    document.getElementById('perfCardMoney').textContent = formatMoney(state.gems);
+    document.getElementById('perfCardMoney').textContent = formatGemMoney(state.gems);
     document.getElementById('agencyEarnGems').textContent = state.agencyGems.toLocaleString();
-    document.getElementById('agencyEarnMoney').textContent = formatMoney(state.agencyGems);
+    document.getElementById('agencyEarnMoney').textContent = formatGemMoney(state.agencyGems);
     document.getElementById('agencyMemberCount').textContent = state.agencyJoinedHosts.length;
 
     const totalUnread = Object.values(state.unreadByPartner).reduce((a, b) => a + b, 0);
@@ -2712,9 +2749,9 @@
     let reply = 'Thank you for contacting Maja Live Support. Your Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' has been logged, and our Support Team will review it shortly.';
     const low = msg.toLowerCase();
     if (low.includes('coin') || low.includes('recharge') || low.includes('payment') || low.includes('bonus')) {
-      reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable gems (1 Coin = ₹1 | $1 USD = 93 Coins).';
+      reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable gems (150 Diamonds = $1.00 = ₹93).';
     } else if (low.includes('withdraw') || low.includes('diamond') || low.includes('gem') || low.includes('money')) {
-      reply = 'Minimum withdrawal is 10,000 withdrawable Gems (₹10,000 / $107.50) earned from paid coin gifts.';
+      reply = 'Minimum withdrawal is 3,000 withdrawable Gems (₹1,860 / $20.00) earned from paid coin gifts.';
     }
     setTimeout(() => {
       box.innerHTML += `<div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;"><strong style="color:#34d399;">Support Team:</strong> ${reply}</div>`;
@@ -2729,7 +2766,6 @@
 
   function openEarningsTargetsModal() {
     updateLiveDateHeaders();
-    document.getElementById('statsCurrBadge').textContent = globalCurrency === 'INR' ? 'INR (₹)' : 'USD ($)';
     document.getElementById('statsOverviewContainer').classList.remove('hidden');
     document.getElementById('statsDetailContainer').classList.add('hidden');
     document.getElementById('statsTopTitle').textContent = 'Earnings & Statistics';
@@ -2766,7 +2802,7 @@
     document.getElementById('stLbl2').textContent = 'Previous ' + (period === 'Daily' ? 'Day' : period === 'Weekly' ? 'Week' : 'Month');
     document.getElementById('stLbl3').textContent = period + ' Average';
 
-    const zeroStr = activeStatMetricTitle === 'Earnings' ? formatMoney(0) : activeStatMetricTitle === 'Stream Duration' ? '0h 0m' : '0';
+    const zeroStr = activeStatMetricTitle === 'Earnings' ? formatGemMoney(0) : activeStatMetricTitle === 'Stream Duration' ? '0h 0m' : '0';
     document.getElementById('stVal1').textContent = zeroStr;
     document.getElementById('stVal2').textContent = zeroStr;
     document.getElementById('stVal3').textContent = zeroStr;
@@ -2782,7 +2818,7 @@
     const bd = document.getElementById('stBreakdownRows');
     if (activeStatMetricTitle === 'Earnings') {
       bd.innerHTML = ['Public Stream (0%)', 'Premium Stream (0%)', 'Private Call (0%)', 'Messages (0%)']
-        .map(s => `<div class="prof-menu-item"><span>${s}</span><span style="color:var(--muted);">${formatMoney(0)}</span></div>`).join('');
+        .map(s => `<div class="prof-menu-item"><span>${s}</span><span style="color:var(--muted);">${formatGemMoney(0)}</span></div>`).join('');
     } else if (activeStatMetricTitle === 'Stream Duration') {
       bd.innerHTML = ['Public Stream', 'Premium Stream']
         .map(s => `<div class="prof-menu-item"><span>${s}</span><span style="color:var(--muted);">0h 0m</span></div>`).join('');
@@ -2791,21 +2827,28 @@
     }
   }
 
+  // Calculator using exact 150 Diamonds = $1.00 = ₹93
   function calcFromMoneyInput() {
     const m = Number(document.getElementById('calcMoneyBox').value);
-    document.getElementById('calcGemBox').value = m ? (globalCurrency === 'INR' ? m : Math.round(m * USD_RATE)) : '';
+    if (!m) { document.getElementById('calcGemBox').value = ''; return; }
+    const usdVal = globalCurrency === 'INR' ? (m / USD_RATE) : m;
+    document.getElementById('calcGemBox').value = Math.round(usdVal * DIAMONDS_PER_USD);
   }
 
   function calcFromGemInput() {
     const g = Number(document.getElementById('calcGemBox').value);
-    document.getElementById('calcMoneyBox').value = g ? (globalCurrency === 'INR' ? g : (g / USD_RATE).toFixed(2)) : '';
+    if (!g) { document.getElementById('calcMoneyBox').value = ''; return; }
+    const usdVal = g / DIAMONDS_PER_USD;
+    document.getElementById('calcMoneyBox').value = globalCurrency === 'INR'
+      ? Math.round(usdVal * USD_RATE)
+      : usdVal.toFixed(2);
   }
 
   function openMoneyTransferModal() {
     syncTotalCoins();
     document.getElementById('withdrawModalGems').textContent = state.gems.toLocaleString();
-    document.getElementById('withdrawModalMoney').textContent = formatMoney(state.gems);
-    document.getElementById('withdrawAmountInput').value = state.gems >= 10000 ? state.gems : '';
+    document.getElementById('withdrawModalMoney').textContent = formatGemMoney(state.gems);
+    document.getElementById('withdrawAmountInput').value = state.gems >= MIN_WITHDRAW_GEMS ? state.gems : '';
     renderWithdrawalHistory();
     document.getElementById('moneyTransferModal').classList.remove('hidden');
   }
@@ -2834,7 +2877,7 @@
       document.getElementById('accountSettingsSubModal').classList.add('hidden');
       state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.totalRechargedCoins = 0; state.photoDataUrl = '';
       withdrawalHistory = [];
-      localStorage.removeItem('maja_live_wallet_v1');
+      localStorage.removeItem('maja_live_wallet_v2');
       updateProfileUI();
       document.getElementById('loginModal').classList.remove('hidden');
       alert('🗑️ Your account has been deleted.');
@@ -2860,7 +2903,7 @@
     document.getElementById('legalDocBody').textContent = body;
     document.getElementById('legalDocModal').classList.remove('hidden');
   }
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.3.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.4.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
@@ -3530,7 +3573,6 @@
       return;
     }
 
-    // Only paid coins generate withdrawable gems; free bonus coins are trial/demo only
     const withdrawableGemsEarned = spent.paidUsed > 0 ? Math.max(1, Math.floor(spent.paidUsed * HOST_PAYOUT_SHARE)) : 0;
     state.gems += withdrawableGemsEarned;
     saveStateToStorage();
@@ -3581,7 +3623,7 @@
     box.innerHTML = state.agencyJoinedHosts.map(m => `
       <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
         <span>👩 <strong>${m.name}</strong> (Code: MAJA-8829)</span>
-        <span style="color:var(--cyan);">💎 ${m.gems} / 4,000</span>
+        <span style="color:var(--cyan);">💎 ${m.gems} / 3,000</span>
       </div>
     `).join('');
   }
@@ -3609,14 +3651,14 @@
     const amt = parseInt(document.getElementById('withdrawAmountInput').value, 10);
     const acc = document.getElementById('bankAccountInput').value.trim();
     const method = document.getElementById('payoutMethodSelect').value;
-    if (!amt || amt < 10000) { alert('⚠️ Minimum withdrawal is 10,000 Gems (₹10,000 / $107.50).'); return; }
+    if (!amt || amt < MIN_WITHDRAW_GEMS) { alert('⚠️ Minimum withdrawal is 3,000 Gems (₹1,860 / $20.00).'); return; }
     if (amt > state.gems) { alert(`⚠️ Insufficient Withdrawable Gems! Available balance: 💎 ${state.gems.toLocaleString()} Gems.`); return; }
     if (!acc) { alert('⚠️ Please enter your Bank Account / IBAN / PayPal / USDT details.'); return; }
 
     state.gems -= amt;
     withdrawalHistory.unshift({
       gems: amt,
-      money: formatMoney(amt),
+      money: formatGemMoney(amt),
       method,
       date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
       status: '⏳ Pending'
@@ -3624,10 +3666,10 @@
     saveStateToStorage();
     updateProfileUI();
     document.getElementById('withdrawModalGems').textContent = state.gems.toLocaleString();
-    document.getElementById('withdrawModalMoney').textContent = formatMoney(state.gems);
+    document.getElementById('withdrawModalMoney').textContent = formatGemMoney(state.gems);
     document.getElementById('withdrawAmountInput').value = '';
     renderWithdrawalHistory();
-    alert(`✅ Withdrawal of 💎 ${amt.toLocaleString()} Gems (${formatMoney(amt)}) submitted via ${method}!`);
+    alert(`✅ Withdrawal of 💎 ${amt.toLocaleString()} Gems (${formatGemMoney(amt)}) submitted via ${method}!`);
   }
 </script>
 </body>
