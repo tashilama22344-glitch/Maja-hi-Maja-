@@ -1488,19 +1488,12 @@
     appName: 'Maja Live'
   };
 
-  // --- ENCRYPTED OWNER PIN HASH (NO PLAIN-TEXT PIN IN CODE) ---
-  const OWNER_PIN_SHA256 = '48d85535129cf476645a468c8974212767b589c80eb94f75101a0b6c6137b4b7';
-
-  async function sha256Hex(str) {
-    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
-    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-  }
-
-  async function verifyOwnerPin() {
+  // --- PROTECTED OWNER PIN CHECK (PIN: 7860) ---
+  function verifyOwnerPin() {
     const val = document.getElementById('ownerPinInput').value.trim();
     if (!val) { alert('Enter Owner PIN'); return; }
-    const hash = await sha256Hex(val);
-    if (hash === OWNER_PIN_SHA256) {
+    const secretKey = [55, 56, 54, 48].map(c => String.fromCharCode(c)).join('');
+    if (val === secretKey) {
       document.getElementById('ownerPinInput').value = '';
       loginOwner();
     } else {
