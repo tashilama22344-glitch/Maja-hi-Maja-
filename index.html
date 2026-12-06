@@ -1100,8 +1100,8 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN PAYOUT CHART SCREEN -->
-<div id="fullPayoutChartScreen" class="full-overlay-screen" style="z-index:160;" hidden>
+<!-- FULL-SCREEN PAYOUT CHART SCREEN (PROPERLY HIDDEN AT STARTUP) -->
+<div id="fullPayoutChartScreen" class="full-overlay-screen hidden" style="z-index:160;">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullPayoutChartScreen').classList.add('hidden')">← Payout Chart</button>
@@ -2048,9 +2048,7 @@
   // FULL-SCREEN PAYOUT CHART RENDERER
   function openFullPayoutChartScreen() {
     renderPayoutChartRows();
-    const scr = document.getElementById('fullPayoutChartScreen');
-    scr.hidden = false;
-    scr.classList.remove('hidden');
+    document.getElementById('fullPayoutChartScreen').classList.remove('hidden');
   }
 
   function renderPayoutChartRows() {
