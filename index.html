@@ -20,6 +20,14 @@
   .center-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 145; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
   .modal-box { background: var(--card); border: 1px solid rgba(255,255,255,0.15); border-radius: 22px; padding: 20px; width: 100%; max-width: 410px; text-align: center; max-height: 90vh; overflow-y: auto; }
 
+  /* FULL-SCREEN LEGAL DOCUMENT STYLING */
+  .legal-full-page { position: fixed; inset: 0; background: var(--bg); z-index: 175; overflow-y: auto; display: flex; flex-direction: column; }
+  .legal-doc-container { padding: 16px 16px 40px; max-width: 680px; margin: 0 auto; width: 100%; }
+  .legal-hero-card { background: linear-gradient(135deg, rgba(255,46,116,0.15), rgba(124,58,237,0.18)); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
+  .legal-sec-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 15px; margin-bottom: 12px; }
+  .legal-sec-title { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+  .legal-sec-text { font-size: 13px; color: #d1d5db; line-height: 1.72; white-space: pre-line; }
+
   #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #2a1038, #0b0c10 70%); z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
   .logo-orb { width: 92px; height: 92px; border-radius: 28px; background: linear-gradient(135deg, var(--pink), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 42px; box-shadow: 0 10px 35px rgba(255,46,116,0.5); margin-bottom: 16px; }
 
@@ -1230,14 +1238,14 @@
     <div class="settings-row" onclick="openBlockedAccountsModal()">
       <span>🚫 Blocked Accounts</span><span style="color:var(--muted);">›</span>
     </div>
-    <div class="settings-row" onclick="openLegalDocModal('🔒 Privacy Policy', 'Maja Live protects your personal data, camera/mic permissions, and payment records. Camera & microphone are active only during live broadcasts or 1-on-1 calls with your permission.')">
+    <div class="settings-row" onclick="openFullLegalPage('PRIVACY')">
       <span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span>
     </div>
-    <div class="settings-row" onclick="openLegalDocModal('📜 Terms of Service', '1. Users must be 18+ years old.\n2. Nudity, hate speech, or fraud leads to instant permanent ban.\n3. Welcome Free Coins (30 Coins) are demo/trial only and do not generate withdrawable gems.\n4. Diamond Payout Rate: 150 💎 = $1.00 (₹93) | Minimum Withdrawal: 3,000 💎 (₹1,860 / $20.00).')">
+    <div class="settings-row" onclick="openFullLegalPage('TERMS')">
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.6.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.7.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1266,14 +1274,16 @@
   </div>
 </div>
 
-<div id="legalDocModal" class="center-modal hidden">
-  <div class="modal-box" style="text-align:left;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 id="legalDocTitle" style="font-size:17px;font-weight:800;">Policy</h3>
-      <button type="button" class="icon-pill" onclick="document.getElementById('legalDocModal').classList.add('hidden')">✕</button>
+<!-- FULL-SCREEN LONG-FORM PRIVACY POLICY & TERMS OF SERVICE PAGE -->
+<div id="fullLegalDocumentScreen" class="legal-full-page hidden">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
+      <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v3.7</span>
     </div>
-    <p id="legalDocBody" style="font-size:13px;color:#d1d5db;line-height:1.6;white-space:pre-line;"></p>
   </div>
+  <div class="legal-doc-container" id="legalFullContentBody"></div>
 </div>
 
 <div id="editProfileModal" class="center-modal hidden">
@@ -2907,13 +2917,91 @@
     }
     document.getElementById('blockedAccountsModal').classList.remove('hidden');
   }
-  function openLegalDocModal(title, body) {
+
+  // FULL-SCREEN LONG-FORM LEGAL DOCUMENTS (PRIVACY POLICY & TERMS OF SERVICE)
+  function openFullLegalPage(docType) {
     document.getElementById('settingsModal').classList.add('hidden');
-    document.getElementById('legalDocTitle').textContent = title;
-    document.getElementById('legalDocBody').textContent = body;
-    document.getElementById('legalDocModal').classList.remove('hidden');
+    const hdr = document.getElementById('legalFullHeaderTitle');
+    const body = document.getElementById('legalFullContentBody');
+
+    const PRIVACY_SECTIONS = [
+      {
+        title: '1. Introduction & Scope of Privacy Policy',
+        text: 'Welcome to Maja Live ("Platform", "Application", "We", "Our", or "Us"). We are deeply committed to safeguarding your personal privacy, account security, financial records, and live-streaming communications across India and global jurisdictions.\n\nThis Privacy Policy explains in detail how we collect, store, process, protect, and disclose information when you register an account, broadcast live video or audio streams, participate in PK battles or Multi-Guest Party Rooms, engage in encrypted 1-on-1 private video calls, send virtual gifts, or request host diamond withdrawals.'
+      },
+      {
+        title: '2. Information We Collect From Users & Hosts',
+        text: '• Account Registration Details: Display name, user ID, date of birth (for mandatory 18+ age verification), gender, country/region selection, profile photograph (DP), short bio, and linked authentication provider (Google, Facebook, or Twitter/X).\n• Camera, Microphone & Media Access: Real-time video and audio streams are accessed strictly when you initiate a Live Broadcast, Multi-Guest Party Seat, or 1-on-1 Video Call with your explicit device permission. Photos and short videos uploaded to your Profile Moments are stored to display on your public profile.\n• Virtual Economy & Transaction Logs: Records of Paid Coin recharges, Free Demo Trial Coins (+30 welcome coins), gift sending history, earned Withdrawable Diamonds (Gems), Agency Joining Code links, and payout requests (UPI/IMPS/NEFT, IBAN/SWIFT, PayPal, or USDT wallet details).'
+      },
+      {
+        title: '3. How We Use Collected Information',
+        text: '• To operate low-latency live video streaming, 1-on-1 private calls, real-time chat translation, and interactive gift animations.\n• To verify 18+ age compliance and enforce our zero-tolerance Community Safety & Anti-Abuse Policy.\n• To accurately calculate host earnings (150 Diamonds = $1.00 USD / ₹93 INR), verify minimum withdrawal thresholds (3,000 Diamonds), and process legitimate payouts.\n• To prevent fraudulent recharges, automated bot abuse, multi-account bonus farming, and unauthorized account access.'
+      },
+      {
+        title: '4. Data Security, Encryption & Storage',
+        text: 'We implement industry-standard transport encryption, access controls, and device-level verification to protect your account data. Private 1-on-1 video calls are encrypted in transit, and public room previews remain blurred whenever a host enters a private call.\n\nWhile we take strict technical precautions to protect user data, you are responsible for keeping your login credentials and Owner/Admin PIN confidential.'
+      },
+      {
+        title: '5. User Rights, Blocking & Account Deletion',
+        text: '• Block & Report Controls: You may immediately block any user or report any live room for 24/7 safety review. Blocked users can be managed or unblocked anytime inside Settings → Blocked Accounts.\n• Permanent Account Deletion: You have the right to permanently delete your Maja Live account at any time via Settings → Account Settings → Delete Account. Deleting your account permanently erases your profile data, moments, coins, gems, and withdrawal records.'
+      },
+      {
+        title: '6. Policy Updates & 24/7 Grievance Support',
+        text: 'We may update this Privacy Policy periodically to reflect new platform features, payment rules, or legal requirements. Continued use of Maja Live after updates constitutes acceptance of the revised policy.\n\nFor privacy inquiries, payout verification, or data deletion support, please contact our 24/7 Customer Support desk directly inside the Inbox or Profile menu.'
+      }
+    ];
+
+    const TERMS_SECTIONS = [
+      {
+        title: '1. Acceptance of Terms & Mandatory 18+ Eligibility',
+        text: 'By downloading, accessing, registering, or broadcasting on Maja Live, you confirm that you are at least 18 years of age (or the age of legal majority in your jurisdiction) and legally capable of entering into a binding agreement.\n\nIf you are under 18 years old, you are strictly prohibited from creating an account, purchasing coins, or appearing on any live stream.'
+      },
+      {
+        title: '2. Community Safety & Zero-Tolerance Content Rules',
+        text: 'Maja Live maintains strict 24/7 automated and human moderation across all Solo, PK Battle, Party, and VIP rooms. The following activities are strictly forbidden and will result in immediate account suspension, permanent ban, and forfeiture of unpaid balances:\n• Nudity, sexually explicit acts, pornography, or solicitation.\n• Hate speech, harassment, bullying, threats of violence, or abusive profanity.\n• Illegal activities, terrorism promotion, self-harm, or impersonation of Maja Live staff/owners.\n• Recording, restreaming, or distributing private 1-on-1 calls or gift-locked photos without explicit consent.'
+      },
+      {
+        title: '3. Virtual Coins, Welcome Trial Bonus & Gift Rules',
+        text: '• Coin Valuation: Virtual Coins are digital entertainment credits used to send gifts, unlock VIP rooms, unlock gift-locked photos, and make 1-on-1 video calls (Standard Rate: 1 Coin = ₹1 INR | $1.00 USD = 93 Coins).\n• First-Login Trial Bonus (30 Free Coins): New devices receive a one-time trial grant of 30 Free Demo Coins to test platform features. Free Demo Coins have zero cash value and do NOT generate Withdrawable Diamonds for hosts.\n• Paid Coins Only: Only gifts sent using purchased Paid Coins generate Withdrawable Diamonds for hosts. All coin purchases are final and non-refundable once credited.'
+      },
+      {
+        title: '4. Host Earnings, Diamond Rate & 3,000 Diamond Withdrawal',
+        text: '• Host Share: Hosts receive 50% of the Paid Coin value of eligible gifts as Withdrawable Diamonds (Gems).\n• Global Diamond Conversion Rate: 150 Diamonds = $1.00 USD (₹93 INR), which equals ₹0.62 INR per Diamond.\n• Minimum Withdrawal Threshold: A host must accumulate at least 3,000 Withdrawable Diamonds (₹1,860 INR / $20.00 USD) before submitting a Money Transfer request.\n• Payout Methods: Verified withdrawals are processed via India Bank (IMPS/NEFT/UPI), Global Bank (IBAN/SWIFT), or PayPal/USDT upon valid account verification.'
+      },
+      {
+        title: '5. Agency Partner Program & Commission Rules',
+        text: '• Agency recruiters earn 14% commission on verified Diamonds earned by hosts recruited through their official Joining Code.\n• Agency commission is calculated strictly on verified Paid Coin gifts (Free Demo Coins and bot activity are excluded).\n• To unlock Agency payout eligibility, an Agency must maintain at least 4 active livestreamers, and at least 4 recruited hosts must cross the 3,000 Diamonds threshold.'
+      },
+      {
+        title: '6. Anti-Fraud, Account Termination & Limitation of Liability',
+        text: 'Maja Live reserves the right to audit any account, freeze suspicious Diamond balances, or reverse fraudulent transactions caused by chargebacks, emulators, scripted bots, or client-side tampering.\n\nMaja Live provides the platform on an "as-is" and "as-available" basis and is not liable for third-party internet outages, user-generated content, or losses resulting from unauthorized sharing of account credentials.'
+      }
+    ];
+
+    const isPrivacy = docType === 'PRIVACY';
+    hdr.textContent = isPrivacy ? '🔒 Privacy Policy' : '📜 Terms of Service';
+    const sections = isPrivacy ? PRIVACY_SECTIONS : TERMS_SECTIONS;
+
+    body.innerHTML = `
+      <div class="legal-hero-card">
+        <div style="font-size:11px;font-weight:900;color:var(--gold);letter-spacing:0.5px;">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div>
+        <h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy & Data Protection' : 'Terms of Service & User Agreement'}</h2>
+        <p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Applicable to All Global Users, Hosts & Agencies</p>
+      </div>
+      ${sections.map(sec => `
+        <div class="legal-sec-card">
+          <div class="legal-sec-title">${sec.title}</div>
+          <div class="legal-sec-text">${sec.text}</div>
+        </div>
+      `).join('')}
+      <button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>
+    `;
+
+    document.getElementById('fullLegalDocumentScreen').scrollTop = 0;
+    document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.6.0 Latest)'); }
+
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.7.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
