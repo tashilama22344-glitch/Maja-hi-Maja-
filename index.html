@@ -28,6 +28,12 @@
   .legal-sec-title { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
   .legal-sec-text { font-size: 13px; color: #d1d5db; line-height: 1.72; white-space: pre-line; }
 
+  /* FULL-SCREEN PAYOUT CHART STYLING */
+  .payout-chart-row { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
+  .payout-money-txt { font-size: 17px; font-weight: 900; color: #fff; min-width: 96px; }
+  .payout-swap-icon { font-size: 16px; color: var(--muted); font-weight: 700; }
+  .payout-diamond-pill { background: var(--card2); border: 1px solid rgba(6,182,212,0.38); border-radius: 99px; padding: 6px 13px; font-size: 13px; font-weight: 800; color: var(--cyan); display: inline-flex; align-items: center; gap: 5px; }
+
   #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #2a1038, #0b0c10 70%); z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
   .logo-orb { width: 92px; height: 92px; border-radius: 28px; background: linear-gradient(135deg, var(--pink), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 42px; box-shadow: 0 10px 35px rgba(255,46,116,0.5); margin-bottom: 16px; }
 
@@ -90,6 +96,7 @@
   .curr-opt { padding: 4px 8px; border-radius: 99px; font-size: 10px; font-weight: 800; color: var(--muted); background: transparent; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
   .curr-opt.active { background: var(--pink); color: #fff; }
   .wallet-pill { background: var(--card2); padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(251,191,36,0.35); cursor: pointer; }
+  .diamond-display-pill { background: var(--card2); padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px; border: 1px solid rgba(6,182,212,0.45); cursor: default; }
   .tabs-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; }
   .tab-chip { padding: 6px 13px; border-radius: 99px; background: var(--card2); color: var(--muted); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
   .tab-chip.active { background: var(--pink); color: #fff; }
@@ -118,6 +125,7 @@
   .stats-quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 12px 4px; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; }
   .stat-cell { position: relative; cursor: pointer; padding: 4px 2px; border-radius: 10px; }
   .stat-cell:active { background: rgba(255,255,255,0.08); }
+  .stat-cell-static { position: relative; cursor: default; padding: 4px 2px; border-radius: 10px; }
   .prof-menu-list { margin: 8px 14px 16px; background: var(--card); border-radius: 18px; border: 1px solid rgba(255,255,255,0.08); overflow: hidden; }
   .prof-menu-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); cursor: pointer; font-size: 14px; font-weight: 600; }
   .prof-menu-item:last-child { border-bottom: none; }
@@ -179,6 +187,7 @@
 
   .live-sub-pills { position: fixed; top: 62px; left: 12px; right: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   .sub-pill { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; color: #fff; }
+  .sub-pill-static { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: default; color: #fff; }
 
   .floating-wish-card { position: fixed; right: 12px; top: 145px; z-index: 16; width: 76px; background: rgba(15,17,26,0.75); border: 1.5px solid rgba(251,191,36,0.75); border-radius: 16px; padding: 6px 4px; text-align: center; cursor: pointer; }
   .wish-tag { background: linear-gradient(90deg, var(--gold), #f59e0b); color: #000; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 99px; display: inline-block; }
@@ -450,7 +459,7 @@
   </div>
 </div>
 
-<!-- 6. SHOW PAGE -->
+<!-- 6. SHOW PAGE (DIAMOND COUNTER IS DISPLAY-ONLY, NO WITHDRAWAL CLICK) -->
 <div id="homeScreen" class="screen">
   <div class="top-header">
     <div class="brand-row">
@@ -460,7 +469,7 @@
           <span>🪙 <span id="topCoinsDisplay">0</span></span>
           <span style="color:var(--gold);">+</span>
         </div>
-        <div class="wallet-pill" style="border-color:rgba(6,182,212,0.45);" onclick="openMoneyTransferModal()">
+        <div class="diamond-display-pill">
           <span>💎 <span id="topGemsDisplay">0</span></span>
         </div>
       </div>
@@ -660,7 +669,7 @@
   </div>
 </div>
 
-<!-- 10. PROFILE TAB -->
+<!-- 10. PROFILE TAB (4TH STAT CELL IS DISPLAY-ONLY "Diamonds", NO WITHDRAWAL CLICK) -->
 <div id="profileScreen" class="screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -702,9 +711,9 @@
         <div style="font-size:15px;font-weight:900;" id="countFriends">1</div>
         <div style="font-size:11px;color:var(--muted);">Friends</div>
       </div>
-      <div class="stat-cell" onclick="openMoneyTransferModal()">
+      <div class="stat-cell-static">
         <div style="font-size:15px;font-weight:900;color:var(--cyan);">💎 <span id="profGems">0</span></div>
-        <div style="font-size:11px;color:var(--muted);">Withdrawable</div>
+        <div style="font-size:11px;color:var(--muted);">Diamonds</div>
       </div>
     </div>
   </div>
@@ -950,7 +959,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN AGENCY DASHBOARD (4,500 PER-HOST TARGET + 3,500 CLAIM -> MONEY TRANSFER) -->
+<!-- FULL-SCREEN AGENCY DASHBOARD -->
 <div id="agencyModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -1071,7 +1080,7 @@
       <div style="font-size:11px;color:var(--gold);text-align:center;margin-top:10px;">Global Payout Rate: 150 💎 = $1.00 (₹93) • 3,000 💎 = ₹1,860 ($20)</div>
     </div>
 
-    <button type="button" class="btn-primary" onclick="alert('📊 Host Payout Chart:\n• Global Diamond Rate: 150 💎 = $1.00 (₹93)\n• 1 💎 = ₹0.62 ($0.0067)\n• 3,000 💎 = ₹1,860 ($20.00)\n• Minimum Withdrawal: 3,000 💎')">VIEW PAYOUT CHART</button>
+    <button type="button" class="btn-primary" onclick="openFullPayoutChartScreen()">VIEW PAYOUT CHART</button>
   </div>
 
   <!-- 4 Sub-Pages -->
@@ -1088,6 +1097,24 @@
     </div>
     <div class="chart-bars-box" id="stChartBars"></div>
     <div id="stBreakdownRows" class="prof-menu-list" style="margin:0;"></div>
+  </div>
+</div>
+
+<!-- FULL-SCREEN PAYOUT CHART SCREEN -->
+<div id="fullPayoutChartScreen" class="full-overlay-screen" style="z-index:160;" hidden>
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('fullPayoutChartScreen').classList.add('hidden')">← Payout Chart</button>
+      <div class="brand-title">Payout Chart</div>
+      <div class="curr-switch">
+        <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">🇮🇳 ₹</button>
+        <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">🇺🇸 $</button>
+      </div>
+    </div>
+  </div>
+  <div style="padding:14px 14px 30px;max-width:520px;margin:0 auto;width:100%;">
+    <div style="font-size:11px;color:var(--gold);text-align:center;margin-bottom:12px;font-weight:700;">Global Conversion Rate: 150 💎 = $1.00 USD (₹93 INR)</div>
+    <div id="payoutChartRowsContainer"></div>
   </div>
 </div>
 
@@ -1239,7 +1266,7 @@
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.0.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.1.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1274,7 +1301,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.0</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.1</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1304,7 +1331,7 @@
   </div>
 </div>
 
-<!-- 11. LIVE ROOM -->
+<!-- 11. LIVE ROOM (DIAMOND COUNTER IS DISPLAY-ONLY, NO WITHDRAWAL CLICK) -->
 <div id="liveRoomScreen" class="hidden" onclick="handleLiveTapHeart(event)">
   <video id="soloCameraVideo" autoplay muted playsinline></video>
   <div id="soloCamOffState" class="hidden">
@@ -1342,7 +1369,7 @@
     <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
     <button id="partyHostLayoutBtn" type="button" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="hostSwitchPartyLayout()">🎛️ Layout: 3 Boxes</button>
     <button id="liveCallActivePill" type="button" class="sub-pill hidden" style="color:var(--gold);" onclick="triggerIncomingCallPopup()">📞 Call ON (<span id="liveCallRateTxt">100</span>/m)</button>
-    <div class="sub-pill" style="color:var(--cyan);" onclick="openMoneyTransferModal()">💎 <span id="liveGemsEarned">0</span></div>
+    <div class="sub-pill-static" style="color:var(--cyan);">💎 <span id="liveGemsEarned">0</span></div>
     <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
   </div>
 
@@ -2013,8 +2040,30 @@
     if (symEl) symEl.textContent = curr === 'INR' ? '₹' : '$';
     calcFromGemInput();
     renderExpandedCoinPacks();
+    renderPayoutChartRows();
     updateProfileUI();
     renderAgencyDashboardUI();
+  }
+
+  // FULL-SCREEN PAYOUT CHART RENDERER
+  function openFullPayoutChartScreen() {
+    renderPayoutChartRows();
+    const scr = document.getElementById('fullPayoutChartScreen');
+    scr.hidden = false;
+    scr.classList.remove('hidden');
+  }
+
+  function renderPayoutChartRows() {
+    const box = document.getElementById('payoutChartRowsContainer');
+    if (!box) return;
+    const tiers = [3000, 3750, 5250, 7500, 11250, 15000, 22500, 37500, 56250, 112500, 225000, 450000, 1500000];
+    box.innerHTML = tiers.map(d => `
+      <div class="payout-chart-row">
+        <span class="payout-money-txt">${formatGemMoney(d)}</span>
+        <span class="payout-swap-icon">⇄</span>
+        <span class="payout-diamond-pill">💎 ${d.toLocaleString()}</span>
+      </div>
+    `).join('');
   }
 
   setTimeout(() => {
@@ -2034,6 +2083,7 @@
   renderInboxThreads();
   renderFamiliesList();
   renderExpandedCoinPacks();
+  renderPayoutChartRows();
   render13TiersCatalog();
   updateProfileUI();
   renderAgencyDashboardUI();
@@ -3127,7 +3177,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.0.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.1.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
