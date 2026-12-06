@@ -414,7 +414,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN EXPANDED COIN PURCHASE STORE (NO CURRENCY SWITCHER HERE) -->
+<!-- FULL-SCREEN EXPANDED COIN PURCHASE STORE -->
 <div id="coinStoreModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -450,7 +450,7 @@
   </div>
 </div>
 
-<!-- 6. SHOW PAGE (NO CURRENCY SWITCHER HERE) -->
+<!-- 6. SHOW PAGE -->
 <div id="homeScreen" class="screen">
   <div class="top-header">
     <div class="brand-row">
@@ -660,7 +660,7 @@
   </div>
 </div>
 
-<!-- 10. PROFILE TAB (NO CURRENCY SWITCHER HERE & NO 24/7 SUPPORT ROW BELOW MONEY TRANSFER) -->
+<!-- 10. PROFILE TAB -->
 <div id="profileScreen" class="screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -736,7 +736,7 @@
     </div>
     <div class="prof-menu-item" onclick="openAgencyScreen()">
       <div class="prof-menu-left"><span class="prof-menu-icon">🏢</span><span>Agency - Earn Extra Diamonds</span></div>
-      <span style="color:var(--muted);">›</span>
+      <span style="font-size:11px;color:var(--cyan);">💎 <span id="menuAgencyGems">0</span> ›</span>
     </div>
     <div class="prof-menu-item" onclick="openEarningsTargetsModal()">
       <div class="prof-menu-left"><span class="prof-menu-icon">📊</span><span>Earnings & Statistics</span></div>
@@ -930,27 +930,27 @@
   </div>
 </div>
 
-<!-- TRANSPARENT AGENCY RULES OVERLAY -->
+<!-- TRANSPARENT AGENCY RULES OVERLAY (4,500 PER-HOST TARGET + 3,500 CLAIM) -->
 <div id="agencyRulesTransparentModal" class="transparent-rules-overlay hidden">
   <div class="modal-box" style="text-align:left;background:rgba(21,23,34,0.94);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <span style="font-size:11px;font-weight:900;color:var(--gold);">MAJA PARTNER HUB</span>
       <button type="button" class="icon-pill" onclick="document.getElementById('agencyRulesTransparentModal').classList.add('hidden')">✕</button>
     </div>
-    <h3 style="font-size:15px;font-weight:800;color:var(--cyan);margin-bottom:8px;">Why doesn't the host's profile balance match the Agency wallet?</h3>
-    <p style="font-size:12px;color:#e5e7eb;line-height:1.5;margin-bottom:10px;">Agency rewards are calculated strictly on verified paid gifts. Free trial coins or automated bot gifts do not generate agency commission.</p>
+    <h3 style="font-size:15px;font-weight:800;color:var(--cyan);margin-bottom:8px;">Agency Commission & 3,500 💎 Claim Rules</h3>
+    <p style="font-size:12px;color:#e5e7eb;line-height:1.5;margin-bottom:10px;">Agency rewards are calculated strictly on verified Paid Coin gifts. Free trial coins or automated bot gifts do not generate agency commission.</p>
     <hr style="border-color:rgba(255,255,255,0.12);margin:10px 0;" />
-    <p style="font-size:12px;color:#e5e7eb;margin-bottom:8px;"><strong style="color:var(--cyan);">14% of the diamonds</strong> earned by each verified livestreamer recruited via your Joining Code will be credited to your Agency Wallet.</p>
-    <ol style="padding-left:18px;font-size:12px;color:#d1d5db;line-height:1.6;margin-bottom:14px;">
-      <li>Maintain at least <strong>4 active livestreamers</strong> under your Partner Code.</li>
-      <li>At least <strong>4 livestreamers</strong> must cross the <strong>3,000 Diamonds</strong> threshold to unlock payout.</li>
-      <li>Your 14% commission unlocks automatically once a host reaches <strong>3,000 Diamonds</strong>.</li>
+    <p style="font-size:12px;color:#e5e7eb;margin-bottom:8px;"><strong style="color:var(--cyan);">14% of the diamonds</strong> earned by each qualified livestreamer recruited via your Joining Code will be credited to your Agency Wallet.</p>
+    <ol style="padding-left:18px;font-size:12px;color:#d1d5db;line-height:1.65;margin-bottom:14px;">
+      <li>Each joined host must reach a target of <strong>4,500 Diamonds</strong> to qualify for 14% agency commission.</li>
+      <li>Maintain at least <strong>4 qualified livestreamers</strong> (each with <strong>4,500+ Diamonds</strong>) under your Partner Code.</li>
+      <li>Once your Agency Wallet reaches <strong>3,500 Diamonds</strong> (with 4+ qualified hosts), tap <strong>Claim to Money Transfer</strong> to move funds to your main withdrawable wallet.</li>
     </ol>
     <button type="button" class="btn-primary" onclick="document.getElementById('agencyRulesTransparentModal').classList.add('hidden')">Got It — Open Agency Dashboard</button>
   </div>
 </div>
 
-<!-- FULL-SCREEN AGENCY DASHBOARD (CURRENCY SWITCHER INCLUDED HERE) -->
+<!-- FULL-SCREEN AGENCY DASHBOARD (4,500 PER-HOST TARGET + 3,500 CLAIM -> MONEY TRANSFER) -->
 <div id="agencyModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -968,15 +968,27 @@
   <div style="padding:14px;">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
       <div style="background:var(--card);padding:14px;border-radius:16px;text-align:center;border:1px solid rgba(255,255,255,0.08);">
-        <div style="font-size:11px;color:var(--muted);">Total Earnings</div>
+        <div style="font-size:11px;color:var(--muted);">Claimable Agency Wallet</div>
         <div style="font-size:20px;font-weight:900;color:var(--cyan);margin-top:4px;">💎 <span id="agencyEarnGems">0</span></div>
         <div style="font-size:11px;color:var(--muted);" id="agencyEarnMoney">₹0</div>
       </div>
       <div style="background:var(--card);padding:14px;border-radius:16px;text-align:center;border:1px solid rgba(255,255,255,0.08);">
-        <div style="font-size:11px;color:var(--muted);">Total Members</div>
-        <div style="font-size:20px;font-weight:900;color:var(--gold);margin-top:4px;">👥 <span id="agencyMemberCount">0</span></div>
-        <div style="font-size:11px;color:var(--muted);">Via Joining Code</div>
+        <div style="font-size:11px;color:var(--muted);">Qualified Hosts (4,500+ 💎)</div>
+        <div style="font-size:20px;font-weight:900;color:var(--gold);margin-top:4px;">👥 <span id="agencyQualifiedCount">0</span> / 4</div>
+        <div style="font-size:11px;color:var(--muted);">Total Joined: <span id="agencyMemberCount">0</span></div>
       </div>
+    </div>
+
+    <!-- AGENCY 3,500 DIAMONDS CLAIM CARD -->
+    <div style="background:linear-gradient(135deg,rgba(6,182,212,0.14),rgba(16,185,129,0.14));padding:14px;border-radius:16px;border:1px solid rgba(6,182,212,0.38);margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
+        <span style="color:var(--cyan);">🎯 Agency Claim Goal (Min 3,500 💎)</span>
+        <span id="agencyClaimProgressTxt" style="color:var(--gold);">0 / 3,500 💎</span>
+      </div>
+      <div class="progress-track"><div id="agencyClaimProgressBar" class="progress-fill" style="width:0%;background:linear-gradient(90deg,var(--cyan),var(--green));"></div></div>
+      <div style="font-size:11px;color:#d1d5db;margin-bottom:10px;" id="agencyUnlockHint">Requires 4 qualified hosts (4,500 💎 each) & 3,500 💎 in Agency Wallet.</div>
+      <button id="agencyClaimBtn" type="button" class="btn-secondary" style="font-weight:800;" onclick="claimAgencyDiamondsToMoneyTransfer()">🔒 Claim to Money Transfer (Locked)</button>
+      <button id="ownerAgencySimBtn" type="button" class="icon-pill hidden" style="margin-top:8px;width:100%;text-align:center;background:rgba(251,191,36,0.2);border-color:var(--gold);color:var(--gold);" onclick="simulateAgencyTargetMet()">👑 Owner Test: Simulate 4 Qualified Hosts (4,500+ 💎)</button>
     </div>
 
     <div style="background:var(--card);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;">
@@ -996,14 +1008,14 @@
       </div>
     </div>
 
-    <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Joined Hosts (Code Recruits Only)</div>
+    <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Joined Hosts (Target: 4,500 💎 Per Host)</div>
     <div id="agencyJoinedMembersBox" style="background:var(--card);padding:16px;border-radius:16px;text-align:center;color:var(--muted);font-size:12px;border:1px solid rgba(255,255,255,0.08);">
       No hosts joined yet. Share your Joining Code <strong>MAJA-8829</strong> to recruit members.
     </div>
   </div>
 </div>
 
-<!-- FULL-SCREEN EARNINGS & STATISTICS (CURRENCY SWITCHER INCLUDED HERE) -->
+<!-- FULL-SCREEN EARNINGS & STATISTICS -->
 <div id="earningsTargetsModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -1079,7 +1091,7 @@
   </div>
 </div>
 
-<!-- MONEY TRANSFER / DIAMOND WITHDRAWAL MODAL (NO CURRENCY SWITCHER HERE) -->
+<!-- MONEY TRANSFER / DIAMOND WITHDRAWAL MODAL -->
 <div id="moneyTransferModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1087,18 +1099,18 @@
       <button type="button" class="icon-pill" onclick="document.getElementById('moneyTransferModal').classList.add('hidden')">✕</button>
     </div>
     <div style="background:var(--card2);padding:10px;border-radius:12px;margin-bottom:10px;font-size:12px;">
-      Withdrawable Balance: <strong style="color:var(--cyan);">💎 <span id="withdrawModalGems">0</span> Gems (<span id="withdrawModalMoney">₹0</span>)</strong><br/>
-      <span style="color:var(--muted);font-size:11px;">Rate: 150 💎 = $1 (₹93) • Min Withdrawal: <strong>3,000 💎 (₹1,860 / $20.00)</strong></span>
+      Withdrawable Balance: <strong style="color:var(--cyan);">💎 <span id="withdrawModalGems">0</span> Diamonds (<span id="withdrawModalMoney">₹0</span>)</strong><br/>
+      <span style="color:var(--muted);font-size:11px;">Includes Host Earnings + Claimed Agency Diamonds • Min Withdrawal: <strong>3,000 💎</strong></span>
     </div>
     <select id="payoutMethodSelect" class="input-box">
       <option value="India Bank (IMPS / NEFT / UPI)">🇮🇳 India Bank (IMPS / NEFT / UPI)</option>
       <option value="Global Bank (IBAN / SWIFT)">🌍 Global Bank (IBAN / SWIFT)</option>
       <option value="PayPal / USDT International">💳 PayPal / USDT International</option>
     </select>
-    <input id="withdrawAmountInput" type="number" min="3000" class="input-box" placeholder="Enter 💎 Gems to Withdraw (Min 3,000)" />
+    <input id="withdrawAmountInput" type="number" min="3000" class="input-box" placeholder="Enter 💎 Diamonds to Withdraw (Min 3,000)" />
     <input id="bankAccountInput" type="text" class="input-box" placeholder="Account Number / IBAN / PayPal / USDT" />
     <input id="bankCodeInput" type="text" class="input-box" placeholder="IFSC / SWIFT / Routing Code" />
-    <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw 💎 Gems</button>
+    <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw 💎 Diamonds</button>
 
     <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
       <div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:6px;">📜 Withdrawal History</div>
@@ -1227,7 +1239,7 @@
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v3.8.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.0.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1241,7 +1253,7 @@
       <h3 style="font-size:17px;font-weight:800;">👤 Account Settings</h3>
       <button type="button" class="icon-pill" onclick="document.getElementById('accountSettingsSubModal').classList.add('hidden')">✕</button>
     </div>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Deleting your account will permanently erase your profile, coins, gems, and moments.</p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:16px;">Deleting your account will permanently erase your profile, coins, diamonds, and moments.</p>
     <button type="button" class="btn-danger" onclick="confirmDeleteAccount()">🗑️ Delete Account</button>
   </div>
 </div>
@@ -1262,7 +1274,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v3.8</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.0</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1516,6 +1528,12 @@
   const USD_RATE = 93;
   const DIAMONDS_PER_USD = 150;
   const MIN_WITHDRAW_GEMS = 3000;
+
+  // AGENCY TARGETS (4,500 PER HOST | 4 QUALIFIED HOSTS | 3,500 CLAIM TO MONEY TRANSFER)
+  const AGENCY_PER_HOST_TARGET = 4500;
+  const AGENCY_MIN_QUALIFIED_HOSTS = 4;
+  const AGENCY_MIN_CLAIM_GEMS = 3500;
+  const AGENCY_COMMISSION_RATE = 0.14;
 
   const ZEGOCLOUD_CONFIG = {
     appID: 1341462995,
@@ -1902,6 +1920,7 @@
     state.paidCoins = Math.max(0, Number(state.paidCoins) || 0);
     state.freeBonusCoins = Math.max(0, Number(state.freeBonusCoins) || 0);
     state.gems = Math.max(0, Number(state.gems) || 0);
+    state.agencyGems = Math.max(0, Number(state.agencyGems) || 0);
     state.coins = state.paidCoins + state.freeBonusCoins;
   }
 
@@ -1917,6 +1936,8 @@
         freeBonusCoins: state.freeBonusCoins,
         totalRechargedCoins: state.totalRechargedCoins,
         gems: state.gems,
+        agencyGems: state.agencyGems,
+        agencyJoinedHosts: state.agencyJoinedHosts,
         withdrawalHistory
       }));
     } catch (e) {}
@@ -1935,6 +1956,8 @@
       state.freeBonusCoins = Math.max(0, Number(saved.freeBonusCoins) || 0);
       state.totalRechargedCoins = Math.max(0, Number(saved.totalRechargedCoins) || 0);
       state.gems = Math.max(0, Number(saved.gems) || 0);
+      state.agencyGems = Math.max(0, Number(saved.agencyGems) || 0);
+      if (Array.isArray(saved.agencyJoinedHosts)) state.agencyJoinedHosts = saved.agencyJoinedHosts;
       if (Array.isArray(saved.withdrawalHistory)) withdrawalHistory = saved.withdrawalHistory;
       syncTotalCoins();
     } catch (e) {}
@@ -1991,6 +2014,7 @@
     calcFromGemInput();
     renderExpandedCoinPacks();
     updateProfileUI();
+    renderAgencyDashboardUI();
   }
 
   setTimeout(() => {
@@ -2012,6 +2036,7 @@
   renderExpandedCoinPacks();
   render13TiersCatalog();
   updateProfileUI();
+  renderAgencyDashboardUI();
 
   function loginAsUser(provider) {
     state.isOwner = false;
@@ -2029,8 +2054,11 @@
     syncTotalCoins();
     saveStateToStorage();
     document.getElementById('ownerBadge').classList.remove('hidden');
+    const simBtn = document.getElementById('ownerAgencySimBtn');
+    if (simBtn) simBtn.classList.remove('hidden');
     document.getElementById('loginModal').classList.add('hidden');
     updateProfileUI();
+    renderAgencyDashboardUI();
   }
 
   function updateDetectedContest() {
@@ -2320,6 +2348,8 @@
     document.getElementById('agencyEarnGems').textContent = state.agencyGems.toLocaleString();
     document.getElementById('agencyEarnMoney').textContent = formatGemMoney(state.agencyGems);
     document.getElementById('agencyMemberCount').textContent = state.agencyJoinedHosts.length;
+    const menuAg = document.getElementById('menuAgencyGems');
+    if (menuAg) menuAg.textContent = state.agencyGems.toLocaleString();
 
     const totalUnread = Object.values(state.unreadByPartner).reduce((a, b) => a + b, 0);
     const inbRed = document.getElementById('navInboxRedCount');
@@ -2562,10 +2592,10 @@
     const box = document.getElementById('leaderboardContentBox');
     if (tab === 'HOSTS') {
       const hosts = [
-        { rank: '🥇 #1', name: 'Sophia', flag: '🇺🇸', tierIdx: 12, lv: 50, score: (142500 + (state.isHostOwnRoom ? state.gems : 0)).toLocaleString() + ' Gems' },
-        { rank: '🥈 #2', name: 'Aarav', flag: '🇮🇳', tierIdx: 9, lv: 38, score: '98,200 Gems' },
-        { rank: '🥉 #3', name: 'Layla', flag: '🇦🇪', tierIdx: 6, lv: 26, score: '76,400 Gems' },
-        { rank: '#4', name: 'Chloe', flag: '🇬🇧', tierIdx: 4, lv: 18, score: '54,100 Gems' }
+        { rank: '🥇 #1', name: 'Sophia', flag: '🇺🇸', tierIdx: 12, lv: 50, score: (142500 + (state.isHostOwnRoom ? state.gems : 0)).toLocaleString() + ' Diamonds' },
+        { rank: '🥈 #2', name: 'Aarav', flag: '🇮🇳', tierIdx: 9, lv: 38, score: '98,200 Diamonds' },
+        { rank: '🥉 #3', name: 'Layla', flag: '🇦🇪', tierIdx: 6, lv: 26, score: '76,400 Diamonds' },
+        { rank: '#4', name: 'Chloe', flag: '🇬🇧', tierIdx: 4, lv: 18, score: '54,100 Diamonds' }
       ];
       box.innerHTML = hosts.map(h => {
         const tObj = LEVEL_TIERS[h.tierIdx];
@@ -2752,9 +2782,9 @@
     let reply = 'Thank you for contacting Maja Live Support. Your Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' has been logged, and our Support Team will review it shortly.';
     const low = msg.toLowerCase();
     if (low.includes('coin') || low.includes('recharge') || low.includes('payment') || low.includes('bonus')) {
-      reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable gems (150 💎 = $1.00 = ₹93).';
+      reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable diamonds (150 💎 = $1.00 = ₹93).';
     } else if (low.includes('withdraw') || low.includes('diamond') || low.includes('gem') || low.includes('money')) {
-      reply = 'Minimum withdrawal is 3,000 withdrawable Gems (₹1,860 / $20.00) earned from paid coin gifts.';
+      reply = 'Minimum withdrawal is 3,000 withdrawable Diamonds (₹1,860 / $20.00) earned from paid coin gifts or claimed Agency rewards.';
     }
     setTimeout(() => {
       box.innerHTML += `<div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;"><strong style="color:#34d399;">Support Team:</strong> ${reply}</div>`;
@@ -2762,9 +2792,122 @@
     }, 450);
   }
 
+  // --- AGENCY SYSTEM: 4,500 PER-HOST TARGET + 4 QUALIFIED HOSTS + 3,500 CLAIM -> MONEY TRANSFER ---
   function openAgencyScreen() {
+    renderAgencyDashboardUI();
     document.getElementById('agencyModal').classList.remove('hidden');
     document.getElementById('agencyRulesTransparentModal').classList.remove('hidden');
+  }
+
+  function recalcAgencyBalances() {
+    let qualifiedCount = 0;
+    let totalQualifiedCommission = 0;
+    state.agencyJoinedHosts.forEach(h => {
+      const g = Number(h.gems) || 0;
+      if (g >= AGENCY_PER_HOST_TARGET) {
+        qualifiedCount++;
+        totalQualifiedCommission += Math.floor(g * AGENCY_COMMISSION_RATE);
+      }
+    });
+    const claimedAlready = Number(state.agencyClaimedTotal || 0);
+    state.agencyGems = Math.max(0, totalQualifiedCommission - claimedAlready);
+    return { qualifiedCount, totalQualifiedCommission };
+  }
+
+  function renderAgencyDashboardUI() {
+    const { qualifiedCount } = recalcAgencyBalances();
+    document.getElementById('agencyEarnGems').textContent = state.agencyGems.toLocaleString();
+    document.getElementById('agencyEarnMoney').textContent = formatGemMoney(state.agencyGems);
+    document.getElementById('agencyMemberCount').textContent = state.agencyJoinedHosts.length;
+    document.getElementById('agencyQualifiedCount').textContent = qualifiedCount;
+
+    const pct = Math.min(100, Math.round((state.agencyGems / AGENCY_MIN_CLAIM_GEMS) * 100));
+    document.getElementById('agencyClaimProgressTxt').textContent = `${state.agencyGems.toLocaleString()} / ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} 💎`;
+    document.getElementById('agencyClaimProgressBar').style.width = pct + '%';
+
+    const canClaim = qualifiedCount >= AGENCY_MIN_QUALIFIED_HOSTS && state.agencyGems >= AGENCY_MIN_CLAIM_GEMS;
+    const claimBtn = document.getElementById('agencyClaimBtn');
+    const hintEl = document.getElementById('agencyUnlockHint');
+
+    if (canClaim) {
+      claimBtn.className = 'btn-primary';
+      claimBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+      claimBtn.textContent = `🎁 Claim 💎 ${state.agencyGems.toLocaleString()} (${formatGemMoney(state.agencyGems)}) to Money Transfer`;
+      hintEl.textContent = '✅ All targets met! Tap below to transfer your Agency Diamonds to Money Transfer.';
+      hintEl.style.color = '#34d399';
+    } else {
+      claimBtn.className = 'btn-secondary';
+      claimBtn.style.background = '';
+      claimBtn.textContent = `🔒 Claim to Money Transfer (Need ${AGENCY_MIN_QUALIFIED_HOSTS} Hosts × ${AGENCY_PER_HOST_TARGET.toLocaleString()} 💎 & ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} 💎)`;
+      hintEl.textContent = `Requires ${AGENCY_MIN_QUALIFIED_HOSTS} qualified hosts (${AGENCY_PER_HOST_TARGET.toLocaleString()} 💎 each) & ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} 💎 in Agency Wallet.`;
+      hintEl.style.color = '#d1d5db';
+    }
+
+    const box = document.getElementById('agencyJoinedMembersBox');
+    if (!state.agencyJoinedHosts.length) {
+      box.style.textAlign = 'center';
+      box.innerHTML = 'No hosts joined yet. Share your Joining Code <strong>MAJA-8829</strong> to recruit members.';
+    } else {
+      box.style.textAlign = 'left';
+      box.innerHTML = state.agencyJoinedHosts.map(m => {
+        const g = Number(m.gems) || 0;
+        const isQual = g >= AGENCY_PER_HOST_TARGET;
+        const barPct = Math.min(100, Math.round((g / AGENCY_PER_HOST_TARGET) * 100));
+        const commEarned = isQual ? Math.floor(g * AGENCY_COMMISSION_RATE) : 0;
+        return `
+          <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span>👩 <strong>${m.name}</strong></span>
+              <span style="font-size:11px;font-weight:800;color:${isQual ? '#34d399' : 'var(--gold)'};">
+                ${isQual ? `✅ Qualified (+${commEarned} 💎 14%)` : `⏳ ${g.toLocaleString()} / ${AGENCY_PER_HOST_TARGET.toLocaleString()} 💎`}
+              </span>
+            </div>
+            <div class="progress-track" style="height:6px;margin:6px 0 2px;">
+              <div class="progress-fill" style="width:${barPct}%;background:${isQual ? 'var(--green)' : 'var(--gold)'};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  function claimAgencyDiamondsToMoneyTransfer() {
+    const { qualifiedCount } = recalcAgencyBalances();
+    if (qualifiedCount < AGENCY_MIN_QUALIFIED_HOSTS) {
+      alert(`⚠️ You currently have ${qualifiedCount} / ${AGENCY_MIN_QUALIFIED_HOSTS} qualified hosts.\nEach joined host must earn at least ${AGENCY_PER_HOST_TARGET.toLocaleString()} Diamonds first.`);
+      return;
+    }
+    if (state.agencyGems < AGENCY_MIN_CLAIM_GEMS) {
+      alert(`⚠️ Minimum Agency Claim is ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} Diamonds.\nCurrent Agency Balance: 💎 ${state.agencyGems.toLocaleString()} Diamonds.`);
+      return;
+    }
+
+    const claimedAmount = state.agencyGems;
+    state.agencyClaimedTotal = (Number(state.agencyClaimedTotal) || 0) + claimedAmount;
+    state.gems += claimedAmount;
+    state.agencyGems = 0;
+    saveStateToStorage();
+    updateProfileUI();
+    renderAgencyDashboardUI();
+
+    alert(`🎉 Claimed 💎 ${claimedAmount.toLocaleString()} Diamonds (${formatGemMoney(claimedAmount)})!\nTransferred directly to your Money Transfer wallet.`);
+    document.getElementById('agencyModal').classList.add('hidden');
+    openMoneyTransferModal();
+  }
+
+  function simulateAgencyTargetMet() {
+    state.agencyJoinedHosts = [
+      { name: 'Riya Sharma (ID: 44102)', gems: 6500 },
+      { name: 'Priya Verma (ID: 44109)', gems: 6500 },
+      { name: 'Ananya Roy (ID: 44115)', gems: 6000 },
+      { name: 'Neha Das (ID: 44128)', gems: 6000 }
+    ];
+    state.agencyClaimedTotal = 0;
+    recalcAgencyBalances();
+    saveStateToStorage();
+    updateProfileUI();
+    renderAgencyDashboardUI();
+    alert(`✅ Simulated 4 Qualified Hosts (25,000 total 💎).\n14% Agency Commission = 💎 ${state.agencyGems.toLocaleString()} unlocked! Now tap Claim to Money Transfer.`);
   }
 
   function openEarningsTargetsModal() {
@@ -2877,10 +3020,11 @@
   function confirmDeleteAccount() {
     if (confirm('⚠️ Are you sure you want to permanently DELETE your account?')) {
       document.getElementById('accountSettingsSubModal').classList.add('hidden');
-      state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.totalRechargedCoins = 0; state.photoDataUrl = '';
+      state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.agencyGems = 0; state.agencyJoinedHosts = []; state.totalRechargedCoins = 0; state.photoDataUrl = '';
       withdrawalHistory = [];
       localStorage.removeItem('maja_live_wallet_v2');
       updateProfileUI();
+      renderAgencyDashboardUI();
       document.getElementById('loginModal').classList.remove('hidden');
       alert('🗑️ Your account has been deleted.');
     }
@@ -2913,7 +3057,7 @@
       },
       {
         title: '2. Information We Collect From Users & Hosts',
-        text: '• Account Registration Details: Display name, user ID, date of birth (for mandatory 18+ age verification), gender, country/region selection, profile photograph (DP), short bio, and linked authentication provider (Google, Facebook, or Twitter/X).\n• Camera, Microphone & Media Access: Real-time video and audio streams are accessed strictly when you initiate a Live Broadcast, Multi-Guest Party Seat, or 1-on-1 Video Call with your explicit device permission. Photos and short videos uploaded to your Profile Moments are stored to display on your public profile.\n• Virtual Economy & Transaction Logs: Records of Paid Coin recharges, Free Demo Trial Coins (+30 welcome coins), gift sending history, earned Withdrawable Diamonds (Gems), Agency Joining Code links, and payout requests (UPI/IMPS/NEFT, IBAN/SWIFT, PayPal, or USDT wallet details).'
+        text: '• Account Registration Details: Display name, user ID, date of birth (for mandatory 18+ age verification), gender, country/region selection, profile photograph (DP), short bio, and linked authentication provider (Google, Facebook, or Twitter/X).\n• Camera, Microphone & Media Access: Real-time video and audio streams are accessed strictly when you initiate a Live Broadcast, Multi-Guest Party Seat, or 1-on-1 Video Call with your explicit device permission. Photos and short videos uploaded to your Profile Moments are stored to display on your public profile.\n• Virtual Economy & Transaction Logs: Records of Paid Coin recharges, Free Demo Trial Coins (+30 welcome coins), gift sending history, earned Withdrawable Diamonds, Agency Joining Code links, and payout requests (UPI/IMPS/NEFT, IBAN/SWIFT, PayPal, or USDT wallet details).'
       },
       {
         title: '3. How We Use Collected Information',
@@ -2925,7 +3069,7 @@
       },
       {
         title: '5. User Rights, Blocking & Account Deletion',
-        text: '• Block & Report Controls: You may immediately block any user or report any live room for 24/7 safety review. Blocked users can be managed or unblocked anytime inside Settings → Blocked Accounts.\n• Permanent Account Deletion: You have the right to permanently delete your Maja Live account at any time via Settings → Account Settings → Delete Account. Deleting your account permanently erases your profile data, moments, coins, gems, and withdrawal records.'
+        text: '• Block & Report Controls: You may immediately block any user or report any live room for 24/7 safety review. Blocked users can be managed or unblocked anytime inside Settings → Blocked Accounts.\n• Permanent Account Deletion: You have the right to permanently delete your Maja Live account at any time via Settings → Account Settings → Delete Account. Deleting your account permanently erases your profile data, moments, coins, diamonds, and withdrawal records.'
       },
       {
         title: '6. Policy Updates & 24/7 Grievance Support',
@@ -2948,11 +3092,11 @@
       },
       {
         title: '4. Host Earnings, Diamond Rate & 3,000 Diamond Withdrawal',
-        text: '• Host Share: Hosts receive 50% of the Paid Coin value of eligible gifts as Withdrawable Diamonds (Gems).\n• Global Diamond Conversion Rate: 150 Diamonds = $1.00 USD (₹93 INR), which equals ₹0.62 INR per Diamond.\n• Minimum Withdrawal Threshold: A host must accumulate at least 3,000 Withdrawable Diamonds (₹1,860 INR / $20.00 USD) before submitting a Money Transfer request.\n• Payout Methods: Verified withdrawals are processed via India Bank (IMPS/NEFT/UPI), Global Bank (IBAN/SWIFT), or PayPal/USDT upon valid account verification.'
+        text: '• Host Share: Hosts receive 50% of the Paid Coin value of eligible gifts as Withdrawable Diamonds.\n• Global Diamond Conversion Rate: 150 Diamonds = $1.00 USD (₹93 INR), which equals ₹0.62 INR per Diamond.\n• Minimum Withdrawal Threshold: A host must accumulate at least 3,000 Withdrawable Diamonds (₹1,860 INR / $20.00 USD) before submitting a Money Transfer request.\n• Payout Methods: Verified withdrawals are processed via India Bank (IMPS/NEFT/UPI), Global Bank (IBAN/SWIFT), or PayPal/USDT upon valid account verification.'
       },
       {
-        title: '5. Agency Partner Program & Commission Rules',
-        text: '• Agency recruiters earn 14% commission on verified Diamonds earned by hosts recruited through their official Joining Code.\n• Agency commission is calculated strictly on verified Paid Coin gifts (Free Demo Coins and bot activity are excluded).\n• To unlock Agency payout eligibility, an Agency must maintain at least 4 active livestreamers, and at least 4 recruited hosts must cross the 3,000 Diamonds threshold.'
+        title: '5. Agency Partner Program & 4,500 💎 Per-Host Target',
+        text: '• Per-Host Qualification Target: Each joined host under your Joining Code must earn at least 4,500 Diamonds to unlock 14% agency commission.\n• Minimum Qualified Hosts: An Agency must maintain at least 4 qualified livestreamers (each with 4,500+ Diamonds).\n• Agency Claim Threshold: Once your Agency Wallet reaches 3,500 Diamonds (with 4+ qualified hosts), you may Claim those Diamonds directly into your Money Transfer wallet for bank/UPI/PayPal withdrawal.'
       },
       {
         title: '6. Anti-Fraud, Account Termination & Limitation of Liability',
@@ -2983,7 +3127,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v3.8.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.0.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
@@ -3697,15 +3841,9 @@
     if (!c) return;
     state.agencyJoinedHosts.push({ name: c, gems: 0 });
     document.getElementById('agencyCodeInput').value = '';
+    saveStateToStorage();
     updateProfileUI();
-    const box = document.getElementById('agencyJoinedMembersBox');
-    box.style.textAlign = 'left';
-    box.innerHTML = state.agencyJoinedHosts.map(m => `
-      <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
-        <span>👩 <strong>${m.name}</strong> (Code: MAJA-8829)</span>
-        <span style="color:var(--cyan);">💎 ${m.gems} / 3,000</span>
-      </div>
-    `).join('');
+    renderAgencyDashboardUI();
   }
 
   function renderWithdrawalHistory() {
@@ -3718,7 +3856,7 @@
     box.innerHTML = withdrawalHistory.map(w => `
       <div style="background:var(--card2);padding:7px 9px;border-radius:9px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <strong style="color:#fff;">💎 ${w.gems.toLocaleString()} Gems (${w.money})</strong>
+          <strong style="color:#fff;">💎 ${w.gems.toLocaleString()} Diamonds (${w.money})</strong>
           <div style="font-size:10px;color:var(--muted);">${w.method} • ${w.date}</div>
         </div>
         <span style="background:rgba(251,191,36,0.2);color:var(--gold);padding:2px 7px;border-radius:6px;font-weight:800;">${w.status}</span>
@@ -3731,8 +3869,8 @@
     const amt = parseInt(document.getElementById('withdrawAmountInput').value, 10);
     const acc = document.getElementById('bankAccountInput').value.trim();
     const method = document.getElementById('payoutMethodSelect').value;
-    if (!amt || amt < MIN_WITHDRAW_GEMS) { alert('⚠️ Minimum withdrawal is 3,000 💎 Gems (₹1,860 / $20.00).'); return; }
-    if (amt > state.gems) { alert(`⚠️ Insufficient Withdrawable Gems! Available balance: 💎 ${state.gems.toLocaleString()} Gems.`); return; }
+    if (!amt || amt < MIN_WITHDRAW_GEMS) { alert('⚠️ Minimum withdrawal is 3,000 💎 Diamonds (₹1,860 / $20.00).'); return; }
+    if (amt > state.gems) { alert(`⚠️ Insufficient Withdrawable Diamonds! Available balance: 💎 ${state.gems.toLocaleString()} Diamonds.`); return; }
     if (!acc) { alert('⚠️ Please enter your Bank Account / IBAN / PayPal / USDT details.'); return; }
 
     state.gems -= amt;
@@ -3749,7 +3887,7 @@
     document.getElementById('withdrawModalMoney').textContent = formatGemMoney(state.gems);
     document.getElementById('withdrawAmountInput').value = '';
     renderWithdrawalHistory();
-    alert(`✅ Withdrawal of 💎 ${amt.toLocaleString()} Gems (${formatGemMoney(amt)}) submitted via ${method}!`);
+    alert(`✅ Withdrawal of 💎 ${amt.toLocaleString()} Diamonds (${formatGemMoney(amt)}) submitted via ${method}!`);
   }
 </script>
 </body>
