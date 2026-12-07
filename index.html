@@ -153,8 +153,11 @@
   /* FULL-SCREEN PRE-LIVE SETUP */
   #preLiveScreen { position: fixed; inset: 0; background: #090a0f; z-index: 75; overflow: hidden; padding: 0; }
   #preLivePreview { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; transform: scaleX(-1); z-index: 1; }
-  .prelive-overlay { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 14px 20px; background: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, transparent 25%, transparent 65%, rgba(0,0,0,0.88) 100%); }
-  .prelive-side-tools { position: fixed; right: 12px; top: 100px; z-index: 8; display: flex; flex-direction: column; gap: 9px; }
+  .prelive-overlay { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 14px 20px; background: linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, transparent 28%, transparent 65%, rgba(0,0,0,0.88) 100%); }
+  .prelive-top-card { background: rgba(15,17,26,0.72); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 10px 12px; backdrop-filter: blur(8px); margin-top: 10px; max-width: 78%; }
+  .prelive-top-input { width: 100%; background: transparent; color: #fff; font-size: 13px; font-weight: 700; padding: 4px 2px; border-bottom: 1px dashed rgba(255,255,255,0.28); }
+  .prelive-top-input::placeholder { color: rgba(255,255,255,0.65); font-weight: 600; }
+  .prelive-side-tools { position: fixed; right: 12px; top: 130px; z-index: 8; display: flex; flex-direction: column; gap: 9px; }
   .side-tool-btn { width: 56px; background: rgba(15,17,26,0.76); border: 1px solid rgba(255,255,255,0.22); border-radius: 14px; padding: 7px 4px; text-align: center; color: #fff; cursor: pointer; backdrop-filter: blur(6px); }
   .side-tool-btn span { display: block; font-size: 9px; font-weight: 700; margin-top: 2px; }
   .mode-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
@@ -545,7 +548,7 @@
   <div id="callHostsList"></div>
 </div>
 
-<!-- 8. FULL-SCREEN PRE-LIVE SETUP (ONLY PLACE WHERE SCREEN NOTICE / TITLE CAN BE WRITTEN BEFORE STARTING) -->
+<!-- 8. FULL-SCREEN PRE-LIVE SETUP (TOP INPUT BOX NEAR DP + CLEAN BOTTOM) -->
 <div id="preLiveScreen" class="screen hidden">
   <video id="preLivePreview" autoplay muted playsinline></video>
 
@@ -569,14 +572,25 @@
   </div>
 
   <div class="prelive-overlay">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span class="mode-badge" id="previewCountryBadge" style="font-size:12px;padding:6px 12px;">India</span>
-      <button type="button" class="icon-pill" onclick="switchTab('homeScreen')">✕ Close</button>
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="mode-badge" id="previewCountryBadge" style="font-size:12px;padding:6px 12px;">India</span>
+        <button type="button" class="icon-pill" onclick="switchTab('homeScreen')">✕ Close</button>
+      </div>
+
+      <!-- TOP WRITE BOX -->
+      <div class="prelive-top-card">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="avatar-circle" style="width:40px;height:40px;font-size:15px;" id="preLiveHostDp">A</div>
+          <div style="flex:1;">
+            <div style="font-size:11px;font-weight:800;color:var(--gold);margin-bottom:2px;" id="preLiveHostTitleName">App Owner</div>
+            <input id="roomTitleInput" type="text" maxlength="60" class="prelive-top-input" placeholder="Write something..." />
+          </div>
+        </div>
+      </div>
     </div>
 
     <div style="max-width:460px;width:100%;margin:0 auto;">
-      <input id="roomTitleInput" type="text" maxlength="60" class="input-box" style="background:rgba(21,23,34,0.82);margin-bottom:8px;" placeholder="Write Screen Notice / Room Title before starting..." value="Welcome to My Live Stream!" />
-
       <div class="mode-selector">
         <div class="mode-opt active" onclick="selectLiveMode('SOLO', this)">🎥 Live</div>
         <div class="mode-opt" onclick="selectLiveMode('PK', this)">⚔️ PK</div>
@@ -1283,7 +1297,7 @@
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.5.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.7.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1318,7 +1332,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.5</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.7</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1361,7 +1375,7 @@
   </div>
 </div>
 
-<!-- 11. LIVE ROOM (3D LEVEL FRAME ON HOST DP + READ-ONLY SCREEN NOTICE + ICON-ONLY SAFETY BUTTON + NO WELCOME CHAT) -->
+<!-- 11. LIVE ROOM -->
 <div id="liveRoomScreen" class="hidden" onclick="closeHostCtrlMenu();closeSafetyMenu();handleLiveTapHeart(event);">
   <video id="soloCameraVideo" autoplay muted playsinline></video>
   <div id="soloCamOffState" class="hidden">
@@ -1388,21 +1402,20 @@
         <button id="viewerFollowBtn" type="button" class="hidden" style="background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:4px;cursor:pointer;" onclick="event.stopPropagation();toggleFollow()">+ Follow</button>
       </div>
 
-      <!-- SCREEN NOTICE BELOW HOST DP (READ-ONLY AFTER START) -->
-      <div id="liveScreenNoticePill" class="screen-notice-pill">
+      <!-- SCREEN NOTICE BELOW HOST DP (SHOWN ONLY IF HOST WROTE SOMETHING BEFORE STARTING) -->
+      <div id="liveScreenNoticePill" class="screen-notice-pill hidden">
         <span>📢</span>
-        <span id="liveScreenNoticeText" class="screen-notice-text">Welcome to My Live Stream!</span>
+        <span id="liveScreenNoticeText" class="screen-notice-text"></span>
       </div>
     </div>
 
     <div class="top-actions">
       <button type="button" class="icon-pill" style="background:linear-gradient(90deg,var(--pink),var(--purple));border:none;" onclick="openHalfInviteSheet()">➕ Invite</button>
       <div class="icon-pill" onclick="openWatchingNowPopup()">👁 <span id="liveViewersCount">128</span></div>
-      <!-- ICON-ONLY SAFETY BUTTON (OPENS BLOCK & REPORT MENU ON TAP) -->
-      <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn" title="Safety Options" onclick="toggleSafetyMenu()">🛡️</button>
+      <!-- ONLY SHOWN TO VIEWERS (HIDDEN FOR THE LIVE STREAMING HOST) -->
+      <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn hidden" title="Safety Options" onclick="toggleSafetyMenu()">🛡️</button>
       <button type="button" class="close-live-btn" onclick="promptCloseLiveRoom()">✕</button>
 
-      <!-- COMBINED SAFETY MENU POPOVER WITH BLOCK & REPORT -->
       <div id="safetyMenuPopover" class="safety-menu-popover hidden" onclick="event.stopPropagation()">
         <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();blockRoom();">🚫 Block</button>
         <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();reportRoom();">⚠️ Report</button>
@@ -1962,7 +1975,7 @@
   let state = {
     userName: 'App Owner', dob: '2000-05-15', gender: 'Male',
     bio: 'Global Live Host on Maja Live', country: 'India',
-    screenNotice: 'Welcome to My Live Stream!',
+    screenNotice: '',
     photoDataUrl: '', isOwner: false,
     paidCoins: 0,
     freeBonusCoins: 0,
@@ -2059,7 +2072,9 @@
       if (saved.bio) state.bio = saved.bio;
       if (saved.country) state.country = stripCountryFlags(saved.country) || 'India';
       if (saved.gender) state.gender = saved.gender;
-      if (saved.screenNotice) state.screenNotice = saved.screenNotice;
+      if (typeof saved.screenNotice === 'string') {
+        state.screenNotice = saved.screenNotice === 'Welcome to My Live Stream!' ? '' : saved.screenNotice;
+      }
       state.paidCoins = Math.max(0, Number(saved.paidCoins) || 0);
       state.freeBonusCoins = Math.max(0, Number(saved.freeBonusCoins) || 0);
       state.totalRechargedCoins = Math.max(0, Number(saved.totalRechargedCoins) || 0);
@@ -2474,6 +2489,9 @@
     document.getElementById('profMeta').textContent = `${cleanCountry} • ${state.gender}`;
     document.getElementById('previewCountryBadge').textContent = cleanCountry;
 
+    const preTitleName = document.getElementById('preLiveHostTitleName');
+    if (preTitleName) preTitleName.textContent = state.userName;
+
     document.getElementById('perfCardGems').textContent = state.lifetimeGems.toLocaleString();
     document.getElementById('perfCardMoney').textContent = formatGemMoney(state.lifetimeGems);
     document.getElementById('agencyEarnGems').textContent = state.agencyGems.toLocaleString();
@@ -2517,7 +2535,7 @@
     document.getElementById('countFollowing').textContent = state.followingList.length;
     document.getElementById('countFriends').textContent = friends.length;
 
-    ['profAvatar','subProfAvatar','setupAvatarPreview','editAvatarPreview','soloCamOffAvatar'].forEach(renderAvatarElement);
+    ['profAvatar','subProfAvatar','setupAvatarPreview','editAvatarPreview','soloCamOffAvatar','preLiveHostDp'].forEach(renderAvatarElement);
     if (state.isHostOwnRoom) {
       renderAvatarElement('liveHostAvatar');
       const liveFrame = document.getElementById('liveHostAvatarFrame');
@@ -3273,7 +3291,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.5.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.7.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
@@ -3356,7 +3374,9 @@
     state.wishConfirmed = false;
     document.getElementById('preSideWishIcon').textContent = '🎯';
     document.getElementById('preSideWishText').textContent = 'Wish Gift';
-    document.getElementById('roomTitleInput').value = state.screenNotice || 'Welcome to My Live Stream!';
+    document.getElementById('roomTitleInput').value = state.screenNotice || '';
+    document.getElementById('preLiveHostTitleName').textContent = state.userName;
+    renderAvatarElement('preLiveHostDp');
     switchTab('preLiveScreen');
     await attachCameraToElement('preLivePreview');
   }
@@ -3582,7 +3602,7 @@
     sessionTapLikes = 0; sessionEarnedGems = 0; sessionGiftContributors = [];
 
     const initialTitle = document.getElementById('roomTitleInput').value.trim();
-    state.screenNotice = initialTitle || 'Welcome to My Live Stream!';
+    state.screenNotice = initialTitle;
     saveStateToStorage();
 
     document.getElementById('liveRoomScreen').classList.remove('hidden');
@@ -3591,6 +3611,8 @@
     closeHostCtrlMenu();
     closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.add('hidden');
+    // HIDE BLOCK/REPORT SAFETY ICON FOR THE HOST STREAMING THEIR OWN ROOM
+    document.getElementById('safetyMenuTriggerBtn').classList.add('hidden');
     document.getElementById('hostStartPremiumBtn').classList.toggle('hidden', state.selectedMode === 'PK' || state.selectedMode === 'PARTY');
     document.getElementById('partyHostLayoutBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
     document.getElementById('hostCtrlMenuBtn').classList.remove('hidden');
@@ -3608,7 +3630,15 @@
     const tier = getUserTierInfo();
     applyLiveHostFrame(tier.tierObj, tier.level);
 
-    document.getElementById('liveScreenNoticeText').textContent = state.screenNotice;
+    const noticePill = document.getElementById('liveScreenNoticePill');
+    const noticeTxt = document.getElementById('liveScreenNoticeText');
+    if (state.screenNotice) {
+      noticeTxt.textContent = state.screenNotice;
+      noticePill.classList.remove('hidden');
+    } else {
+      noticeTxt.textContent = '';
+      noticePill.classList.add('hidden');
+    }
 
     document.getElementById('liveModeSubtitle').textContent = state.premiumLocked ? 'Premium' : (state.selectedMode === 'SOLO' ? 'Public' : `${state.selectedMode} • Public`);
     document.getElementById('pkLeftHostName').textContent = `👑 ${state.userName}`;
@@ -3616,7 +3646,6 @@
     updateCameraButtonUI(); updateMicButtonUI(); updatePremiumBadgeUI(); updateWishStickerUI();
     await configureLiveStageLayout();
 
-    // CLEAN CHAT AREA (NO WELCOME MESSAGE)
     document.getElementById('liveChatArea').innerHTML = '';
     document.getElementById('entryBannerStage').innerHTML = '';
     startLiveTimer();
@@ -3723,6 +3752,8 @@
     closeHostCtrlMenu();
     closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.remove('hidden');
+    // SHOW BLOCK/REPORT SAFETY ICON ONLY WHEN WATCHING ANOTHER USER'S LIVE STREAM
+    document.getElementById('safetyMenuTriggerBtn').classList.remove('hidden');
     ['hostStartPremiumBtn','partyHostLayoutBtn','hostCtrlMenuBtn','liveBeautyBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
 
     document.getElementById('liveHostName').textContent = room.host;
@@ -3730,7 +3761,14 @@
     const roomTierObj = LEVEL_TIERS[room.tierIdx || 6];
     applyLiveHostFrame(roomTierObj, room.lv || 25);
 
-    document.getElementById('liveScreenNoticeText').textContent = room.notice || room.bio || 'Welcome to my stream!';
+    const noticePill = document.getElementById('liveScreenNoticePill');
+    const noticeTxt = document.getElementById('liveScreenNoticeText');
+    if (room.notice) {
+      noticeTxt.textContent = room.notice;
+      noticePill.classList.remove('hidden');
+    } else {
+      noticePill.classList.add('hidden');
+    }
 
     document.getElementById('liveViewersCount').textContent = room.viewers;
     document.getElementById('liveGemsEarned').textContent = state.lifetimeGems.toLocaleString();
@@ -3745,7 +3783,6 @@
     updatePremiumBadgeUI(); updateWishStickerUI();
     await configureLiveStageLayout();
 
-    // CLEAN CHAT AREA (NO WELCOME MESSAGE)
     document.getElementById('liveChatArea').innerHTML = '';
     const tier = getUserTierInfo();
     if (tier.entryType !== 'none') previewEntryEffect(tier.entryType, room.mode);
