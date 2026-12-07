@@ -183,10 +183,10 @@
   .live-top-bar { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 15; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
   .host-left-col { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; max-width: 58%; }
   .host-pill { display: flex; align-items: center; gap: 9px; background: rgba(0,0,0,0.55); padding: 5px 11px 5px 7px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
-  .screen-notice-pill { background: rgba(15,17,26,0.75); border: 1px solid rgba(251,191,36,0.48); color: #fef08a; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; cursor: pointer; backdrop-filter: blur(6px); }
-  .screen-notice-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
+  .screen-notice-pill { background: rgba(15,17,26,0.75); border: 1px solid rgba(251,191,36,0.48); color: #fef08a; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; cursor: default; backdrop-filter: blur(6px); }
+  .screen-notice-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
 
-  .top-actions { display: flex; align-items: center; gap: 5px; position: relative; }
+  .top-actions { display: flex; align-items: center; gap: 6px; position: relative; }
   .icon-pill { background: rgba(0,0,0,0.55); color: #fff; padding: 6px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
   .close-live-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
 
@@ -545,7 +545,7 @@
   <div id="callHostsList"></div>
 </div>
 
-<!-- 8. FULL-SCREEN PRE-LIVE SETUP -->
+<!-- 8. FULL-SCREEN PRE-LIVE SETUP (ONLY PLACE WHERE SCREEN NOTICE / TITLE CAN BE WRITTEN BEFORE STARTING) -->
 <div id="preLiveScreen" class="screen hidden">
   <video id="preLivePreview" autoplay muted playsinline></video>
 
@@ -575,7 +575,7 @@
     </div>
 
     <div style="max-width:460px;width:100%;margin:0 auto;">
-      <input id="roomTitleInput" type="text" class="input-box" style="background:rgba(21,23,34,0.82);margin-bottom:8px;" placeholder="Enter Screen Notice / Room Title" value="Welcome to My Live Stream!" />
+      <input id="roomTitleInput" type="text" maxlength="60" class="input-box" style="background:rgba(21,23,34,0.82);margin-bottom:8px;" placeholder="Write Screen Notice / Room Title before starting..." value="Welcome to My Live Stream!" />
 
       <div class="mode-selector">
         <div class="mode-opt active" onclick="selectLiveMode('SOLO', this)">🎥 Live</div>
@@ -1283,7 +1283,7 @@
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.4.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.5.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1318,7 +1318,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.4</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.5</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1348,22 +1348,6 @@
   </div>
 </div>
 
-<!-- EDIT SCREEN NOTICE MODAL -->
-<div id="editScreenNoticeModal" class="center-modal hidden" style="z-index:160;">
-  <div class="modal-box" style="text-align:left;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="font-size:16px;font-weight:800;color:var(--gold);">📝 Edit Screen Notice</h3>
-      <button type="button" class="icon-pill" onclick="document.getElementById('editScreenNoticeModal').classList.add('hidden')">✕</button>
-    </div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Write a notice/message to display right below your DP on the live screen:</p>
-    <input id="screenNoticeInput" type="text" maxlength="60" class="input-box" placeholder="e.g. Welcome! Target 500 Coins 👑" />
-    <div style="display:flex;gap:8px;">
-      <button type="button" class="btn-secondary" onclick="document.getElementById('editScreenNoticeModal').classList.add('hidden')">Cancel</button>
-      <button type="button" class="btn-primary" onclick="saveLiveScreenNotice()">Save Notice</button>
-    </div>
-  </div>
-</div>
-
 <!-- CLOSE LIVE ROOM CONFIRMATION MODAL -->
 <div id="closeLiveConfirmModal" class="center-modal hidden" style="z-index:165;">
   <div class="modal-box">
@@ -1377,7 +1361,7 @@
   </div>
 </div>
 
-<!-- 11. LIVE ROOM (3D LEVEL FRAME ON HOST DP + SCREEN NOTICE BELOW DP + COMBINED BLOCK/REPORT ICON + CLOSE CONFIRMATION) -->
+<!-- 11. LIVE ROOM (3D LEVEL FRAME ON HOST DP + READ-ONLY SCREEN NOTICE + ICON-ONLY SAFETY BUTTON + NO WELCOME CHAT) -->
 <div id="liveRoomScreen" class="hidden" onclick="closeHostCtrlMenu();closeSafetyMenu();handleLiveTapHeart(event);">
   <video id="soloCameraVideo" autoplay muted playsinline></video>
   <div id="soloCamOffState" class="hidden">
@@ -1404,19 +1388,18 @@
         <button id="viewerFollowBtn" type="button" class="hidden" style="background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:4px;cursor:pointer;" onclick="event.stopPropagation();toggleFollow()">+ Follow</button>
       </div>
 
-      <!-- SCREEN NOTICE BELOW HOST DP -->
-      <div id="liveScreenNoticePill" class="screen-notice-pill" onclick="handleScreenNoticeClick()">
+      <!-- SCREEN NOTICE BELOW HOST DP (READ-ONLY AFTER START) -->
+      <div id="liveScreenNoticePill" class="screen-notice-pill">
         <span>📢</span>
         <span id="liveScreenNoticeText" class="screen-notice-text">Welcome to My Live Stream!</span>
-        <span id="liveScreenNoticeEditIcon" style="font-size:10px;color:#fff;">✏️</span>
       </div>
     </div>
 
     <div class="top-actions">
       <button type="button" class="icon-pill" style="background:linear-gradient(90deg,var(--pink),var(--purple));border:none;" onclick="openHalfInviteSheet()">➕ Invite</button>
       <div class="icon-pill" onclick="openWatchingNowPopup()">👁 <span id="liveViewersCount">128</span></div>
-      <!-- COMBINED BLOCK & REPORT SAFETY ICON -->
-      <button id="safetyMenuTriggerBtn" type="button" class="icon-pill" title="Block & Report" onclick="toggleSafetyMenu()">🛡️ Block/Report</button>
+      <!-- ICON-ONLY SAFETY BUTTON (OPENS BLOCK & REPORT MENU ON TAP) -->
+      <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn" title="Safety Options" onclick="toggleSafetyMenu()">🛡️</button>
       <button type="button" class="close-live-btn" onclick="promptCloseLiveRoom()">✕</button>
 
       <!-- COMBINED SAFETY MENU POPOVER WITH BLOCK & REPORT -->
@@ -1515,7 +1498,7 @@
     </div>
   </div>
 
-  <!-- BOTTOM BAR WITH BEAUTY ICON + SINGLE MENU ICON FOR CAM/MIC/FLIP -->
+  <!-- BOTTOM BAR WITH MESSAGE BOX, BEAUTY ICON + SINGLE MENU ICON FOR CAM/MIC/FLIP -->
   <div class="live-bottom-bar" onclick="event.stopPropagation()">
     <input id="liveChatInput" type="text" class="live-chat-input" placeholder="Say something..." onkeydown="if(event.key==='Enter') sendLiveChat()" />
     <button type="button" class="round-ctrl" onclick="sendLiveChat()">➤</button>
@@ -3290,7 +3273,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.4.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.5.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
@@ -3373,6 +3356,7 @@
     state.wishConfirmed = false;
     document.getElementById('preSideWishIcon').textContent = '🎯';
     document.getElementById('preSideWishText').textContent = 'Wish Gift';
+    document.getElementById('roomTitleInput').value = state.screenNotice || 'Welcome to My Live Stream!';
     switchTab('preLiveScreen');
     await attachCameraToElement('preLivePreview');
   }
@@ -3568,20 +3552,6 @@
     if (m) m.classList.add('hidden');
   }
 
-  function handleScreenNoticeClick() {
-    if (!state.isHostOwnRoom) return;
-    document.getElementById('screenNoticeInput').value = state.screenNotice || '';
-    document.getElementById('editScreenNoticeModal').classList.remove('hidden');
-  }
-
-  function saveLiveScreenNotice() {
-    const val = document.getElementById('screenNoticeInput').value.trim();
-    state.screenNotice = val || 'Welcome to My Live Stream!';
-    document.getElementById('liveScreenNoticeText').textContent = state.screenNotice;
-    saveStateToStorage();
-    document.getElementById('editScreenNoticeModal').classList.add('hidden');
-  }
-
   function promptCloseLiveRoom() {
     closeHostCtrlMenu();
     closeSafetyMenu();
@@ -3612,7 +3582,8 @@
     sessionTapLikes = 0; sessionEarnedGems = 0; sessionGiftContributors = [];
 
     const initialTitle = document.getElementById('roomTitleInput').value.trim();
-    if (initialTitle) state.screenNotice = initialTitle;
+    state.screenNotice = initialTitle || 'Welcome to My Live Stream!';
+    saveStateToStorage();
 
     document.getElementById('liveRoomScreen').classList.remove('hidden');
     document.getElementById('bottomNavBar').classList.add('hidden');
@@ -3638,7 +3609,6 @@
     applyLiveHostFrame(tier.tierObj, tier.level);
 
     document.getElementById('liveScreenNoticeText').textContent = state.screenNotice;
-    document.getElementById('liveScreenNoticeEditIcon').classList.remove('hidden');
 
     document.getElementById('liveModeSubtitle').textContent = state.premiumLocked ? 'Premium' : (state.selectedMode === 'SOLO' ? 'Public' : `${state.selectedMode} • Public`);
     document.getElementById('pkLeftHostName').textContent = `👑 ${state.userName}`;
@@ -3646,7 +3616,8 @@
     updateCameraButtonUI(); updateMicButtonUI(); updatePremiumBadgeUI(); updateWishStickerUI();
     await configureLiveStageLayout();
 
-    document.getElementById('liveChatArea').innerHTML = `<div class="chat-msg" style="color:var(--gold);border:1px solid rgba(251,191,36,0.35);">✨ Welcome to ${state.userName}'s Live Stream! Say hi, send gifts & enjoy the show 🎉</div>`;
+    // CLEAN CHAT AREA (NO WELCOME MESSAGE)
+    document.getElementById('liveChatArea').innerHTML = '';
     document.getElementById('entryBannerStage').innerHTML = '';
     startLiveTimer();
 
@@ -3760,7 +3731,6 @@
     applyLiveHostFrame(roomTierObj, room.lv || 25);
 
     document.getElementById('liveScreenNoticeText').textContent = room.notice || room.bio || 'Welcome to my stream!';
-    document.getElementById('liveScreenNoticeEditIcon').classList.add('hidden');
 
     document.getElementById('liveViewersCount').textContent = room.viewers;
     document.getElementById('liveGemsEarned').textContent = state.lifetimeGems.toLocaleString();
@@ -3775,7 +3745,8 @@
     updatePremiumBadgeUI(); updateWishStickerUI();
     await configureLiveStageLayout();
 
-    document.getElementById('liveChatArea').innerHTML = `<div class="chat-msg" style="color:var(--gold);border:1px solid rgba(251,191,36,0.35);">✨ Welcome to ${room.host}'s Live Stream! Say hi, send gifts & enjoy the show 🎉</div>`;
+    // CLEAN CHAT AREA (NO WELCOME MESSAGE)
+    document.getElementById('liveChatArea').innerHTML = '';
     const tier = getUserTierInfo();
     if (tier.entryType !== 'none') previewEntryEffect(tier.entryType, room.mode);
     startLiveTimer();
