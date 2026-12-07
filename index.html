@@ -15,6 +15,15 @@
   button, input, select, textarea { font-family: inherit; outline: none; border: none; }
   .hidden { display: none !important; }
 
+  /* CUSTOM APP TOAST (REPLACES BROWSER ALERTS) */
+  #appToast {
+    position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
+    background: rgba(20, 22, 34, 0.96); color: #fff; border: 1px solid rgba(255,46,116,0.65);
+    padding: 10px 16px; border-radius: 14px; font-size: 12.5px; font-weight: 700;
+    z-index: 9999; max-width: 90vw; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px); transition: opacity 0.25s ease;
+  }
+
   .screen { position: fixed; inset: 0; background: var(--bg); z-index: 20; overflow-y: auto; padding-bottom: 84px; }
   .full-overlay-screen { position: fixed; inset: 0; background: var(--bg); z-index: 135; overflow-y: auto; display: flex; flex-direction: column; }
   .center-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 145; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
@@ -156,7 +165,8 @@
 
   /* FULL-SCREEN PRE-LIVE SETUP */
   #preLiveScreen { position: fixed; inset: 0; background: #090a0f; z-index: 75; overflow: hidden; padding: 0; }
-  #preLivePreview { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; transform: scaleX(-1); z-index: 1; }
+  #preLivePreview { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; }
+  .mirror-cam { transform: scaleX(-1); }
   .prelive-overlay { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column; justify-content: space-between; padding: 14px 14px 20px; background: linear-gradient(to bottom, rgba(0,0,0,0.72) 0%, transparent 28%, transparent 65%, rgba(0,0,0,0.88) 100%); }
   .prelive-top-card { background: rgba(15,17,26,0.72); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 10px 12px; backdrop-filter: blur(8px); margin-top: 10px; max-width: 78%; }
   .prelive-top-input { width: 100%; background: transparent; color: #fff; font-size: 13px; font-weight: 700; padding: 4px 2px; border-bottom: 1px dashed rgba(255,255,255,0.28); }
@@ -180,7 +190,7 @@
 
   /* LIVE ROOM */
   #liveRoomScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #1b152c, #090a0f 75%); z-index: 80; overflow: hidden; }
-  #soloCameraVideo { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; transform: scaleX(-1); z-index: 1; }
+  #soloCameraVideo { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; }
   .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 135px; background: linear-gradient(to bottom, rgba(0,0,0,0.72), transparent); z-index: 2; pointer-events: none; }
   .live-gradient-bottom { position: fixed; bottom: 0; left: 0; right: 0; height: 220px; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent); z-index: 2; pointer-events: none; }
 
@@ -216,7 +226,7 @@
   .pk-boxes-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; height: 340px; position: relative; }
   .pk-video-box { position: relative; border-radius: 16px; overflow: hidden; background: #171a26; border: 2px solid rgba(255,46,116,0.75); }
   .pk-video-box.rival { border-color: rgba(59,130,246,0.75); display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(135deg, #1e293b, #0f172a); }
-  .pk-video-box video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .pk-video-box video { width: 100%; height: 100%; object-fit: cover; }
   .pk-box-label { position: absolute; bottom: 8px; left: 8px; background: rgba(0,0,0,0.68); padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 700; z-index: 4; }
   .pk-vs-badge { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: linear-gradient(135deg, var(--pink), var(--gold)); color: #000; font-weight: 900; font-size: 13px; padding: 6px 10px; border-radius: 99px; z-index: 5; }
   .pk-score-panel { margin-top: 8px; background: rgba(0,0,0,0.6); padding: 7px 10px; border-radius: 12px; }
@@ -230,7 +240,7 @@
   #partyGridOverlay.seats-9 { grid-template-rows: repeat(3, 130px); }
   .party-seat { position: relative; background: rgba(24,27,40,0.92); border: 1.5px solid rgba(255,255,255,0.2); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; cursor: pointer; }
   .party-seat.host-seat { border-color: var(--gold); }
-  .party-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .party-seat video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .seat-tag { position: absolute; bottom: 6px; left: 5px; right: 5px; background: rgba(0,0,0,0.72); border-radius: 6px; padding: 3px 4px; font-size: 10px; text-align: center; z-index: 4; }
 
   .audio-seats-panel { background: rgba(19,22,34,0.9); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 10px; }
@@ -265,7 +275,7 @@
   .round-ctrl.off-state { background: rgba(239,68,68,0.88); border-color: #f87171; }
   .gift-trigger-btn { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ff2e74); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
-  /* HOST CONTROLS MENU POPOVER (CAMERA ON/OFF, MIC ON/OFF, CAMERA FLIP) */
+  /* HOST CONTROLS MENU POPOVER */
   .host-ctrl-menu { position: fixed; bottom: 64px; right: 56px; z-index: 35; background: rgba(20,22,34,0.96); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 8px; width: 175px; box-shadow: 0 10px 28px rgba(0,0,0,0.75); backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 6px; }
   .host-ctrl-item { display: flex; align-items: center; justify-content: space-between; background: var(--card2); color: #fff; padding: 10px 12px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
   .host-ctrl-item:active { background: rgba(255,46,116,0.28); }
@@ -316,6 +326,9 @@
 </head>
 <body>
 
+<!-- CUSTOM DARK-MODE TOAST -->
+<div id="appToast" class="hidden"></div>
+
 <!-- 1. SPLASH SCREEN -->
 <div id="splashScreen" onclick="this.classList.add('hidden');document.getElementById('ageGateModal').classList.remove('hidden');">
   <div class="logo-orb">🔥</div>
@@ -355,29 +368,24 @@
   </div>
 </div>
 
-<!-- 4. PROFILE SETUP MODAL (NO FLAGS) -->
+<!-- 4. PROFILE SETUP MODAL -->
 <div id="profileSetupModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <h2 style="font-size:19px;font-weight:800;margin-bottom:4px;text-align:center;">Complete Your Profile</h2>
     <p style="color:var(--muted);font-size:12px;margin-bottom:12px;text-align:center;">Country & Regional Contest auto-detected</p>
-
     <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:12px;">
       <div id="setupAvatarPreview" class="avatar-circle" style="width:72px;height:72px;font-size:28px;margin-bottom:8px;">U</div>
       <button type="button" class="icon-pill" style="background:var(--pink);" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Upload & Crop Photo</button>
     </div>
-
     <label style="font-size:11px;color:var(--muted);font-weight:700;">1. Full Name / Display Name</label>
     <input id="setupNameInput" type="text" placeholder="Enter Your Name" class="input-box" />
-
     <label style="font-size:11px;color:var(--muted);font-weight:700;">2. Date of Birth (18+ Required)</label>
     <input id="setupDobInput" type="date" value="2000-05-15" class="input-box" />
-
     <label style="font-size:11px;color:var(--muted);font-weight:700;">3. Gender</label>
     <select id="setupGenderInput" class="input-box">
       <option value="Male">👨 Male</option>
       <option value="Female">👩 Female</option>
     </select>
-
     <label style="font-size:11px;color:var(--gold);font-weight:700;">🌍 Auto-Detected Country & Contest</label>
     <select id="setupCountryInput" class="input-box" onchange="updateDetectedContest()">
       <option value="India">India (India Super Star Contest)</option>
@@ -388,7 +396,6 @@
       <option value="Philippines">Philippines (Manila Idol Battle)</option>
     </select>
     <div id="autoContestInfo" style="font-size:11px;color:#34d399;margin:-4px 0 12px;font-weight:700;">🏆 Active Contest: India Super Star Contest</div>
-
     <button type="button" class="btn-primary" onclick="finishProfileSetup()">Save & Continue</button>
   </div>
 </div>
@@ -402,9 +409,7 @@
   <div class="modal-box">
     <h3 style="font-size:17px;font-weight:800;">✂️ Adjust Profile Photo</h3>
     <p style="font-size:11px;color:var(--muted);margin-top:3px;">Drag photo with finger & slide zoom to fit circle</p>
-    <div id="cropStage" class="crop-stage">
-      <img id="cropTargetImg" src="" alt="Crop" />
-    </div>
+    <div id="cropStage" class="crop-stage"><img id="cropTargetImg" src="" alt="Crop" /></div>
     <div style="display:flex;align-items:center;gap:8px;margin:10px 0 14px;">
       <span style="font-size:12px;">➖</span>
       <input id="cropZoomSlider" type="range" min="0.5" max="2.5" step="0.05" value="1" style="flex:1;" oninput="updateCropTransform()" />
@@ -417,7 +422,7 @@
   </div>
 </div>
 
-<!-- 5A. FIRST LOGIN WELCOME BONUS MODAL (30 FREE DEMO COINS) -->
+<!-- 5A. WELCOME BONUS -->
 <div id="welcomeBonusModal" class="center-modal hidden">
   <div class="modal-box">
     <div style="font-size:48px;margin-bottom:8px;">🎁</div>
@@ -436,7 +441,7 @@
   </div>
 </div>
 
-<!-- 5C. ONE-TIME PURCHASE OFFER POPUP -->
+<!-- 5C. ONE-TIME OFFER -->
 <div id="oneTimeOfferModal" class="center-modal hidden">
   <div class="modal-box" style="border-color:var(--gold);">
     <div style="background:var(--pink);color:#fff;font-size:10px;font-weight:900;padding:3px 10px;border-radius:99px;display:inline-block;margin-bottom:8px;">⚡ ONE-TIME NEW USER OFFER</div>
@@ -448,7 +453,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN EXPANDED COIN PURCHASE STORE -->
+<!-- FULL-SCREEN COIN STORE -->
 <div id="coinStoreModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -457,7 +462,6 @@
       <span class="wallet-pill" style="padding:4px 9px;">🪙 <span id="storeModalCoins">0</span></span>
     </div>
   </div>
-
   <div style="padding:14px;">
     <div style="background:var(--card2);padding:12px;border-radius:14px;margin-bottom:14px;border:1px solid rgba(251,191,36,0.3);">
       <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
@@ -467,13 +471,11 @@
       <div class="progress-track"><div id="vipProgressBar" class="progress-fill" style="width:0%;"></div></div>
       <div style="font-size:10px;color:var(--muted);margin-top:4px;" id="walletSplitNote">Paid Coins: 0 • Free Demo Coins: 0</div>
     </div>
-
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <span style="font-size:13px;font-weight:800;" id="coinStoreCurrencyHeader">Global Coin Packs (₹ INR)</span>
       <span style="font-size:11px;color:var(--muted);">1 Coin = ₹1 | $1 = 93 Coins</span>
     </div>
     <div class="tango-grid" id="expandedStoreGrid"></div>
-
     <div style="background:var(--card);padding:14px;border-radius:16px;margin-top:12px;border:1px solid rgba(255,255,255,0.08);">
       <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Custom Coin Top-Up (Min 50 Coins)</div>
       <div style="display:flex;gap:8px;">
@@ -552,9 +554,9 @@
   <div id="callHostsList"></div>
 </div>
 
-<!-- 8. FULL-SCREEN PRE-LIVE SETUP (TOP INPUT BOX NEAR DP + CLEAN BOTTOM) -->
+<!-- 8. FULL-SCREEN PRE-LIVE SETUP -->
 <div id="preLiveScreen" class="screen hidden">
-  <video id="preLivePreview" autoplay muted playsinline></video>
+  <video id="preLivePreview" class="mirror-cam" autoplay muted playsinline></video>
 
   <div class="prelive-side-tools">
     <div id="preWishSideBtn" class="side-tool-btn" onclick="openPreLiveWishPicker()">
@@ -581,8 +583,6 @@
         <span class="mode-badge" id="previewCountryBadge" style="font-size:12px;padding:6px 12px;">India</span>
         <button type="button" class="icon-pill" onclick="switchTab('homeScreen')">✕ Close</button>
       </div>
-
-      <!-- TOP WRITE BOX -->
       <div class="prelive-top-card">
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="avatar-circle" style="width:40px;height:40px;font-size:15px;" id="preLiveHostDp">A</div>
@@ -601,15 +601,12 @@
         <div class="mode-opt" onclick="selectLiveMode('PARTY', this)">🎙️ Party</div>
         <div class="mode-opt" onclick="selectLiveMode('VIP', this)">👑 VIP</div>
       </div>
-
       <div id="partyInfoBanner" class="hidden" style="background:rgba(124,58,237,0.35);border:1px solid rgba(124,58,237,0.6);border-radius:10px;padding:7px 10px;margin-bottom:8px;font-size:11px;">
         🎙️ Opens with 3 Video Boxes + 4 Audio Seats (Host can switch 3/6/9).
       </div>
-
       <div style="font-size:10px;color:#d1d5db;text-align:center;margin-bottom:8px;">
         🛡️ 18+ Community Safety Active • Tap Start Live to broadcast
       </div>
-
       <button type="button" class="btn-primary" style="font-size:16px;padding:14px;" onclick="startLiveBroadcast()">🔴 Start Live</button>
     </div>
   </div>
@@ -698,7 +695,6 @@
       </div>
     </div>
   </div>
-
   <div class="section-card">
     <h3 style="font-size:15px;margin-bottom:8px;">💬 Direct Messages & Room Invites</h3>
     <div id="inboxThreadsList"></div>
@@ -807,7 +803,6 @@
       <button type="button" class="icon-pill" onclick="openEditProfileModal()">✏️ Edit</button>
     </div>
   </div>
-
   <div class="section-card" style="padding-top:22px;">
     <div style="display:flex;align-items:center;gap:22px;margin-bottom:14px;">
       <div id="subProfAvatarFrame" class="dp-frame-wrap" style="margin-left:8px;">
@@ -825,7 +820,6 @@
       <button type="button" class="btn-danger" style="padding:9px;font-size:12px;" onclick="deleteProfileDp()">🗑️ Delete DP</button>
     </div>
   </div>
-
   <div class="section-card">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <h3 style="font-size:15px;">📸 Photos & Videos</h3>
@@ -844,18 +838,15 @@
       <button type="button" class="icon-pill" style="background:var(--pink);" onclick="handleCreateFamilyClick()">+ Create Family</button>
     </div>
   </div>
-
   <div class="section-card" style="background:linear-gradient(135deg,rgba(251,191,36,0.14),rgba(255,46,116,0.14));border-color:rgba(251,191,36,0.4);">
     <div style="font-size:13px;font-weight:800;color:var(--gold);">👑 Family Creation Rule</div>
     <p style="font-size:12px;color:#e5e7eb;margin-top:4px;">Anyone can join a Family, but you must reach <strong>Level 5 or higher</strong> to create your own Family. (Your current level: <strong id="familyUserLevelLabel">Lv.0</strong>)</p>
   </div>
-
   <div id="myCreatedFamilyCard" class="section-card hidden" style="border-color:var(--green);">
     <div style="font-size:11px;color:var(--green);font-weight:800;">✓ YOUR FAMILY (CAPTAIN)</div>
     <h3 id="myFamilyNameTitle" style="font-size:17px;margin:4px 0;">Royal Stars</h3>
     <p id="myFamilyBioText" style="font-size:12px;color:var(--muted);">Top global live family</p>
   </div>
-
   <div class="section-card">
     <h3 style="font-size:15px;margin-bottom:10px;">🔥 Top Active Families</h3>
     <div id="familiesListContainer"></div>
@@ -890,13 +881,11 @@
       <span style="font-size:11px;color:#34d399;font-weight:800;">● Online</span>
     </div>
   </div>
-
   <div id="supportChatBox" style="flex:1;padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:13px;">
     <div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;">
-      <strong style="color:#34d399;">Support Team:</strong> Welcome to Maja Live 24/7 Customer Support! How can we help you today? Please describe your question or issue below and our Support Team will assist you right away.
+      <strong style="color:#34d399;">Support Team:</strong> Welcome to Maja Live 24/7 Customer Support! How can we help you today?
     </div>
   </div>
-
   <div style="padding:12px;background:var(--card);border-top:1px solid rgba(255,255,255,0.08);display:flex;gap:8px;">
     <input id="supportInput" type="text" class="input-box" style="margin:0;" placeholder="Write your message to Support Team..." onkeydown="if(event.key==='Enter') sendSupportQuery()" />
     <button type="button" class="btn-primary" style="width:auto;padding:0 18px;" onclick="sendSupportQuery()">Send</button>
@@ -909,10 +898,9 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('otherUserProfileModal').classList.add('hidden')">← Back</button>
       <div class="brand-title">Host Profile</div>
-      <button type="button" class="icon-pill" onclick="alert('Profile link copied!')">📤</button>
+      <button type="button" class="icon-pill" onclick="showToast('Profile link copied!')">📤</button>
     </div>
   </div>
-
   <div class="section-card" style="padding-top:22px;">
     <div style="display:flex;align-items:center;gap:22px;">
       <div id="otherAvatarFrame" class="dp-frame-wrap frame-t12" style="margin-left:8px;">
@@ -928,36 +916,24 @@
         <p id="otherProfBio" style="font-size:12px;color:#d1d5db;margin-top:3px;">Live dancer & global host</p>
       </div>
     </div>
-
     <div class="stats-quad" style="grid-template-columns:repeat(3,1fr);">
-      <div class="stat-cell" onclick="openSocialListModal('FANS', currentViewedHost.host)">
-        <div style="font-size:15px;font-weight:900;">1,240</div>
-        <div style="font-size:11px;color:var(--muted);">Fans</div>
-      </div>
-      <div class="stat-cell" onclick="openSocialListModal('FOLLOWING', currentViewedHost.host)">
-        <div style="font-size:15px;font-weight:900;">85</div>
-        <div style="font-size:11px;color:var(--muted);">Following</div>
-      </div>
-      <div class="stat-cell" onclick="openSocialListModal('FRIENDS', currentViewedHost.host)">
-        <div style="font-size:15px;font-weight:900;">42</div>
-        <div style="font-size:11px;color:var(--muted);">Friends</div>
-      </div>
+      <div class="stat-cell" onclick="openSocialListModal('FANS', currentViewedHost.host)"><div style="font-size:15px;font-weight:900;">1,240</div><div style="font-size:11px;color:var(--muted);">Fans</div></div>
+      <div class="stat-cell" onclick="openSocialListModal('FOLLOWING', currentViewedHost.host)"><div style="font-size:15px;font-weight:900;">85</div><div style="font-size:11px;color:var(--muted);">Following</div></div>
+      <div class="stat-cell" onclick="openSocialListModal('FRIENDS', currentViewedHost.host)"><div style="font-size:15px;font-weight:900;">42</div><div style="font-size:11px;color:var(--muted);">Friends</div></div>
     </div>
-
     <div style="display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px;margin-top:10px;">
       <button id="otherFollowBtn" type="button" class="btn-secondary" style="padding:10px 4px;font-size:12px;" onclick="toggleOtherHostFollow()">+ Follow</button>
       <button type="button" class="btn-secondary" style="padding:10px 4px;font-size:12px;" onclick="openPrivateChat(currentViewedHost.host)">💬 Message</button>
       <button type="button" class="btn-primary" style="padding:10px 4px;font-size:12px;" onclick="startCoinVideoCall(currentViewedHost.host)">📹 Call (🪙50/m)</button>
     </div>
   </div>
-
   <div class="section-card">
     <h3 style="font-size:15px;margin-bottom:6px;">📸 Posted Photos & Videos</h3>
     <div id="otherMomentsGrid" class="moments-grid"></div>
   </div>
 </div>
 
-<!-- FULL-SCREEN TOP 1, 2, 3 LEADERBOARD -->
+<!-- FULL-SCREEN LEADERBOARD -->
 <div id="leaderboardModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -975,7 +951,7 @@
   </div>
 </div>
 
-<!-- TRANSPARENT AGENCY RULES OVERLAY -->
+<!-- AGENCY RULES OVERLAY -->
 <div id="agencyRulesTransparentModal" class="transparent-rules-overlay hidden">
   <div class="modal-box" style="text-align:left;background:rgba(21,23,34,0.94);">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -983,13 +959,11 @@
       <button type="button" class="icon-pill" onclick="document.getElementById('agencyRulesTransparentModal').classList.add('hidden')">✕</button>
     </div>
     <h3 style="font-size:15px;font-weight:800;color:var(--cyan);margin-bottom:8px;">Agency Commission & 3,500 💎 Claim Rules</h3>
-    <p style="font-size:12px;color:#e5e7eb;line-height:1.5;margin-bottom:10px;">Agency rewards are calculated strictly on verified Paid Coin gifts. Free trial coins or automated bot gifts do not generate agency commission.</p>
-    <hr style="border-color:rgba(255,255,255,0.12);margin:10px 0;" />
-    <p style="font-size:12px;color:#e5e7eb;margin-bottom:8px;"><strong style="color:var(--cyan);">14% of the diamonds</strong> earned by each qualified livestreamer recruited via your Joining Code will be credited to your Agency Wallet.</p>
+    <p style="font-size:12px;color:#e5e7eb;line-height:1.5;margin-bottom:10px;">Agency rewards are calculated strictly on verified Paid Coin gifts.</p>
     <ol style="padding-left:18px;font-size:12px;color:#d1d5db;line-height:1.65;margin-bottom:14px;">
       <li>Each joined host must reach a target of <strong>4,500 Diamonds</strong> to qualify for 14% agency commission.</li>
-      <li>Maintain at least <strong>4 qualified livestreamers</strong> (each with <strong>4,500+ Diamonds</strong>) under your Partner Code.</li>
-      <li>Once your Agency Wallet reaches <strong>3,500 Diamonds</strong> (with 4+ qualified hosts), tap <strong>Claim to Money Transfer</strong> to move funds to your main withdrawable wallet.</li>
+      <li>Maintain at least <strong>4 qualified livestreamers</strong> (each with <strong>4,500+ Diamonds</strong>).</li>
+      <li>Once your Agency Wallet reaches <strong>3,500 Diamonds</strong>, tap <strong>Claim to Money Transfer</strong>.</li>
     </ol>
     <button type="button" class="btn-primary" onclick="document.getElementById('agencyRulesTransparentModal').classList.add('hidden')">Got It — Open Agency Dashboard</button>
   </div>
@@ -1023,7 +997,6 @@
         <div style="font-size:11px;color:var(--muted);">Total Joined: <span id="agencyMemberCount">0</span></div>
       </div>
     </div>
-
     <div style="background:linear-gradient(135deg,rgba(6,182,212,0.14),rgba(16,185,129,0.14));padding:14px;border-radius:16px;border:1px solid rgba(6,182,212,0.38);margin-bottom:12px;">
       <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;">
         <span style="color:var(--cyan);">🎯 Agency Claim Goal (Min 3,500 💎)</span>
@@ -1034,7 +1007,6 @@
       <button id="agencyClaimBtn" type="button" class="btn-secondary" style="font-weight:800;" onclick="claimAgencyDiamondsToMoneyTransfer()">🔒 Claim to Money Transfer (Locked)</button>
       <button id="ownerAgencySimBtn" type="button" class="icon-pill hidden" style="margin-top:8px;width:100%;text-align:center;background:rgba(251,191,36,0.2);border-color:var(--gold);color:var(--gold);" onclick="simulateAgencyTargetMet()">👑 Owner Test: Simulate 4 Qualified Hosts (4,500+ 💎)</button>
     </div>
-
     <div style="background:var(--card);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;">
       <div style="font-size:12px;font-weight:800;margin-bottom:4px;">Your Agency Joining Code</div>
       <div style="display:flex;gap:8px;margin-top:6px;">
@@ -1043,7 +1015,6 @@
         <button type="button" class="btn-primary" style="width:auto;padding:0 14px;background:var(--green);color:#000;" onclick="shareWhatsApp('Join my official agency on Maja Live using Joining Code: MAJA-8829')">Share</button>
       </div>
     </div>
-
     <div style="background:var(--card);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;">
       <div style="font-size:12px;font-weight:800;margin-bottom:6px;">Recruit Host via Joining Code</div>
       <div style="display:flex;gap:8px;">
@@ -1051,7 +1022,6 @@
         <button type="button" class="btn-primary" style="width:auto;padding:0 16px;" onclick="bindAgency()">+ Join</button>
       </div>
     </div>
-
     <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Joined Hosts (Target: 4,500 💎 Per Host)</div>
     <div id="agencyJoinedMembersBox" style="background:var(--card);padding:16px;border-radius:16px;text-align:center;color:var(--muted);font-size:12px;border:1px solid rgba(255,255,255,0.08);">
       No hosts joined yet. Share your Joining Code <strong>MAJA-8829</strong> to recruit members.
@@ -1071,54 +1041,29 @@
       </div>
     </div>
   </div>
-
   <div id="statsOverviewContainer" style="padding:14px;">
     <div id="liveStatsDateHeader" style="font-size:14px;font-weight:800;">05 December Saturday</div>
     <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Earnings and stats are calculated based on the (UTC+0) time zone.</div>
-
     <div class="prof-menu-list" style="margin:0 0 14px;">
-      <div class="prof-menu-item" onclick="openStatDetailPage('Earnings')">
-        <div><div style="font-size:12px;color:var(--muted);">Total Earned Diamonds</div><div style="font-size:15px;font-weight:800;margin-top:3px;">💎 <span id="perfCardGems">0</span> • <span id="perfCardMoney">₹0</span></div></div>
-        <span>›</span>
-      </div>
-      <div class="prof-menu-item" onclick="openStatDetailPage('Stream Duration')">
-        <div><div style="font-size:12px;color:var(--muted);">Stream Duration</div><div style="font-size:15px;font-weight:800;margin-top:3px;" id="perfCardDuration">🕒 0h 0m</div></div>
-        <span>›</span>
-      </div>
-      <div class="prof-menu-item" onclick="openStatDetailPage('Total Viewers')">
-        <div><div style="font-size:12px;color:var(--muted);">Total Viewers</div><div style="font-size:15px;font-weight:800;margin-top:3px;">👁️ 0</div></div>
-        <span>›</span>
-      </div>
-      <div class="prof-menu-item" onclick="openStatDetailPage('New Followers')">
-        <div><div style="font-size:12px;color:var(--muted);">New Followers</div><div style="font-size:15px;font-weight:800;margin-top:3px;">👤+ <span id="perfCardFollowers">0</span></div></div>
-        <span>›</span>
-      </div>
+      <div class="prof-menu-item" onclick="openStatDetailPage('Earnings')"><div><div style="font-size:12px;color:var(--muted);">Total Earned Diamonds</div><div style="font-size:15px;font-weight:800;margin-top:3px;">💎 <span id="perfCardGems">0</span> • <span id="perfCardMoney">₹0</span></div></div><span>›</span></div>
+      <div class="prof-menu-item" onclick="openStatDetailPage('Stream Duration')"><div><div style="font-size:12px;color:var(--muted);">Stream Duration</div><div style="font-size:15px;font-weight:800;margin-top:3px;" id="perfCardDuration">🕒 0h 0m</div></div><span>›</span></div>
+      <div class="prof-menu-item" onclick="openStatDetailPage('Total Viewers')"><div><div style="font-size:12px;color:var(--muted);">Total Viewers</div><div style="font-size:15px;font-weight:800;margin-top:3px;">👁️ 0</div></div><span>›</span></div>
+      <div class="prof-menu-item" onclick="openStatDetailPage('New Followers')"><div><div style="font-size:12px;color:var(--muted);">New Followers</div><div style="font-size:15px;font-weight:800;margin-top:3px;">👤+ <span id="perfCardFollowers">0</span></div></div><span>›</span></div>
     </div>
-
-    <!-- CURRENCY (LEFT) & DIAMOND CALCULATOR (RIGHT) -->
     <div style="background:var(--card);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);margin-bottom:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px;">
         <span style="font-size:11px;color:var(--cyan);font-weight:700;" id="calcCurrLabel">Currency: ₹ INR (150 💎 = ₹93)</span>
         <span style="font-size:13px;font-weight:800;color:#fff;">Diamond Calculator</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;">
-        <div class="calc-pill-box">
-          <span class="calc-pill-prefix" id="calcMoneySymbol">₹</span>
-          <input id="calcMoneyBox" type="number" class="calc-pill-input" placeholder="0" oninput="calcFromMoneyInput()" />
-        </div>
+        <div class="calc-pill-box"><span class="calc-pill-prefix" id="calcMoneySymbol">₹</span><input id="calcMoneyBox" type="number" class="calc-pill-input" placeholder="0" oninput="calcFromMoneyInput()" /></div>
         <span style="font-size:16px;font-weight:800;color:var(--muted);">≈</span>
-        <div class="calc-pill-box">
-          <span class="calc-pill-prefix" style="color:var(--cyan);">💎</span>
-          <input id="calcGemBox" type="number" class="calc-pill-input" placeholder="0" oninput="calcFromGemInput()" />
-        </div>
+        <div class="calc-pill-box"><span class="calc-pill-prefix" style="color:var(--cyan);">💎</span><input id="calcGemBox" type="number" class="calc-pill-input" placeholder="0" oninput="calcFromGemInput()" /></div>
       </div>
       <div style="font-size:11px;color:var(--gold);text-align:center;margin-top:10px;">Global Payout Rate: 150 💎 = $1.00 (₹93) • 3,000 💎 = ₹1,860 ($20)</div>
     </div>
-
     <button type="button" class="btn-primary" onclick="openFullPayoutChartScreen()">VIEW PAYOUT CHART</button>
   </div>
-
-  <!-- 4 Sub-Pages -->
   <div id="statsDetailContainer" class="hidden" style="padding:14px;">
     <div class="period-tabs">
       <button type="button" class="period-btn active" id="periodTabDaily" onclick="switchStatPeriod('Daily')">Daily</button>
@@ -1153,7 +1098,7 @@
   </div>
 </div>
 
-<!-- MONEY TRANSFER / DIAMOND WITHDRAWAL MODAL -->
+<!-- MONEY TRANSFER MODAL -->
 <div id="moneyTransferModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1173,7 +1118,6 @@
     <input id="bankAccountInput" type="text" class="input-box" placeholder="Account Number / IBAN / PayPal / USDT" />
     <input id="bankCodeInput" type="text" class="input-box" placeholder="IFSC / SWIFT / Routing Code" />
     <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw 💎 Diamonds</button>
-
     <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
       <div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:6px;">📜 Withdrawal History</div>
       <div id="withdrawalHistoryBox" style="max-height:110px;overflow-y:auto;font-size:11px;color:var(--muted);">No withdrawals submitted yet.</div>
@@ -1181,7 +1125,7 @@
   </div>
 </div>
 
-<!-- SEPARATE FANS / FOLLOWING / FRIENDS LIST MODAL -->
+<!-- SOCIAL LIST MODAL -->
 <div id="socialListModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1214,18 +1158,20 @@
   </div>
 </div>
 
-<!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN -->
+<!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN (WITH SAMPLE VIDEO) -->
 <div id="coinVideoCallScreen" class="center-modal hidden" style="background:#07080c;z-index:160;">
   <div class="modal-box" style="border-color:var(--pink);">
     <div style="font-size:11px;color:#34d399;font-weight:800;margin-bottom:6px;">🔒 Encrypted 1-on-1 Private Video Call</div>
-    <div style="font-size:10px;background:rgba(255,46,116,0.2);border:1px solid var(--pink);padding:4px 8px;border-radius:99px;display:inline-block;margin-bottom:10px;">Public Stream Blurred: "Host is in a Private 1-on-1 Call"</div>
-    <div style="width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--purple));margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:44px;box-shadow:0 0 25px rgba(255,46,116,0.5);">💃</div>
+    <div style="width:100%;height:210px;border-radius:16px;overflow:hidden;background:#000;margin-bottom:10px;position:relative;border:1.5px solid rgba(255,46,116,0.5);">
+      <video id="callRemoteVideo" autoplay loop muted playsinline style="width:100%;height:100%;object-fit:cover;"></video>
+      <div style="position:absolute;bottom:6px;left:8px;background:rgba(0,0,0,0.65);padding:3px 8px;border-radius:8px;font-size:10px;font-weight:700;">● Live Video</div>
+    </div>
     <h2 id="activeCallHostName" style="font-size:20px;font-weight:900;">Sophia</h2>
     <p id="activeCallTimer" style="font-size:14px;color:var(--gold);font-weight:800;margin:6px 0;">00:01 • 50 Coins/Min</p>
-    <p style="font-size:12px;color:var(--muted);margin-bottom:18px;">Remaining Coins: 🪙 <span id="activeCallCoinsLeft">0</span></p>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:14px;">Remaining Coins: 🪙 <span id="activeCallCoinsLeft">0</span></p>
     <div style="display:flex;justify-content:center;gap:14px;">
-      <button type="button" class="round-ctrl" onclick="alert('Mic Toggled')">🎤</button>
-      <button type="button" class="round-ctrl" onclick="alert('Camera Flipped')">🔄</button>
+      <button id="callMicToggleBtn" type="button" class="round-ctrl" onclick="toggleCallMic()">🎤</button>
+      <button type="button" class="round-ctrl" onclick="showToast('🔄 Camera Flipped')">🔄</button>
       <button type="button" class="round-ctrl off-state" style="width:52px;height:52px;font-size:18px;" onclick="endCoinVideoCall()">📞</button>
     </div>
   </div>
@@ -1244,7 +1190,7 @@
   </div>
 </div>
 
-<!-- 13-TIER DISTINCT FRAMES PRIVILEGES CENTER -->
+<!-- 13-TIER PRIVILEGES CENTER -->
 <div id="privilegesCenterModal" class="center-modal hidden">
   <div class="modal-box" style="text-align:left;max-width:430px;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -1288,27 +1234,13 @@
       <h3 style="font-size:18px;font-weight:900;">⚙️ Settings</h3>
       <button type="button" class="icon-pill" onclick="document.getElementById('settingsModal').classList.add('hidden')">✕</button>
     </div>
-    <div class="settings-row" onclick="openAccountSettingsSubModal()">
-      <span>👤 Account Settings</span><span style="color:var(--muted);">›</span>
-    </div>
-    <div class="settings-row" onclick="openBlockedAccountsModal()">
-      <span>🚫 Blocked Accounts</span><span style="color:var(--muted);">›</span>
-    </div>
-    <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()">
-      <span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span>
-    </div>
-    <div class="settings-row" onclick="openFullLegalPage('PRIVACY')">
-      <span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span>
-    </div>
-    <div class="settings-row" onclick="openFullLegalPage('TERMS')">
-      <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
-    </div>
-    <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.8.0</span>
-    </div>
-    <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
-      <span>🚪 Logout</span><span>›</span>
-    </div>
+    <div class="settings-row" onclick="openAccountSettingsSubModal()"><span>👤 Account Settings</span><span style="color:var(--muted);">›</span></div>
+    <div class="settings-row" onclick="openBlockedAccountsModal()"><span>🚫 Blocked Accounts</span><span style="color:var(--muted);">›</span></div>
+    <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
+    <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
+    <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.9.0</span></div>
+    <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
 
@@ -1333,7 +1265,7 @@
   </div>
 </div>
 
-<!-- ADMIN / OWNER SAFETY REPORTS LOG MODAL -->
+<!-- ADMIN SAFETY REPORTS LOG MODAL -->
 <div id="adminSafetyReportsModal" class="center-modal hidden" style="z-index:170;">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1349,9 +1281,7 @@
   <div class="modal-box">
     <div style="font-size:42px;margin-bottom:8px;">🚫</div>
     <h3 id="blockConfirmTitle" style="font-size:18px;font-weight:900;margin-bottom:6px;">Block User?</h3>
-    <p id="blockConfirmDesc" style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px;">
-      Are you sure you want to block this user? You will exit this room and their streams will be hidden from your feed until you unblock them.
-    </p>
+    <p id="blockConfirmDesc" style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px;">Are you sure you want to block this user?</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <button type="button" class="btn-secondary" onclick="document.getElementById('blockConfirmModal').classList.add('hidden')">Cancel</button>
       <button type="button" class="btn-danger" onclick="confirmBlockRoom()">Yes, Block</button>
@@ -1368,12 +1298,12 @@
     </div>
     <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Select a violation reason for <strong id="reportTargetHostName" style="color:#fff;">Host</strong>:</p>
     <div id="reportReasonsList">
-      <div class="report-reason-opt selected" onclick="selectReportReason(this, '18+ Nudity / Vulgar Content')">🔞 18+ Nudity / Vulgar Content</div>
+      <div class="report-reason-opt selected" onclick="selectReportReason(this, 'Inappropriate / Adult Content')">🔞 Inappropriate / Adult Content</div>
       <div class="report-reason-opt" onclick="selectReportReason(this, 'Abusive Language / Harassment')">🤬 Abusive Language / Harassment</div>
       <div class="report-reason-opt" onclick="selectReportReason(this, 'Scam / Fake Gift / Fraud')">💸 Scam / Fake Gift / Fraud</div>
       <div class="report-reason-opt" onclick="selectReportReason(this, 'Spam / Underage / Other Violation')">🚨 Spam / Underage / Other Violation</div>
     </div>
-    <input id="reportExtraNoteInput" type="text" maxlength="100" class="input-box" style="margin-top:4px;" placeholder="Optional details (e.g. timestamp or behavior)..." />
+    <input id="reportExtraNoteInput" type="text" maxlength="100" class="input-box" style="margin-top:4px;" placeholder="Optional details..." />
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
       <button type="button" class="btn-secondary" onclick="document.getElementById('reportReasonModal').classList.add('hidden')">Cancel</button>
       <button type="button" class="btn-primary" onclick="submitRoomReport()">Submit Report</button>
@@ -1381,13 +1311,13 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN LONG-FORM PRIVACY POLICY & TERMS OF SERVICE PAGE -->
+<!-- FULL-SCREEN LEGAL PAGE -->
 <div id="fullLegalDocumentScreen" class="legal-full-page hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.8</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.9</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1432,7 +1362,7 @@
 
 <!-- 11. LIVE ROOM -->
 <div id="liveRoomScreen" class="hidden" onclick="closeHostCtrlMenu();closeSafetyMenu();handleLiveTapHeart(event);">
-  <video id="soloCameraVideo" autoplay muted playsinline></video>
+  <video id="soloCameraVideo" autoplay loop muted playsinline></video>
   <div id="soloCamOffState" class="hidden">
     <div class="avatar-circle" style="width:92px;height:92px;font-size:36px;" id="soloCamOffAvatar">A</div>
     <div style="font-size:15px;font-weight:800;">Camera Turned Off</div>
@@ -1449,15 +1379,11 @@
           <div id="liveHostSvgOverlay" class="svg-dp-ring-mini"></div>
         </div>
         <div>
-          <div style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:4px;">
-            <span id="liveHostName">App Owner</span>
-          </div>
+          <div style="font-size:12px;font-weight:800;display:flex;align-items:center;gap:4px;"><span id="liveHostName">App Owner</span></div>
           <div style="font-size:10px;color:#d1d5db;" id="liveModeSubtitle">Public</div>
         </div>
         <button id="viewerFollowBtn" type="button" class="hidden" style="background:var(--pink);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-left:4px;cursor:pointer;" onclick="event.stopPropagation();toggleFollow()">+ Follow</button>
       </div>
-
-      <!-- SCREEN NOTICE BELOW HOST DP (SHOWN ONLY IF HOST WROTE SOMETHING BEFORE STARTING) -->
       <div id="liveScreenNoticePill" class="screen-notice-pill hidden">
         <span>📢</span>
         <span id="liveScreenNoticeText" class="screen-notice-text"></span>
@@ -1467,7 +1393,6 @@
     <div class="top-actions">
       <button type="button" class="icon-pill" style="background:linear-gradient(90deg,var(--pink),var(--purple));border:none;" onclick="openHalfInviteSheet()">➕ Invite</button>
       <div class="icon-pill" onclick="openWatchingNowPopup()">👁 <span id="liveViewersCount">128</span></div>
-      <!-- ONLY SHOWN TO VIEWERS (HIDDEN FOR THE LIVE STREAMING HOST) -->
       <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn hidden" title="Safety Options" onclick="toggleSafetyMenu()">🛡️</button>
       <button type="button" class="close-live-btn" onclick="promptCloseLiveRoom()">✕</button>
 
@@ -1478,7 +1403,6 @@
     </div>
   </div>
 
-  <!-- CLEAN SUB-PILLS -->
   <div class="live-sub-pills" onclick="event.stopPropagation()">
     <div class="sub-pill hidden" id="premiumEntryBadge" style="color:var(--gold);border-color:rgba(251,191,36,0.5);"></div>
     <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
@@ -1498,7 +1422,7 @@
   <div id="pkStageContainer" class="hidden" onclick="event.stopPropagation()">
     <div class="pk-boxes-row">
       <div class="pk-video-box">
-        <video id="pkHostVideo" autoplay muted playsinline></video>
+        <video id="pkHostVideo" autoplay loop muted playsinline></video>
         <div id="pkCamOffBox" class="cam-off-overlay hidden">
           <div style="font-size:32px;">📷</div>
           <div style="font-size:11px;color:var(--muted);">Camera Off</div>
@@ -1507,16 +1431,14 @@
       </div>
       <div class="pk-vs-badge">VS</div>
       <div class="pk-video-box rival">
-        <div style="font-size:48px;margin-bottom:6px;" id="pkRivalAvatar">🔥</div>
-        <div style="font-size:14px;font-weight:800;" id="pkRivalTitle">Rival Star</div>
-        <div style="font-size:11px;color:var(--muted);">Live Challenger</div>
-        <div class="pk-box-label">⚔️ Challenger</div>
+        <video id="pkRivalVideo" autoplay loop muted playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"></video>
+        <div class="pk-box-label" id="pkRivalTitle">⚔️ Challenger</div>
       </div>
     </div>
     <div class="pk-score-panel">
       <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
         <span style="color:#ff7aa8;">My Score: <span id="pkMyScore">0</span></span>
-        <span style="color:var(--gold);">1v1 PK BATTLE</span>
+        <span style="color:var(--gold);" id="pkTimerDisplay">⚔️ 05:00</span>
         <span style="color:#93c5fd;">Rival: <span id="pkRivalScore">120</span></span>
       </div>
       <div class="pk-bar-wrap">
@@ -1550,23 +1472,12 @@
   <div id="giftAnimStage"></div>
   <div id="liveChatArea" class="live-chat-area" onclick="event.stopPropagation()"></div>
 
-  <!-- HOST CONTROLS MENU POPOVER (ONLY CAMERA ON/OFF, MIC ON/OFF, CAMERA FLIP) -->
   <div id="hostCtrlMenu" class="host-ctrl-menu hidden" onclick="event.stopPropagation()">
-    <div class="host-ctrl-item" onclick="toggleCamera()">
-      <span id="menuCamLabel">📹 Camera: ON</span>
-      <span id="menuCamDot" style="color:#34d399;">●</span>
-    </div>
-    <div class="host-ctrl-item" onclick="toggleMic()">
-      <span id="menuMicLabel">🎤 Mic: ON</span>
-      <span id="menuMicDot" style="color:#34d399;">●</span>
-    </div>
-    <div class="host-ctrl-item" onclick="flipCamera()">
-      <span>🔄 Flip Camera</span>
-      <span>↻</span>
-    </div>
+    <div class="host-ctrl-item" onclick="toggleCamera()"><span id="menuCamLabel">📹 Camera: ON</span><span id="menuCamDot" style="color:#34d399;">●</span></div>
+    <div class="host-ctrl-item" onclick="toggleMic()"><span id="menuMicLabel">🎤 Mic: ON</span><span id="menuMicDot" style="color:#34d399;">●</span></div>
+    <div class="host-ctrl-item" onclick="flipCamera()"><span>🔄 Flip Camera</span><span>↻</span></div>
   </div>
 
-  <!-- BOTTOM BAR WITH MESSAGE BOX, BEAUTY ICON + SINGLE MENU ICON FOR CAM/MIC/FLIP -->
   <div class="live-bottom-bar" onclick="event.stopPropagation()">
     <input id="liveChatInput" type="text" class="live-chat-input" placeholder="Say something..." onkeydown="if(event.key==='Enter') sendLiveChat()" />
     <button type="button" class="round-ctrl" onclick="sendLiveChat()">➤</button>
@@ -1659,27 +1570,12 @@
 
 <!-- BOTTOM NAV -->
 <div id="bottomNavBar" class="bottom-nav">
-  <div class="nav-item active" id="nav-homeScreen" onclick="switchTab('homeScreen')">
-    <span style="font-size:19px;">🏠</span>
-    <span>Show</span>
-  </div>
-  <div class="nav-item" id="nav-callsScreen" onclick="switchTab('callsScreen')">
-    <span style="font-size:19px;">📹</span>
-    <span>1-on-1</span>
-  </div>
+  <div class="nav-item active" id="nav-homeScreen" onclick="switchTab('homeScreen')"><span style="font-size:19px;">🏠</span><span>Show</span></div>
+  <div class="nav-item" id="nav-callsScreen" onclick="switchTab('callsScreen')"><span style="font-size:19px;">📹</span><span>1-on-1</span></div>
   <div class="go-live-btn" onclick="openPreLive()">+</div>
-  <div class="nav-item" id="nav-inboxScreen" onclick="switchTab('inboxScreen')">
-    <span id="navInboxRedCount" class="red-badge">2</span>
-    <span style="font-size:19px;">💬</span>
-    <span>Inbox</span>
-  </div>
-  <div class="nav-item" id="nav-profileScreen" onclick="switchTab('profileScreen')">
-    <span id="navProfileRedCount" class="red-badge">2</span>
-    <span style="font-size:19px;">👤</span>
-    <span>Profile</span>
-  </div>
+  <div class="nav-item" id="nav-inboxScreen" onclick="switchTab('inboxScreen')"><span id="navInboxRedCount" class="red-badge">2</span><span style="font-size:19px;">💬</span><span>Inbox</span></div>
+  <div class="nav-item" id="nav-profileScreen" onclick="switchTab('profileScreen')"><span id="navProfileRedCount" class="red-badge">2</span><span style="font-size:19px;">👤</span><span>Profile</span></div>
 </div>
-
 <script>
   const WELCOME_BONUS_COINS = 30;
   const HOST_PAYOUT_SHARE = 0.5;
@@ -1697,15 +1593,34 @@
     appName: 'Maja Live'
   };
 
+  // LIGHTWEIGHT TEST / SAMPLE LOOP VIDEOS FOR SOLO, PK, PARTY & 1-ON-1 CALL
+  const SAMPLE_VIDEOS = [
+    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
+    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'
+  ];
+
+  // CUSTOM DARK-MODE TOAST (REPLACES BROWSER ALERTS)
+  let appToastTimer = null;
+  function showToast(msg) {
+    const t = document.getElementById('appToast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(appToastTimer);
+    appToastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+  }
+
   function verifyOwnerPin() {
     const val = document.getElementById('ownerPinInput').value.trim();
-    if (!val) { alert('Enter Owner PIN'); return; }
+    if (!val) { showToast('Enter Owner PIN'); return; }
     const secretKey = [55, 56, 54, 48].map(c => String.fromCharCode(c)).join('');
     if (val === secretKey) {
       document.getElementById('ownerPinInput').value = '';
       loginOwner();
     } else {
-      alert('❌ Invalid Owner PIN');
+      showToast('❌ Invalid Owner PIN');
     }
   }
 
@@ -1717,11 +1632,16 @@
   let sessionGiftContributors = [];
   let withdrawalHistory = [];
   let safetyReportsLog = [];
-  let selectedReportReason = '18+ Nudity / Vulgar Content';
+  let selectedReportReason = 'Inappropriate / Adult Content';
   let currentRoomFilter = 'ALL';
+  let currentRoomObj = null;
+  let roomHostGemsDisplay = 0;
   let ephemeralHideTimeout = null;
   let selectedInviteFriendName = 'Sophia';
   let activeStatMetricTitle = 'Earnings';
+  let callMicMuted = false;
+  let pkTimerInterval = null;
+  let pkTimeLeft = 300;
 
   let beautyTabMode = 'beauty';
   let selectedBeautyControl = 'Buffing';
@@ -1799,99 +1719,31 @@
 
   function buildCrownSvgByStyle(style, gid, goldId, c1, c2, c3) {
     if (style === 'none') return '';
-    if (style === 'tiara') {
-      return `<path d="M38 14 L36 7 L44 11 L50 5 L56 11 L64 7 L62 14 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
-    }
-    if (style === 'spike') {
-      return `<path d="M34 15 L31 3 L41 11 L50 1 L59 11 L69 3 L66 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
-    }
-    if (style === 'halo') {
-      return `<ellipse cx="50" cy="8" rx="18" ry="4" fill="none" stroke="url(#${goldId})" stroke-width="2.2"/>
-              <path d="M36 15 L35 8 L43 12 L50 6 L57 12 L65 8 L64 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
-    }
-    if (style === 'royal3') {
-      return `<path d="M34 15 L31 4 L42 11 L50 1 L58 11 L69 4 L66 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/>
-              <circle cx="50" cy="1" r="2" fill="#fff"/><circle cx="31" cy="4" r="1.5" fill="#fff"/><circle cx="69" cy="4" r="1.5" fill="#fff"/>`;
-    }
-    if (style === 'gem') {
-      return `<path d="M33 15 L30 4 L40 11 L45 3 L50 10 L55 3 L60 11 L70 4 L67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/>
-              <polygon points="50,9 53,12 50,15 47,12" fill="${c2}"/>`;
-    }
-    if (style === 'royal5') {
-      return `<path d="M31 15 L27 5 L37 11 L43 2 L50 10 L57 2 L63 11 L73 5 L69 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/>
-              <rect x="31" y="13.5" width="38" height="3" rx="1.5" fill="${c2}"/>`;
-    }
-    if (style === 'knight') {
-      return `<path d="M34 15 L32 4 L42 10 L50 2 L58 10 L68 4 L66 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/>
-              <rect x="34" y="13" width="32" height="3.5" rx="1" fill="${c3}" stroke="${c1}" stroke-width="0.6"/>`;
-    }
-    if (style === 'flameCrown') {
-      return `<path d="M33 15 C30 8 28 3 32 1 C35 6 38 9 41 11 C42 5 45 1 50 0 C55 1 58 5 59 11 C62 9 65 6 68 1 C72 3 70 8 67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/>
-              <circle cx="50" cy="11" r="2.2" fill="#f43f5e"/>`;
-    }
-    if (style === 'angelCrown') {
-      return `<path d="M33 15 L30 4 L41 11 L50 1 L59 11 L70 4 L67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.9"/>
-              <circle cx="50" cy="1" r="2.2" fill="#38bdf8"/><circle cx="50" cy="11" r="2" fill="#fff"/>`;
-    }
-    if (style === 'darkCrown') {
-      return `<path d="M32 15 L28 3 L39 11 L50 0 L61 11 L72 3 L68 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/>
-              <polygon points="50,7 53.5,11.5 50,15 46.5,11.5" fill="#a5b4fc"/>`;
-    }
-    if (style === 'sovereign') {
-      return `<path d="M32 15 L29 3 L40 11 L50 0 L60 11 L71 3 L68 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.9"/>
-              <rect x="32" y="13.5" width="36" height="3.5" rx="1.5" fill="#f59e0b" stroke="#fff" stroke-width="0.6"/>
-              <circle cx="50" cy="0" r="2.4" fill="#fff"/>`;
-    }
-    return `<path d="M30 15 L26 2 L38 10 L44 1 L50 9 L56 1 L62 10 L74 2 L70 15 Z" fill="url(#${goldId})" stroke="#fff" stroke-width="0.95"/>
-            <rect x="30" y="13" width="40" height="4" rx="2" fill="url(#${gid})" stroke="#fff" stroke-width="0.7"/>
-            <circle cx="50" cy="1" r="2.5" fill="#fff"/><circle cx="26" cy="2" r="2" fill="#fde047"/><circle cx="74" cy="2" r="2" fill="#fde047"/>`;
+    if (style === 'tiara') return `<path d="M38 14 L36 7 L44 11 L50 5 L56 11 L64 7 L62 14 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    if (style === 'spike') return `<path d="M34 15 L31 3 L41 11 L50 1 L59 11 L69 3 L66 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    if (style === 'halo') return `<ellipse cx="50" cy="8" rx="18" ry="4" fill="none" stroke="url(#${goldId})" stroke-width="2.2"/><path d="M36 15 L35 8 L43 12 L50 6 L57 12 L65 8 L64 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
+    if (style === 'royal3') return `<path d="M34 15 L31 4 L42 11 L50 1 L58 11 L69 4 L66 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/><circle cx="50" cy="1" r="2" fill="#fff"/><circle cx="31" cy="4" r="1.5" fill="#fff"/><circle cx="69" cy="4" r="1.5" fill="#fff"/>`;
+    if (style === 'gem') return `<path d="M33 15 L30 4 L40 11 L45 3 L50 10 L55 3 L60 11 L70 4 L67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/><polygon points="50,9 53,12 50,15 47,12" fill="${c2}"/>`;
+    if (style === 'royal5') return `<path d="M31 15 L27 5 L37 11 L43 2 L50 10 L57 2 L63 11 L73 5 L69 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/><rect x="31" y="13.5" width="38" height="3" rx="1.5" fill="${c2}"/>`;
+    if (style === 'knight') return `<path d="M34 15 L32 4 L42 10 L50 2 L58 10 L68 4 L66 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/><rect x="34" y="13" width="32" height="3.5" rx="1" fill="${c3}" stroke="${c1}" stroke-width="0.6"/>`;
+    if (style === 'flameCrown') return `<path d="M33 15 C30 8 28 3 32 1 C35 6 38 9 41 11 C42 5 45 1 50 0 C55 1 58 5 59 11 C62 9 65 6 68 1 C72 3 70 8 67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.85"/><circle cx="50" cy="11" r="2.2" fill="#f43f5e"/>`;
+    if (style === 'angelCrown') return `<path d="M33 15 L30 4 L41 11 L50 1 L59 11 L70 4 L67 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.9"/><circle cx="50" cy="1" r="2.2" fill="#38bdf8"/><circle cx="50" cy="11" r="2" fill="#fff"/>`;
+    if (style === 'darkCrown') return `<path d="M32 15 L28 3 L39 11 L50 0 L61 11 L72 3 L68 15 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/><polygon points="50,7 53.5,11.5 50,15 46.5,11.5" fill="#a5b4fc"/>`;
+    if (style === 'sovereign') return `<path d="M32 15 L29 3 L40 11 L50 0 L60 11 L71 3 L68 15 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.9"/><rect x="32" y="13.5" width="36" height="3.5" rx="1.5" fill="#f59e0b" stroke="#fff" stroke-width="0.6"/><circle cx="50" cy="0" r="2.4" fill="#fff"/>`;
+    return `<path d="M30 15 L26 2 L38 10 L44 1 L50 9 L56 1 L62 10 L74 2 L70 15 Z" fill="url(#${goldId})" stroke="#fff" stroke-width="0.95"/><rect x="30" y="13" width="40" height="4" rx="2" fill="url(#${gid})" stroke="#fff" stroke-width="0.7"/><circle cx="50" cy="1" r="2.5" fill="#fff"/><circle cx="26" cy="2" r="2" fill="#fde047"/><circle cx="74" cy="2" r="2" fill="#fde047"/>`;
   }
 
   function buildCrestSvgByStyle(style, levelNum, gid, goldId, c1, c2, c3) {
-    if (style === 'star') {
-      return `<polygon points="50,75 53.2,82.5 61.5,83 55,88.2 57,96 50,91.8 43,96 45,88.2 38.5,83 46.8,82.5" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/>
-              <text x="50" y="88.5" text-anchor="middle" fill="#090b12" font-size="6.2" font-weight="900" font-family="sans-serif">L${levelNum}</text>`;
-    }
-    if (style === 'pill') {
-      return `<rect x="32" y="81" width="36" height="12" rx="6" fill="#0d0f18" stroke="url(#${gid})" stroke-width="1.5"/>
-              <text x="50" y="89.5" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
-    }
-    if (style === 'diamond') {
-      return `<polygon points="50,74 63,85 50,98 37,85" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/>
-              <text x="50" y="87.5" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
-    }
-    if (style === 'hex') {
-      return `<polygon points="36,78 50,73 64,78 62,92 50,98 38,92" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/>
-              <text x="50" y="88" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
-    }
-    if (style === 'shield') {
-      return `<path d="M38 75 L50 71 L62 75 L60 89 C59 95 50 99 50 99 C50 99 41 95 40 89 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/>
-              <text x="50" y="88" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
-    }
-    if (style === 'starShield') {
-      return `<path d="M37 75 L50 71 L63 75 L61 89 C60 95 50 99.5 50 99.5 C50 99.5 40 95 39 89 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/>
-              <polygon points="50,74 51.8,78 56,78 52.6,80.5 53.8,84.5 50,82 46.2,84.5 47.4,80.5 44,78 48.2,78" fill="#fde047"/>
-              <text x="50" y="92.5" text-anchor="middle" fill="#fff" font-size="7" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
-    }
-    if (style === 'boltShield') {
-      return `<path d="M34 83 L21 80 L24 87 L20 93 L35 91 Z M66 83 L79 80 L76 87 L80 93 L65 91 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.7"/>
-              <path d="M38 74 L50 70 L62 74 L60 88.5 C59 95 50 99 50 99 C50 99 41 95 40 88.5 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.15"/>
-              <polygon points="51,73 46,81 50,81 48,87 55,79 51,79" fill="#fde047"/>
-              <text x="50" y="94.5" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
-    }
-    if (style === 'ironShield') {
-      return `<path d="M37 74 L50 70 L63 74 L61 89 C60 95 50 99 50 99 C50 99 40 95 39 89 Z" fill="url(#${gid})" stroke="#fff" stroke-width="1.1"/>
-              <rect x="42" y="76" width="16" height="6" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.7"/>
-              <text x="50" y="91" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
-    }
-    if (style === 'rubyGem' || style === 'sapphireGem' || style === 'blackDiamond') {
-      return `<polygon points="50,72 64,82 58,98 42,98 36,82" fill="url(#${gid})" stroke="#fff" stroke-width="1.1"/>
-              <text x="50" y="88.5" text-anchor="middle" fill="#fff" font-size="7.3" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
-    }
-    return `<path d="M33 83 L18 79 L23 87 L18 94 L35 92 Z M67 83 L82 79 L77 87 L82 94 L65 92 Z" fill="url(#${goldId})" stroke="#fff" stroke-width="0.75"/>
-            <path d="M37 74 L50 69 L63 74 L61 89.5 C60 95.5 50 100 50 100 C50 100 40 95.5 39 89.5 Z" fill="url(#${gid})" stroke="#fde047" stroke-width="1.2"/>
-            <polygon points="50,72 52.2,76.5 57,76.5 53.2,79.5 54.6,84 50,81 45.4,84 46.8,79.5 43,76.5 47.8,76.5" fill="#fef08a"/>
-            <text x="50" y="93.5" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    if (style === 'star') return `<polygon points="50,75 53.2,82.5 61.5,83 55,88.2 57,96 50,91.8 43,96 45,88.2 38.5,83 46.8,82.5" fill="url(#${gid})" stroke="${c1}" stroke-width="0.9"/><text x="50" y="88.5" text-anchor="middle" fill="#090b12" font-size="6.2" font-weight="900" font-family="sans-serif">L${levelNum}</text>`;
+    if (style === 'pill') return `<rect x="32" y="81" width="36" height="12" rx="6" fill="#0d0f18" stroke="url(#${gid})" stroke-width="1.5"/><text x="50" y="89.5" text-anchor="middle" fill="#fff" font-size="7.5" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    if (style === 'diamond') return `<polygon points="50,74 63,85 50,98 37,85" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/><text x="50" y="87.5" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    if (style === 'hex') return `<polygon points="36,78 50,73 64,78 62,92 50,98 38,92" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/><text x="50" y="88" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    if (style === 'shield') return `<path d="M38 75 L50 71 L62 75 L60 89 C59 95 50 99 50 99 C50 99 41 95 40 89 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/><text x="50" y="88" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    if (style === 'starShield') return `<path d="M37 75 L50 71 L63 75 L61 89 C60 95 50 99.5 50 99.5 C50 99.5 40 95 39 89 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.1"/><polygon points="50,74 51.8,78 56,78 52.6,80.5 53.8,84.5 50,82 46.2,84.5 47.4,80.5 44,78 48.2,78" fill="#fde047"/><text x="50" y="92.5" text-anchor="middle" fill="#fff" font-size="7" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    if (style === 'boltShield') return `<path d="M34 83 L21 80 L24 87 L20 93 L35 91 Z M66 83 L79 80 L76 87 L80 93 L65 91 Z" fill="url(#${goldId})" stroke="${c1}" stroke-width="0.7"/><path d="M38 74 L50 70 L62 74 L60 88.5 C59 95 50 99 50 99 C50 99 41 95 40 88.5 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="1.15"/><polygon points="51,73 46,81 50,81 48,87 55,79 51,79" fill="#fde047"/><text x="50" y="94.5" text-anchor="middle" fill="#fff" font-size="6.8" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    if (style === 'ironShield') return `<path d="M37 74 L50 70 L63 74 L61 89 C60 95 50 99 50 99 C50 99 40 95 39 89 Z" fill="url(#${gid})" stroke="#fff" stroke-width="1.1"/><rect x="42" y="76" width="16" height="6" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="0.7"/><text x="50" y="91" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    if (style === 'rubyGem' || style === 'sapphireGem' || style === 'blackDiamond') return `<polygon points="50,72 64,82 58,98 42,98 36,82" fill="url(#${gid})" stroke="#fff" stroke-width="1.1"/><text x="50" y="88.5" text-anchor="middle" fill="#fff" font-size="7.3" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
+    return `<path d="M33 83 L18 79 L23 87 L18 94 L35 92 Z M67 83 L82 79 L77 87 L82 94 L65 92 Z" fill="url(#${goldId})" stroke="#fff" stroke-width="0.75"/><path d="M37 74 L50 69 L63 74 L61 89.5 C60 95.5 50 100 50 100 C50 100 40 95.5 39 89.5 Z" fill="url(#${gid})" stroke="#fde047" stroke-width="1.2"/><polygon points="50,72 52.2,76.5 57,76.5 53.2,79.5 54.6,84 50,81 45.4,84 46.8,79.5 43,76.5 47.8,76.5" fill="#fef08a"/><text x="50" y="93.5" text-anchor="middle" fill="#fff" font-size="7.2" font-weight="900" font-family="sans-serif">Lv.${levelNum}</text>`;
   }
 
   function buildDpSvgRing(tierObj, levelNum) {
@@ -1900,63 +1752,30 @@
     const glossId = 'gl_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
     const goldId = 'au_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
     const sid = 'sh_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
-
     const wingSvg = buildWingSvgByStyle(tierObj.wingStyle, gid, glossId, tierObj.c1);
     const topCrown = buildCrownSvgByStyle(tierObj.crownStyle, gid, goldId, tierObj.c1, tierObj.c2, tierObj.c3);
     const bottomCrest = buildCrestSvgByStyle(tierObj.crestStyle, levelNum, gid, goldId, tierObj.c1, tierObj.c2, tierObj.c3);
-
     let ringExtra = '';
-    if (tierObj.ringStyle === 'dashed') {
-      ringExtra = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${tierObj.c1}" stroke-width="1.6" stroke-dasharray="5 3"/>`;
-    } else if (tierObj.ringStyle === 'double') {
-      ringExtra = `<circle cx="50" cy="50" r="42" fill="none" stroke="url(#${gid})" stroke-width="1.5"/>
-                   <circle cx="50" cy="50" r="36.5" fill="none" stroke="#fff" stroke-width="1"/>`;
-    } else if (tierObj.ringStyle === 'studded') {
-      ringExtra = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 7" stroke-linecap="round"/>
-                   <circle cx="50" cy="50" r="36.5" fill="none" stroke="url(#${glossId})" stroke-width="1"/>`;
-    } else {
-      ringExtra = `<circle cx="50" cy="50" r="36.5" fill="none" stroke="url(#${glossId})" stroke-width="1.1"/>`;
-    }
-
+    if (tierObj.ringStyle === 'dashed') ringExtra = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="${tierObj.c1}" stroke-width="1.6" stroke-dasharray="5 3"/>`;
+    else if (tierObj.ringStyle === 'double') ringExtra = `<circle cx="50" cy="50" r="42" fill="none" stroke="url(#${gid})" stroke-width="1.5"/><circle cx="50" cy="50" r="36.5" fill="none" stroke="#fff" stroke-width="1"/>`;
+    else if (tierObj.ringStyle === 'studded') ringExtra = `<circle cx="50" cy="50" r="39.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 7" stroke-linecap="round"/><circle cx="50" cy="50" r="36.5" fill="none" stroke="url(#${glossId})" stroke-width="1"/>`;
+    else ringExtra = `<circle cx="50" cy="50" r="36.5" fill="none" stroke="url(#${glossId})" stroke-width="1.1"/>`;
     const sparklesSvg = tierObj.tier >= 4 ? `
-      <g class="svg-sparkle-twinkle" style="transform-origin:10px 24px;">
-        <polygon points="10,19 11.4,22.6 15,24 11.4,25.4 10,29 8.6,25.4 5,24 8.6,22.6" fill="#fff"/>
-      </g>
-      <g class="svg-sparkle-twinkle2" style="transform-origin:90px 22px;">
-        <polygon points="90,17 91.4,20.6 95,22 91.4,23.4 90,27 88.6,23.4 85,22 88.6,20.6" fill="${tierObj.c1}"/>
-      </g>` : '';
-
+      <g class="svg-sparkle-twinkle" style="transform-origin:10px 24px;"><polygon points="10,19 11.4,22.6 15,24 11.4,25.4 10,29 8.6,25.4 5,24 8.6,22.6" fill="#fff"/></g>
+      <g class="svg-sparkle-twinkle2" style="transform-origin:90px 22px;"><polygon points="90,17 91.4,20.6 95,22 91.4,23.4 90,27 88.6,23.4 85,22 88.6,20.6" fill="${tierObj.c1}"/></g>` : '';
     return `
       <svg viewBox="-12 -8 124 118" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible;">
         <defs>
-          <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="${tierObj.c1}"/>
-            <stop offset="45%" stop-color="${tierObj.c2}"/>
-            <stop offset="100%" stop-color="${tierObj.c3}"/>
-          </linearGradient>
-          <linearGradient id="${glossId}" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
-            <stop offset="50%" stop-color="#ffffff" stop-opacity="0.1"/>
-            <stop offset="100%" stop-color="#000000" stop-opacity="0.45"/>
-          </linearGradient>
-          <linearGradient id="${goldId}" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#fef9c3"/>
-            <stop offset="50%" stop-color="#f59e0b"/>
-            <stop offset="100%" stop-color="#78350f"/>
-          </linearGradient>
-          <filter id="${sid}" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="${tierObj.c2}" flood-opacity="0.5"/>
-            <feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000" flood-opacity="0.9"/>
-          </filter>
+          <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${tierObj.c1}"/><stop offset="45%" stop-color="${tierObj.c2}"/><stop offset="100%" stop-color="${tierObj.c3}"/></linearGradient>
+          <linearGradient id="${glossId}" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="#000000" stop-opacity="0.45"/></linearGradient>
+          <linearGradient id="${goldId}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="50%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+          <filter id="${sid}" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="${tierObj.c2}" flood-opacity="0.5"/><feDropShadow dx="0" dy="2" stdDeviation="1.8" flood-color="#000" flood-opacity="0.9"/></filter>
         </defs>
         <g filter="url(#${sid})">
           <g class="svg-wing-pulse">${wingSvg}</g>
           <circle cx="50" cy="50" r="39.5" fill="none" stroke="${tierObj.c3}" stroke-width="6"/>
           <circle cx="50" cy="50" r="39.5" fill="none" stroke="url(#${gid})" stroke-width="4.2"/>
-          ${ringExtra}
-          ${topCrown}
-          ${bottomCrest}
-          ${sparklesSvg}
+          ${ringExtra}${topCrown}${bottomCrest}${sparklesSvg}
         </g>
       </svg>`;
   }
@@ -1964,23 +1783,9 @@
   function buildInlineLevelPillSvg(tierObj, levelNum) {
     if (!tierObj || levelNum <= 0) return '';
     const gid = 'p3d_' + tierObj.tier + '_' + Math.floor(Math.random() * 9999);
-    const wingPath = tierObj.wingStyle !== 'none'
-      ? `<path d="M13 13 L1 6 L5 12 L0 15 L13 18 Z M67 13 L79 6 L75 12 L80 15 L67 18 Z" fill="url(#${gid})"/>`
-      : '';
+    const wingPath = tierObj.wingStyle !== 'none' ? `<path d="M13 13 L1 6 L5 12 L0 15 L13 18 Z M67 13 L79 6 L75 12 L80 15 L67 18 Z" fill="url(#${gid})"/>` : '';
     const iconMark = tierObj.crownStyle === 'none' ? '★' : '👑';
-    return `
-      <span class="svg-inline-badge" title="${tierObj.name}">
-        <svg width="68" height="22" viewBox="0 0 80 24" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stop-color="${tierObj.c1}"/><stop offset="55%" stop-color="${tierObj.c2}"/><stop offset="100%" stop-color="${tierObj.c3}"/>
-            </linearGradient>
-          </defs>
-          ${wingPath}
-          <rect x="11" y="3.5" width="58" height="17" rx="8.5" fill="#121420" stroke="url(#${gid})" stroke-width="1.7"/>
-          <text x="40" y="15" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900" font-family="sans-serif">${iconMark} Lv.${levelNum}</text>
-        </svg>
-      </span>`;
+    return `<span class="svg-inline-badge" title="${tierObj.name}"><svg width="68" height="22" viewBox="0 0 80 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${tierObj.c1}"/><stop offset="55%" stop-color="${tierObj.c2}"/><stop offset="100%" stop-color="${tierObj.c3}"/></linearGradient></defs>${wingPath}<rect x="11" y="3.5" width="58" height="17" rx="8.5" fill="#121420" stroke="url(#${gid})" stroke-width="1.7"/><text x="40" y="15" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900" font-family="sans-serif">${iconMark} Lv.${levelNum}</text></svg></span>`;
   }
 
   const GIFTS = [
@@ -1998,17 +1803,19 @@
     { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3 }
   ];
 
-  const BLOCKED_WORDS = [
-    'fuck','fucking','shit','bitch','asshole','bastard','dick','cock','pussy',
-    'boobs','tits','nude','nudes','naked','sex','porn','xxx','whore','slut',
-    'madarchod','bhenchod','bhosdike','chutiya','gandu','randi','harami','kamina'
+  // ENCODED CHAT MODERATION FILTER LIST
+  const FILTER_TOKENS = [
+    'ZnVjaw==','ZnVja2luZw==','c2hpdA==','Yml0Y2g=','YXNzaG9sZQ==','YmFzdGFyZA==','ZGljaw==','Y29jaw==','cHVzc3k=',
+    'Ym9vYnM=','dGl0cw==','bnVkZQ==','bnVkZXM=','bmFrZWQ=','c2V4','cG9ybg==','eHh4','d2hvcmU=','c2x1dA==',
+    'bWFkYXJjaG9k','YmhlbmNob2Q=','Ymhvc2Rpa2U=','Y2h1dGl5YQ==','Z2FuZHU=','cmFuZGk=','aGFyYW1p','a2FtaW5h'
   ];
+  const BLOCKED_WORDS = FILTER_TOKENS.map(tok => { try { return atob(tok); } catch (e) { return ''; } }).filter(Boolean);
 
   const SAMPLE_ROOMS = [
-    { id: 1, host: 'Sophia', country: 'United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', notice: 'Dance & music live everyday!', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50 },
-    { id: 2, host: 'Aarav', country: 'India', mode: 'PK', viewers: 1290, target: '1v1 PK Match', notice: '1v1 PK Battle — Support me!', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai', tierIdx: 9, lv: 38 },
-    { id: 3, host: 'Layla', country: 'UAE', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', notice: 'Chill chat & party room!', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host', tierIdx: 6, lv: 26 },
-    { id: 4, host: 'Chloe', country: 'United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', notice: 'VIP Lounge — Welcome!', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host', tierIdx: 4, lv: 18 }
+    { id: 1, host: 'Sophia', country: 'United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', notice: 'Dance & music live everyday!', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50, videoUrl: SAMPLE_VIDEOS[0], hostGems: 142500 },
+    { id: 2, host: 'Aarav', country: 'India', mode: 'PK', viewers: 1290, target: '1v1 PK Match', notice: '1v1 PK Battle — Support me!', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai', tierIdx: 9, lv: 38, videoUrl: SAMPLE_VIDEOS[1], hostGems: 98200 },
+    { id: 3, host: 'Layla', country: 'UAE', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', notice: 'Chill chat & party room!', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host', tierIdx: 6, lv: 26, videoUrl: SAMPLE_VIDEOS[2], hostGems: 76400 },
+    { id: 4, host: 'Chloe', country: 'United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', notice: 'VIP Lounge — Welcome!', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host', tierIdx: 4, lv: 18, videoUrl: SAMPLE_VIDEOS[3], hostGems: 54100 }
   ];
 
   const SAMPLE_FAMILIES = [
@@ -2035,23 +1842,12 @@
     bio: 'Global Live Host on Maja Live', country: 'India',
     screenNotice: '',
     photoDataUrl: '', isOwner: false,
-    paidCoins: 0,
-    freeBonusCoins: 0,
-    coins: 0,
-    totalRechargedCoins: 0,
-    gems: 0,
-    lifetimeGems: 0,
-    liveSeconds: 0,
-    autoTranslate: true,
-    fansList: ['Sophia', 'Aarav', 'Riya'],
-    newFansUnread: 2,
-    followingList: ['Sophia', 'Layla'],
-    blockedUsers: [],
-    agencyJoinedHosts: [],
-    agencyGems: 0,
-    agencyClaimedTotal: 0,
-    joinedFamilyId: 1,
-    myCreatedFamily: null,
+    paidCoins: 0, freeBonusCoins: 0, coins: 0, totalRechargedCoins: 0,
+    gems: 0, lifetimeGems: 0, liveSeconds: 0, autoTranslate: true,
+    fansList: ['Sophia', 'Aarav', 'Riya'], newFansUnread: 2,
+    followingList: ['Sophia', 'Layla'], blockedUsers: [],
+    agencyJoinedHosts: [], agencyGems: 0, agencyClaimedTotal: 0,
+    joinedFamilyId: 1, myCreatedFamily: null,
     myMoments: [
       { id: 101, type: 'emoji', icon: '🌅', caption: 'First day on Maja Live!', likes: 24, owner: 'Me' },
       { id: 102, type: 'emoji', icon: '🎤', caption: 'Late night singing session', likes: 41, owner: 'Me' }
@@ -2074,12 +1870,10 @@
       { id: 3, occupied: false, name: 'Audio 3', icon: '🎤' },
       { id: 4, occupied: false, name: 'Audio 4', icon: '🎤' }
     ],
-    wishConfirmed: false,
-    pendingWishGift: GIFTS[5],
+    wishConfirmed: false, pendingWishGift: GIFTS[5],
     targetGift: GIFTS[5], targetQty: 1, targetReceived: 0,
     premiumLocked: false, premiumEntryGift: GIFTS[5], sheetPurpose: 'SEND',
-    isHostOwnRoom: true,
-    camOn: true, micOn: true,
+    isHostOwnRoom: true, camOn: true, micOn: true,
     facingMode: 'user', stream: null, timerInterval: null, viewersCount: 128,
     pkMyScore: 0, pkRivalScore: 120
   };
@@ -2103,22 +1897,13 @@
     try {
       syncTotalCoins();
       localStorage.setItem('maja_live_wallet_v2', JSON.stringify({
-        userName: state.userName,
-        bio: state.bio,
-        country: stripCountryFlags(state.country),
-        gender: state.gender,
-        screenNotice: state.screenNotice,
-        paidCoins: state.paidCoins,
-        freeBonusCoins: state.freeBonusCoins,
-        totalRechargedCoins: state.totalRechargedCoins,
-        gems: state.gems,
-        lifetimeGems: state.lifetimeGems,
-        agencyGems: state.agencyGems,
-        agencyClaimedTotal: state.agencyClaimedTotal,
-        agencyJoinedHosts: state.agencyJoinedHosts,
-        blockedUsers: state.blockedUsers,
-        safetyReportsLog,
-        withdrawalHistory
+        userName: state.userName, bio: state.bio, country: stripCountryFlags(state.country),
+        gender: state.gender, screenNotice: state.screenNotice,
+        paidCoins: state.paidCoins, freeBonusCoins: state.freeBonusCoins,
+        totalRechargedCoins: state.totalRechargedCoins, gems: state.gems,
+        lifetimeGems: state.lifetimeGems, agencyGems: state.agencyGems,
+        agencyClaimedTotal: state.agencyClaimedTotal, agencyJoinedHosts: state.agencyJoinedHosts,
+        blockedUsers: state.blockedUsers, safetyReportsLog, withdrawalHistory
       }));
     } catch (e) {}
   }
@@ -2219,8 +2004,7 @@
         <span class="payout-money-txt">${formatGemMoney(d)}</span>
         <span class="payout-swap-icon">⇄</span>
         <span class="payout-diamond-pill">💎 ${d.toLocaleString()}</span>
-      </div>
-    `).join('');
+      </div>`).join('');
   }
 
   setTimeout(() => {
@@ -2271,6 +2055,7 @@
     document.getElementById('loginModal').classList.add('hidden');
     updateProfileUI();
     renderAgencyDashboardUI();
+    showToast('👑 Welcome back, App Owner!');
   }
 
   function updateDetectedContest() {
@@ -2281,17 +2066,16 @@
   function finishProfileSetup() {
     const name = document.getElementById('setupNameInput').value.trim();
     const dob = document.getElementById('setupDobInput').value;
-    if (!name) { alert('Please enter your Name first.'); return; }
+    if (!name) { showToast('Please enter your Name first.'); return; }
     if (dob) {
       const age = Math.floor((Date.now() - new Date(dob).getTime()) / (365.25 * 24 * 3600 * 1000));
-      if (age < 18) { alert('You must be 18+ years old to register.'); return; }
+      if (age < 18) { showToast('You must be 18+ years old to register.'); return; }
       state.dob = dob;
     }
     state.userName = name;
     state.gender = document.getElementById('setupGenderInput').value;
     state.country = stripCountryFlags(document.getElementById('setupCountryInput').value);
     document.getElementById('profileSetupModal').classList.add('hidden');
-
     syncTotalCoins();
     saveStateToStorage();
     const alreadyClaimedOnDevice = localStorage.getItem('maja_device_bonus_claimed') === 'true';
@@ -2300,7 +2084,7 @@
       document.getElementById('welcomeBonusModal').classList.remove('hidden');
     } else {
       updateProfileUI();
-      alert('ℹ️ Welcome Free Coins have already been claimed on this device.');
+      showToast('ℹ️ Welcome Free Coins already claimed on this device.');
     }
   }
 
@@ -2308,7 +2092,6 @@
     document.getElementById('welcomeBonusModal').classList.add('hidden');
     document.getElementById('processingModal').classList.remove('hidden');
     localStorage.setItem('maja_device_bonus_claimed', 'true');
-
     setTimeout(() => {
       document.getElementById('processingModal').classList.add('hidden');
       state.freeBonusCoins += WELCOME_BONUS_COINS;
@@ -2333,16 +2116,8 @@
       const spanLv = nextTier.maxLv - activeTier.minLv + 1;
       const offset = Math.floor(((r - activeTier.minCoins) / spanCoins) * spanLv);
       level = Math.min(activeTier.maxLv, activeTier.minLv + offset);
-    } else {
-      level = 50;
-    }
-    return {
-      level,
-      tierObj: activeTier,
-      frame: activeTier.frame,
-      badgeHtml: buildInlineLevelPillSvg(activeTier, level),
-      entryType: activeTier.entryType
-    };
+    } else level = 50;
+    return { level, tierObj: activeTier, frame: activeTier.frame, badgeHtml: buildInlineLevelPillSvg(activeTier, level), entryType: activeTier.entryType };
   }
 
   function render13TiersCatalog() {
@@ -2357,15 +2132,13 @@
           </div>
           <div>
             <div style="font-size:13px;font-weight:800;color:#fff;display:flex;align-items:center;gap:6px;">
-              <span>${t.name}</span>
-              ${buildInlineLevelPillSvg(t, t.minLv)}
+              <span>${t.name}</span>${buildInlineLevelPillSvg(t, t.minLv)}
             </div>
             <div style="font-size:10px;color:var(--muted);margin-top:3px;">Lv.${t.minLv}${t.maxLv < 99 && t.maxLv !== t.minLv ? ' – Lv.' + t.maxLv : ''} • ${t.minCoins.toLocaleString()}+ Coins</div>
           </div>
         </div>
-        <button type="button" class="icon-pill" style="font-size:11px;background:linear-gradient(135deg,#f59e0b,#ea580c);border:none;box-shadow:0 2px 10px rgba(245,158,11,0.4);" onclick="previewEntryEffect('${t.entryType}')">▶️ Entry</button>
-      </div>
-    `).join('');
+        <button type="button" class="icon-pill" style="font-size:11px;background:linear-gradient(135deg,#f59e0b,#ea580c);border:none;" onclick="previewEntryEffect('${t.entryType}')">▶️ Entry</button>
+      </div>`).join('');
   }
 
   function renderExpandedCoinPacks() {
@@ -2387,8 +2160,7 @@
         <div style="font-size:14px;font-weight:900;color:var(--gold);margin-top:4px;">🪙 ${p.coins.toLocaleString()}</div>
         <div style="font-size:26px;margin:4px 0;">${p.icon}</div>
         <div class="tango-price-btn" style="${p.hot ? 'background:var(--pink);' : ''}">${formatCoinPrice(p.coins)}</div>
-      </div>
-    `).join('');
+      </div>`).join('');
   }
 
   function openCoinStoreModal() {
@@ -2413,16 +2185,16 @@
     updateProfileUI();
     document.getElementById('storeModalCoins').textContent = state.coins.toLocaleString();
     const newTier = getUserTierInfo();
-    alert(`✅ Payment of ${formatCoinPrice(coinsAdded)} Successful!\n+${coinsAdded.toLocaleString()} Paid Coins added to your wallet.`);
+    showToast(`✅ +${coinsAdded.toLocaleString()} Paid Coins added (${formatCoinPrice(coinsAdded)})`);
     if (newTier.level > prevTier) {
-      alert(`🎉 LEVEL UP! You are now Lv.${newTier.level} (${newTier.tierObj.name})!`);
+      setTimeout(() => showToast(`🎉 LEVEL UP! Now Lv.${newTier.level} (${newTier.tierObj.name})`), 1500);
     }
     openCoinStoreModal();
   }
 
   function buyCustomCoinsAmount() {
     const val = parseInt(document.getElementById('customCoinsTopupInput').value, 10);
-    if (!val || val < 50) { alert('⚠️ Minimum custom top-up is 50 Coins.'); return; }
+    if (!val || val < 50) { showToast('⚠️ Minimum custom top-up is 50 Coins.'); return; }
     document.getElementById('customCoinsTopupInput').value = '';
     buyCoinPack(val);
   }
@@ -2437,9 +2209,8 @@
   function handleCreateFamilyClick() {
     const lv = getUserTierInfo().level;
     if (lv < 5) {
-      if (confirm(`🔒 Level 5 Required!\n\nYou are currently Level ${lv}. You must reach at least Level 5 to create a Family.\n\nWould you like to recharge coins now to reach Level 5?`)) {
-        openCoinStoreModal();
-      }
+      showToast(`🔒 Level 5 required to create a Family (Current: Lv.${lv})`);
+      openCoinStoreModal();
       return;
     }
     document.getElementById('createFamilyModal').classList.remove('hidden');
@@ -2449,13 +2220,13 @@
     const name = document.getElementById('newFamilyNameInput').value.trim();
     const badge = document.getElementById('newFamilyBadgeInput').value;
     const bio = document.getElementById('newFamilyBioInput').value.trim() || 'Official Maja Live Family';
-    if (!name) { alert('Please enter a Family Name.'); return; }
+    if (!name) { showToast('Please enter a Family Name.'); return; }
     state.myCreatedFamily = { badge, name, bio };
     document.getElementById('myCreatedFamilyCard').classList.remove('hidden');
     document.getElementById('myFamilyNameTitle').textContent = `${badge} ${name}`;
     document.getElementById('myFamilyBioText').textContent = bio;
     document.getElementById('createFamilyModal').classList.add('hidden');
-    alert(`🎉 Congratulations! Your Family "${badge} ${name}" has been created!`);
+    showToast(`🎉 Family "${badge} ${name}" created!`);
   }
 
   function renderFamiliesList() {
@@ -2516,24 +2287,22 @@
     const canvas = document.createElement('canvas');
     canvas.width = 240; canvas.height = 240;
     const ctx = canvas.getContext('2d');
-    ctx.fillStyle = '#000';
-    ctx.fillRect(0, 0, 240, 240);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 240, 240);
     const scaleRatio = 240 / 210;
     const drawW = 230 * cropState.zoom * scaleRatio;
     const drawH = (img.naturalHeight / img.naturalWidth) * drawW;
-    const dx = 120 + (cropState.x * scaleRatio) - drawW / 2;
-    const dy = 120 + (cropState.y * scaleRatio) - drawH / 2;
-    ctx.drawImage(img, dx, dy, drawW, drawH);
+    ctx.drawImage(img, 120 + (cropState.x * scaleRatio) - drawW / 2, 120 + (cropState.y * scaleRatio) - drawH / 2, drawW, drawH);
     state.photoDataUrl = canvas.toDataURL('image/jpeg', 0.9);
     updateProfileUI();
     document.getElementById('dpCropperModal').classList.add('hidden');
+    showToast('✅ Profile photo updated!');
   }
 
   function deleteProfileDp() {
-    if (!state.photoDataUrl) { alert('No profile photo to delete.'); return; }
+    if (!state.photoDataUrl) { showToast('No profile photo to delete.'); return; }
     state.photoDataUrl = '';
     updateProfileUI();
-    alert('🗑️ Profile photo deleted.');
+    showToast('🗑️ Profile photo deleted.');
   }
 
   function renderAvatarElement(id) {
@@ -2555,12 +2324,15 @@
     document.getElementById('profBio').textContent = state.bio;
     document.getElementById('profMeta').textContent = `${cleanCountry} • ${state.gender}`;
     document.getElementById('previewCountryBadge').textContent = cleanCountry;
-
     const preTitleName = document.getElementById('preLiveHostTitleName');
     if (preTitleName) preTitleName.textContent = state.userName;
 
     document.getElementById('perfCardGems').textContent = state.lifetimeGems.toLocaleString();
     document.getElementById('perfCardMoney').textContent = formatGemMoney(state.lifetimeGems);
+    const hrs = Math.floor(state.liveSeconds / 3600);
+    const mins = Math.floor((state.liveSeconds % 3600) / 60);
+    document.getElementById('perfCardDuration').textContent = `🕒 ${hrs}h ${mins}m`;
+
     document.getElementById('agencyEarnGems').textContent = state.agencyGems.toLocaleString();
     document.getElementById('agencyEarnMoney').textContent = formatGemMoney(state.agencyGems);
     document.getElementById('agencyMemberCount').textContent = state.agencyJoinedHosts.length;
@@ -2613,43 +2385,33 @@
   }
 
   function openMyProfilePostsScreen() {
-    updateProfileUI();
-    renderMyMoments();
+    updateProfileUI(); renderMyMoments();
     document.getElementById('myProfilePostsScreen').classList.remove('hidden');
   }
 
   function openSocialListModal(tab, hostOwnerName = null) {
-    if (!hostOwnerName && tab === 'FANS') {
-      state.newFansUnread = 0;
-      updateProfileUI();
-    }
+    if (!hostOwnerName && tab === 'FANS') { state.newFansUnread = 0; updateProfileUI(); }
     document.getElementById('socialListModal').classList.remove('hidden');
     switchSocialTab(tab, hostOwnerName);
   }
 
   function switchSocialTab(tab, hostOwnerName = null) {
-    ['FANS','FOLLOWING','FRIENDS'].forEach(t => {
-      document.getElementById('tabBtn' + t).classList.toggle('active', t === tab);
-    });
+    ['FANS','FOLLOWING','FRIENDS'].forEach(t => document.getElementById('tabBtn' + t).classList.toggle('active', t === tab));
     const container = document.getElementById('socialListContainer');
     let list = [];
     if (hostOwnerName) {
       document.getElementById('socialModalTitle').textContent = `${hostOwnerName}'s ${tab === 'FANS' ? 'Fans' : tab === 'FOLLOWING' ? 'Following' : 'Friends'}`;
-      if (tab === 'FANS') list = ['Vikram', 'Sultan', 'Rohan', 'Emma'];
-      else if (tab === 'FOLLOWING') list = ['Aarav', 'Layla'];
-      else list = ['Aarav'];
+      list = tab === 'FANS' ? ['Vikram', 'Sultan', 'Rohan', 'Emma'] : tab === 'FOLLOWING' ? ['Aarav', 'Layla'] : ['Aarav'];
     } else {
       document.getElementById('socialModalTitle').textContent = tab === 'FANS' ? 'My Fans (Followers)' : tab === 'FOLLOWING' ? 'My Following' : 'My Friends (Mutual)';
       if (tab === 'FANS') list = state.fansList.map(stripCountryFlags);
       else if (tab === 'FOLLOWING') list = state.followingList.map(stripCountryFlags);
       else list = state.fansList.map(stripCountryFlags).filter(u => state.followingList.map(stripCountryFlags).includes(u));
     }
-
     if (!list.length) {
       container.innerHTML = `<p style="color:var(--muted);font-size:12px;text-align:center;padding:18px;">No users in ${tab.toLowerCase()} list yet.</p>`;
       return;
     }
-
     container.innerHTML = list.map(person => {
       const cleanName = stripCountryFlags(person);
       const isFollowingBack = state.followingList.map(stripCountryFlags).includes(cleanName);
@@ -2671,14 +2433,12 @@
   function handleMomentSelected(e) {
     const file = e.target.files[0];
     if (!file) return;
-    const caption = prompt('Enter a short caption for your post:', 'Feeling awesome today! ✨') || '';
     const isVid = file.type.startsWith('video/');
     const reader = new FileReader();
     reader.onload = ev => {
-      state.myMoments.unshift({
-        id: Date.now(), type: isVid ? 'video' : 'image', src: ev.target.result, caption, likes: 1, owner: 'Me'
-      });
+      state.myMoments.unshift({ id: Date.now(), type: isVid ? 'video' : 'image', src: ev.target.result, caption: 'New moment on Maja Live ✨', likes: 1, owner: 'Me' });
       renderMyMoments();
+      showToast('📸 Moment posted!');
     };
     reader.readAsDataURL(file);
     e.target.value = '';
@@ -2702,12 +2462,10 @@
     document.getElementById('momentCaptionText').textContent = m.caption;
     document.getElementById('momentLikesCount').textContent = m.likes;
     document.getElementById('deleteMomentBtn').classList.toggle('hidden', !isOwn);
-
     const stage = document.getElementById('momentMediaStage');
     if (m.type === 'image') stage.innerHTML = `<img src="${m.src}" style="width:100%;height:100%;object-fit:contain;" />`;
     else if (m.type === 'video') stage.innerHTML = `<video src="${m.src}" controls autoplay style="width:100%;height:100%;"></video>`;
     else stage.innerHTML = `<div style="font-size:74px;">${m.icon}</div>`;
-
     document.getElementById('momentViewerModal').classList.remove('hidden');
   }
 
@@ -2726,7 +2484,7 @@
     const spent = spendCoinsFairly(1);
     if (!spent.ok) { openCoinStoreModal(); return; }
     updateProfileUI();
-    alert('🌹 Sent 1 Rose gift on this post!');
+    showToast('🌹 Sent 1 Rose gift on this post!');
   }
 
   function deleteCurrentMoment() {
@@ -2734,6 +2492,7 @@
     state.myMoments = state.myMoments.filter(x => x.id !== currentMomentItem.id);
     renderMyMoments();
     document.getElementById('momentViewerModal').classList.add('hidden');
+    showToast('🗑️ Post deleted');
   }
 
   function openOtherUserProfile(hostName) {
@@ -2766,10 +2525,11 @@
     openOtherUserProfile(currentViewedHost.host);
   }
 
+  // 1-ON-1 VIDEO CALL WITH SAMPLE LOOP VIDEO
   function startCoinVideoCall(hostName, ratePerMin = 50) {
     const firstSpend = spendCoinsFairly(ratePerMin);
     if (!firstSpend.ok) {
-      alert(`🪙 You need at least ${ratePerMin} Coins for a 1-on-1 Video Call! Opening Coin Store...`);
+      showToast(`🪙 Need at least ${ratePerMin} Coins for 1-on-1 Call!`);
       openCoinStoreModal();
       return;
     }
@@ -2778,6 +2538,18 @@
     document.getElementById('activeCallHostName').textContent = stripCountryFlags(hostName);
     document.getElementById('activeCallTimer').textContent = `00:01 • ${ratePerMin} Coins/Min`;
     document.getElementById('activeCallCoinsLeft').textContent = state.coins.toLocaleString();
+
+    callMicMuted = false;
+    const micBtn = document.getElementById('callMicToggleBtn');
+    if (micBtn) { micBtn.classList.remove('off-state'); micBtn.textContent = '🎤'; }
+
+    const remoteVid = document.getElementById('callRemoteVideo');
+    if (remoteVid) {
+      const hostObj = SAMPLE_ROOMS.find(r => r.host === stripCountryFlags(hostName));
+      remoteVid.src = hostObj ? hostObj.videoUrl : SAMPLE_VIDEOS[0];
+      remoteVid.play().catch(() => {});
+    }
+
     document.getElementById('coinVideoCallScreen').classList.remove('hidden');
 
     let callSec = 0;
@@ -2788,7 +2560,7 @@
       if (callSec % 60 === 0) {
         const nextSpend = spendCoinsFairly(ratePerMin);
         if (!nextSpend.ok) {
-          alert('🪙 Coins finished! Call ended.');
+          showToast('🪙 Coins finished! Call ended.');
           endCoinVideoCall();
         } else {
           updateProfileUI();
@@ -2798,8 +2570,20 @@
     }, 1000);
   }
 
+  function toggleCallMic() {
+    callMicMuted = !callMicMuted;
+    const btn = document.getElementById('callMicToggleBtn');
+    if (btn) {
+      btn.classList.toggle('off-state', callMicMuted);
+      btn.textContent = callMicMuted ? '🔇' : '🎤';
+    }
+    showToast(callMicMuted ? '🔇 Call Mic Muted' : '🎤 Call Mic Unmuted');
+  }
+
   function endCoinVideoCall() {
     clearInterval(videoCallTimer);
+    const remoteVid = document.getElementById('callRemoteVideo');
+    if (remoteVid) { remoteVid.pause(); remoteVid.removeAttribute('src'); }
     document.getElementById('coinVideoCallScreen').classList.add('hidden');
   }
 
@@ -2814,28 +2598,14 @@
     const box = document.getElementById('leaderboardContentBox');
     if (tab === 'HOSTS') {
       const hosts = [
-        { rank: '🥇 #1', name: 'Sophia', tierIdx: 12, lv: 50, score: (142500 + (state.isHostOwnRoom ? state.lifetimeGems : 0)).toLocaleString() + ' Diamonds' },
-        { rank: '🥈 #2', name: 'Aarav', tierIdx: 9, lv: 38, score: '98,200 Diamonds' },
-        { rank: '🥉 #3', name: 'Layla', tierIdx: 6, lv: 26, score: '76,400 Diamonds' },
-        { rank: '#4', name: 'Chloe', tierIdx: 4, lv: 18, score: '54,100 Diamonds' }
+        { rank: '🥇 #1', name: 'Sophia', tierIdx: 12, lv: 50, score: SAMPLE_ROOMS[0].hostGems.toLocaleString() + ' Diamonds' },
+        { rank: '🥈 #2', name: 'Aarav', tierIdx: 9, lv: 38, score: SAMPLE_ROOMS[1].hostGems.toLocaleString() + ' Diamonds' },
+        { rank: '🥉 #3', name: 'Layla', tierIdx: 6, lv: 26, score: SAMPLE_ROOMS[2].hostGems.toLocaleString() + ' Diamonds' },
+        { rank: '#4', name: 'Chloe', tierIdx: 4, lv: 18, score: SAMPLE_ROOMS[3].hostGems.toLocaleString() + ' Diamonds' }
       ];
       box.innerHTML = hosts.map(h => {
         const tObj = LEVEL_TIERS[h.tierIdx];
-        return `
-        <div style="background:var(--card2);padding:13px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;cursor:pointer;" onclick="document.getElementById('leaderboardModal').classList.add('hidden');openOtherUserProfile('${h.name}')">
-          <div style="display:flex;align-items:center;gap:20px;">
-            <strong style="color:var(--gold);width:36px;">${h.rank}</strong>
-            <div class="dp-frame-wrap ${tObj.frame}" style="margin-left:6px;">
-              <div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${h.name[0]}</div>
-              <div class="svg-dp-ring">${buildDpSvgRing(tObj, h.lv)}</div>
-            </div>
-            <div>
-              <strong style="display:block;margin-bottom:2px;">${h.name}</strong>
-              ${buildInlineLevelPillSvg(tObj, h.lv)}
-            </div>
-          </div>
-          <span style="font-size:12px;color:var(--cyan);font-weight:800;">💎 ${h.score}</span>
-        </div>`;
+        return `<div style="background:var(--card2);padding:13px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;cursor:pointer;" onclick="document.getElementById('leaderboardModal').classList.add('hidden');openOtherUserProfile('${h.name}')"><div style="display:flex;align-items:center;gap:20px;"><strong style="color:var(--gold);width:36px;">${h.rank}</strong><div class="dp-frame-wrap ${tObj.frame}" style="margin-left:6px;"><div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${h.name[0]}</div><div class="svg-dp-ring">${buildDpSvgRing(tObj, h.lv)}</div></div><div><strong style="display:block;margin-bottom:2px;">${h.name}</strong>${buildInlineLevelPillSvg(tObj, h.lv)}</div></div><span style="font-size:12px;color:var(--cyan);font-weight:800;">💎 ${h.score}</span></div>`;
       }).join('');
     } else {
       const senders = [
@@ -2846,30 +2616,13 @@
       ];
       box.innerHTML = senders.map(s => {
         const tObj = LEVEL_TIERS[s.tierIdx];
-        return `
-        <div style="background:var(--card2);padding:13px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-          <div style="display:flex;align-items:center;gap:20px;">
-            <strong style="color:var(--gold);width:36px;">${s.rank}</strong>
-            <div class="dp-frame-wrap ${tObj.frame}" style="margin-left:6px;">
-              <div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${s.name[0]}</div>
-              <div class="svg-dp-ring">${buildDpSvgRing(tObj, s.lv)}</div>
-            </div>
-            <div>
-              <strong style="display:block;margin-bottom:2px;">${s.name}</strong>
-              ${buildInlineLevelPillSvg(tObj, s.lv)}
-            </div>
-          </div>
-          <span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 ${s.score}</span>
-        </div>`;
+        return `<div style="background:var(--card2);padding:13px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="display:flex;align-items:center;gap:20px;"><strong style="color:var(--gold);width:36px;">${s.rank}</strong><div class="dp-frame-wrap ${tObj.frame}" style="margin-left:6px;"><div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${s.name[0]}</div><div class="svg-dp-ring">${buildDpSvgRing(tObj, s.lv)}</div></div><div><strong style="display:block;margin-bottom:2px;">${s.name}</strong>${buildInlineLevelPillSvg(tObj, s.lv)}</div></div><span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 ${s.score}</span></div>`;
       }).join('');
     }
   }
 
   function getTranslatedText(raw) {
-    const dict = {
-      'hello': 'नमस्ते (Hello)', 'hi': 'हाय (Hi)', 'how are you': 'आप कैसे हैं? (How are you?)',
-      'nice': 'बहुत बढ़िया (Nice)', 'love you': 'प्यार (Love you)', 'welcome': 'स्वागत है (Welcome)'
-    };
+    const dict = { 'hello': 'नमस्ते (Hello)', 'hi': 'हाय (Hi)', 'how are you': 'आप कैसे हैं? (How are you?)', 'nice': 'बहुत बढ़िया (Nice)', 'love you': 'प्यार (Love you)', 'welcome': 'स्वागत है (Welcome)' };
     const low = raw.toLowerCase().trim();
     if (dict[low]) return dict[low];
     const isHindiInput = /[\u0900-\u097F]/.test(raw) || /\b(kya|kaise|bhai|haan|nahi|acha|mast)\b/i.test(raw);
@@ -2879,17 +2632,13 @@
   function toggleAutoTranslate() {
     state.autoTranslate = !state.autoTranslate;
     const txt = state.autoTranslate ? 'ON' : 'OFF';
-    ['inboxAutoTransState','modalAutoTransState'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = txt;
-    });
+    ['inboxAutoTransState','modalAutoTransState'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = txt; });
   }
 
   function simulateIncomingInboxMsg() {
     state.privateChats['Sophia'].push({ sender: 'Sophia', type: 'text', text: 'Tap my locked photo to unlock with a gift! 🎁' });
     state.unreadByPartner['Sophia'] = (state.unreadByPartner['Sophia'] || 0) + 1;
-    updateProfileUI();
-    renderInboxThreads();
+    updateProfileUI(); renderInboxThreads();
   }
 
   function renderInboxThreads() {
@@ -2899,25 +2648,14 @@
       const last = msgs[msgs.length - 1];
       const unread = state.unreadByPartner[name] || 0;
       const preview = last ? (last.type === 'photo' ? (last.locked && !last.unlocked ? '🎁 Gift-Locked Photo' : '📷 Photo') : last.text) : 'Tap to message';
-      return `
-        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;" onclick="openPrivateChat('${name}')">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <div class="avatar-circle" style="width:42px;height:42px;">${name[0]}</div>
-            <div>
-              <div style="font-size:13px;font-weight:800;">${name}</div>
-              <div style="font-size:11px;color:var(--muted);max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div>
-            </div>
-          </div>
-          ${unread > 0 ? `<span class="red-badge" style="position:static;">${unread}</span>` : `<span class="icon-pill" style="font-size:11px;">💬 Chat</span>`}
-        </div>`;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;" onclick="openPrivateChat('${name}')"><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-circle" style="width:42px;height:42px;">${name[0]}</div><div><div style="font-size:13px;font-weight:800;">${name}</div><div style="font-size:11px;color:var(--muted);max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div></div></div>${unread > 0 ? `<span class="red-badge" style="position:static;">${unread}</span>` : `<span class="icon-pill" style="font-size:11px;">💬 Chat</span>`}</div>`;
     }).join('');
   }
 
   function openPrivateChat(partnerName) {
     state.activeChatPartner = partnerName;
     state.unreadByPartner[partnerName] = 0;
-    updateProfileUI();
-    renderInboxThreads();
+    updateProfileUI(); renderInboxThreads();
     if (!state.privateChats[partnerName]) state.privateChats[partnerName] = [{ sender: partnerName, type: 'text', text: 'Hi! Nice to meet you on Maja Live!' }];
     document.getElementById('privateChatPartnerName').textContent = partnerName;
     document.getElementById('otherUserProfileModal').classList.add('hidden');
@@ -2929,34 +2667,12 @@
     const list = state.privateChats[state.activeChatPartner] || [];
     const box = document.getElementById('privateChatMessages');
     box.innerHTML = list.map((m, i) => {
-      if (m.type === 'invite') {
-        return `<div style="background:rgba(255,46,116,0.2);border:1px solid var(--pink);padding:9px 11px;border-radius:12px;align-self:${m.sender==='Me'?'flex-end':'flex-start'};max-width:85%;cursor:pointer;" onclick="document.getElementById('privateChatModal').classList.add('hidden');joinOtherRoom(3)">
-          <div style="font-size:10px;font-weight:900;color:var(--gold);">🎥 LIVE ROOM INVITE</div>
-          <div style="margin-top:2px;">${m.text}</div>
-        </div>`;
-      }
+      if (m.type === 'invite') return `<div style="background:rgba(255,46,116,0.2);border:1px solid var(--pink);padding:9px 11px;border-radius:12px;align-self:${m.sender==='Me'?'flex-end':'flex-start'};max-width:85%;cursor:pointer;" onclick="document.getElementById('privateChatModal').classList.add('hidden');joinOtherRoom(3)"><div style="font-size:10px;font-weight:900;color:var(--gold);">🎥 LIVE ROOM INVITE</div><div style="margin-top:2px;">${m.text}</div></div>`;
       if (m.type === 'photo') {
-        if (m.locked && !m.unlocked) {
-          return `<div class="locked-photo-card" style="align-self:${m.sender==='Me'?'flex-end':'flex-start'};">
-            <div style="font-size:44px;">💃✨</div>
-            <div class="locked-photo-blur">
-              <div style="font-size:18px;">🔒</div>
-              <div style="font-size:11px;font-weight:800;margin:3px 0;">Gift-Locked Photo</div>
-              <button type="button" class="btn-primary" style="padding:5px 9px;font-size:10px;" onclick="unlockPrivatePhoto(${i})">🎁 Unlock (${m.price} Coins)</button>
-            </div>
-          </div>`;
-        }
-        return `<div class="locked-photo-card" style="align-self:${m.sender==='Me'?'flex-end':'flex-start'};border-color:var(--green);flex-direction:column;">
-          <div style="font-size:48px;">💃✨</div>
-          <div style="font-size:10px;font-weight:800;color:var(--green);margin-top:4px;">🔓 ${m.label}</div>
-        </div>`;
+        if (m.locked && !m.unlocked) return `<div class="locked-photo-card" style="align-self:${m.sender==='Me'?'flex-end':'flex-start'};"><div style="font-size:44px;">💃✨</div><div class="locked-photo-blur"><div style="font-size:18px;">🔒</div><div style="font-size:11px;font-weight:800;margin:3px 0;">Gift-Locked Photo</div><button type="button" class="btn-primary" style="padding:5px 9px;font-size:10px;" onclick="unlockPrivatePhoto(${i})">🎁 Unlock (${m.price} Coins)</button></div></div>`;
+        return `<div class="locked-photo-card" style="align-self:${m.sender==='Me'?'flex-end':'flex-start'};border-color:var(--green);flex-direction:column;"><div style="font-size:48px;">💃✨</div><div style="font-size:10px;font-weight:800;color:var(--green);margin-top:4px;">🔓 ${m.label}</div></div>`;
       }
-      return `<div style="background:${m.sender === 'Me' ? 'rgba(255,46,116,0.22)' : 'rgba(255,255,255,0.08)'};padding:7px 10px;border-radius:11px;align-self:${m.sender === 'Me' ? 'flex-end' : 'flex-start'};max-width:85%;">
-        <div><strong>${m.sender === 'Me' ? state.userName : m.sender}:</strong> ${m.text}
-          <button type="button" class="trans-btn" onclick="document.getElementById('pmTrans_${i}').classList.toggle('hidden')">🌐</button>
-        </div>
-        <span id="pmTrans_${i}" class="trans-sub ${state.autoTranslate ? '' : 'hidden'}">🌐 ${getTranslatedText(m.text)}</span>
-      </div>`;
+      return `<div style="background:${m.sender === 'Me' ? 'rgba(255,46,116,0.22)' : 'rgba(255,255,255,0.08)'};padding:7px 10px;border-radius:11px;align-self:${m.sender === 'Me' ? 'flex-end' : 'flex-start'};max-width:85%;"><div><strong>${m.sender === 'Me' ? state.userName : m.sender}:</strong> ${m.text}<button type="button" class="trans-btn" onclick="document.getElementById('pmTrans_${i}').classList.toggle('hidden')">🌐</button></div><span id="pmTrans_${i}" class="trans-sub ${state.autoTranslate ? '' : 'hidden'}">🌐 ${getTranslatedText(m.text)}</span></div>`;
     }).join('');
     box.scrollTop = box.scrollHeight;
   }
@@ -2964,21 +2680,15 @@
   function unlockPrivatePhoto(idx) {
     const m = state.privateChats[state.activeChatPartner][idx];
     const spent = spendCoinsFairly(m.price);
-    if (!spent.ok) { alert('Insufficient Coins!'); openCoinStoreModal(); return; }
-    if (spent.paidUsed > 0) addEarnedDiamonds(Math.floor(spent.paidUsed * HOST_PAYOUT_SHARE));
+    if (!spent.ok) { showToast('🪙 Insufficient Coins!'); openCoinStoreModal(); return; }
     m.unlocked = true;
-    saveStateToStorage();
-    updateProfileUI();
-    renderPrivateChatMessages();
+    saveStateToStorage(); updateProfileUI(); renderPrivateChatMessages();
+    showToast('🔓 Photo unlocked!');
   }
 
   function sendPrivateChatPhoto(isLocked) {
-    state.privateChats[state.activeChatPartner].push({
-      sender: 'Me', type: 'photo', locked: isLocked, unlocked: !isLocked, price: 50,
-      label: isLocked ? 'VIP Gift Photo (50 Coins)' : 'Normal Free Photo'
-    });
-    renderPrivateChatMessages();
-    renderInboxThreads();
+    state.privateChats[state.activeChatPartner].push({ sender: 'Me', type: 'photo', locked: isLocked, unlocked: !isLocked, price: 50, label: isLocked ? 'VIP Gift Photo (50 Coins)' : 'Normal Free Photo' });
+    renderPrivateChatMessages(); renderInboxThreads();
   }
 
   function sendPrivateMessage() {
@@ -2987,8 +2697,7 @@
     if (!txt) return;
     state.privateChats[state.activeChatPartner].push({ sender: 'Me', type: 'text', text: txt });
     inp.value = '';
-    renderPrivateChatMessages();
-    renderInboxThreads();
+    renderPrivateChatMessages(); renderInboxThreads();
   }
 
   function openFullSupportScreen() { document.getElementById('fullSupportScreen').classList.remove('hidden'); }
@@ -3000,14 +2709,10 @@
     const box = document.getElementById('supportChatBox');
     box.innerHTML += `<div style="background:rgba(255,46,116,0.22);padding:10px 12px;border-radius:14px;align-self:flex-end;max-width:85%;"><strong>You:</strong> ${msg}</div>`;
     inp.value = '';
-
-    let reply = 'Thank you for contacting Maja Live Support. Your Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' has been logged, and our Support Team will review it shortly.';
+    let reply = 'Thank you for contacting Maja Live Support. Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' logged.';
     const low = msg.toLowerCase();
-    if (low.includes('coin') || low.includes('recharge') || low.includes('payment') || low.includes('bonus')) {
-      reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable diamonds (150 💎 = $1.00 = ₹93).';
-    } else if (low.includes('withdraw') || low.includes('diamond') || low.includes('gem') || low.includes('money')) {
-      reply = 'Minimum withdrawal is 3,000 withdrawable Diamonds (₹1,860 / $20.00) earned from paid coin gifts or claimed Agency rewards.';
-    }
+    if (low.includes('coin') || low.includes('recharge') || low.includes('bonus')) reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable diamonds (150 💎 = $1.00 = ₹93).';
+    else if (low.includes('withdraw') || low.includes('diamond') || low.includes('money')) reply = 'Minimum withdrawal is 3,000 withdrawable Diamonds (₹1,860 / $20.00).';
     setTimeout(() => {
       box.innerHTML += `<div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;"><strong style="color:#34d399;">Support Team:</strong> ${reply}</div>`;
       box.scrollTop = box.scrollHeight;
@@ -3026,10 +2731,7 @@
     let totalQualifiedCommission = 0;
     state.agencyJoinedHosts.forEach(h => {
       const g = Number(h.gems) || 0;
-      if (g >= AGENCY_PER_HOST_TARGET) {
-        qualifiedCount++;
-        totalQualifiedCommission += Math.floor(g * AGENCY_COMMISSION_RATE);
-      }
+      if (g >= AGENCY_PER_HOST_TARGET) { qualifiedCount++; totalQualifiedCommission += Math.floor(g * AGENCY_COMMISSION_RATE); }
     });
     const claimedAlready = Number(state.agencyClaimedTotal || 0);
     state.agencyGems = Math.max(0, totalQualifiedCommission - claimedAlready);
@@ -3042,7 +2744,6 @@
     document.getElementById('agencyEarnMoney').textContent = formatGemMoney(state.agencyGems);
     document.getElementById('agencyMemberCount').textContent = state.agencyJoinedHosts.length;
     document.getElementById('agencyQualifiedCount').textContent = qualifiedCount;
-
     const pct = Math.min(100, Math.round((state.agencyGems / AGENCY_MIN_CLAIM_GEMS) * 100));
     document.getElementById('agencyClaimProgressTxt').textContent = `${state.agencyGems.toLocaleString()} / ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} 💎`;
     document.getElementById('agencyClaimProgressBar').style.width = pct + '%';
@@ -3050,19 +2751,14 @@
     const canClaim = qualifiedCount >= AGENCY_MIN_QUALIFIED_HOSTS && state.agencyGems >= AGENCY_MIN_CLAIM_GEMS;
     const claimBtn = document.getElementById('agencyClaimBtn');
     const hintEl = document.getElementById('agencyUnlockHint');
-
     if (canClaim) {
-      claimBtn.className = 'btn-primary';
-      claimBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+      claimBtn.className = 'btn-primary'; claimBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
       claimBtn.textContent = `🎁 Claim 💎 ${state.agencyGems.toLocaleString()} (${formatGemMoney(state.agencyGems)}) to Money Transfer`;
-      hintEl.textContent = '✅ All targets met! Tap below to transfer your Agency Diamonds to Money Transfer.';
-      hintEl.style.color = '#34d399';
+      hintEl.textContent = '✅ All targets met! Tap below to transfer your Agency Diamonds.'; hintEl.style.color = '#34d399';
     } else {
-      claimBtn.className = 'btn-secondary';
-      claimBtn.style.background = '';
+      claimBtn.className = 'btn-secondary'; claimBtn.style.background = '';
       claimBtn.textContent = `🔒 Claim to Money Transfer (Need ${AGENCY_MIN_QUALIFIED_HOSTS} Hosts × ${AGENCY_PER_HOST_TARGET.toLocaleString()} 💎 & ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} 💎)`;
-      hintEl.textContent = `Requires ${AGENCY_MIN_QUALIFIED_HOSTS} qualified hosts (${AGENCY_PER_HOST_TARGET.toLocaleString()} 💎 each) & ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} 💎 in Agency Wallet.`;
-      hintEl.style.color = '#d1d5db';
+      hintEl.textContent = `Requires ${AGENCY_MIN_QUALIFIED_HOSTS} qualified hosts (${AGENCY_PER_HOST_TARGET.toLocaleString()} 💎 each) & ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} 💎 in Agency Wallet.`; hintEl.style.color = '#d1d5db';
     }
 
     const box = document.getElementById('agencyJoinedMembersBox');
@@ -3076,60 +2772,33 @@
         const isQual = g >= AGENCY_PER_HOST_TARGET;
         const barPct = Math.min(100, Math.round((g / AGENCY_PER_HOST_TARGET) * 100));
         const commEarned = isQual ? Math.floor(g * AGENCY_COMMISSION_RATE) : 0;
-        return `
-          <div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span>👩 <strong>${m.name}</strong></span>
-              <span style="font-size:11px;font-weight:800;color:${isQual ? '#34d399' : 'var(--gold)'};">
-                ${isQual ? `✅ Qualified (+${commEarned} 💎 14%)` : `⏳ ${g.toLocaleString()} / ${AGENCY_PER_HOST_TARGET.toLocaleString()} 💎`}
-              </span>
-            </div>
-            <div class="progress-track" style="height:6px;margin:6px 0 2px;">
-              <div class="progress-fill" style="width:${barPct}%;background:${isQual ? 'var(--green)' : 'var(--gold)'};"></div>
-            </div>
-          </div>
-        `;
+        return `<div style="padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);"><div style="display:flex;justify-content:space-between;align-items:center;"><span>👩 <strong>${m.name}</strong></span><span style="font-size:11px;font-weight:800;color:${isQual ? '#34d399' : 'var(--gold)'};">${isQual ? `✅ Qualified (+${commEarned} 💎 14%)` : `⏳ ${g.toLocaleString()} / ${AGENCY_PER_HOST_TARGET.toLocaleString()} 💎`}</span></div><div class="progress-track" style="height:6px;margin:6px 0 2px;"><div class="progress-fill" style="width:${barPct}%;background:${isQual ? 'var(--green)' : 'var(--gold)'};"></div></div></div>`;
       }).join('');
     }
   }
 
   function claimAgencyDiamondsToMoneyTransfer() {
     const { qualifiedCount } = recalcAgencyBalances();
-    if (qualifiedCount < AGENCY_MIN_QUALIFIED_HOSTS) {
-      alert(`⚠️ You currently have ${qualifiedCount} / ${AGENCY_MIN_QUALIFIED_HOSTS} qualified hosts.\nEach joined host must earn at least ${AGENCY_PER_HOST_TARGET.toLocaleString()} Diamonds first.`);
-      return;
-    }
-    if (state.agencyGems < AGENCY_MIN_CLAIM_GEMS) {
-      alert(`⚠️ Minimum Agency Claim is ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} Diamonds.\nCurrent Agency Balance: 💎 ${state.agencyGems.toLocaleString()} Diamonds.`);
-      return;
-    }
-
+    if (qualifiedCount < AGENCY_MIN_QUALIFIED_HOSTS) { showToast(`⚠️ Need ${AGENCY_MIN_QUALIFIED_HOSTS} qualified hosts (4,500+ 💎 each).`); return; }
+    if (state.agencyGems < AGENCY_MIN_CLAIM_GEMS) { showToast(`⚠️ Minimum Agency Claim is ${AGENCY_MIN_CLAIM_GEMS.toLocaleString()} Diamonds.`); return; }
     const claimedAmount = state.agencyGems;
     state.agencyClaimedTotal = (Number(state.agencyClaimedTotal) || 0) + claimedAmount;
     addEarnedDiamonds(claimedAmount);
     state.agencyGems = 0;
-    saveStateToStorage();
-    updateProfileUI();
-    renderAgencyDashboardUI();
-
-    alert(`🎉 Claimed 💎 ${claimedAmount.toLocaleString()} Diamonds (${formatGemMoney(claimedAmount)})!\nTransferred directly to your Money Transfer wallet.`);
+    saveStateToStorage(); updateProfileUI(); renderAgencyDashboardUI();
+    showToast(`🎉 Claimed 💎 ${claimedAmount.toLocaleString()} to Money Transfer!`);
     document.getElementById('agencyModal').classList.add('hidden');
     openMoneyTransferModal();
   }
 
   function simulateAgencyTargetMet() {
     state.agencyJoinedHosts = [
-      { name: 'Riya Sharma (ID: 44102)', gems: 6500 },
-      { name: 'Priya Verma (ID: 44109)', gems: 6500 },
-      { name: 'Ananya Roy (ID: 44115)', gems: 6000 },
-      { name: 'Neha Das (ID: 44128)', gems: 6000 }
+      { name: 'Riya Sharma (ID: 44102)', gems: 6500 }, { name: 'Priya Verma (ID: 44109)', gems: 6500 },
+      { name: 'Ananya Roy (ID: 44115)', gems: 6000 }, { name: 'Neha Das (ID: 44128)', gems: 6000 }
     ];
     state.agencyClaimedTotal = 0;
-    recalcAgencyBalances();
-    saveStateToStorage();
-    updateProfileUI();
-    renderAgencyDashboardUI();
-    alert(`✅ Simulated 4 Qualified Hosts (25,000 total 💎).\n14% Agency Commission = 💎 ${state.agencyGems.toLocaleString()} unlocked! Now tap Claim to Money Transfer.`);
+    recalcAgencyBalances(); saveStateToStorage(); updateProfileUI(); renderAgencyDashboardUI();
+    showToast(`✅ 4 Qualified Hosts simulated! 💎 ${state.agencyGems.toLocaleString()} ready to Claim.`);
   }
 
   function openEarningsTargetsModal() {
@@ -3145,9 +2814,7 @@
       document.getElementById('statsDetailContainer').classList.add('hidden');
       document.getElementById('statsOverviewContainer').classList.remove('hidden');
       document.getElementById('statsTopTitle').textContent = 'Earnings & Statistics';
-    } else {
-      document.getElementById('earningsTargetsModal').classList.add('hidden');
-    }
+    } else document.getElementById('earningsTargetsModal').classList.add('hidden');
   }
 
   function openStatDetailPage(title) {
@@ -3163,36 +2830,28 @@
     const now = new Date();
     const dayShort = String(now.getDate()).padStart(2, '0') + ' ' + now.toLocaleDateString('en-US', { month: 'short' });
     const monthFull = now.toLocaleDateString('en-US', { month: 'long' });
-    const labels = period === 'Daily' ? ['Fri','Sat','Sun','Mon','Tue','Wed','Today']
-                 : period === 'Weekly' ? ['19 Oct','26 Oct','02 Nov','09 Nov','16 Nov','23 Nov','30 Nov']
-                 : ['Jun','Jul','Aug','Sept','Oct','Nov','Dec'];
+    const labels = period === 'Daily' ? ['Fri','Sat','Sun','Mon','Tue','Wed','Today'] : period === 'Weekly' ? ['19 Oct','26 Oct','02 Nov','09 Nov','16 Nov','23 Nov','30 Nov'] : ['Jun','Jul','Aug','Sept','Oct','Nov','Dec'];
     document.getElementById('stLbl1').textContent = period === 'Daily' ? dayShort : period === 'Weekly' ? 'This Week' : monthFull;
     document.getElementById('stLbl2').textContent = 'Previous ' + (period === 'Daily' ? 'Day' : period === 'Weekly' ? 'Week' : 'Month');
     document.getElementById('stLbl3').textContent = period + ' Average';
 
+    const todayVal = activeStatMetricTitle === 'Earnings' ? formatGemMoney(state.lifetimeGems) : activeStatMetricTitle === 'Stream Duration' ? `${Math.floor(state.liveSeconds/3600)}h ${Math.floor((state.liveSeconds%3600)/60)}m` : '0';
     const zeroStr = activeStatMetricTitle === 'Earnings' ? formatGemMoney(0) : activeStatMetricTitle === 'Stream Duration' ? '0h 0m' : '0';
-    document.getElementById('stVal1').textContent = zeroStr;
+    document.getElementById('stVal1').textContent = todayVal;
     document.getElementById('stVal2').textContent = zeroStr;
-    document.getElementById('stVal3').textContent = zeroStr;
+    document.getElementById('stVal3').textContent = todayVal;
 
     document.getElementById('stChartBars').innerHTML = labels.map((l, i) => `
       <div class="chart-col ${i===6?'today':''}">
-        <span style="font-size:9px;color:var(--muted);">${zeroStr}</span>
-        <div class="chart-bar"></div>
+        <span style="font-size:9px;color:var(--muted);">${i===6?todayVal:zeroStr}</span>
+        <div class="chart-bar" style="height:${i===6 && state.lifetimeGems > 0 ? '48px' : '6px'};"></div>
         <span style="font-size:9px;color:${i===6?'#fff':'var(--muted)'};">${l}</span>
-      </div>
-    `).join('');
+      </div>`).join('');
 
     const bd = document.getElementById('stBreakdownRows');
-    if (activeStatMetricTitle === 'Earnings') {
-      bd.innerHTML = ['Public Stream (0%)', 'Premium Stream (0%)', 'Private Call (0%)', 'Messages (0%)']
-        .map(s => `<div class="prof-menu-item"><span>${s}</span><span style="color:var(--muted);">${formatGemMoney(0)}</span></div>`).join('');
-    } else if (activeStatMetricTitle === 'Stream Duration') {
-      bd.innerHTML = ['Public Stream', 'Premium Stream']
-        .map(s => `<div class="prof-menu-item"><span>${s}</span><span style="color:var(--muted);">0h 0m</span></div>`).join('');
-    } else {
-      bd.innerHTML = '';
-    }
+    if (activeStatMetricTitle === 'Earnings') bd.innerHTML = ['Public Stream', 'Premium Stream', 'Private Call', 'Messages'].map((s, idx) => `<div class="prof-menu-item"><span>${s}</span><span style="color:var(--muted);">${idx===0?todayVal:zeroStr}</span></div>`).join('');
+    else if (activeStatMetricTitle === 'Stream Duration') bd.innerHTML = ['Public Stream', 'Premium Stream'].map((s, idx) => `<div class="prof-menu-item"><span>${s}</span><span style="color:var(--muted);">${idx===0?todayVal:'0h 0m'}</span></div>`).join('');
+    else bd.innerHTML = '';
   }
 
   function calcFromMoneyInput() {
@@ -3206,9 +2865,7 @@
     const g = Number(document.getElementById('calcGemBox').value);
     if (!g) { document.getElementById('calcMoneyBox').value = ''; return; }
     const usdVal = g / DIAMONDS_PER_USD;
-    document.getElementById('calcMoneyBox').value = globalCurrency === 'INR'
-      ? Math.round(usdVal * USD_RATE)
-      : usdVal.toFixed(2);
+    document.getElementById('calcMoneyBox').value = globalCurrency === 'INR' ? Math.round(usdVal * USD_RATE) : usdVal.toFixed(2);
   }
 
   function openMoneyTransferModal() {
@@ -3255,159 +2912,65 @@
   }
 
   function confirmDeleteAccount() {
-    if (confirm('⚠️ Are you sure you want to permanently DELETE your account?')) {
-      document.getElementById('accountSettingsSubModal').classList.add('hidden');
-      state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.lifetimeGems = 0; state.agencyGems = 0; state.agencyClaimedTotal = 0; state.agencyJoinedHosts = []; state.blockedUsers = []; state.totalRechargedCoins = 0; state.photoDataUrl = '';
-      withdrawalHistory = [];
-      safetyReportsLog = [];
-      localStorage.removeItem('maja_live_wallet_v2');
-      updateProfileUI();
-      renderAgencyDashboardUI();
-      renderRooms(currentRoomFilter);
-      renderCallHosts();
-      document.getElementById('loginModal').classList.remove('hidden');
-      alert('🗑️ Your account has been deleted.');
-    }
+    document.getElementById('accountSettingsSubModal').classList.add('hidden');
+    state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.lifetimeGems = 0; state.agencyGems = 0; state.agencyClaimedTotal = 0; state.agencyJoinedHosts = []; state.blockedUsers = []; state.totalRechargedCoins = 0; state.photoDataUrl = '';
+    withdrawalHistory = []; safetyReportsLog = [];
+    localStorage.removeItem('maja_live_wallet_v2');
+    updateProfileUI(); renderAgencyDashboardUI(); renderRooms(currentRoomFilter); renderCallHosts();
+    document.getElementById('loginModal').classList.remove('hidden');
+    showToast('🗑️ Your account has been deleted.');
   }
 
   function openBlockedAccountsModal() {
     document.getElementById('settingsModal').classList.add('hidden');
     const box = document.getElementById('blockedAccountsList');
-    if (!state.blockedUsers.length) {
-      box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:16px;">No blocked accounts.</p>';
-    } else {
-      box.innerHTML = state.blockedUsers.map((u, idx) => `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--card2);border-radius:10px;margin-bottom:6px;">
-          <span>🚫 ${u}</span>
-          <button type="button" class="icon-pill" onclick="unblockUserAt(${idx})">Unblock</button>
-        </div>`).join('');
-    }
+    if (!state.blockedUsers.length) box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:16px;">No blocked accounts.</p>';
+    else box.innerHTML = state.blockedUsers.map((u, idx) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--card2);border-radius:10px;margin-bottom:6px;"><span>🚫 ${u}</span><button type="button" class="icon-pill" onclick="unblockUserAt(${idx})">Unblock</button></div>`).join('');
     document.getElementById('blockedAccountsModal').classList.remove('hidden');
   }
 
   function unblockUserAt(idx) {
     state.blockedUsers.splice(idx, 1);
-    saveStateToStorage();
-    renderRooms(currentRoomFilter);
-    renderCallHosts();
-    openBlockedAccountsModal();
+    saveStateToStorage(); renderRooms(currentRoomFilter); renderCallHosts(); openBlockedAccountsModal();
+    showToast('✅ User unblocked');
   }
 
   function openAdminSafetyReportsModal() {
     document.getElementById('settingsModal').classList.add('hidden');
     const box = document.getElementById('adminSafetyReportsList');
-    if (!safetyReportsLog.length) {
-      box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:18px;">No safety reports submitted yet.</p>';
-    } else {
-      box.innerHTML = safetyReportsLog.map((r, idx) => `
-        <div style="background:var(--card2);padding:10px;border-radius:12px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.08);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-            <strong style="color:var(--gold);">${r.ticketId} • Host: ${r.host}</strong>
-            <button type="button" class="icon-pill" style="font-size:10px;padding:3px 8px;" onclick="resolveAdminReport(${idx})">✓ Resolve</button>
-          </div>
-          <div style="color:#f87171;font-weight:700;">${r.reason}</div>
-          ${r.note ? `<div style="color:#d1d5db;font-size:11px;margin-top:2px;">Note: ${r.note}</div>` : ''}
-          <div style="color:var(--muted);font-size:10px;margin-top:3px;">Reported by ${r.reporter} • ${r.time}</div>
-        </div>
-      `).join('');
-    }
+    if (!safetyReportsLog.length) box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:18px;">No safety reports submitted yet.</p>';
+    else box.innerHTML = safetyReportsLog.map((r, idx) => `<div style="background:var(--card2);padding:10px;border-radius:12px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.08);"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;"><strong style="color:var(--gold);">${r.ticketId} • Host: ${r.host}</strong><button type="button" class="icon-pill" style="font-size:10px;padding:3px 8px;" onclick="resolveAdminReport(${idx})">✓ Resolve</button></div><div style="color:#f87171;font-weight:700;">${r.reason}</div>${r.note ? `<div style="color:#d1d5db;font-size:11px;margin-top:2px;">Note: ${r.note}</div>` : ''}<div style="color:var(--muted);font-size:10px;margin-top:3px;">Reported by ${r.reporter} • ${r.time}</div></div>`).join('');
     document.getElementById('adminSafetyReportsModal').classList.remove('hidden');
   }
 
   function resolveAdminReport(idx) {
     safetyReportsLog.splice(idx, 1);
-    saveStateToStorage();
-    openAdminSafetyReportsModal();
+    saveStateToStorage(); openAdminSafetyReportsModal();
+    showToast('✓ Report resolved');
   }
 
-  // FULL-SCREEN LONG-FORM LEGAL DOCUMENTS
   function openFullLegalPage(docType) {
     document.getElementById('settingsModal').classList.add('hidden');
     const hdr = document.getElementById('legalFullHeaderTitle');
     const body = document.getElementById('legalFullContentBody');
-
-    const PRIVACY_SECTIONS = [
-      {
-        title: '1. Introduction & Scope of Privacy Policy',
-        text: 'Welcome to Maja Live ("Platform", "Application", "We", "Our", or "Us"). We are deeply committed to safeguarding your personal privacy, account security, financial records, and live-streaming communications across India and global jurisdictions.\n\nThis Privacy Policy explains in detail how we collect, store, process, protect, and disclose information when you register an account, broadcast live video or audio streams, participate in PK battles or Multi-Guest Party Rooms, engage in encrypted 1-on-1 private video calls, send virtual gifts, or request host diamond withdrawals.'
-      },
-      {
-        title: '2. Information We Collect From Users & Hosts',
-        text: '• Account Registration Details: Display name, user ID, date of birth (for mandatory 18+ age verification), gender, country/region selection, profile photograph (DP), short bio, and linked authentication provider (Google, Facebook, or Twitter/X).\n• Camera, Microphone & Media Access: Real-time video and audio streams are accessed strictly when you initiate a Live Broadcast, Multi-Guest Party Seat, or 1-on-1 Video Call with your explicit device permission. Photos and short videos uploaded to your Profile Moments are stored to display on your public profile.\n• Virtual Economy & Transaction Logs: Records of Paid Coin recharges, Free Demo Trial Coins (+30 welcome coins), gift sending history, earned Withdrawable Diamonds, Agency Joining Code links, and payout requests (UPI/IMPS/NEFT, IBAN/SWIFT, PayPal, or USDT wallet details).'
-      },
-      {
-        title: '3. How We Use Collected Information',
-        text: '• To operate low-latency live video streaming, 1-on-1 private calls, real-time chat translation, and interactive gift animations.\n• To verify 18+ age compliance and enforce our zero-tolerance Community Safety & Anti-Abuse Policy.\n• To accurately calculate host earnings (150 Diamonds = $1.00 USD / ₹93 INR), verify minimum withdrawal thresholds (3,000 Diamonds), and process legitimate payouts.\n• To prevent fraudulent recharges, automated bot abuse, multi-account bonus farming, and unauthorized account access.'
-      },
-      {
-        title: '4. Data Security, Encryption & Storage',
-        text: 'We implement industry-standard transport encryption, access controls, and device-level verification to protect your account data. Private 1-on-1 video calls are encrypted in transit, and public room previews remain blurred whenever a host enters a private call.\n\nWhile we take strict technical precautions to protect user data, you are responsible for keeping your login credentials and Owner/Admin PIN confidential.'
-      },
-      {
-        title: '5. User Rights, Blocking & Account Deletion',
-        text: '• Block & Report Controls: You may immediately block any user or report any live room for 24/7 safety review. Blocked users can be managed or unblocked anytime inside Settings → Blocked Accounts.\n• Permanent Account Deletion: You have the right to permanently delete your Maja Live account at any time via Settings → Account Settings → Delete Account. Deleting your account permanently erases your profile data, moments, coins, diamonds, and withdrawal records.'
-      },
-      {
-        title: '6. Policy Updates & 24/7 Grievance Support',
-        text: 'We may update this Privacy Policy periodically to reflect new platform features, payment rules, or legal requirements. Continued use of Maja Live after updates constitutes acceptance of the revised policy.\n\nFor privacy inquiries, payout verification, or data deletion support, please contact our 24/7 Customer Support desk directly inside the Inbox tab.'
-      }
-    ];
-
-    const TERMS_SECTIONS = [
-      {
-        title: '1. Acceptance of Terms & Mandatory 18+ Eligibility',
-        text: 'By downloading, accessing, registering, or broadcasting on Maja Live, you confirm that you are at least 18 years of age (or the age of legal majority in your jurisdiction) and legally capable of entering into a binding agreement.\n\nIf you are under 18 years old, you are strictly prohibited from creating an account, purchasing coins, or appearing on any live stream.'
-      },
-      {
-        title: '2. Community Safety & Zero-Tolerance Content Rules',
-        text: 'Maja Live maintains strict 24/7 automated and human moderation across all Solo, PK Battle, Party, and VIP rooms. The following activities are strictly forbidden and will result in immediate account suspension, permanent ban, and forfeiture of unpaid balances:\n• Nudity, sexually explicit acts, pornography, or solicitation.\n• Hate speech, harassment, bullying, threats of violence, or abusive profanity.\n• Illegal activities, terrorism promotion, self-harm, or impersonation of Maja Live staff/owners.\n• Recording, restreaming, or distributing private 1-on-1 calls or gift-locked photos without explicit consent.'
-      },
-      {
-        title: '3. Virtual Coins, Welcome Trial Bonus & Gift Rules',
-        text: '• Coin Valuation: Virtual Coins are digital entertainment credits used to send gifts, unlock VIP rooms, unlock gift-locked photos, and make 1-on-1 video calls (Standard Rate: 1 Coin = ₹1 INR | $1.00 USD = 93 Coins).\n• First-Login Trial Bonus (30 Free Coins): New devices receive a one-time trial grant of 30 Free Demo Coins to test platform features. Free Demo Coins have zero cash value and do NOT generate Withdrawable Diamonds for hosts.\n• Paid Coins Only: Only gifts sent using purchased Paid Coins generate Withdrawable Diamonds for hosts. All coin purchases are final and non-refundable once credited.'
-      },
-      {
-        title: '4. Host Earnings, Diamond Rate & 3,000 Diamond Withdrawal',
-        text: '• Host Share: Hosts receive 50% of the Paid Coin value of eligible gifts as Withdrawable Diamonds.\n• Global Diamond Conversion Rate: 150 Diamonds = $1.00 USD (₹93 INR), which equals ₹0.62 INR per Diamond.\n• Minimum Withdrawal Threshold: A host must accumulate at least 3,000 Withdrawable Diamonds (₹1,860 INR / $20.00 USD) before submitting a Money Transfer request.\n• Payout Methods: Verified withdrawals are processed via India Bank (IMPS/NEFT/UPI), Global Bank (IBAN/SWIFT), or PayPal/USDT upon valid account verification.'
-      },
-      {
-        title: '5. Agency Partner Program & 4,500 💎 Per-Host Target',
-        text: '• Per-Host Qualification Target: Each joined host under your Joining Code must earn at least 4,500 Diamonds to unlock 14% agency commission.\n• Minimum Qualified Hosts: An Agency must maintain at least 4 qualified livestreamers (each with 4,500+ Diamonds).\n• Agency Claim Threshold: Once your Agency Wallet reaches 3,500 Diamonds (with 4+ qualified hosts), you may Claim those Diamonds directly into your Money Transfer wallet for bank/UPI/PayPal withdrawal.'
-      },
-      {
-        title: '6. Anti-Fraud, Account Termination & Limitation of Liability',
-        text: 'Maja Live reserves the right to audit any account, freeze suspicious Diamond balances, or reverse fraudulent transactions caused by chargebacks, emulators, scripted bots, or client-side tampering.\n\nMaja Live provides the platform on an "as-is" and "as-available" basis and is not liable for third-party internet outages, user-generated content, or losses resulting from unauthorized sharing of account credentials.'
-      }
-    ];
-
     const isPrivacy = docType === 'PRIVACY';
     hdr.textContent = isPrivacy ? '🔒 Privacy Policy' : '📜 Terms of Service';
-    const sections = isPrivacy ? PRIVACY_SECTIONS : TERMS_SECTIONS;
-
-    body.innerHTML = `
-      <div class="legal-hero-card">
-        <div style="font-size:11px;font-weight:900;color:var(--gold);letter-spacing:0.5px;">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div>
-        <h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy & Data Protection' : 'Terms of Service & User Agreement'}</h2>
-        <p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Applicable to All Global Users, Hosts & Agencies</p>
-      </div>
-      ${sections.map(sec => `
-        <div class="legal-sec-card">
-          <div class="legal-sec-title">${sec.title}</div>
-          <div class="legal-sec-text">${sec.text}</div>
-        </div>
-      `).join('')}
-      <button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>
-    `;
-
+    const sections = isPrivacy ? [
+      { title: '1. Scope & Data Protection', text: 'Maja Live protects your account profile, media permissions, and virtual transaction logs across India and global jurisdictions.' },
+      { title: '2. Camera, Mic & Storage', text: 'Camera and microphone access are used strictly during active Live Broadcasts, Party Seats, and 1-on-1 Video Calls.' },
+      { title: '3. User Controls & Deletion', text: 'You may block or report users anytime and permanently delete your account via Settings → Account Settings.' }
+    ] : [
+      { title: '1. 18+ Eligibility & Community Safety', text: 'You must be 18+ to use Maja Live. Violations of community safety standards result in immediate account action.' },
+      { title: '2. Virtual Coins & Diamond Payouts', text: 'Standard Coin rate is 1 Coin = ₹1 INR ($1 = 93 Coins). Global Diamond payout rate is 150 Diamonds = $1.00 (₹93). Minimum withdrawal is 3,000 Diamonds.' },
+      { title: '3. Agency Partner Program', text: 'Recruited hosts qualify at 4,500 Diamonds. Agencies with 4+ qualified hosts can claim commissions starting at 3,500 Diamonds.' }
+    ];
+    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
     document.getElementById('fullLegalDocumentScreen').scrollTop = 0;
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.8.0 Latest)'); }
-  function logoutUser() {
-    document.getElementById('settingsModal').classList.add('hidden');
-    document.getElementById('loginModal').classList.remove('hidden');
-  }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v4.9.0)'); }
+  function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
     document.getElementById('editNameInput').value = state.userName;
@@ -3423,9 +2986,9 @@
     if (n) state.userName = n;
     if (b) state.bio = b;
     state.country = stripCountryFlags(document.getElementById('editCountryInput').value);
-    saveStateToStorage();
-    updateProfileUI();
+    saveStateToStorage(); updateProfileUI();
     document.getElementById('editProfileModal').classList.add('hidden');
+    showToast('✅ Profile saved!');
   }
 
   function switchTab(id) {
@@ -3474,10 +3037,7 @@
       <div class="section-card" style="display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:12px;cursor:pointer;" onclick="openOtherUserProfile('${r.host}')">
           <div class="avatar-circle" style="width:44px;height:44px;">${r.host[0]}</div>
-          <div>
-            <div style="font-weight:800;font-size:14px;">${r.host}</div>
-            <div style="font-size:11px;color:var(--green);">● Online • 50 Coins/Min</div>
-          </div>
+          <div><div style="font-weight:800;font-size:14px;">${r.host}</div><div style="font-size:11px;color:var(--green);">● Online • 50 Coins/Min</div></div>
         </div>
         <div style="display:flex;gap:6px;">
           <button type="button" class="icon-pill" onclick="openPrivateChat('${r.host}')">💬</button>
@@ -3486,11 +3046,10 @@
       </div>`).join('');
   }
 
-  function saveCallRate() { alert(`Rate updated to ${document.getElementById('hostCallRateSelect').value} Coins/Min.`); }
+  function saveCallRate() { showToast(`✅ Rate updated to ${document.getElementById('hostCallRateSelect').value} Coins/Min`); }
 
   async function openPreLive() {
-    state.camOn = true;
-    state.wishConfirmed = false;
+    state.camOn = true; state.wishConfirmed = false;
     document.getElementById('preSideWishIcon').textContent = '🎯';
     document.getElementById('preSideWishText').textContent = 'Wish Gift';
     document.getElementById('roomTitleInput').value = state.screenNotice || '';
@@ -3516,27 +3075,22 @@
       <div style="background:var(--card2);padding:10px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="avatar-circle" style="width:38px;height:38px;font-size:18px;">${h.emoji}</div>
-          <div>
-            <div style="font-size:13px;font-weight:800;">${h.host}</div>
-            <div style="font-size:10px;color:var(--muted);">Solo Live • 👁️ ${h.viewers}</div>
-          </div>
+          <div><div style="font-size:13px;font-weight:800;">${h.host}</div><div style="font-size:10px;color:var(--muted);">Solo Live • 👁️ ${h.viewers}</div></div>
         </div>
-        <button type="button" class="btn-primary" style="width:auto;padding:7px 12px;font-size:11px;" onclick="sendPkSoloRequest('${h.host}','${h.emoji}')">⚔️ Invite PK</button>
-      </div>
-    `).join('');
+        <button type="button" class="btn-primary" style="width:auto;padding:7px 12px;font-size:11px;" onclick="sendPkSoloRequest('${h.host}')">⚔️ Invite PK</button>
+      </div>`).join('');
     document.getElementById('pkSoloHostsModal').classList.remove('hidden');
   }
 
-  function sendPkSoloRequest(hostName, emoji) {
+  function sendPkSoloRequest(hostName) {
     const box = document.getElementById('pkReqWaitBox');
     box.textContent = `⏳ Request Sent to ${hostName}... Waiting for Accept`;
     box.classList.remove('hidden');
     setTimeout(() => {
       document.getElementById('pkSoloHostsModal').classList.add('hidden');
-      document.getElementById('pkRivalTitle').textContent = hostName;
-      document.getElementById('pkRivalAvatar').textContent = emoji;
-      alert(`✅ ${hostName} accepted your PK Request! Tap Start Live to begin PK Battle.`);
-    }, 1400);
+      document.getElementById('pkRivalTitle').textContent = `⚔️ ${hostName}`;
+      showToast(`✅ ${hostName} accepted your PK Request!`);
+    }, 1200);
   }
 
   function openPreLiveCallSetup() { document.getElementById('preLiveCallModal').classList.remove('hidden'); }
@@ -3553,35 +3107,21 @@
     document.getElementById('preLiveCallModal').classList.add('hidden');
   }
 
-  function openPreLiveWishPicker() {
-    renderPreLiveTargets();
-    document.getElementById('preLiveWishModal').classList.remove('hidden');
-  }
-
+  function openPreLiveWishPicker() { renderPreLiveTargets(); document.getElementById('preLiveWishModal').classList.remove('hidden'); }
   function renderPreLiveTargets() {
-    document.getElementById('preLiveTargetGrid').innerHTML = GIFTS.map(g => `
-      <div class="gift-pick ${g.id === state.pendingWishGift.id ? 'active' : ''}" onclick="pickPreLiveTarget('${g.id}', this)">
-        <div style="font-size:22px;">${g.icon}</div><div style="font-size:11px;font-weight:700;">${g.name}</div>
-        <div style="font-size:10px;color:var(--gold);">🪙 ${g.coins.toLocaleString()}</div>
-      </div>`).join('');
+    document.getElementById('preLiveTargetGrid').innerHTML = GIFTS.map(g => `<div class="gift-pick ${g.id === state.pendingWishGift.id ? 'active' : ''}" onclick="pickPreLiveTarget('${g.id}', this)"><div style="font-size:22px;">${g.icon}</div><div style="font-size:11px;font-weight:700;">${g.name}</div><div style="font-size:10px;color:var(--gold);">🪙 ${g.coins.toLocaleString()}</div></div>`).join('');
   }
-
   function pickPreLiveTarget(id, el) {
     state.pendingWishGift = GIFTS.find(g => g.id === id);
     document.querySelectorAll('.gift-pick').forEach(p => p.classList.remove('active'));
     el.classList.add('active');
   }
-
   function confirmWishSticker() {
-    state.targetGift = state.pendingWishGift;
-    state.targetQty = parseInt(document.getElementById('targetQtySelect').value, 10);
-    state.targetReceived = 0;
-    state.wishConfirmed = true;
+    state.targetGift = state.pendingWishGift; state.targetQty = parseInt(document.getElementById('targetQtySelect').value, 10); state.targetReceived = 0; state.wishConfirmed = true;
     document.getElementById('preSideWishIcon').textContent = state.targetGift.icon;
     document.getElementById('preSideWishText').textContent = `${state.targetQty}x Set`;
     document.getElementById('preLiveWishModal').classList.add('hidden');
   }
-
   function clearWishSticker() {
     state.wishConfirmed = false;
     document.getElementById('preSideWishIcon').textContent = '🎯';
@@ -3589,35 +3129,20 @@
     document.getElementById('preLiveWishModal').classList.add('hidden');
   }
 
-  function openBeautyFilterSheet() {
-    document.getElementById('beautyFilterSheet').classList.remove('hidden');
-    switchBeautyDrawerTab(beautyTabMode);
-  }
-
+  function openBeautyFilterSheet() { document.getElementById('beautyFilterSheet').classList.remove('hidden'); switchBeautyDrawerTab(beautyTabMode); }
   function switchBeautyDrawerTab(mode) {
     beautyTabMode = mode;
     document.getElementById('tabBeautyEffectsBtn').style.color = mode === 'beauty' ? '#fff' : 'var(--muted)';
     document.getElementById('tabBeautyEffectsBtn').style.borderBottom = mode === 'beauty' ? '2px solid var(--pink)' : 'none';
     document.getElementById('tabImageQualityBtn').style.color = mode === 'quality' ? '#fff' : 'var(--muted)';
     document.getElementById('tabImageQualityBtn').style.borderBottom = mode === 'quality' ? '2px solid var(--pink)' : 'none';
-
-    const list = mode === 'beauty'
-      ? [{ k:'Buffing', i:'🚫' }, { k:'Toning', i:'😊' }, { k:'Sharpen', i:'△' }, { k:'Clarity', i:'✨' }]
-      : [{ k:'Temperature', i:'🌡️' }, { k:'Tone', i:'💧' }, { k:'Saturation', i:'◐' }, { k:'Brightness', i:'☀️' }, { k:'Contrast', i:'◑' }];
-
+    const list = mode === 'beauty' ? [{ k:'Buffing', i:'🚫' }, { k:'Toning', i:'😊' }, { k:'Sharpen', i:'△' }, { k:'Clarity', i:'✨' }] : [{ k:'Temperature', i:'🌡️' }, { k:'Tone', i:'💧' }, { k:'Saturation', i:'◐' }, { k:'Brightness', i:'☀️' }, { k:'Contrast', i:'◑' }];
     selectedBeautyControl = list[0].k;
     document.getElementById('beautySliderLabel').textContent = selectedBeautyControl;
     document.getElementById('beautyRangeSlider').value = beautyControlValues[selectedBeautyControl];
     document.getElementById('beautySliderNum').textContent = beautyControlValues[selectedBeautyControl];
-
-    document.getElementById('beautyIconsRow').innerHTML = list.map((it, idx) => `
-      <div class="beauty-item ${idx===0?'active':''}" onclick="selectBeautyControl('${it.k}', this)">
-        <div class="beauty-circle">${it.i}</div>
-        <span>${it.k}</span>
-      </div>
-    `).join('');
+    document.getElementById('beautyIconsRow').innerHTML = list.map((it, idx) => `<div class="beauty-item ${idx===0?'active':''}" onclick="selectBeautyControl('${it.k}', this)"><div class="beauty-circle">${it.i}</div><span>${it.k}</span></div>`).join('');
   }
-
   function selectBeautyControl(key, el) {
     selectedBeautyControl = key;
     document.querySelectorAll('.beauty-item').forEach(x => x.classList.remove('active'));
@@ -3626,78 +3151,78 @@
     document.getElementById('beautyRangeSlider').value = beautyControlValues[key];
     document.getElementById('beautySliderNum').textContent = beautyControlValues[key];
   }
-
   function onBeautySliderChange(val) {
     beautyControlValues[selectedBeautyControl] = parseInt(val, 10);
     document.getElementById('beautySliderNum').textContent = val;
     applyCameraFilters();
   }
-
   function resetBeautyAndQuality() {
     beautyControlValues = { Buffing: 0, Toning: 0, Sharpen: 0, Clarity: 0, Temperature: 50, Tone: 50, Saturation: 50, Brightness: 50, Contrast: 50 };
     document.getElementById('beautyRangeSlider').value = beautyControlValues[selectedBeautyControl];
     document.getElementById('beautySliderNum').textContent = beautyControlValues[selectedBeautyControl];
-    ['preLivePreview','soloCameraVideo','pkHostVideo','partyHostVideo'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.style.filter = 'none';
-    });
+    ['preLivePreview','soloCameraVideo','pkHostVideo','partyHostVideo'].forEach(id => { const el = document.getElementById(id); if (el) el.style.filter = 'none'; });
   }
-
   function applyCameraFilters() {
     const brightVal = 0.75 + (beautyControlValues.Brightness / 100) * 0.55;
     const satVal = 0.75 + (beautyControlValues.Saturation / 100) * 0.65;
     const contVal = 0.8 + (beautyControlValues.Contrast / 100) * 0.45;
     const cssFilter = `brightness(${brightVal.toFixed(2)}) contrast(${contVal.toFixed(2)}) saturate(${satVal.toFixed(2)})`;
-    ['preLivePreview','soloCameraVideo','pkHostVideo','partyHostVideo'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.style.filter = cssFilter;
-    });
+    ['preLivePreview','soloCameraVideo','pkHostVideo','partyHostVideo'].forEach(id => { const el = document.getElementById(id); if (el) el.style.filter = cssFilter; });
+  }
+
+  // BACK CAMERA MIRROR FIX
+  function updateMirrorClass(videoId) {
+    const vid = document.getElementById(videoId);
+    if (!vid) return;
+    const shouldMirror = state.isHostOwnRoom && state.facingMode === 'user';
+    vid.classList.toggle('mirror-cam', shouldMirror);
   }
 
   async function flipPreLiveCamera() {
     state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
     stopCameraStream();
     await attachCameraToElement('preLivePreview');
+    const preVid = document.getElementById('preLivePreview');
+    if (preVid) preVid.classList.toggle('mirror-cam', state.facingMode === 'user');
   }
 
   async function attachCameraToElement(videoId) {
     try {
+      const vid = document.getElementById(videoId);
+      if (!vid) return;
+      vid.removeAttribute('src');
       if (!state.stream) state.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: state.facingMode }, audio: true });
       state.stream.getVideoTracks().forEach(t => t.enabled = state.camOn);
-      const vid = document.getElementById(videoId);
-      if (vid) { vid.srcObject = state.stream; applyCameraFilters(); }
+      vid.srcObject = state.stream;
+      vid.classList.toggle('mirror-cam', state.facingMode === 'user');
+      applyCameraFilters();
     } catch (e) {}
+  }
+
+  function attachSampleVideoToElement(videoId, url) {
+    const vid = document.getElementById(videoId);
+    if (!vid) return;
+    vid.srcObject = null;
+    vid.classList.remove('mirror-cam');
+    vid.src = url;
+    vid.loop = true;
+    vid.muted = true;
+    vid.play().catch(() => {});
   }
 
   function stopCameraStream() {
     if (state.stream) { state.stream.getTracks().forEach(t => t.stop()); state.stream = null; }
   }
 
-  function toggleHostCtrlMenu() {
-    document.getElementById('hostCtrlMenu').classList.toggle('hidden');
-  }
-
-  function closeHostCtrlMenu() {
-    const m = document.getElementById('hostCtrlMenu');
-    if (m) m.classList.add('hidden');
-  }
-
-  function toggleSafetyMenu() {
-    document.getElementById('safetyMenuPopover').classList.toggle('hidden');
-  }
-
-  function closeSafetyMenu() {
-    const m = document.getElementById('safetyMenuPopover');
-    if (m) m.classList.add('hidden');
-  }
+  function toggleHostCtrlMenu() { document.getElementById('hostCtrlMenu').classList.toggle('hidden'); }
+  function closeHostCtrlMenu() { const m = document.getElementById('hostCtrlMenu'); if (m) m.classList.add('hidden'); }
+  function toggleSafetyMenu() { document.getElementById('safetyMenuPopover').classList.toggle('hidden'); }
+  function closeSafetyMenu() { const m = document.getElementById('safetyMenuPopover'); if (m) m.classList.add('hidden'); }
 
   function promptCloseLiveRoom() {
-    closeHostCtrlMenu();
-    closeSafetyMenu();
+    closeHostCtrlMenu(); closeSafetyMenu();
     document.getElementById('closeConfirmTitle').textContent = state.isHostOwnRoom ? 'End Live Broadcast?' : 'Leave Live Room?';
-    document.getElementById('closeConfirmDesc').textContent = state.isHostOwnRoom
-      ? 'Are you sure you want to close and end your live stream?'
-      : 'Are you sure you want to exit this live room?';
+    document.getElementById('closeConfirmDesc').textContent = state.isHostOwnRoom ? 'Are you sure you want to close and end your live stream?' : 'Are you sure you want to exit this live room?';
     document.getElementById('closeLiveConfirmModal').classList.remove('hidden');
   }
 
@@ -3705,17 +3230,33 @@
     const frameEl = document.getElementById('liveHostAvatarFrame');
     const svgEl = document.getElementById('liveHostSvgOverlay');
     if (!frameEl || !svgEl) return;
-    if (tierObj && levelNum > 0) {
-      frameEl.className = 'dp-frame-wrap ' + tierObj.frame;
-      svgEl.innerHTML = buildDpSvgRing(tierObj, levelNum);
-    } else {
-      frameEl.className = 'dp-frame-wrap';
-      svgEl.innerHTML = '';
-    }
+    if (tierObj && levelNum > 0) { frameEl.className = 'dp-frame-wrap ' + tierObj.frame; svgEl.innerHTML = buildDpSvgRing(tierObj, levelNum); }
+    else { frameEl.className = 'dp-frame-wrap'; svgEl.innerHTML = ''; }
+  }
+
+  // PK 5-MINUTE COUNTDOWN TIMER
+  function startPkCountdownTimer() {
+    clearInterval(pkTimerInterval);
+    pkTimeLeft = 300;
+    const disp = document.getElementById('pkTimerDisplay');
+    if (disp) disp.textContent = '⚔️ 05:00';
+    pkTimerInterval = setInterval(() => {
+      pkTimeLeft--;
+      const m = String(Math.floor(pkTimeLeft / 60)).padStart(2, '0');
+      const s = String(pkTimeLeft % 60).padStart(2, '0');
+      if (disp) disp.textContent = `⚔️ ${m}:${s}`;
+      if (pkTimeLeft <= 0) {
+        clearInterval(pkTimerInterval);
+        const winner = state.pkMyScore >= state.pkRivalScore ? '🏆 YOU WON THE PK BATTLE!' : '⚔️ RIVAL WON THIS PK MATCH!';
+        if (disp) disp.textContent = '🏁 PK ENDED';
+        showToast(winner);
+      }
+    }, 1000);
   }
 
   async function startLiveBroadcast() {
-    state.isHostOwnRoom = true; state.camOn = true; state.micOn = true; state.partyVideoSeats = 3; state.viewersCount = 128;
+    state.isHostOwnRoom = true; currentRoomObj = null;
+    state.camOn = true; state.micOn = true; state.partyVideoSeats = 3; state.viewersCount = 128;
     state.targetReceived = 0; state.premiumLocked = state.selectedMode === 'VIP';
     state.pkMyScore = 0; state.pkRivalScore = 120;
     sessionTapLikes = 0; sessionEarnedGems = 0; sessionGiftContributors = [];
@@ -3727,8 +3268,7 @@
     document.getElementById('liveRoomScreen').classList.remove('hidden');
     document.getElementById('bottomNavBar').classList.add('hidden');
     document.getElementById('viewerPremiumLock').classList.add('hidden');
-    closeHostCtrlMenu();
-    closeSafetyMenu();
+    closeHostCtrlMenu(); closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.add('hidden');
     document.getElementById('safetyMenuTriggerBtn').classList.add('hidden');
     document.getElementById('hostStartPremiumBtn').classList.toggle('hidden', state.selectedMode === 'PK' || state.selectedMode === 'PARTY');
@@ -3750,13 +3290,8 @@
 
     const noticePill = document.getElementById('liveScreenNoticePill');
     const noticeTxt = document.getElementById('liveScreenNoticeText');
-    if (state.screenNotice) {
-      noticeTxt.textContent = state.screenNotice;
-      noticePill.classList.remove('hidden');
-    } else {
-      noticeTxt.textContent = '';
-      noticePill.classList.add('hidden');
-    }
+    if (state.screenNotice) { noticeTxt.textContent = state.screenNotice; noticePill.classList.remove('hidden'); }
+    else { noticeTxt.textContent = ''; noticePill.classList.add('hidden'); }
 
     document.getElementById('liveModeSubtitle').textContent = state.premiumLocked ? 'Premium' : (state.selectedMode === 'SOLO' ? 'Public' : `${state.selectedMode} • Public`);
     document.getElementById('pkLeftHostName').textContent = `👑 ${state.userName}`;
@@ -3767,6 +3302,7 @@
     document.getElementById('liveChatArea').innerHTML = '';
     document.getElementById('entryBannerStage').innerHTML = '';
     startLiveTimer();
+    if (state.selectedMode === 'PK') startPkCountdownTimer();
 
     setTimeout(() => announceViewerEntry('Riya Sharma'), 1300);
   }
@@ -3775,16 +3311,12 @@
     const cleanName = stripCountryFlags(viewerName);
     const joinPhrase = getModeJoinPhrase(state.selectedMode);
     const initial = (cleanName[0] || 'U').toUpperCase();
-    showEphemeralLiveToast(
-      `<span class="toast-dp-circle">${initial}</span><span>${cleanName} ${joinPhrase}</span>`,
-      true
-    );
+    showEphemeralLiveToast(`<span class="toast-dp-circle">${initial}</span><span>${cleanName} ${joinPhrase}</span>`, true);
   }
 
   function showEphemeralLiveToast(content, isHtml = false) {
     const el = document.getElementById('ephemeralLiveToast');
-    if (isHtml) el.innerHTML = content;
-    else el.textContent = content;
+    if (isHtml) el.innerHTML = content; else el.textContent = content;
     el.classList.remove('hidden');
     clearTimeout(ephemeralHideTimeout);
     ephemeralHideTimeout = setTimeout(() => el.classList.add('hidden'), 3600);
@@ -3792,10 +3324,7 @@
 
   function handleLiveTapHeart(e) {
     sessionTapLikes++;
-    showEphemeralLiveToast(
-      `<span class="toast-dp-circle">V</span><span>❤️ Vikram liked the stream × ${sessionTapLikes}</span>`,
-      true
-    );
+    showEphemeralLiveToast(`<span class="toast-dp-circle">V</span><span>❤️ Vikram liked the stream × ${sessionTapLikes}</span>`, true);
     const icons = ['❤️', '💖', '💕', '💗'];
     const h = document.createElement('div');
     h.className = 'tap-heart-particle';
@@ -3811,34 +3340,14 @@
   }
 
   function openWatchingNowPopup() {
-    const active = [
-      { name: 'Riya Sharma', tierIdx: 5, lv: 18 },
-      { name: 'Vikram', tierIdx: 8, lv: 32 },
-      { name: 'Sultan', tierIdx: 12, lv: 50 }
-    ];
-    document.getElementById('watchingNowRows').innerHTML = active.map(v => `
-      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);">
-        <div style="display:flex;align-items:center;gap:9px;">
-          <div class="avatar-circle" style="width:34px;height:34px;font-size:14px;">${v.name[0]}</div>
-          <span style="font-size:13px;font-weight:700;">${v.name}</span>
-        </div>
-        ${buildInlineLevelPillSvg(LEVEL_TIERS[v.tierIdx], v.lv)}
-      </div>
-    `).join('');
+    const active = [ { name: 'Riya Sharma', tierIdx: 5, lv: 18 }, { name: 'Vikram', tierIdx: 8, lv: 32 }, { name: 'Sultan', tierIdx: 12, lv: 50 } ];
+    document.getElementById('watchingNowRows').innerHTML = active.map(v => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);"><div style="display:flex;align-items:center;gap:9px;"><div class="avatar-circle" style="width:34px;height:34px;font-size:14px;">${v.name[0]}</div><span style="font-size:13px;font-weight:700;">${v.name}</span></div>${buildInlineLevelPillSvg(LEVEL_TIERS[v.tierIdx], v.lv)}</div>`).join('');
     document.getElementById('watchingNowModal').classList.remove('hidden');
   }
 
   function openHalfInviteSheet() {
     const mutuals = state.fansList.map(stripCountryFlags).filter(u => state.followingList.map(stripCountryFlags).includes(u));
-    document.getElementById('mutualInviteFriendsList').innerHTML = mutuals.map(m => {
-      return `<div style="background:var(--card2);padding:10px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;" onclick="selectedInviteFriendName='${m}';document.getElementById('invMiniName').textContent='${m}';document.getElementById('inviteMiniProfileModal').classList.remove('hidden');">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="avatar-circle" style="width:38px;height:38px;font-size:15px;">${m[0]}</div>
-          <div><div style="font-size:13px;font-weight:800;">${m}</div><div style="font-size:10px;color:var(--muted);">Mutual Follow Friend</div></div>
-        </div>
-        <span class="icon-pill" style="background:var(--pink);border:none;font-size:11px;">Profile ›</span>
-      </div>`;
-    }).join('');
+    document.getElementById('mutualInviteFriendsList').innerHTML = mutuals.map(m => `<div style="background:var(--card2);padding:10px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;cursor:pointer;" onclick="selectedInviteFriendName='${m}';document.getElementById('invMiniName').textContent='${m}';document.getElementById('inviteMiniProfileModal').classList.remove('hidden');"><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-circle" style="width:38px;height:38px;font-size:15px;">${m[0]}</div><div><div style="font-size:13px;font-weight:800;">${m}</div><div style="font-size:10px;color:var(--muted);">Mutual Follow Friend</div></div></div><span class="icon-pill" style="background:var(--pink);border:none;font-size:11px;">Profile ›</span></div>`).join('');
     document.getElementById('halfInviteBackdrop').classList.remove('hidden');
   }
 
@@ -3846,51 +3355,46 @@
     document.getElementById('inviteMiniProfileModal').classList.add('hidden');
     document.getElementById('halfInviteBackdrop').classList.add('hidden');
     if (!state.privateChats[selectedInviteFriendName]) state.privateChats[selectedInviteFriendName] = [];
-    state.privateChats[selectedInviteFriendName].push({
-      sender: 'Me', type: 'invite', text: `${state.userName} invited you to join the PARTY Live Room — Tap to Join!`
-    });
-    renderInboxThreads();
-    openPrivateChat(selectedInviteFriendName);
+    state.privateChats[selectedInviteFriendName].push({ sender: 'Me', type: 'invite', text: `${state.userName} invited you to join the PARTY Live Room — Tap to Join!` });
+    renderInboxThreads(); openPrivateChat(selectedInviteFriendName);
   }
 
-  function shareWhatsApp(text) {
-    window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
-  }
+  function shareWhatsApp(text) { window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank'); }
 
   async function joinOtherRoom(roomId) {
     const room = SAMPLE_ROOMS.find(r => r.id === roomId);
+    if (!room) return;
+    currentRoomObj = room;
+    roomHostGemsDisplay = room.hostGems || 0;
     state.isHostOwnRoom = false; state.camOn = true; state.selectedMode = room.mode;
     state.partyVideoSeats = 3; state.viewersCount = room.viewers;
     state.wishConfirmed = (room.mode === 'SOLO');
     state.targetGift = GIFTS[5]; state.targetQty = 1; state.targetReceived = 0;
     state.premiumLocked = room.mode === 'VIP'; state.premiumEntryGift = GIFTS[5];
+    state.pkMyScore = 340; state.pkRivalScore = 290;
 
     document.getElementById('liveRoomScreen').classList.remove('hidden');
     document.getElementById('bottomNavBar').classList.add('hidden');
-    closeHostCtrlMenu();
-    closeSafetyMenu();
+    closeHostCtrlMenu(); closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.remove('hidden');
     document.getElementById('safetyMenuTriggerBtn').classList.remove('hidden');
     ['hostStartPremiumBtn','partyHostLayoutBtn','hostCtrlMenuBtn','liveBeautyBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
 
     document.getElementById('liveHostName').textContent = room.host;
     document.getElementById('liveHostAvatar').textContent = room.host[0];
-    const roomTierObj = LEVEL_TIERS[room.tierIdx || 6];
-    applyLiveHostFrame(roomTierObj, room.lv || 25);
+    applyLiveHostFrame(LEVEL_TIERS[room.tierIdx || 6], room.lv || 25);
 
     const noticePill = document.getElementById('liveScreenNoticePill');
     const noticeTxt = document.getElementById('liveScreenNoticeText');
-    if (room.notice) {
-      noticeTxt.textContent = room.notice;
-      noticePill.classList.remove('hidden');
-    } else {
-      noticePill.classList.add('hidden');
-    }
+    if (room.notice) { noticeTxt.textContent = room.notice; noticePill.classList.remove('hidden'); }
+    else noticePill.classList.add('hidden');
 
     document.getElementById('liveViewersCount').textContent = room.viewers;
-    document.getElementById('liveGemsEarned').textContent = state.lifetimeGems.toLocaleString();
+    document.getElementById('liveGemsEarned').textContent = roomHostGemsDisplay.toLocaleString();
     document.getElementById('liveModeSubtitle').textContent = room.mode === 'SOLO' ? 'Public' : `${room.mode} • Live`;
     document.getElementById('pkLeftHostName').textContent = `👑 ${room.host}`;
+    document.getElementById('pkMyScore').textContent = state.pkMyScore.toLocaleString();
+    document.getElementById('pkRivalScore').textContent = state.pkRivalScore.toLocaleString();
 
     if (state.premiumLocked) {
       document.getElementById('premiumLockDesc').textContent = `Send ${state.premiumEntryGift.icon} ${state.premiumEntryGift.name} (${state.premiumEntryGift.coins.toLocaleString()} Coins) to unlock.`;
@@ -3904,6 +3408,7 @@
     const tier = getUserTierInfo();
     if (tier.entryType !== 'none') previewEntryEffect(tier.entryType, room.mode);
     startLiveTimer();
+    if (room.mode === 'PK') startPkCountdownTimer();
   }
 
   async function hostSwitchPartyLayout() {
@@ -3921,35 +3426,52 @@
     if (state.selectedMode === 'PK') {
       document.getElementById('pkStageContainer').classList.remove('hidden');
       document.getElementById('pkCamOffBox').classList.toggle('hidden', state.camOn);
-      await attachCameraToElement('pkHostVideo');
+      if (state.isHostOwnRoom) {
+        await attachCameraToElement('pkHostVideo');
+      } else {
+        stopCameraStream();
+        attachSampleVideoToElement('pkHostVideo', currentRoomObj ? currentRoomObj.videoUrl : SAMPLE_VIDEOS[1]);
+      }
+      attachSampleVideoToElement('pkRivalVideo', SAMPLE_VIDEOS[2]);
     } else if (state.selectedMode === 'PARTY') {
       const seats = state.partyVideoSeats;
       document.getElementById('partyHostLayoutBtn').textContent = `🎛️ Layout: ${seats} Boxes`;
       const grid = document.getElementById('partyGridOverlay');
       grid.className = `seats-${seats}`;
-      grid.innerHTML = Array.from({ length: seats }, (_, i) => i === 0 ? `
-        <div class="party-seat host-seat">
-          <video id="partyHostVideo" autoplay muted playsinline></video>
-          <div id="partyCamOffBox" class="cam-off-overlay ${state.camOn ? 'hidden' : ''}">
-            <div style="font-size:20px;">📷</div><div style="font-size:10px;color:var(--muted);">Cam Off</div>
-          </div>
-          <div class="seat-tag">👑 ${state.isHostOwnRoom ? state.userName : 'Host'}</div>
-        </div>` : `
-        <div class="party-seat" onclick="requestVideoSeat(${i + 1})">
-          <div style="font-size:20px;color:var(--muted);">📹</div>
-          <div class="seat-tag">Video ${i + 1}</div>
-        </div>`).join('');
+      grid.innerHTML = Array.from({ length: seats }, (_, i) => {
+        if (i === 0) {
+          return `<div class="party-seat host-seat">
+            <video id="partyHostVideo" autoplay loop muted playsinline></video>
+            <div id="partyCamOffBox" class="cam-off-overlay ${state.camOn ? 'hidden' : ''}"><div style="font-size:20px;">📷</div><div style="font-size:10px;color:var(--muted);">Cam Off</div></div>
+            <div class="seat-tag">👑 ${state.isHostOwnRoom ? state.userName : (currentRoomObj ? currentRoomObj.host : 'Host')}</div>
+          </div>`;
+        }
+        if (i === 1) {
+          return `<div class="party-seat" onclick="requestVideoSeat(2)">
+            <video src="${SAMPLE_VIDEOS[0]}" autoplay loop muted playsinline></video>
+            <div class="seat-tag">💃 Sophia</div>
+          </div>`;
+        }
+        if (i === 2) {
+          return `<div class="party-seat" onclick="requestVideoSeat(3)">
+            <video src="${SAMPLE_VIDEOS[1]}" autoplay loop muted playsinline></video>
+            <div class="seat-tag">🎸 Aarav</div>
+          </div>`;
+        }
+        return `<div class="party-seat" onclick="requestVideoSeat(${i + 1})"><div style="font-size:20px;color:var(--muted);">📹</div><div class="seat-tag">Video ${i + 1}</div></div>`;
+      }).join('');
 
       const audioPanel = document.getElementById('audioSeatsPanel');
-      if (seats === 3) {
-        audioPanel.classList.remove('hidden');
-        renderAudioOnlySeats();
-      } else {
-        audioPanel.classList.add('hidden');
-      }
+      if (seats === 3) { audioPanel.classList.remove('hidden'); renderAudioOnlySeats(); }
+      else audioPanel.classList.add('hidden');
 
       document.getElementById('partyStageWrapper').classList.remove('hidden');
-      await attachCameraToElement('partyHostVideo');
+      if (state.isHostOwnRoom) {
+        await attachCameraToElement('partyHostVideo');
+      } else {
+        stopCameraStream();
+        attachSampleVideoToElement('partyHostVideo', currentRoomObj ? currentRoomObj.videoUrl : SAMPLE_VIDEOS[2]);
+      }
     } else {
       document.getElementById('soloGradTop').classList.remove('hidden');
       document.getElementById('soloGradBot').classList.remove('hidden');
@@ -3957,31 +3479,33 @@
         document.getElementById('floatingWishCard').classList.remove('hidden');
         document.getElementById('liveChatArea').classList.add('solo-chat-margin');
       }
-      if (state.camOn) { document.getElementById('soloCameraVideo').classList.remove('hidden'); await attachCameraToElement('soloCameraVideo'); }
-      else document.getElementById('soloCamOffState').classList.remove('hidden');
+      if (state.isHostOwnRoom) {
+        if (state.camOn) { document.getElementById('soloCameraVideo').classList.remove('hidden'); await attachCameraToElement('soloCameraVideo'); }
+        else document.getElementById('soloCamOffState').classList.remove('hidden');
+      } else {
+        stopCameraStream();
+        document.getElementById('soloCameraVideo').classList.remove('hidden');
+        attachSampleVideoToElement('soloCameraVideo', currentRoomObj ? currentRoomObj.videoUrl : SAMPLE_VIDEOS[0]);
+      }
     }
   }
 
   function renderAudioOnlySeats() {
-    document.getElementById('audioSeatsGrid').innerHTML = state.audioSeats.map(s => `
-      <div class="audio-seat-item" onclick="handleAudioSeatTap(${s.id})">
-        <div class="audio-circle ${s.occupied ? 'active-voice' : ''}">${s.icon}</div>
-        <div style="font-size:11px;font-weight:700;color:${s.occupied ? '#34d399' : '#9ca3af'};">${s.name}</div>
-      </div>`).join('');
+    document.getElementById('audioSeatsGrid').innerHTML = state.audioSeats.map(s => `<div class="audio-seat-item" onclick="handleAudioSeatTap(${s.id})"><div class="audio-circle ${s.occupied ? 'active-voice' : ''}">${s.icon}</div><div style="font-size:11px;font-weight:700;color:${s.occupied ? '#34d399' : '#9ca3af'};">${s.name}</div></div>`).join('');
   }
 
   function handleAudioSeatTap(id) {
     const s = state.audioSeats.find(x => x.id === id);
     if (s.occupied) {
       if (state.isHostOwnRoom) { s.occupied = false; s.name = `Audio ${s.id}`; s.icon = '🎤'; renderAudioOnlySeats(); }
-      else alert(`${s.name} is on Voice-Only Audio (Camera OFF).`);
+      else showToast(`${s.name} is on Voice-Only Audio.`);
     } else {
       s.occupied = true; s.name = state.isHostOwnRoom ? 'Guest ' + s.id : state.userName; s.icon = '🗣️';
       renderAudioOnlySeats();
     }
   }
 
-  function requestVideoSeat(n) { alert(state.isHostOwnRoom ? `Video Seat ${n} open for guest approval.` : `Video seat request sent for Seat ${n}.`); }
+  function requestVideoSeat(n) { showToast(state.isHostOwnRoom ? `Video Seat ${n} open for guest approval.` : `Video seat request sent for Seat ${n}.`); }
 
   function toggleCamera() {
     state.camOn = !state.camOn;
@@ -4035,14 +3559,8 @@
   function updatePremiumBadgeUI() {
     const badge = document.getElementById('premiumEntryBadge');
     const p = document.getElementById('hostStartPremiumBtn');
-    if (state.premiumLocked) {
-      badge.textContent = `👑 Entry: ${state.premiumEntryGift.icon} ${state.premiumEntryGift.coins}`;
-      badge.classList.remove('hidden');
-      p.textContent = '🔓 Public Mode';
-    } else {
-      badge.classList.add('hidden');
-      p.textContent = '👑 Start Premium';
-    }
+    if (state.premiumLocked) { badge.textContent = `👑 Entry: ${state.premiumEntryGift.icon} ${state.premiumEntryGift.coins}`; badge.classList.remove('hidden'); p.textContent = '🔓 Public Mode'; }
+    else { badge.classList.add('hidden'); p.textContent = '👑 Start Premium'; }
   }
 
   function unlockPremiumWithGift() {
@@ -4063,7 +3581,12 @@
   }
 
   function endLiveRoom() {
-    clearInterval(state.timerInterval); stopCameraStream(); closeHostCtrlMenu(); closeSafetyMenu();
+    clearInterval(state.timerInterval); clearInterval(pkTimerInterval);
+    stopCameraStream(); closeHostCtrlMenu(); closeSafetyMenu();
+    ['soloCameraVideo','pkHostVideo','pkRivalVideo'].forEach(id => {
+      const v = document.getElementById(id);
+      if (v) { v.pause(); v.removeAttribute('src'); v.srcObject = null; }
+    });
     document.getElementById('liveRoomScreen').classList.add('hidden');
     document.getElementById('bottomNavBar').classList.remove('hidden');
 
@@ -4072,12 +3595,7 @@
       const box = document.getElementById('endSummaryGifters');
       box.innerHTML = sessionGiftContributors.length === 0
         ? `<div style="color:var(--muted);font-size:12px;padding:10px;">No gifts received in this session yet.</div>`
-        : sessionGiftContributors.map(g => `
-          <div style="display:flex;justify-content:space-between;align-items:center;background:var(--card2);padding:8px 12px;border-radius:10px;margin-bottom:6px;">
-            <span><strong>${g.name}</strong></span>
-            <span style="color:var(--gold);font-weight:800;">🪙 ${g.coins.toLocaleString()}</span>
-          </div>
-        `).join('');
+        : sessionGiftContributors.map(g => `<div style="display:flex;justify-content:space-between;align-items:center;background:var(--card2);padding:8px 12px;border-radius:10px;margin-bottom:6px;"><span><strong>${g.name}</strong></span><span style="color:var(--gold);font-weight:800;">🪙 ${g.coins.toLocaleString()}</span></div>`).join('');
       document.getElementById('liveEndSummaryModal').classList.remove('hidden');
     }
     switchTab('homeScreen');
@@ -4123,7 +3641,7 @@
     b.textContent = f ? '+ Follow' : 'Following'; b.style.background = f ? '#ff2e74' : '#10b981';
   }
 
-  // --- PRODUCTION-STYLE BLOCK & REPORT HANDLERS ---
+  // --- BLOCK & REPORT HANDLERS ---
   function blockRoom() {
     const h = document.getElementById('liveHostName').textContent;
     document.getElementById('blockConfirmTitle').textContent = `Block ${h}?`;
@@ -4135,10 +3653,8 @@
     document.getElementById('blockConfirmModal').classList.add('hidden');
     const h = document.getElementById('liveHostName').textContent;
     if (!state.blockedUsers.includes(h)) state.blockedUsers.push(h);
-    saveStateToStorage();
-    renderRooms(currentRoomFilter);
-    renderCallHosts();
-    alert(`🚫 ${h} has been blocked. You can manage blocked accounts anytime in Settings → Blocked Accounts.`);
+    saveStateToStorage(); renderRooms(currentRoomFilter); renderCallHosts();
+    showToast(`🚫 ${h} blocked. Manage in Settings → Blocked Accounts.`);
     endLiveRoom();
   }
 
@@ -4146,10 +3662,8 @@
     const h = document.getElementById('liveHostName').textContent;
     document.getElementById('reportTargetHostName').textContent = h;
     document.getElementById('reportExtraNoteInput').value = '';
-    selectedReportReason = '18+ Nudity / Vulgar Content';
-    document.querySelectorAll('#reportReasonsList .report-reason-opt').forEach((el, idx) => {
-      el.classList.toggle('selected', idx === 0);
-    });
+    selectedReportReason = 'Inappropriate / Adult Content';
+    document.querySelectorAll('#reportReasonsList .report-reason-opt').forEach((el, idx) => el.classList.toggle('selected', idx === 0));
     document.getElementById('reportReasonModal').classList.remove('hidden');
   }
 
@@ -4164,16 +3678,12 @@
     const note = document.getElementById('reportExtraNoteInput').value.trim();
     const ticketId = '#RPT-' + Math.floor(10000 + Math.random() * 90000);
     safetyReportsLog.unshift({
-      ticketId,
-      host: h,
-      reason: selectedReportReason,
-      note,
-      reporter: state.userName,
+      ticketId, host: h, reason: selectedReportReason, note, reporter: state.userName,
       time: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
     });
     saveStateToStorage();
     document.getElementById('reportReasonModal').classList.add('hidden');
-    alert(`⚠️ Report Submitted (${ticketId})\n\nHost: ${h}\nReason: ${selectedReportReason}\nOur 24/7 Trust & Safety Team will review this stream.`);
+    showToast(`⚠️ Report Submitted (${ticketId}) for ${h}`);
   }
 
   function openGiftStore() {
@@ -4185,11 +3695,7 @@
     state.sheetPurpose = purpose;
     document.getElementById('giftSheetTitle').textContent = title;
     document.getElementById('giftSheetSub').textContent = sub;
-    document.getElementById('giftStoreGrid').innerHTML = GIFTS.map(g => `
-      <div class="store-card" onclick="handleGiftSheetClick('${g.id}')">
-        <div style="font-size:28px;">${g.icon}</div><div style="font-size:12px;font-weight:700;margin:2px 0;">${g.name}</div>
-        <div style="font-size:11px;color:var(--gold);font-weight:700;">🪙 ${g.coins.toLocaleString()}</div>
-      </div>`).join('');
+    document.getElementById('giftStoreGrid').innerHTML = GIFTS.map(g => `<div class="store-card" onclick="handleGiftSheetClick('${g.id}')"><div style="font-size:28px;">${g.icon}</div><div style="font-size:12px;font-weight:700;margin:2px 0;">${g.name}</div><div style="font-size:11px;color:var(--gold);font-weight:700;">🪙 ${g.coins.toLocaleString()}</div></div>`).join('');
     document.getElementById('giftStoreSheet').classList.remove('hidden');
   }
 
@@ -4202,22 +3708,33 @@
     sendGift(id);
   }
 
+  // FIXED SELF-GIFTING LOGIC: VIEWER GIFTS CREDIT THE HOST, NOT THE VIEWER
   function sendGift(id) {
     const g = GIFTS.find(x => x.id === id);
     const spent = spendCoinsFairly(g.coins);
     if (!spent.ok) {
       closeGiftStore();
-      alert('🪙 Not enough Coins! Opening Coin Store...');
+      showToast('🪙 Not enough Coins! Opening Coin Store...');
       openCoinStoreModal();
       return;
     }
 
     const withdrawableGemsEarned = spent.paidUsed > 0 ? Math.max(1, Math.floor(spent.paidUsed * HOST_PAYOUT_SHARE)) : 0;
-    addEarnedDiamonds(withdrawableGemsEarned);
-    sessionEarnedGems += withdrawableGemsEarned;
+
+    if (state.isHostOwnRoom) {
+      // Host testing in own room
+      addEarnedDiamonds(withdrawableGemsEarned);
+      sessionEarnedGems += withdrawableGemsEarned;
+      document.getElementById('liveGemsEarned').textContent = state.lifetimeGems.toLocaleString();
+    } else {
+      // Viewer sending gift to another host -> Host gets diamonds, viewer does NOT
+      roomHostGemsDisplay += withdrawableGemsEarned;
+      if (currentRoomObj) currentRoomObj.hostGems = roomHostGemsDisplay;
+      document.getElementById('liveGemsEarned').textContent = roomHostGemsDisplay.toLocaleString();
+    }
+
     saveStateToStorage();
     updateProfileUI();
-    document.getElementById('liveGemsEarned').textContent = state.lifetimeGems.toLocaleString();
 
     const existing = sessionGiftContributors.find(x => x.name === state.userName);
     if (existing) existing.coins += g.coins;
@@ -4231,7 +3748,7 @@
       document.getElementById('pkProgressFill').style.width = pct + '%';
     }
 
-    const gemLabel = withdrawableGemsEarned > 0 ? `+${withdrawableGemsEarned} 💎` : `0 💎 (Free Demo Coins)`;
+    const gemLabel = withdrawableGemsEarned > 0 ? `+${withdrawableGemsEarned} 💎 to Host` : `Free Demo Gift`;
     appendChat('🎁 Gift', `${state.userName} sent ${g.icon} ${g.name} (${g.coins.toLocaleString()} Coins → ${gemLabel})!`, true);
     closeGiftStore(); playGiftAnimation(g);
   }
@@ -4251,33 +3768,21 @@
     setTimeout(() => { st.innerHTML = ''; }, g.tier === 3 ? 4200 : 2600);
   }
 
-  function copyInvite() { navigator.clipboard?.writeText('MAJA-8829'); alert('Joining Code MAJA-8829 copied!'); }
+  function copyInvite() { navigator.clipboard?.writeText('MAJA-8829'); showToast('📋 Joining Code MAJA-8829 copied!'); }
   function bindAgency() {
     const c = document.getElementById('agencyCodeInput').value.trim();
     if (!c) return;
     state.agencyJoinedHosts.push({ name: c, gems: 0 });
     document.getElementById('agencyCodeInput').value = '';
-    saveStateToStorage();
-    updateProfileUI();
-    renderAgencyDashboardUI();
+    saveStateToStorage(); updateProfileUI(); renderAgencyDashboardUI();
+    showToast(`✅ ${c} added to your Agency!`);
   }
 
   function renderWithdrawalHistory() {
     const box = document.getElementById('withdrawalHistoryBox');
     if (!box) return;
-    if (!withdrawalHistory.length) {
-      box.innerHTML = 'No withdrawals submitted yet.';
-      return;
-    }
-    box.innerHTML = withdrawalHistory.map(w => `
-      <div style="background:var(--card2);padding:7px 9px;border-radius:9px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <strong style="color:#fff;">💎 ${w.gems.toLocaleString()} Diamonds (${w.money})</strong>
-          <div style="font-size:10px;color:var(--muted);">${w.method} • ${w.date}</div>
-        </div>
-        <span style="background:rgba(251,191,36,0.2);color:var(--gold);padding:2px 7px;border-radius:6px;font-weight:800;">${w.status}</span>
-      </div>
-    `).join('');
+    if (!withdrawalHistory.length) { box.innerHTML = 'No withdrawals submitted yet.'; return; }
+    box.innerHTML = withdrawalHistory.map(w => `<div style="background:var(--card2);padding:7px 9px;border-radius:9px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:#fff;">💎 ${w.gems.toLocaleString()} Diamonds (${w.money})</strong><div style="font-size:10px;color:var(--muted);">${w.method} • ${w.date}</div></div><span style="background:rgba(251,191,36,0.2);color:var(--gold);padding:2px 7px;border-radius:6px;font-weight:800;">${w.status}</span></div>`).join('');
   }
 
   function requestWithdrawal() {
@@ -4285,25 +3790,22 @@
     const amt = parseInt(document.getElementById('withdrawAmountInput').value, 10);
     const acc = document.getElementById('bankAccountInput').value.trim();
     const method = document.getElementById('payoutMethodSelect').value;
-    if (!amt || amt < MIN_WITHDRAW_GEMS) { alert('⚠️ Minimum withdrawal is 3,000 💎 Diamonds (₹1,860 / $20.00).'); return; }
-    if (amt > state.gems) { alert(`⚠️ Insufficient Withdrawable Diamonds! Available balance: 💎 ${state.gems.toLocaleString()} Diamonds.`); return; }
-    if (!acc) { alert('⚠️ Please enter your Bank Account / IBAN / PayPal / USDT details.'); return; }
+    if (!amt || amt < MIN_WITHDRAW_GEMS) { showToast('⚠️ Minimum withdrawal is 3,000 💎 Diamonds.'); return; }
+    if (amt > state.gems) { showToast(`⚠️ Insufficient balance: 💎 ${state.gems.toLocaleString()} available.`); return; }
+    if (!acc) { showToast('⚠️ Please enter Bank Account / UPI / PayPal details.'); return; }
 
     state.gems -= amt;
     withdrawalHistory.unshift({
-      gems: amt,
-      money: formatGemMoney(amt),
-      method,
+      gems: amt, money: formatGemMoney(amt), method,
       date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
       status: '⏳ Pending'
     });
-    saveStateToStorage();
-    updateProfileUI();
+    saveStateToStorage(); updateProfileUI();
     document.getElementById('withdrawModalGems').textContent = state.gems.toLocaleString();
     document.getElementById('withdrawModalMoney').textContent = formatGemMoney(state.gems);
     document.getElementById('withdrawAmountInput').value = '';
     renderWithdrawalHistory();
-    alert(`✅ Withdrawal of 💎 ${amt.toLocaleString()} Diamonds (${formatGemMoney(amt)}) submitted via ${method}!\nYour Profile Lifetime Diamonds remain 💎 ${state.lifetimeGems.toLocaleString()}.`);
+    showToast(`✅ Withdrawal of 💎 ${amt.toLocaleString()} submitted!`);
   }
 </script>
 </body>
