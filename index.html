@@ -55,7 +55,7 @@
   .report-reason-opt { display: flex; align-items: center; gap: 10px; background: var(--card2); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; font-size: 13px; font-weight: 700; text-align: left; }
   .report-reason-opt.selected { border-color: var(--pink); background: rgba(255,46,116,0.2); color: #fff; }
 
-  /* CALC INPUT BOX WITH INSIDE CURRENCY & BLUE DIAMOND ICON */
+  /* CALC INPUT BOX */
   .calc-pill-box { display: flex; align-items: center; gap: 8px; background: var(--card2); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 11px 12px; }
   .calc-pill-box:focus-within { border-color: var(--cyan); }
   .calc-pill-prefix { font-size: 16px; font-weight: 900; color: #fff; flex-shrink: 0; }
@@ -156,7 +156,7 @@
   .crop-stage { width: 210px; height: 210px; border-radius: 50%; overflow: hidden; margin: 12px auto; position: relative; border: 3px solid var(--pink); background: #000; touch-action: none; cursor: grab; }
   .crop-stage img { position: absolute; top: 50%; left: 50%; transform-origin: center; pointer-events: none; max-width: none; }
 
-  /* TANGO COIN STORE (FULL SCREEN) */
+  /* TANGO COIN STORE */
   .tango-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0; }
   .tango-card { background: #1a1d2b; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 6px; text-align: center; position: relative; cursor: pointer; }
   .tango-card.hot { border-color: var(--pink); box-shadow: 0 0 12px rgba(255,46,116,0.25); }
@@ -198,12 +198,15 @@
   #soloCamOffState { position: fixed; inset: 0; background: radial-gradient(circle at center, #231938, #0b0c10 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; z-index: 1; }
 
   .live-top-bar { position: fixed; top: 12px; left: 12px; right: 12px; z-index: 15; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
-  .host-left-col { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; max-width: 58%; }
+  .host-left-col { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; max-width: 54%; }
   .host-pill { display: flex; align-items: center; gap: 9px; background: rgba(0,0,0,0.55); padding: 5px 11px 5px 7px; border-radius: 99px; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
   .screen-notice-pill { background: rgba(15,17,26,0.75); border: 1px solid rgba(251,191,36,0.48); color: #fef08a; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; cursor: default; backdrop-filter: blur(6px); }
-  .screen-notice-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px; }
+  .screen-notice-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
 
+  /* RIGHT COLUMN: INVITE + VIEWERS ON TOP, DIAMOND + TIMER DIRECTLY BELOW */
+  .top-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
   .top-actions { display: flex; align-items: center; gap: 6px; position: relative; }
+  .top-right-stats { display: flex; align-items: center; gap: 5px; }
   .icon-pill { background: rgba(0,0,0,0.55); color: #fff; padding: 6px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
   .close-live-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
 
@@ -212,7 +215,8 @@
   .safety-menu-btn { display: flex; align-items: center; gap: 8px; background: var(--card2); color: #fff; padding: 9px 11px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: left; }
   .safety-menu-btn:active { background: rgba(239,68,68,0.28); }
 
-  .live-sub-pills { position: fixed; top: 82px; left: 12px; right: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .live-sub-pills { position: fixed; top: 86px; left: 12px; right: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
+  .live-sub-pills > * { pointer-events: auto; }
   .sub-pill { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; color: #fff; }
   .sub-pill-static { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: default; color: #fff; }
 
@@ -751,46 +755,16 @@
   </div>
 
   <div class="prof-menu-list">
-    <div class="prof-menu-item" onclick="openMyProfilePostsScreen()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">🖼️</span><span>My Profile</span></div>
-      <span style="font-size:11px;color:var(--muted);">Posts & DP ›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openFamiliesScreen()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">⭐</span><span>Families</span></div>
-      <span style="font-size:11px;color:var(--gold);">Lv.5+ Create ›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openCoinStoreModal()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">🪙</span><span>Purchase Coins</span></div>
-      <span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 <span id="profCoins">0</span> ›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openPrivilegesCenterModal()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">👑</span><span>VIP & Royal VIP</span></div>
-      <span style="font-size:11px;color:var(--pink);font-weight:800;">Upgrade Now ›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openPrivilegesCenterModal()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">🎖️</span><span>User Level (13 Tiers)</span></div>
-      <span style="font-size:11px;color:#7dd3fc;" id="menuUserLevelText">Lv.0 ›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openLeaderboardModal('HOSTS')">
-      <div class="prof-menu-left"><span class="prof-menu-icon">🏆</span><span>Top Gifters & Hosts</span></div>
-      <span style="color:var(--muted);">›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openAgencyScreen()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">🏢</span><span>Agency - Earn Extra Diamonds</span></div>
-      <span style="font-size:11px;color:var(--cyan);">💎 <span id="menuAgencyGems">0</span> ›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openEarningsTargetsModal()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">📊</span><span>Earnings & Statistics</span></div>
-      <span style="color:var(--muted);">›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openMoneyTransferModal()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">🏦</span><span>Money Transfer</span></div>
-      <span style="font-size:11px;color:#34d399;">Min 3,000 💎 ›</span>
-    </div>
-    <div class="prof-menu-item" onclick="openSettingsModal()">
-      <div class="prof-menu-left"><span class="prof-menu-icon">⚙️</span><span>Settings</span></div>
-      <span style="color:var(--muted);">›</span>
-    </div>
+    <div class="prof-menu-item" onclick="openMyProfilePostsScreen()"><div class="prof-menu-left"><span class="prof-menu-icon">🖼️</span><span>My Profile</span></div><span style="font-size:11px;color:var(--muted);">Posts & DP ›</span></div>
+    <div class="prof-menu-item" onclick="openFamiliesScreen()"><div class="prof-menu-left"><span class="prof-menu-icon">⭐</span><span>Families</span></div><span style="font-size:11px;color:var(--gold);">Lv.5+ Create ›</span></div>
+    <div class="prof-menu-item" onclick="openCoinStoreModal()"><div class="prof-menu-left"><span class="prof-menu-icon">🪙</span><span>Purchase Coins</span></div><span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 <span id="profCoins">0</span> ›</span></div>
+    <div class="prof-menu-item" onclick="openPrivilegesCenterModal()"><div class="prof-menu-left"><span class="prof-menu-icon">👑</span><span>VIP & Royal VIP</span></div><span style="font-size:11px;color:var(--pink);font-weight:800;">Upgrade Now ›</span></div>
+    <div class="prof-menu-item" onclick="openPrivilegesCenterModal()"><div class="prof-menu-left"><span class="prof-menu-icon">🎖️</span><span>User Level (13 Tiers)</span></div><span style="font-size:11px;color:#7dd3fc;" id="menuUserLevelText">Lv.0 ›</span></div>
+    <div class="prof-menu-item" onclick="openLeaderboardModal('HOSTS')"><div class="prof-menu-left"><span class="prof-menu-icon">🏆</span><span>Top Gifters & Hosts</span></div><span style="color:var(--muted);">›</span></div>
+    <div class="prof-menu-item" onclick="openAgencyScreen()"><div class="prof-menu-left"><span class="prof-menu-icon">🏢</span><span>Agency - Earn Extra Diamonds</span></div><span style="font-size:11px;color:var(--cyan);">💎 <span id="menuAgencyGems">0</span> ›</span></div>
+    <div class="prof-menu-item" onclick="openEarningsTargetsModal()"><div class="prof-menu-left"><span class="prof-menu-icon">📊</span><span>Earnings & Statistics</span></div><span style="color:var(--muted);">›</span></div>
+    <div class="prof-menu-item" onclick="openMoneyTransferModal()"><div class="prof-menu-left"><span class="prof-menu-icon">🏦</span><span>Money Transfer</span></div><span style="font-size:11px;color:#34d399;">Min 3,000 💎 ›</span></div>
+    <div class="prof-menu-item" onclick="openSettingsModal()"><div class="prof-menu-left"><span class="prof-menu-icon">⚙️</span><span>Settings</span></div><span style="color:var(--muted);">›</span></div>
   </div>
 </div>
 
@@ -1158,7 +1132,7 @@
   </div>
 </div>
 
-<!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN (WITH SAMPLE VIDEO) -->
+<!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN -->
 <div id="coinVideoCallScreen" class="center-modal hidden" style="background:#07080c;z-index:160;">
   <div class="modal-box" style="border-color:var(--pink);">
     <div style="font-size:11px;color:#34d399;font-weight:800;margin-bottom:6px;">🔒 Encrypted 1-on-1 Private Video Call</div>
@@ -1239,7 +1213,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.9.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v5.0.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1317,7 +1291,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.9</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v5.0</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1390,26 +1364,33 @@
       </div>
     </div>
 
-    <div class="top-actions">
-      <button type="button" class="icon-pill" style="background:linear-gradient(90deg,var(--pink),var(--purple));border:none;" onclick="openHalfInviteSheet()">➕ Invite</button>
-      <div class="icon-pill" onclick="openWatchingNowPopup()">👁 <span id="liveViewersCount">128</span></div>
-      <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn hidden" title="Safety Options" onclick="toggleSafetyMenu()">🛡️</button>
-      <button type="button" class="close-live-btn" onclick="promptCloseLiveRoom()">✕</button>
+    <!-- RIGHT SIDE: INVITE + VIEWERS ON TOP, DIAMOND & TIMER RIGHT BELOW -->
+    <div class="top-right-col">
+      <div class="top-actions">
+        <button type="button" class="icon-pill" style="background:linear-gradient(90deg,var(--pink),var(--purple));border:none;" onclick="openHalfInviteSheet()">➕ Invite</button>
+        <div class="icon-pill" onclick="openWatchingNowPopup()">👁 <span id="liveViewersCount">128</span></div>
+        <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn hidden" title="Safety Options" onclick="toggleSafetyMenu()">🛡️</button>
+        <button type="button" class="close-live-btn" onclick="promptCloseLiveRoom()">✕</button>
 
-      <div id="safetyMenuPopover" class="safety-menu-popover hidden" onclick="event.stopPropagation()">
-        <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();blockRoom();">🚫 Block</button>
-        <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();reportRoom();">⚠️ Report</button>
+        <div id="safetyMenuPopover" class="safety-menu-popover hidden" onclick="event.stopPropagation()">
+          <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();blockRoom();">🚫 Block</button>
+          <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();reportRoom();">⚠️ Report</button>
+        </div>
+      </div>
+
+      <div class="top-right-stats">
+        <div class="sub-pill-static" style="color:var(--cyan);">💎 <span id="liveGemsEarned">0</span></div>
+        <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
       </div>
     </div>
   </div>
 
+  <!-- HOST CONTROLS PILLS (LEFT SIDE ONLY) -->
   <div class="live-sub-pills" onclick="event.stopPropagation()">
     <div class="sub-pill hidden" id="premiumEntryBadge" style="color:var(--gold);border-color:rgba(251,191,36,0.5);"></div>
     <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
     <button id="partyHostLayoutBtn" type="button" class="sub-pill hidden" style="color:#93c5fd;border-color:rgba(147,197,253,0.45);" onclick="hostSwitchPartyLayout()">🎛️ Layout: 3 Boxes</button>
     <button id="liveCallActivePill" type="button" class="sub-pill hidden" style="color:var(--gold);" onclick="triggerIncomingCallPopup()">📞 Call ON (<span id="liveCallRateTxt">100</span>/m)</button>
-    <div class="sub-pill-static" style="color:var(--cyan);">💎 <span id="liveGemsEarned">0</span></div>
-    <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
   </div>
 
   <div id="floatingWishCard" class="floating-wish-card hidden" onclick="event.stopPropagation();handleWishStickerTap()">
@@ -1481,6 +1462,7 @@
   <div class="live-bottom-bar" onclick="event.stopPropagation()">
     <input id="liveChatInput" type="text" class="live-chat-input" placeholder="Say something..." onkeydown="if(event.key==='Enter') sendLiveChat()" />
     <button type="button" class="round-ctrl" onclick="sendLiveChat()">➤</button>
+    <button type="button" class="round-ctrl hidden" id="viewerSoundBtn" title="Sound ON/OFF" onclick="toggleViewerSound()">🔇</button>
     <button type="button" class="round-ctrl" id="liveBeautyBtn" title="Beauty Filter" onclick="closeHostCtrlMenu();openBeautyFilterSheet();">✨</button>
     <button type="button" class="round-ctrl" id="hostCtrlMenuBtn" title="Camera, Mic & Flip" onclick="toggleHostCtrlMenu()">🎛️</button>
     <button type="button" class="round-ctrl hidden" id="viewerLiveCallBtn" style="background:var(--green);color:#000;" onclick="triggerIncomingCallPopup()">📞</button>
@@ -1593,12 +1575,12 @@
     appName: 'Maja Live'
   };
 
-  // LIGHTWEIGHT TEST / SAMPLE LOOP VIDEOS FOR SOLO, PK, PARTY & 1-ON-1 CALL
+  // REAL-HUMAN PORTRAIT TEST VIDEOS (Aap inki jagah 'host1.mp4'..'host4.mp4' bhi rakh sakte hain)
   const SAMPLE_VIDEOS = [
-    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
-    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
-    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4',
-    'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4'
+    'https://assets.mixkit.co/videos/preview/mixkit-woman-dancing-happily-in-a-pink-room-42934-large.mp4',
+    'https://assets.mixkit.co/videos/preview/mixkit-man-playing-acoustic-guitar-in-a-room-42915-large.mp4',
+    'https://assets.mixkit.co/videos/preview/mixkit-young-woman-talking-on-a-video-call-42887-large.mp4',
+    'https://assets.mixkit.co/videos/preview/mixkit-girl-smiling-and-waving-at-the-camera-42902-large.mp4'
   ];
 
   // CUSTOM DARK-MODE TOAST (REPLACES BROWSER ALERTS)
@@ -1640,8 +1622,10 @@
   let selectedInviteFriendName = 'Sophia';
   let activeStatMetricTitle = 'Earnings';
   let callMicMuted = false;
+  let viewerSoundOn = false;
   let pkTimerInterval = null;
   let pkTimeLeft = 300;
+  let liveSimInterval = null;
 
   let beautyTabMode = 'beauty';
   let selectedBeautyControl = 'Buffing';
@@ -1668,53 +1652,18 @@
 
   function buildWingSvgByStyle(style, gid, glossId, c1) {
     if (style === 'none') return '';
-    if (style === 'mini') {
-      return `<path d="M18 53 L7 48 L12 54 L8 58 L20 58 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.6"/>
-              <path d="M82 53 L93 48 L88 54 L92 58 L80 58 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.6"/>`;
-    }
-    if (style === 'blade') {
-      return `<path d="M18 48 L-3 36 L6 46 L-1 51 L19 54 Z M20 58 L5 58 L11 64 L22 63 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>
-              <path d="M82 48 L103 36 L94 46 L101 51 L81 54 Z M80 58 L95 58 L89 64 L78 63 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
-    }
-    if (style === 'sweep') {
-      return `<path d="M18 46 C4 34 -5 24 0 18 C7 28 13 36 21 43 Z M17 55 C3 48 -4 40 1 35 C8 43 13 48 21 53 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>
-              <path d="M82 46 C96 34 105 24 100 18 C93 28 87 36 79 43 Z M83 55 C97 48 104 40 99 35 C92 43 87 48 79 53 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
-    }
-    if (style === 'feathered') {
-      return `<path d="M18 47 L-4 28 L5 41 L-2 46 L19 52 Z M17 56 L-1 49 L6 57 L0 62 L20 62 Z M21 65 L7 67 L13 72 L24 70 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>
-              <path d="M82 47 L104 28 L95 41 L102 46 L81 52 Z M83 56 L101 49 L94 57 L100 62 L80 62 Z M79 65 L93 67 L87 72 L76 70 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>`;
-    }
-    if (style === 'curved') {
-      return `<path d="M18 45 C2 32 -6 18 2 12 C9 24 14 33 22 41 Z M17 55 C1 46 -5 35 2 29 C9 38 14 45 21 52 Z M21 64 C7 60 1 52 6 47 C12 53 16 57 23 61 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>
-              <path d="M82 45 C98 32 106 18 98 12 C91 24 86 33 78 41 Z M83 55 C99 46 105 35 98 29 C91 38 86 45 79 52 Z M79 64 C93 60 99 52 94 47 C88 53 84 57 77 61 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>`;
-    }
-    if (style === 'layered2') {
-      return `<path d="M19 44 L-8 18 L3 35 L-6 39 L18 49 Z M18 54 L-5 44 L4 53 L-4 58 L20 60 Z M22 64 L5 64 L12 71 L25 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
-              <path d="M16 42 L-3 24 L5 36 Z M84 42 L103 24 L95 36 Z" fill="url(#${glossId})" opacity="0.75"/>
-              <path d="M81 44 L108 18 L97 35 L106 39 L82 49 Z M82 54 L105 44 L96 53 L104 58 L80 60 Z M78 64 L95 64 L88 71 L75 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
-    }
-    if (style === 'iron') {
-      return `<path d="M18 45 L-6 27 L3 39 L-5 44 L18 51 Z M17 54 L-5 47 L2 55 L-4 60 L19 61 Z M21 63 L4 66 L10 72 L24 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
-              <path d="M82 45 L106 27 L97 39 L105 44 L82 51 Z M83 54 L105 47 L98 55 L104 60 L81 61 Z M79 63 L96 66 L90 72 L76 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
-    }
-    if (style === 'flame') {
-      return `<path d="M19 45 C7 34 3 21 9 12 C11 22 15 29 21 36 C18 25 19 16 24 10 C24 21 23 30 24 41 Z M18 55 C5 49 1 39 7 32 C10 40 14 45 21 50 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>
-              <path d="M81 45 C93 34 97 21 91 12 C89 22 85 29 79 36 C82 25 81 16 76 10 C76 21 77 30 76 41 Z M82 55 C95 49 99 39 93 32 C90 40 86 45 79 50 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
-    }
-    if (style === 'angel') {
-      return `<path d="M19 43 C3 28 -5 14 3 6 C10 19 15 30 22 39 Z M17 53 C1 43 -6 31 2 24 C9 34 14 42 21 49 Z M20 62 C5 57 -1 48 6 42 C12 49 16 54 22 59 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
-              <path d="M81 43 C97 28 105 14 97 6 C90 19 85 30 78 39 Z M83 53 C99 43 106 31 98 24 C91 34 86 42 79 49 Z M80 62 C95 57 101 48 94 42 C88 49 84 54 78 59 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
-    }
-    if (style === 'razor') {
-      return `<path d="M19 44 L-9 20 L1 35 L-8 38 L18 49 Z M17 53 L-8 43 L2 52 L-7 57 L19 59 Z M20 62 L-3 61 L5 68 L-2 73 L22 68 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
-              <path d="M81 44 L109 20 L99 35 L108 38 L82 49 Z M83 53 L108 43 L98 52 L107 57 L81 59 Z M80 62 L103 61 L95 68 L102 73 L78 68 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
-    }
-    if (style === 'thunder') {
-      return `<path d="M19 44 L-8 19 L2 35 L-6 39 L18 49 Z M17 54 L-6 45 L3 53 L-5 58 L20 60 Z M22 63 L5 65 L12 72 L25 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>
-              <path d="M81 44 L108 19 L98 35 L106 39 L82 49 Z M83 54 L106 45 L97 53 L105 58 L80 60 Z M78 63 L95 65 L88 72 L75 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
-    }
-    return `<path d="M19 42 L-11 12 L1 32 L-9 36 L18 48 Z M17 51 L-9 39 L1 50 L-8 55 L19 58 Z M19 60 L-4 58 L5 66 L-2 72 L22 67 Z M24 69 L8 74 L15 80 L28 75 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.85"/>
-            <path d="M81 42 L111 12 L99 32 L109 36 L82 48 Z M83 51 L109 39 L99 50 L108 55 L81 58 Z M81 60 L104 58 L95 66 L102 72 L78 67 Z M76 69 L92 74 L85 80 L72 75 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.85"/>`;
+    if (style === 'mini') return `<path d="M18 53 L7 48 L12 54 L8 58 L20 58 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.6"/><path d="M82 53 L93 48 L88 54 L92 58 L80 58 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.6"/>`;
+    if (style === 'blade') return `<path d="M18 48 L-3 36 L6 46 L-1 51 L19 54 Z M20 58 L5 58 L11 64 L22 63 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/><path d="M82 48 L103 36 L94 46 L101 51 L81 54 Z M80 58 L95 58 L89 64 L78 63 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
+    if (style === 'sweep') return `<path d="M18 46 C4 34 -5 24 0 18 C7 28 13 36 21 43 Z M17 55 C3 48 -4 40 1 35 C8 43 13 48 21 53 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/><path d="M82 46 C96 34 105 24 100 18 C93 28 87 36 79 43 Z M83 55 C97 48 104 40 99 35 C92 43 87 48 79 53 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
+    if (style === 'feathered') return `<path d="M18 47 L-4 28 L5 41 L-2 46 L19 52 Z M17 56 L-1 49 L6 57 L0 62 L20 62 Z M21 65 L7 67 L13 72 L24 70 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/><path d="M82 47 L104 28 L95 41 L102 46 L81 52 Z M83 56 L101 49 L94 57 L100 62 L80 62 Z M79 65 L93 67 L87 72 L76 70 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>`;
+    if (style === 'curved') return `<path d="M18 45 C2 32 -6 18 2 12 C9 24 14 33 22 41 Z M17 55 C1 46 -5 35 2 29 C9 38 14 45 21 52 Z M21 64 C7 60 1 52 6 47 C12 53 16 57 23 61 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/><path d="M82 45 C98 32 106 18 98 12 C91 24 86 33 78 41 Z M83 55 C99 46 105 35 98 29 C91 38 86 45 79 52 Z M79 64 C93 60 99 52 94 47 C88 53 84 57 77 61 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.75"/>`;
+    if (style === 'layered2') return `<path d="M19 44 L-8 18 L3 35 L-6 39 L18 49 Z M18 54 L-5 44 L4 53 L-4 58 L20 60 Z M22 64 L5 64 L12 71 L25 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/><path d="M16 42 L-3 24 L5 36 Z M84 42 L103 24 L95 36 Z" fill="url(#${glossId})" opacity="0.75"/><path d="M81 44 L108 18 L97 35 L106 39 L82 49 Z M82 54 L105 44 L96 53 L104 58 L80 60 Z M78 64 L95 64 L88 71 L75 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    if (style === 'iron') return `<path d="M18 45 L-6 27 L3 39 L-5 44 L18 51 Z M17 54 L-5 47 L2 55 L-4 60 L19 61 Z M21 63 L4 66 L10 72 L24 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/><path d="M82 45 L106 27 L97 39 L105 44 L82 51 Z M83 54 L105 47 L98 55 L104 60 L81 61 Z M79 63 L96 66 L90 72 L76 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    if (style === 'flame') return `<path d="M19 45 C7 34 3 21 9 12 C11 22 15 29 21 36 C18 25 19 16 24 10 C24 21 23 30 24 41 Z M18 55 C5 49 1 39 7 32 C10 40 14 45 21 50 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/><path d="M81 45 C93 34 97 21 91 12 C89 22 85 29 79 36 C82 25 81 16 76 10 C76 21 77 30 76 41 Z M82 55 C95 49 99 39 93 32 C90 40 86 45 79 50 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.7"/>`;
+    if (style === 'angel') return `<path d="M19 43 C3 28 -5 14 3 6 C10 19 15 30 22 39 Z M17 53 C1 43 -6 31 2 24 C9 34 14 42 21 49 Z M20 62 C5 57 -1 48 6 42 C12 49 16 54 22 59 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/><path d="M81 43 C97 28 105 14 97 6 C90 19 85 30 78 39 Z M83 53 C99 43 106 31 98 24 C91 34 86 42 79 49 Z M80 62 C95 57 101 48 94 42 C88 49 84 54 78 59 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    if (style === 'razor') return `<path d="M19 44 L-9 20 L1 35 L-8 38 L18 49 Z M17 53 L-8 43 L2 52 L-7 57 L19 59 Z M20 62 L-3 61 L5 68 L-2 73 L22 68 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/><path d="M81 44 L109 20 L99 35 L108 38 L82 49 Z M83 53 L108 43 L98 52 L107 57 L81 59 Z M80 62 L103 61 L95 68 L102 73 L78 68 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    if (style === 'thunder') return `<path d="M19 44 L-8 19 L2 35 L-6 39 L18 49 Z M17 54 L-6 45 L3 53 L-5 58 L20 60 Z M22 63 L5 65 L12 72 L25 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/><path d="M81 44 L108 19 L98 35 L106 39 L82 49 Z M83 54 L106 45 L97 53 L105 58 L80 60 Z M78 63 L95 65 L88 72 L75 69 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.8"/>`;
+    return `<path d="M19 42 L-11 12 L1 32 L-9 36 L18 48 Z M17 51 L-9 39 L1 50 L-8 55 L19 58 Z M19 60 L-4 58 L5 66 L-2 72 L22 67 Z M24 69 L8 74 L15 80 L28 75 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.85"/><path d="M81 42 L111 12 L99 32 L109 36 L82 48 Z M83 51 L109 39 L99 50 L108 55 L81 58 Z M81 60 L104 58 L95 66 L102 72 L78 67 Z M76 69 L92 74 L85 80 L72 75 Z" fill="url(#${gid})" stroke="${c1}" stroke-width="0.85"/>`;
   }
 
   function buildCrownSvgByStyle(style, gid, goldId, c1, c2, c3) {
@@ -1810,6 +1759,15 @@
     'bWFkYXJjaG9k','YmhlbmNob2Q=','Ymhvc2Rpa2U=','Y2h1dGl5YQ==','Z2FuZHU=','cmFuZGk=','aGFyYW1p','a2FtaW5h'
   ];
   const BLOCKED_WORDS = FILTER_TOKENS.map(tok => { try { return atob(tok); } catch (e) { return ''; } }).filter(Boolean);
+
+  const AUTO_CHAT_MESSAGES = [
+    { user: 'Vikram', text: 'Hello! Looking awesome today 🔥' },
+    { user: 'Riya', text: 'Hi everyone! Nice vibes here ❤️' },
+    { user: 'Sultan', text: 'Great stream! Keep it up 👑' },
+    { user: 'Alex', text: 'Where are you streaming from?' },
+    { user: 'Neha', text: 'Love this energy! 💃✨' },
+    { user: 'Rohan', text: 'Bhai mast live chal raha hai 👏' }
+  ];
 
   const SAMPLE_ROOMS = [
     { id: 1, host: 'Sophia', country: 'United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', notice: 'Dance & music live everyday!', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50, videoUrl: SAMPLE_VIDEOS[0], hostGems: 142500 },
@@ -2525,7 +2483,7 @@
     openOtherUserProfile(currentViewedHost.host);
   }
 
-  // 1-ON-1 VIDEO CALL WITH SAMPLE LOOP VIDEO
+  // 1-ON-1 VIDEO CALL WITH REAL-HUMAN PORTRAIT VIDEO
   function startCoinVideoCall(hostName, ratePerMin = 50) {
     const firstSpend = spendCoinsFairly(ratePerMin);
     if (!firstSpend.ok) {
@@ -2969,7 +2927,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v4.9.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v5.0.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -3170,14 +3128,6 @@
     ['preLivePreview','soloCameraVideo','pkHostVideo','partyHostVideo'].forEach(id => { const el = document.getElementById(id); if (el) el.style.filter = cssFilter; });
   }
 
-  // BACK CAMERA MIRROR FIX
-  function updateMirrorClass(videoId) {
-    const vid = document.getElementById(videoId);
-    if (!vid) return;
-    const shouldMirror = state.isHostOwnRoom && state.facingMode === 'user';
-    vid.classList.toggle('mirror-cam', shouldMirror);
-  }
-
   async function flipPreLiveCamera() {
     state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
     stopCameraStream();
@@ -3206,8 +3156,50 @@
     vid.classList.remove('mirror-cam');
     vid.src = url;
     vid.loop = true;
-    vid.muted = true;
+    vid.muted = !viewerSoundOn;
     vid.play().catch(() => {});
+  }
+
+  function toggleViewerSound() {
+    viewerSoundOn = !viewerSoundOn;
+    const btn = document.getElementById('viewerSoundBtn');
+    if (btn) btn.textContent = viewerSoundOn ? '🔊' : '🔇';
+    ['soloCameraVideo','pkHostVideo','pkRivalVideo','partyHostVideo'].forEach(id => {
+      const v = document.getElementById(id);
+      if (v && v.src) v.muted = !viewerSoundOn;
+    });
+    showToast(viewerSoundOn ? '🔊 Stream Sound ON' : '🔇 Stream Sound Muted');
+  }
+
+  // LIVE AUTO-CHAT, FLOATING HEARTS & VIEWER COUNTER SIMULATION
+  function startLiveSimulations() {
+    stopLiveSimulations();
+    liveSimInterval = setInterval(() => {
+      // Fluctuate viewer count naturally
+      const delta = Math.floor(Math.random() * 7) - 2;
+      state.viewersCount = Math.max(12, state.viewersCount + delta);
+      const vc = document.getElementById('liveViewersCount');
+      if (vc) vc.textContent = state.viewersCount;
+
+      // Occasional auto-chat message
+      if (Math.random() < 0.65) {
+        const msgObj = AUTO_CHAT_MESSAGES[Math.floor(Math.random() * AUTO_CHAT_MESSAGES.length)];
+        appendChat(msgObj.user, msgObj.text);
+      }
+
+      // Floating heart particle
+      const icons = ['❤️', '💖', '💕', '🔥'];
+      const h = document.createElement('div');
+      h.className = 'tap-heart-particle';
+      h.textContent = icons[Math.floor(Math.random() * icons.length)];
+      h.style.left = (window.innerWidth - 65 + Math.random() * 30) + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1500);
+    }, 3800);
+  }
+
+  function stopLiveSimulations() {
+    clearInterval(liveSimInterval);
   }
 
   function stopCameraStream() {
@@ -3234,7 +3226,6 @@
     else { frameEl.className = 'dp-frame-wrap'; svgEl.innerHTML = ''; }
   }
 
-  // PK 5-MINUTE COUNTDOWN TIMER
   function startPkCountdownTimer() {
     clearInterval(pkTimerInterval);
     pkTimeLeft = 300;
@@ -3255,7 +3246,7 @@
   }
 
   async function startLiveBroadcast() {
-    state.isHostOwnRoom = true; currentRoomObj = null;
+    state.isHostOwnRoom = true; currentRoomObj = null; viewerSoundOn = false;
     state.camOn = true; state.micOn = true; state.partyVideoSeats = 3; state.viewersCount = 128;
     state.targetReceived = 0; state.premiumLocked = state.selectedMode === 'VIP';
     state.pkMyScore = 0; state.pkRivalScore = 120;
@@ -3271,6 +3262,7 @@
     closeHostCtrlMenu(); closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.add('hidden');
     document.getElementById('safetyMenuTriggerBtn').classList.add('hidden');
+    document.getElementById('viewerSoundBtn').classList.add('hidden');
     document.getElementById('hostStartPremiumBtn').classList.toggle('hidden', state.selectedMode === 'PK' || state.selectedMode === 'PARTY');
     document.getElementById('partyHostLayoutBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
     document.getElementById('hostCtrlMenuBtn').classList.remove('hidden');
@@ -3302,6 +3294,7 @@
     document.getElementById('liveChatArea').innerHTML = '';
     document.getElementById('entryBannerStage').innerHTML = '';
     startLiveTimer();
+    startLiveSimulations();
     if (state.selectedMode === 'PK') startPkCountdownTimer();
 
     setTimeout(() => announceViewerEntry('Riya Sharma'), 1300);
@@ -3365,6 +3358,7 @@
     const room = SAMPLE_ROOMS.find(r => r.id === roomId);
     if (!room) return;
     currentRoomObj = room;
+    viewerSoundOn = false;
     roomHostGemsDisplay = room.hostGems || 0;
     state.isHostOwnRoom = false; state.camOn = true; state.selectedMode = room.mode;
     state.partyVideoSeats = 3; state.viewersCount = room.viewers;
@@ -3378,6 +3372,8 @@
     closeHostCtrlMenu(); closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.remove('hidden');
     document.getElementById('safetyMenuTriggerBtn').classList.remove('hidden');
+    const sndBtn = document.getElementById('viewerSoundBtn');
+    if (sndBtn) { sndBtn.classList.remove('hidden'); sndBtn.textContent = '🔇'; }
     ['hostStartPremiumBtn','partyHostLayoutBtn','hostCtrlMenuBtn','liveBeautyBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
 
     document.getElementById('liveHostName').textContent = room.host;
@@ -3408,6 +3404,7 @@
     const tier = getUserTierInfo();
     if (tier.entryType !== 'none') previewEntryEffect(tier.entryType, room.mode);
     startLiveTimer();
+    startLiveSimulations();
     if (room.mode === 'PK') startPkCountdownTimer();
   }
 
@@ -3454,8 +3451,8 @@
         }
         if (i === 2) {
           return `<div class="party-seat" onclick="requestVideoSeat(3)">
-            <video src="${SAMPLE_VIDEOS[1]}" autoplay loop muted playsinline></video>
-            <div class="seat-tag">🎸 Aarav</div>
+            <video src="${SAMPLE_VIDEOS[3]}" autoplay loop muted playsinline></video>
+            <div class="seat-tag">👑 Chloe</div>
           </div>`;
         }
         return `<div class="party-seat" onclick="requestVideoSeat(${i + 1})"><div style="font-size:20px;color:var(--muted);">📹</div><div class="seat-tag">Video ${i + 1}</div></div>`;
@@ -3582,6 +3579,7 @@
 
   function endLiveRoom() {
     clearInterval(state.timerInterval); clearInterval(pkTimerInterval);
+    stopLiveSimulations();
     stopCameraStream(); closeHostCtrlMenu(); closeSafetyMenu();
     ['soloCameraVideo','pkHostVideo','pkRivalVideo'].forEach(id => {
       const v = document.getElementById(id);
@@ -3722,12 +3720,10 @@
     const withdrawableGemsEarned = spent.paidUsed > 0 ? Math.max(1, Math.floor(spent.paidUsed * HOST_PAYOUT_SHARE)) : 0;
 
     if (state.isHostOwnRoom) {
-      // Host testing in own room
       addEarnedDiamonds(withdrawableGemsEarned);
       sessionEarnedGems += withdrawableGemsEarned;
       document.getElementById('liveGemsEarned').textContent = state.lifetimeGems.toLocaleString();
     } else {
-      // Viewer sending gift to another host -> Host gets diamonds, viewer does NOT
       roomHostGemsDisplay += withdrawableGemsEarned;
       if (currentRoomObj) currentRoomObj.hostGems = roomHostGemsDisplay;
       document.getElementById('liveGemsEarned').textContent = roomHostGemsDisplay.toLocaleString();
