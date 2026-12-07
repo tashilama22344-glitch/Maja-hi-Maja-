@@ -42,6 +42,10 @@
   .btn-danger { width: 100%; padding: 12px; border-radius: 14px; background: rgba(239,68,68,0.16); color: #f87171; font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid rgba(239,68,68,0.45); }
   .input-box { width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--card2); color: #fff; border: 1px solid rgba(255,255,255,0.14); font-size: 14px; margin-bottom: 11px; }
 
+  /* REPORT REASON OPTIONS */
+  .report-reason-opt { display: flex; align-items: center; gap: 10px; background: var(--card2); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; font-size: 13px; font-weight: 700; text-align: left; }
+  .report-reason-opt.selected { border-color: var(--pink); background: rgba(255,46,116,0.2); color: #fff; }
+
   /* CALC INPUT BOX WITH INSIDE CURRENCY & BLUE DIAMOND ICON */
   .calc-pill-box { display: flex; align-items: center; gap: 8px; background: var(--card2); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 11px 12px; }
   .calc-pill-box:focus-within { border-color: var(--cyan); }
@@ -1290,6 +1294,9 @@
     <div class="settings-row" onclick="openBlockedAccountsModal()">
       <span>🚫 Blocked Accounts</span><span style="color:var(--muted);">›</span>
     </div>
+    <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()">
+      <span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span>
+    </div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')">
       <span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span>
     </div>
@@ -1297,7 +1304,7 @@
       <span>📜 Terms of Service</span><span style="color:var(--muted);">›</span>
     </div>
     <div class="settings-row" onclick="checkForAppUpdates()">
-      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.7.0</span>
+      <span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v4.8.0</span>
     </div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()">
       <span>🚪 Logout</span><span>›</span>
@@ -1326,13 +1333,61 @@
   </div>
 </div>
 
+<!-- ADMIN / OWNER SAFETY REPORTS LOG MODAL -->
+<div id="adminSafetyReportsModal" class="center-modal hidden" style="z-index:170;">
+  <div class="modal-box" style="text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="font-size:16px;font-weight:900;color:var(--gold);">📋 Safety Reports (Admin)</h3>
+      <button type="button" class="icon-pill" onclick="document.getElementById('adminSafetyReportsModal').classList.add('hidden')">✕</button>
+    </div>
+    <div id="adminSafetyReportsList" style="max-height:280px;overflow-y:auto;font-size:12px;"></div>
+  </div>
+</div>
+
+<!-- BLOCK USER CONFIRMATION MODAL -->
+<div id="blockConfirmModal" class="center-modal hidden" style="z-index:170;">
+  <div class="modal-box">
+    <div style="font-size:42px;margin-bottom:8px;">🚫</div>
+    <h3 id="blockConfirmTitle" style="font-size:18px;font-weight:900;margin-bottom:6px;">Block User?</h3>
+    <p id="blockConfirmDesc" style="font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:16px;">
+      Are you sure you want to block this user? You will exit this room and their streams will be hidden from your feed until you unblock them.
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button type="button" class="btn-secondary" onclick="document.getElementById('blockConfirmModal').classList.add('hidden')">Cancel</button>
+      <button type="button" class="btn-danger" onclick="confirmBlockRoom()">Yes, Block</button>
+    </div>
+  </div>
+</div>
+
+<!-- REASON-BASED REPORT MODAL -->
+<div id="reportReasonModal" class="center-modal hidden" style="z-index:170;">
+  <div class="modal-box" style="text-align:left;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <h3 style="font-size:17px;font-weight:900;color:#f87171;">⚠️ Report Live Room</h3>
+      <button type="button" class="icon-pill" onclick="document.getElementById('reportReasonModal').classList.add('hidden')">✕</button>
+    </div>
+    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Select a violation reason for <strong id="reportTargetHostName" style="color:#fff;">Host</strong>:</p>
+    <div id="reportReasonsList">
+      <div class="report-reason-opt selected" onclick="selectReportReason(this, '18+ Nudity / Vulgar Content')">🔞 18+ Nudity / Vulgar Content</div>
+      <div class="report-reason-opt" onclick="selectReportReason(this, 'Abusive Language / Harassment')">🤬 Abusive Language / Harassment</div>
+      <div class="report-reason-opt" onclick="selectReportReason(this, 'Scam / Fake Gift / Fraud')">💸 Scam / Fake Gift / Fraud</div>
+      <div class="report-reason-opt" onclick="selectReportReason(this, 'Spam / Underage / Other Violation')">🚨 Spam / Underage / Other Violation</div>
+    </div>
+    <input id="reportExtraNoteInput" type="text" maxlength="100" class="input-box" style="margin-top:4px;" placeholder="Optional details (e.g. timestamp or behavior)..." />
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button type="button" class="btn-secondary" onclick="document.getElementById('reportReasonModal').classList.add('hidden')">Cancel</button>
+      <button type="button" class="btn-primary" onclick="submitRoomReport()">Submit Report</button>
+    </div>
+  </div>
+</div>
+
 <!-- FULL-SCREEN LONG-FORM PRIVACY POLICY & TERMS OF SERVICE PAGE -->
 <div id="fullLegalDocumentScreen" class="legal-full-page hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.7</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v4.8</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1661,6 +1716,9 @@
   let sessionEarnedGems = 0;
   let sessionGiftContributors = [];
   let withdrawalHistory = [];
+  let safetyReportsLog = [];
+  let selectedReportReason = '18+ Nudity / Vulgar Content';
+  let currentRoomFilter = 'ALL';
   let ephemeralHideTimeout = null;
   let selectedInviteFriendName = 'Sophia';
   let activeStatMetricTitle = 'Earnings';
@@ -2058,6 +2116,8 @@
         agencyGems: state.agencyGems,
         agencyClaimedTotal: state.agencyClaimedTotal,
         agencyJoinedHosts: state.agencyJoinedHosts,
+        blockedUsers: state.blockedUsers,
+        safetyReportsLog,
         withdrawalHistory
       }));
     } catch (e) {}
@@ -2083,6 +2143,8 @@
       state.agencyGems = Math.max(0, Number(saved.agencyGems) || 0);
       state.agencyClaimedTotal = Math.max(0, Number(saved.agencyClaimedTotal) || 0);
       if (Array.isArray(saved.agencyJoinedHosts)) state.agencyJoinedHosts = saved.agencyJoinedHosts;
+      if (Array.isArray(saved.blockedUsers)) state.blockedUsers = saved.blockedUsers;
+      if (Array.isArray(saved.safetyReportsLog)) safetyReportsLog = saved.safetyReportsLog;
       if (Array.isArray(saved.withdrawalHistory)) withdrawalHistory = saved.withdrawalHistory;
       syncTotalCoins();
     } catch (e) {}
@@ -2171,7 +2233,7 @@
 
   loadStateFromStorage();
   updateLiveDateHeaders();
-  renderRooms('ALL');
+  renderRooms(currentRoomFilter);
   renderCallHosts();
   renderPreLiveTargets();
   renderMyMoments();
@@ -2186,6 +2248,9 @@
   function loginAsUser(provider) {
     state.isOwner = false;
     state.userName = provider + ' User';
+    document.getElementById('ownerBadge').classList.add('hidden');
+    const adminRow = document.getElementById('ownerSafetyReportsRow');
+    if (adminRow) adminRow.classList.add('hidden');
     document.getElementById('loginModal').classList.add('hidden');
     document.getElementById('profileSetupModal').classList.remove('hidden');
   }
@@ -2201,6 +2266,8 @@
     document.getElementById('ownerBadge').classList.remove('hidden');
     const simBtn = document.getElementById('ownerAgencySimBtn');
     if (simBtn) simBtn.classList.remove('hidden');
+    const adminRow = document.getElementById('ownerSafetyReportsRow');
+    if (adminRow) adminRow.classList.remove('hidden');
     document.getElementById('loginModal').classList.add('hidden');
     updateProfileUI();
     renderAgencyDashboardUI();
@@ -3176,23 +3243,33 @@
     setTimeout(() => { st.innerHTML = ''; }, 3500);
   }
 
-  function openSettingsModal() { document.getElementById('settingsModal').classList.remove('hidden'); }
+  function openSettingsModal() {
+    const adminRow = document.getElementById('ownerSafetyReportsRow');
+    if (adminRow) adminRow.classList.toggle('hidden', !state.isOwner);
+    document.getElementById('settingsModal').classList.remove('hidden');
+  }
+
   function openAccountSettingsSubModal() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('accountSettingsSubModal').classList.remove('hidden');
   }
+
   function confirmDeleteAccount() {
     if (confirm('⚠️ Are you sure you want to permanently DELETE your account?')) {
       document.getElementById('accountSettingsSubModal').classList.add('hidden');
-      state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.lifetimeGems = 0; state.agencyGems = 0; state.agencyClaimedTotal = 0; state.agencyJoinedHosts = []; state.totalRechargedCoins = 0; state.photoDataUrl = '';
+      state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.lifetimeGems = 0; state.agencyGems = 0; state.agencyClaimedTotal = 0; state.agencyJoinedHosts = []; state.blockedUsers = []; state.totalRechargedCoins = 0; state.photoDataUrl = '';
       withdrawalHistory = [];
+      safetyReportsLog = [];
       localStorage.removeItem('maja_live_wallet_v2');
       updateProfileUI();
       renderAgencyDashboardUI();
+      renderRooms(currentRoomFilter);
+      renderCallHosts();
       document.getElementById('loginModal').classList.remove('hidden');
       alert('🗑️ Your account has been deleted.');
     }
   }
+
   function openBlockedAccountsModal() {
     document.getElementById('settingsModal').classList.add('hidden');
     const box = document.getElementById('blockedAccountsList');
@@ -3202,10 +3279,45 @@
       box.innerHTML = state.blockedUsers.map((u, idx) => `
         <div style="display:flex;justify-content:space-between;align-items:center;padding:8px;background:var(--card2);border-radius:10px;margin-bottom:6px;">
           <span>🚫 ${u}</span>
-          <button type="button" class="icon-pill" onclick="state.blockedUsers.splice(${idx},1);openBlockedAccountsModal();">Unblock</button>
+          <button type="button" class="icon-pill" onclick="unblockUserAt(${idx})">Unblock</button>
         </div>`).join('');
     }
     document.getElementById('blockedAccountsModal').classList.remove('hidden');
+  }
+
+  function unblockUserAt(idx) {
+    state.blockedUsers.splice(idx, 1);
+    saveStateToStorage();
+    renderRooms(currentRoomFilter);
+    renderCallHosts();
+    openBlockedAccountsModal();
+  }
+
+  function openAdminSafetyReportsModal() {
+    document.getElementById('settingsModal').classList.add('hidden');
+    const box = document.getElementById('adminSafetyReportsList');
+    if (!safetyReportsLog.length) {
+      box.innerHTML = '<p style="color:var(--muted);text-align:center;padding:18px;">No safety reports submitted yet.</p>';
+    } else {
+      box.innerHTML = safetyReportsLog.map((r, idx) => `
+        <div style="background:var(--card2);padding:10px;border-radius:12px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.08);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <strong style="color:var(--gold);">${r.ticketId} • Host: ${r.host}</strong>
+            <button type="button" class="icon-pill" style="font-size:10px;padding:3px 8px;" onclick="resolveAdminReport(${idx})">✓ Resolve</button>
+          </div>
+          <div style="color:#f87171;font-weight:700;">${r.reason}</div>
+          ${r.note ? `<div style="color:#d1d5db;font-size:11px;margin-top:2px;">Note: ${r.note}</div>` : ''}
+          <div style="color:var(--muted);font-size:10px;margin-top:3px;">Reported by ${r.reporter} • ${r.time}</div>
+        </div>
+      `).join('');
+    }
+    document.getElementById('adminSafetyReportsModal').classList.remove('hidden');
+  }
+
+  function resolveAdminReport(idx) {
+    safetyReportsLog.splice(idx, 1);
+    saveStateToStorage();
+    openAdminSafetyReportsModal();
   }
 
   // FULL-SCREEN LONG-FORM LEGAL DOCUMENTS
@@ -3291,7 +3403,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.7.0 Latest)'); }
+  function checkForAppUpdates() { alert('✅ Maja Live is up to date! (Current Version: v4.8.0 Latest)'); }
   function logoutUser() {
     document.getElementById('settingsModal').classList.add('hidden');
     document.getElementById('loginModal').classList.remove('hidden');
@@ -3327,8 +3439,14 @@
   }
 
   function renderRooms(filter) {
+    currentRoomFilter = filter || 'ALL';
     const grid = document.getElementById('roomsGrid');
-    const list = filter === 'ALL' ? SAMPLE_ROOMS : SAMPLE_ROOMS.filter(r => r.mode === filter);
+    const unblockedRooms = SAMPLE_ROOMS.filter(r => !state.blockedUsers.includes(r.host));
+    const list = currentRoomFilter === 'ALL' ? unblockedRooms : unblockedRooms.filter(r => r.mode === currentRoomFilter);
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px 12px;font-size:13px;">No active rooms in this category.</div>`;
+      return;
+    }
     grid.innerHTML = list.map(r => `
       <div class="room-card" onclick="joinOtherRoom(${r.id})">
         <div class="room-bg" style="background:${r.bg};">${r.emoji}</div>
@@ -3351,7 +3469,8 @@
   }
 
   function renderCallHosts() {
-    document.getElementById('callHostsList').innerHTML = SAMPLE_ROOMS.map(r => `
+    const visibleHosts = SAMPLE_ROOMS.filter(r => !state.blockedUsers.includes(r.host));
+    document.getElementById('callHostsList').innerHTML = visibleHosts.map(r => `
       <div class="section-card" style="display:flex;align-items:center;justify-content:space-between;">
         <div style="display:flex;align-items:center;gap:12px;cursor:pointer;" onclick="openOtherUserProfile('${r.host}')">
           <div class="avatar-circle" style="width:44px;height:44px;">${r.host[0]}</div>
@@ -3611,7 +3730,6 @@
     closeHostCtrlMenu();
     closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.add('hidden');
-    // HIDE BLOCK/REPORT SAFETY ICON FOR THE HOST STREAMING THEIR OWN ROOM
     document.getElementById('safetyMenuTriggerBtn').classList.add('hidden');
     document.getElementById('hostStartPremiumBtn').classList.toggle('hidden', state.selectedMode === 'PK' || state.selectedMode === 'PARTY');
     document.getElementById('partyHostLayoutBtn').classList.toggle('hidden', state.selectedMode !== 'PARTY');
@@ -3752,7 +3870,6 @@
     closeHostCtrlMenu();
     closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.remove('hidden');
-    // SHOW BLOCK/REPORT SAFETY ICON ONLY WHEN WATCHING ANOTHER USER'S LIVE STREAM
     document.getElementById('safetyMenuTriggerBtn').classList.remove('hidden');
     ['hostStartPremiumBtn','partyHostLayoutBtn','hostCtrlMenuBtn','liveBeautyBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
 
@@ -4006,12 +4123,57 @@
     b.textContent = f ? '+ Follow' : 'Following'; b.style.background = f ? '#ff2e74' : '#10b981';
   }
 
-  function reportRoom() { alert('⚠️ Reported! Flagged for 24/7 Safety Review.'); }
+  // --- PRODUCTION-STYLE BLOCK & REPORT HANDLERS ---
   function blockRoom() {
     const h = document.getElementById('liveHostName').textContent;
+    document.getElementById('blockConfirmTitle').textContent = `Block ${h}?`;
+    document.getElementById('blockConfirmDesc').textContent = `Are you sure you want to block ${h}? You will leave this live stream and ${h}'s streams will be hidden from your Show & Calls feed until you unblock them.`;
+    document.getElementById('blockConfirmModal').classList.remove('hidden');
+  }
+
+  function confirmBlockRoom() {
+    document.getElementById('blockConfirmModal').classList.add('hidden');
+    const h = document.getElementById('liveHostName').textContent;
     if (!state.blockedUsers.includes(h)) state.blockedUsers.push(h);
-    alert(`🚫 ${h} blocked.`);
+    saveStateToStorage();
+    renderRooms(currentRoomFilter);
+    renderCallHosts();
+    alert(`🚫 ${h} has been blocked. You can manage blocked accounts anytime in Settings → Blocked Accounts.`);
     endLiveRoom();
+  }
+
+  function reportRoom() {
+    const h = document.getElementById('liveHostName').textContent;
+    document.getElementById('reportTargetHostName').textContent = h;
+    document.getElementById('reportExtraNoteInput').value = '';
+    selectedReportReason = '18+ Nudity / Vulgar Content';
+    document.querySelectorAll('#reportReasonsList .report-reason-opt').forEach((el, idx) => {
+      el.classList.toggle('selected', idx === 0);
+    });
+    document.getElementById('reportReasonModal').classList.remove('hidden');
+  }
+
+  function selectReportReason(el, reasonText) {
+    selectedReportReason = reasonText;
+    document.querySelectorAll('#reportReasonsList .report-reason-opt').forEach(x => x.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function submitRoomReport() {
+    const h = document.getElementById('liveHostName').textContent;
+    const note = document.getElementById('reportExtraNoteInput').value.trim();
+    const ticketId = '#RPT-' + Math.floor(10000 + Math.random() * 90000);
+    safetyReportsLog.unshift({
+      ticketId,
+      host: h,
+      reason: selectedReportReason,
+      note,
+      reporter: state.userName,
+      time: new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+    });
+    saveStateToStorage();
+    document.getElementById('reportReasonModal').classList.add('hidden');
+    alert(`⚠️ Report Submitted (${ticketId})\n\nHost: ${h}\nReason: ${selectedReportReason}\nOur 24/7 Trust & Safety Team will review this stream.`);
   }
 
   function openGiftStore() {
