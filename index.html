@@ -15,7 +15,6 @@
   button, input, select, textarea { font-family: inherit; outline: none; border: none; }
   .hidden { display: none !important; }
 
-  /* CUSTOM APP TOAST (REPLACES BROWSER ALERTS) */
   #appToast {
     position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
     background: rgba(20, 22, 34, 0.96); color: #fff; border: 1px solid rgba(255,46,116,0.65);
@@ -29,7 +28,6 @@
   .center-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 145; display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
   .modal-box { background: var(--card); border: 1px solid rgba(255,255,255,0.15); border-radius: 22px; padding: 20px; width: 100%; max-width: 410px; text-align: center; max-height: 90vh; overflow-y: auto; }
 
-  /* FULL-SCREEN LEGAL DOCUMENT STYLING */
   .legal-full-page { position: fixed; inset: 0; background: var(--bg); z-index: 175; overflow-y: auto; display: flex; flex-direction: column; }
   .legal-doc-container { padding: 16px 16px 40px; max-width: 680px; margin: 0 auto; width: 100%; }
   .legal-hero-card { background: linear-gradient(135deg, rgba(255,46,116,0.15), rgba(124,58,237,0.18)); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
@@ -37,7 +35,6 @@
   .legal-sec-title { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
   .legal-sec-text { font-size: 13px; color: #d1d5db; line-height: 1.72; white-space: pre-line; }
 
-  /* FULL-SCREEN PAYOUT CHART STYLING */
   .payout-chart-row { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
   .payout-money-txt { font-size: 17px; font-weight: 900; color: #fff; min-width: 96px; }
   .payout-swap-icon { font-size: 16px; color: var(--muted); font-weight: 700; }
@@ -51,17 +48,14 @@
   .btn-danger { width: 100%; padding: 12px; border-radius: 14px; background: rgba(239,68,68,0.16); color: #f87171; font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid rgba(239,68,68,0.45); }
   .input-box { width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--card2); color: #fff; border: 1px solid rgba(255,255,255,0.14); font-size: 14px; margin-bottom: 11px; }
 
-  /* REPORT REASON OPTIONS */
   .report-reason-opt { display: flex; align-items: center; gap: 10px; background: var(--card2); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; font-size: 13px; font-weight: 700; text-align: left; }
   .report-reason-opt.selected { border-color: var(--pink); background: rgba(255,46,116,0.2); color: #fff; }
 
-  /* CALC INPUT BOX */
   .calc-pill-box { display: flex; align-items: center; gap: 8px; background: var(--card2); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 11px 12px; }
   .calc-pill-box:focus-within { border-color: var(--cyan); }
   .calc-pill-prefix { font-size: 16px; font-weight: 900; color: #fff; flex-shrink: 0; }
   .calc-pill-input { width: 100%; background: transparent; color: #fff; font-size: 15px; font-weight: 800; }
 
-  /* UNIQUE PER-TIER 3D SVG FRAMES */
   .dp-frame-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
   .avatar-circle { border-radius: 50%; background: radial-gradient(circle at 30% 25%, #373f5e, #090b12); display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; position: relative; z-index: 2; box-shadow: inset 0 2px 6px rgba(255,255,255,0.45), inset 0 -4px 8px rgba(0,0,0,0.85); }
   .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
@@ -102,7 +96,15 @@
   @keyframes wingFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.8px) scale(1.035); } }
   @keyframes sparklePulse { 0% { opacity: 0.25; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1.25); } }
 
-  /* HEADER, DUAL CURRENCY & LEADERBOARD */
+  /* REAL APP MY PROFILE COVER BANNER & TABS */
+  .myprof-cover-banner { position: relative; height: 150px; background: linear-gradient(135deg, #3b0d38, #1e1b4b 55%, #0f172a); overflow: hidden; flex-shrink: 0; }
+  .myprof-cover-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(11,12,16,0.95)); }
+  .myprof-top-nav { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 14px; }
+  .myprof-header-body { padding: 0 16px 14px; margin-top: -54px; position: relative; z-index: 6; text-align: center; }
+  .myprof-tabs-bar { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid rgba(255,255,255,0.08); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  .myprof-tab-btn { padding: 12px 6px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer; border-bottom: 2.5px solid transparent; }
+  .myprof-tab-btn.active { color: #fff; border-bottom-color: var(--pink); }
+
   .top-header { position: sticky; top: 0; z-index: 30; background: rgba(11,12,16,0.96); padding: 12px 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
   .brand-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; gap: 6px; }
   .brand-title { font-size: 18px; font-weight: 800; background: linear-gradient(90deg, #ff2e74, #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -135,7 +137,6 @@
   .red-badge { position: absolute; top: 0; right: 2px; background: var(--red); color: #fff; font-size: 10px; font-weight: 800; min-width: 17px; height: 17px; border-radius: 99px; display: flex; align-items: center; justify-content: center; padding: 0 4px; box-shadow: 0 2px 8px rgba(239,68,68,0.75); }
   .go-live-btn { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--purple)); color: #fff; font-size: 24px; display: flex; align-items: center; justify-content: center; margin-top: -22px; box-shadow: 0 6px 20px rgba(255,46,116,0.55); border: 3px solid var(--bg); cursor: pointer; }
 
-  /* PROFILE MENU LIST */
   .stats-quad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 12px 4px; margin-top: 14px; border-top: 1px solid rgba(255,255,255,0.07); text-align: center; }
   .stat-cell { position: relative; cursor: pointer; padding: 4px 2px; border-radius: 10px; }
   .stat-cell:active { background: rgba(255,255,255,0.08); }
@@ -147,23 +148,20 @@
   .prof-menu-left { display: flex; align-items: center; gap: 12px; }
   .prof-menu-icon { font-size: 19px; width: 24px; text-align: center; }
 
-  .moments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-  .moment-tile { position: relative; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; background: var(--card2); cursor: pointer; border: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: center; }
+  .moments-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+  .moment-tile { position: relative; aspect-ratio: 1/1; overflow: hidden; background: var(--card2); cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .moment-tile img, .moment-tile video { width: 100%; height: 100%; object-fit: cover; }
   .moment-badge { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.7); padding: 2px 6px; border-radius: 6px; font-size: 10px; font-weight: 700; }
 
-  /* DP CROPPER */
   .crop-stage { width: 210px; height: 210px; border-radius: 50%; overflow: hidden; margin: 12px auto; position: relative; border: 3px solid var(--pink); background: #000; touch-action: none; cursor: grab; }
   .crop-stage img { position: absolute; top: 50%; left: 50%; transform-origin: center; pointer-events: none; max-width: none; }
 
-  /* TANGO COIN STORE */
   .tango-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0; }
   .tango-card { background: #1a1d2b; border: 1px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 12px 6px; text-align: center; position: relative; cursor: pointer; }
   .tango-card.hot { border-color: var(--pink); box-shadow: 0 0 12px rgba(255,46,116,0.25); }
   .tango-tag { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); background: var(--pink); color: #fff; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
   .tango-price-btn { margin-top: 8px; background: #2b2f42; color: #fff; font-weight: 800; font-size: 12px; padding: 6px 4px; border-radius: 8px; }
 
-  /* FULL-SCREEN PRE-LIVE SETUP */
   #preLiveScreen { position: fixed; inset: 0; background: #090a0f; z-index: 75; overflow: hidden; padding: 0; }
   #preLivePreview { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; }
   .mirror-cam { transform: scaleX(-1); }
@@ -181,14 +179,12 @@
   .gift-pick { background: var(--card2); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer; }
   .gift-pick.active { border-color: var(--gold); background: rgba(251,191,36,0.2); }
 
-  /* BEAUTY EFFECTS & IMAGE QUALITY PANEL */
   .beauty-icons-row { display: flex; justify-content: space-around; gap: 8px; margin: 10px 0; }
   .beauty-item { display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer; font-size: 11px; color: var(--muted); min-width: 56px; }
   .beauty-item.active { color: var(--pink); font-weight: 800; }
   .beauty-circle { width: 46px; height: 46px; border-radius: 50%; background: var(--card2); border: 1.5px solid rgba(255,255,255,0.14); display: flex; align-items: center; justify-content: center; font-size: 18px; }
   .beauty-item.active .beauty-circle { border-color: var(--pink); background: rgba(255,46,116,0.2); }
 
-  /* LIVE ROOM */
   #liveRoomScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #1b152c, #090a0f 75%); z-index: 80; overflow: hidden; }
   #soloCameraVideo { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; }
   .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 145px; background: linear-gradient(to bottom, rgba(0,0,0,0.74), transparent); z-index: 2; pointer-events: none; }
@@ -203,25 +199,24 @@
   .screen-notice-pill { background: rgba(15,17,26,0.75); border: 1px solid rgba(251,191,36,0.48); color: #fef08a; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; cursor: default; backdrop-filter: blur(6px); }
   .screen-notice-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 175px; }
 
-  /* RIGHT COLUMN: INVITE + VIEWERS ON TOP, DIAMOND + TIMER DIRECTLY BELOW */
   .top-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
   .top-actions { display: flex; align-items: center; gap: 6px; position: relative; }
   .top-right-stats { display: flex; align-items: center; gap: 5px; }
   .icon-pill { background: rgba(0,0,0,0.55); color: #fff; padding: 6px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
   .close-live-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); }
 
-  /* COMBINED SAFETY POPOVER (BLOCK & REPORT) */
   .safety-menu-popover { position: absolute; top: 40px; right: 36px; z-index: 40; background: rgba(20,22,34,0.97); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 6px; width: 145px; box-shadow: 0 10px 26px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 5px; }
   .safety-menu-btn { display: flex; align-items: center; gap: 8px; background: var(--card2); color: #fff; padding: 9px 11px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: left; }
   .safety-menu-btn:active { background: rgba(239,68,68,0.28); }
 
-  /* FIXED OVERLAP: MOVED SAFELY BELOW TOP BAR */
   .live-sub-pills { position: fixed; top: 104px; left: 12px; right: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
   .live-sub-pills > * { pointer-events: auto; }
   .sub-pill { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; color: #fff; }
   .sub-pill-static { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: default; color: #fff; }
 
-  .floating-wish-card { position: fixed; right: 12px; top: 155px; z-index: 16; width: 76px; background: rgba(15,17,26,0.75); border: 1.5px solid rgba(251,191,36,0.75); border-radius: 16px; padding: 6px 4px; text-align: center; cursor: pointer; }
+  /* DRAGGABLE WISH CARD */
+  .floating-wish-card { position: fixed; right: 12px; top: 155px; z-index: 18; width: 78px; background: rgba(15,17,26,0.78); border: 1.5px solid rgba(251,191,36,0.78); border-radius: 16px; padding: 6px 4px; text-align: center; cursor: grab; touch-action: none; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
+  .floating-wish-card:active { cursor: grabbing; }
   .wish-tag { background: linear-gradient(90deg, var(--gold), #f59e0b); color: #000; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 99px; display: inline-block; }
   .wish-icon { font-size: 30px; margin: 2px 0; }
   .wish-prog { font-size: 10px; font-weight: 800; }
@@ -256,14 +251,16 @@
 
   .premium-lock-overlay { position: fixed; inset: 0; background: rgba(10,11,18,0.92); backdrop-filter: blur(18px); z-index: 45; display: flex; align-items: center; justify-content: center; padding: 20px; }
 
-  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 130px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
+  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 145px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
   .solo-chat-margin { right: 94px; }
-  .chat-msg { background: rgba(0,0,0,0.58); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+  .chat-msg { background: rgba(0,0,0,0.58); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
   .chat-msg.vip-msg { background: linear-gradient(90deg, rgba(251,191,36,0.28), rgba(255,46,116,0.28)); border: 1px solid rgba(251,191,36,0.65); }
+  .chat-dp { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #ff2e74, #7c3aed); color: #fff; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.45); overflow: hidden; }
+  .chat-dp img { width: 100%; height: 100%; object-fit: cover; }
   .trans-btn { background: rgba(255,255,255,0.14); color: #93c5fd; border-radius: 6px; padding: 1px 5px; font-size: 10px; margin-left: 4px; cursor: pointer; }
   .trans-sub { display: block; width: 100%; color: #67e8f9; font-size: 11px; margin-top: 3px; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 2px; }
 
-  .ephemeral-toast-pill { position: fixed; bottom: 206px; left: 12px; z-index: 25; background: linear-gradient(90deg, rgba(255,46,116,0.92), rgba(124,58,237,0.92)); padding: 5px 12px 5px 7px; border-radius: 99px; font-size: 11px; font-weight: 800; box-shadow: 0 4px 14px rgba(0,0,0,0.5); display: inline-flex; align-items: center; gap: 7px; }
+  .ephemeral-toast-pill { position: fixed; bottom: 220px; left: 12px; z-index: 25; background: linear-gradient(90deg, rgba(255,46,116,0.92), rgba(124,58,237,0.92)); padding: 5px 12px 5px 7px; border-radius: 99px; font-size: 11px; font-weight: 800; box-shadow: 0 4px 14px rgba(0,0,0,0.5); display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
   .toast-dp-circle { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24, #ff2e74); color: #000; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 1.5px solid #fff; }
   .toast-dp-circle img { width: 100%; height: 100%; object-fit: cover; }
 
@@ -280,7 +277,6 @@
   .round-ctrl.off-state { background: rgba(239,68,68,0.88); border-color: #f87171; }
   .gift-trigger-btn { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ff2e74); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
-  /* HOST CONTROLS MENU POPOVER */
   .host-ctrl-menu { position: fixed; bottom: 64px; right: 56px; z-index: 35; background: rgba(20,22,34,0.96); border: 1px solid rgba(255,255,255,0.18); border-radius: 16px; padding: 8px; width: 175px; box-shadow: 0 10px 28px rgba(0,0,0,0.75); backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 6px; }
   .host-ctrl-item { display: flex; align-items: center; justify-content: space-between; background: var(--card2); color: #fff; padding: 10px 12px; border-radius: 11px; font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid rgba(255,255,255,0.08); }
   .host-ctrl-item:active { background: rgba(255,46,116,0.28); }
@@ -305,7 +301,8 @@
   .store-card { background: var(--card2); border-radius: 14px; padding: 10px 6px; text-align: center; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
 
   .half-invite-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 155; display: flex; align-items: flex-end; }
-  .half-invite-sheet { width: 100%; height: 55vh; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; border-top: 1px solid rgba(255,255,255,0.16); padding: 14px 16px; overflow-y: auto; }
+  .half-invite-sheet { width: 100%; max-height: 60vh; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; border-top: 1px solid rgba(255,255,255,0.16); padding: 14px 16px 22px; overflow-y: auto; animation: slideUpSheet 0.22s ease-out; }
+  @keyframes slideUpSheet { from { transform: translateY(100%); } to { transform: translateY(0); } }
 
   .locked-photo-card { position: relative; width: 205px; height: 145px; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--pink); background: linear-gradient(135deg, #3b1334, #1e1b4b); display: flex; align-items: center; justify-content: center; }
   .locked-photo-blur { position: absolute; inset: 0; backdrop-filter: blur(15px); background: rgba(11,12,16,0.74); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; text-align: center; }
@@ -328,14 +325,12 @@
   .settings-row:last-child { border-bottom: none; }
   .spinner-ring { width: 46px; height: 46px; border: 4px solid rgba(251,191,36,0.25); border-top-color: var(--gold); border-radius: 50%; animation: spinFrame 0.8s linear infinite; margin: 0 auto 12px; }
 
-  /* 1-ON-1 CALL LOCAL PIP CAMERA */
   .call-local-pip { position: absolute; top: 8px; right: 8px; width: 68px; height: 92px; border-radius: 10px; overflow: hidden; border: 1.5px solid #fff; background: #111; z-index: 5; }
   .call-local-pip video { width: 100%; height: 100%; object-fit: cover; }
 </style>
 </head>
 <body>
 
-<!-- CUSTOM DARK-MODE TOAST -->
 <div id="appToast" class="hidden"></div>
 
 <!-- 1. SPLASH SCREEN -->
@@ -409,7 +404,6 @@
   </div>
 </div>
 
-<!-- HIDDEN FILE INPUTS -->
 <input id="globalPhotoFileInput" type="file" accept="image/*" class="hidden" onchange="openDpCropper(event)" />
 <input id="momentMediaInput" type="file" accept="image/*,video/*" class="hidden" onchange="handleMomentSelected(event)" />
 
@@ -621,11 +615,12 @@
   </div>
 </div>
 
-<!-- PK SOLO HOSTS LIST MODAL -->
-<div id="pkSoloHostsModal" class="center-modal hidden">
-  <div class="modal-box" style="text-align:left;">
+<!-- PK SOLO HOSTS HALF-SCREEN BOTTOM SHEET -->
+<div id="pkSoloHostsModal" class="half-invite-backdrop hidden" onclick="if(event.target===this) this.classList.add('hidden')">
+  <div class="half-invite-sheet">
+    <div style="width:42px;height:4px;background:#4b5563;border-radius:99px;margin:0 auto 10px;"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <h3 style="font-size:16px;font-weight:800;">⚔️ Active Solo Live Hosts</h3>
+      <h3 style="font-size:16px;font-weight:800;">⚔️ Active Solo Live Hosts (PK)</h3>
       <button type="button" class="icon-pill" onclick="document.getElementById('pkSoloHostsModal').classList.add('hidden')">✕</button>
     </div>
     <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Select a Solo host to send PK Request. PK starts once accepted:</p>
@@ -773,39 +768,55 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN "MY PROFILE" -->
+<!-- FULL-SCREEN "MY PROFILE" (REAL BIGO/TANGO STYLE — NO BULKY CHANGE/DELETE DP BUTTONS) -->
 <div id="myProfilePostsScreen" class="full-overlay-screen hidden">
-  <div class="top-header">
-    <div class="brand-row" style="margin:0;">
+  <div class="myprof-cover-banner">
+    <div class="myprof-top-nav">
       <button type="button" class="icon-pill" onclick="document.getElementById('myProfilePostsScreen').classList.add('hidden')">← Back</button>
-      <div class="brand-title">My Profile</div>
-      <button type="button" class="icon-pill" onclick="openEditProfileModal()">✏️ Edit</button>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="icon-pill" onclick="copyInvite()">📤</button>
+        <button type="button" class="icon-pill" onclick="openEditProfileModal()">✏️ Edit</button>
+      </div>
     </div>
   </div>
-  <div class="section-card" style="padding-top:22px;">
-    <div style="display:flex;align-items:center;gap:22px;margin-bottom:14px;">
-      <div id="subProfAvatarFrame" class="dp-frame-wrap" style="margin-left:8px;">
-        <div class="avatar-circle" style="width:68px;height:68px;font-size:26px;" id="subProfAvatar">U</div>
+
+  <div class="myprof-header-body">
+    <div style="display:flex;justify-content:center;margin-bottom:12px;">
+      <div id="subProfAvatarFrame" class="dp-frame-wrap" style="cursor:pointer;" onclick="document.getElementById('globalPhotoFileInput').click()">
+        <div class="avatar-circle" style="width:82px;height:82px;font-size:32px;" id="subProfAvatar">U</div>
         <div id="subProfAvatarSvgOverlay" class="svg-dp-ring"></div>
       </div>
-      <div style="flex:1;">
-        <h3 style="font-size:18px;font-weight:800;" id="subProfName">App Owner</h3>
-        <p style="font-size:12px;color:var(--muted);margin-top:2px;" id="subProfMeta">India • Male</p>
-        <p style="font-size:12px;color:#d1d5db;margin-top:3px;" id="subProfBio">Global Live Host on Maja Live</p>
-      </div>
     </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <button type="button" class="btn-secondary" style="padding:9px;font-size:12px;" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Change DP</button>
-      <button type="button" class="btn-danger" style="padding:9px;font-size:12px;" onclick="deleteProfileDp()">🗑️ Delete DP</button>
+    <div style="display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;">
+      <h2 style="font-size:20px;font-weight:900;" id="subProfName">App Owner</h2>
+      <span id="subProfLevelBadge"></span>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:5px;font-size:11.5px;color:var(--muted);">
+      <span onclick="navigator.clipboard?.writeText('882910');showToast('📋 ID 882910 copied!')" style="background:var(--card2);padding:3px 9px;border-radius:99px;cursor:pointer;">ID: 882910 📋</span>
+      <span id="subProfMeta">India • Male</span>
+    </div>
+    <p style="font-size:12.5px;color:#d1d5db;margin-top:8px;max-width:320px;margin-left:auto;margin-right:auto;" id="subProfBio">Global Live Host on Maja Live</p>
+
+    <div class="stats-quad" style="margin-top:12px;background:var(--card);border-radius:16px;border:1px solid rgba(255,255,255,0.06);">
+      <div class="stat-cell" onclick="openSocialListModal('FANS')"><div style="font-size:15px;font-weight:900;" id="subCountFans">3</div><div style="font-size:11px;color:var(--muted);">Fans</div></div>
+      <div class="stat-cell" onclick="openSocialListModal('FOLLOWING')"><div style="font-size:15px;font-weight:900;" id="subCountFollowing">2</div><div style="font-size:11px;color:var(--muted);">Following</div></div>
+      <div class="stat-cell" onclick="openSocialListModal('FRIENDS')"><div style="font-size:15px;font-weight:900;" id="subCountFriends">1</div><div style="font-size:11px;color:var(--muted);">Friends</div></div>
+      <div class="stat-cell-static"><div style="font-size:15px;font-weight:900;color:var(--cyan);">💎 <span id="subProfGems">0</span></div><div style="font-size:11px;color:var(--muted);">Diamonds</div></div>
     </div>
   </div>
-  <div class="section-card">
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <h3 style="font-size:15px;">📸 Photos & Videos</h3>
-      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="document.getElementById('momentMediaInput').click()">+ Post Photo / Video</button>
-    </div>
-    <div id="myMomentsGrid" class="moments-grid"></div>
+
+  <div class="myprof-tabs-bar">
+    <button type="button" id="myProfTabPosts" class="myprof-tab-btn active" onclick="switchMyProfileTab('POSTS')">📸 Posts</button>
+    <button type="button" id="myProfTabVideos" class="myprof-tab-btn" onclick="switchMyProfileTab('VIDEOS')">🎬 Videos</button>
+    <button type="button" id="myProfTabBadges" class="myprof-tab-btn" onclick="switchMyProfileTab('BADGES')">🏅 Badges</button>
   </div>
+
+  <div style="padding:10px 12px 6px;display:flex;justify-content:space-between;align-items:center;" id="myProfPostActionBar">
+    <span style="font-size:12px;color:var(--muted);font-weight:700;" id="myProfGridLabel">All Moments</span>
+    <button type="button" class="icon-pill" style="background:linear-gradient(135deg,var(--pink),var(--purple));border:none;" onclick="document.getElementById('momentMediaInput').click()">+ Post</button>
+  </div>
+  <div id="myMomentsGrid" class="moments-grid" style="padding:0 2px 30px;"></div>
+  <div id="myProfBadgesBox" class="hidden" style="padding:14px;"></div>
 </div>
 
 <!-- FULL-SCREEN FAMILIES CENTER -->
@@ -871,12 +882,12 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN OTHER HOST PROFILE -->
+<!-- FULL-SCREEN OTHER USER/HOST PROFILE -->
 <div id="otherUserProfileModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('otherUserProfileModal').classList.add('hidden')">← Back</button>
-      <div class="brand-title">Host Profile</div>
+      <div class="brand-title">User Profile</div>
       <button type="button" class="icon-pill" onclick="showToast('Profile link copied!')">📤</button>
     </div>
   </div>
@@ -1137,7 +1148,7 @@
   </div>
 </div>
 
-<!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN (WITH LOCAL PIP CAMERA) -->
+<!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN -->
 <div id="coinVideoCallScreen" class="center-modal hidden" style="background:#07080c;z-index:160;">
   <div class="modal-box" style="border-color:var(--pink);">
     <div style="font-size:11px;color:#34d399;font-weight:800;margin-bottom:6px;">🔒 Encrypted 1-on-1 Private Video Call</div>
@@ -1221,7 +1232,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v5.1.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v5.2.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1247,7 +1258,6 @@
   </div>
 </div>
 
-<!-- ADMIN SAFETY REPORTS LOG MODAL -->
 <div id="adminSafetyReportsModal" class="center-modal hidden" style="z-index:170;">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
@@ -1258,7 +1268,6 @@
   </div>
 </div>
 
-<!-- BLOCK USER CONFIRMATION MODAL -->
 <div id="blockConfirmModal" class="center-modal hidden" style="z-index:170;">
   <div class="modal-box">
     <div style="font-size:42px;margin-bottom:8px;">🚫</div>
@@ -1271,7 +1280,6 @@
   </div>
 </div>
 
-<!-- REASON-BASED REPORT MODAL -->
 <div id="reportReasonModal" class="center-modal hidden" style="z-index:170;">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
@@ -1293,13 +1301,12 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN LEGAL PAGE -->
 <div id="fullLegalDocumentScreen" class="legal-full-page hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v5.1</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v5.2</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1310,7 +1317,10 @@
     <h2 style="font-size:18px;font-weight:800;margin-bottom:12px;">✏️ Edit Profile</h2>
     <div style="display:flex;flex-direction:column;align-items:center;margin-bottom:12px;">
       <div id="editAvatarPreview" class="avatar-circle" style="width:68px;height:68px;font-size:26px;margin-bottom:8px;">A</div>
-      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Select & Crop Photo</button>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="icon-pill" style="background:var(--pink);" onclick="document.getElementById('globalPhotoFileInput').click()">📷 Change DP</button>
+        <button type="button" class="icon-pill" style="background:rgba(239,68,68,0.25);border-color:rgba(239,68,68,0.5);color:#f87171;" onclick="deleteProfileDp()">🗑️ Remove DP</button>
+      </div>
     </div>
     <input id="editNameInput" type="text" class="input-box" placeholder="Display Name" />
     <input id="editBioInput" type="text" class="input-box" placeholder="Short Bio" />
@@ -1329,7 +1339,6 @@
   </div>
 </div>
 
-<!-- CLOSE LIVE ROOM CONFIRMATION MODAL -->
 <div id="closeLiveConfirmModal" class="center-modal hidden" style="z-index:165;">
   <div class="modal-box">
     <div style="font-size:40px;margin-bottom:8px;">⚠️</div>
@@ -1372,11 +1381,10 @@
       </div>
     </div>
 
-    <!-- RIGHT SIDE: INVITE + VIEWERS ON TOP, DIAMOND & TIMER RIGHT BELOW -->
     <div class="top-right-col">
       <div class="top-actions">
         <button type="button" class="icon-pill" style="background:linear-gradient(90deg,var(--pink),var(--purple));border:none;" onclick="openHalfInviteSheet()">➕ Invite</button>
-        <div class="icon-pill" onclick="openWatchingNowPopup()">👁 <span id="liveViewersCount">128</span></div>
+        <div class="icon-pill" onclick="openWatchingNowPopup()">👁 <span id="liveViewersCount">0</span></div>
         <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn hidden" title="Safety Options" onclick="toggleSafetyMenu()">🛡️</button>
         <button type="button" class="close-live-btn" onclick="promptCloseLiveRoom()">✕</button>
 
@@ -1393,7 +1401,6 @@
     </div>
   </div>
 
-  <!-- HOST CONTROLS PILLS (LEFT SIDE ONLY) -->
   <div class="live-sub-pills" onclick="event.stopPropagation()">
     <div class="sub-pill hidden" id="premiumEntryBadge" style="color:var(--gold);border-color:rgba(251,191,36,0.5);"></div>
     <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
@@ -1401,6 +1408,7 @@
     <button id="liveCallActivePill" type="button" class="sub-pill hidden" style="color:var(--gold);" onclick="triggerIncomingCallPopup()">📞 Call ON (<span id="liveCallRateTxt">100</span>/m)</button>
   </div>
 
+  <!-- DRAGGABLE WISH CARD -->
   <div id="floatingWishCard" class="floating-wish-card hidden" onclick="event.stopPropagation();handleWishStickerTap()">
     <div class="wish-tag">WISH</div>
     <div class="wish-icon" id="screenWishIcon">👑</div>
@@ -1456,7 +1464,8 @@
     </div>
   </div>
 
-  <div id="ephemeralLiveToast" class="ephemeral-toast-pill hidden"></div>
+  <!-- CLICKABLE JOIN TOAST -->
+  <div id="ephemeralLiveToast" class="ephemeral-toast-pill hidden" onclick="event.stopPropagation();onEphemeralToastClick();"></div>
   <div id="entryBannerStage"></div>
   <div id="giftAnimStage"></div>
   <div id="liveChatArea" class="live-chat-area" onclick="event.stopPropagation()"></div>
@@ -1478,14 +1487,65 @@
   </div>
 </div>
 
-<!-- WATCHING NOW MODAL -->
-<div id="watchingNowModal" class="center-modal hidden">
-  <div class="modal-box" style="text-align:left;">
+<!-- HALF-SCREEN WATCHING NOW & TOP GIFTERS SHEET (EYE ICON) -->
+<div id="watchingNowModal" class="half-invite-backdrop hidden" onclick="if(event.target===this) this.classList.add('hidden')">
+  <div class="half-invite-sheet">
+    <div style="width:42px;height:4px;background:#4b5563;border-radius:99px;margin:0 auto 10px;"></div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="font-size:16px;font-weight:800;">👀 Watching Now (Active Viewers)</h3>
+      <h3 style="font-size:16px;font-weight:800;">👀 Audience & Top Gifters</h3>
       <button type="button" class="icon-pill" onclick="document.getElementById('watchingNowModal').classList.add('hidden')">✕</button>
     </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+      <button id="watchTabGifters" type="button" class="tab-chip active" onclick="switchWatchingTab('GIFTERS')">🎁 Top Gifters</button>
+      <button id="watchTabViewers" type="button" class="tab-chip" onclick="switchWatchingTab('VIEWERS')">👀 Viewers (<span id="watchTabCount">0</span>)</button>
+    </div>
     <div id="watchingNowRows"></div>
+  </div>
+</div>
+
+<!-- HALF-SCREEN USER MINI PROFILE SHEET (FOR CHAT DP, JOIN TOAST, VIEWERS) -->
+<div id="userHalfProfileModal" class="half-invite-backdrop hidden" style="z-index:168;" onclick="if(event.target===this) this.classList.add('hidden')">
+  <div class="half-invite-sheet" style="text-align:center;">
+    <div style="width:42px;height:4px;background:#4b5563;border-radius:99px;margin:0 auto 12px;"></div>
+    <div style="display:flex;justify-content:center;margin-bottom:12px;">
+      <div id="halfProfFrame" class="dp-frame-wrap frame-t6">
+        <div id="halfProfAvatar" class="avatar-circle" style="width:70px;height:70px;font-size:28px;">R</div>
+        <div id="halfProfSvg" class="svg-dp-ring"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:4px;">
+      <h3 id="halfProfName" style="font-size:18px;font-weight:900;">Riya Sharma</h3>
+      <span id="halfProfBadge"></span>
+    </div>
+    <p id="halfProfMeta" style="font-size:12px;color:var(--muted);margin-bottom:14px;">India • Active in Live Room</p>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;background:var(--card2);padding:10px;border-radius:14px;">
+      <div><div style="font-size:14px;font-weight:900;" id="halfProfFans">420</div><div style="font-size:10px;color:var(--muted);">Fans</div></div>
+      <div><div style="font-size:14px;font-weight:900;" id="halfProfFollowing">65</div><div style="font-size:10px;color:var(--muted);">Following</div></div>
+      <div><div style="font-size:14px;font-weight:900;color:var(--gold);" id="halfProfGifted">🪙 0</div><div style="font-size:10px;color:var(--muted);">Gifted</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:8px;">
+      <button id="halfProfFollowBtn" type="button" class="btn-primary" style="padding:10px 6px;font-size:12px;" onclick="toggleHalfProfileFollow()">+ Follow</button>
+      <button type="button" class="btn-secondary" style="padding:10px 6px;font-size:12px;" onclick="openMessageFromHalfProfile()">💬 Message</button>
+      <button type="button" class="btn-secondary" style="padding:10px 6px;font-size:12px;border-color:var(--gold);color:var(--gold);" onclick="openFullProfileFromHalf()">👤 Profile</button>
+    </div>
+    <div id="halfProfHostModRow" class="hidden" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+      <button type="button" class="btn-secondary" style="padding:9px;font-size:12px;" onclick="muteUserFromHalfProfile()">🔇 Mute in Chat</button>
+      <button type="button" class="btn-danger" style="padding:9px;font-size:12px;" onclick="kickUserFromHalfProfile()">🚫 Kick from Room</button>
+    </div>
+  </div>
+</div>
+
+<!-- WISH GIFT CONFIRMATION SHEET -->
+<div id="wishConfirmModal" class="half-invite-backdrop hidden" style="z-index:166;" onclick="if(event.target===this) this.classList.add('hidden')">
+  <div class="half-invite-sheet" style="text-align:center;">
+    <div style="width:42px;height:4px;background:#4b5563;border-radius:99px;margin:0 auto 10px;"></div>
+    <div id="wishConfirmIcon" style="font-size:52px;margin-bottom:6px;">👑</div>
+    <h3 id="wishConfirmTitle" style="font-size:17px;font-weight:900;">Fulfill Host's Wish?</h3>
+    <p id="wishConfirmDesc" style="font-size:12px;color:var(--muted);margin:6px 0 14px;">Send Crown (🪙 500 Coins) to support the host's live wish goal.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <button type="button" class="btn-secondary" onclick="document.getElementById('wishConfirmModal').classList.add('hidden')">Cancel</button>
+      <button type="button" class="btn-primary" onclick="confirmSendWishGift()">🎁 Send Gift</button>
+    </div>
   </div>
 </div>
 
@@ -1591,7 +1651,7 @@
     'https://assets.mixkit.co/videos/preview/mixkit-girl-smiling-and-waving-at-the-camera-42902-large.mp4'
   ];
 
-  // CUSTOM DARK-MODE TOAST (REPLACES BROWSER ALERTS)
+  // CUSTOM DARK-MODE TOAST
   let appToastTimer = null;
   function showToast(msg) {
     const t = document.getElementById('appToast');
@@ -1627,6 +1687,12 @@
   let currentRoomObj = null;
   let roomHostGemsDisplay = 0;
   let ephemeralHideTimeout = null;
+  let lastEphemeralUser = '';
+  let activeHalfProfileUser = '';
+  let activeWatchingTab = 'GIFTERS';
+  let activeMyProfileTab = 'POSTS';
+  let mutedRoomUsers = [];
+  let kickedRoomUsers = [];
   let selectedInviteFriendName = 'Sophia';
   let activeStatMetricTitle = 'Earnings';
   let callMicMuted = false;
@@ -1659,6 +1725,17 @@
     { tier: 12, minLv: 45, maxLv: 49, minCoins: 145000, name: 'Thunder Sovereign', frame: 'frame-t12', c1: '#fef9c3', c2: '#eab308', c3: '#713f12', wingStyle: 'thunder', crownStyle: 'sovereign', crestStyle: 'boltShield', ringStyle: 'studded', entryType: 'royal' },
     { tier: 13, minLv: 50, maxLv: 99, minCoins: 200000, name: 'Imperial Legend', frame: 'frame-t13', c1: '#fef08a', c2: '#e11d48', c3: '#581c87', wingStyle: 'imperial', crownStyle: 'imperial', crestStyle: 'legendCrownCrest', ringStyle: 'double', entryType: 'royal' }
   ];
+
+  const USER_DIRECTORY = {
+    'Sultan': { host: 'Sultan', country: 'UAE', bio: 'Top Global VIP Gifter 👑', tierIdx: 12, lv: 50, fans: '4,820', following: '120', gifted: 250000 },
+    'Vikram': { host: 'Vikram', country: 'India', bio: 'Music lover & VIP supporter 🔥', tierIdx: 8, lv: 32, fans: '1,910', following: '95', gifted: 115000 },
+    'Alex': { host: 'Alex', country: 'United States', bio: 'Gaming & live party regular 🎮', tierIdx: 5, lv: 18, fans: '840', following: '64', gifted: 64000 },
+    'Liam': { host: 'Liam', country: 'United Kingdom', bio: 'Exploring global live streams ✨', tierIdx: 3, lv: 5, fans: '320', following: '48', gifted: 42000 },
+    'Riya Sharma': { host: 'Riya Sharma', country: 'India', bio: 'Dance & live chat lover 💃', tierIdx: 5, lv: 18, fans: '610', following: '75', gifted: 1200 },
+    'Riya': { host: 'Riya', country: 'India', bio: 'Dance & live chat lover 💃', tierIdx: 5, lv: 18, fans: '610', following: '75', gifted: 1200 },
+    'Neha': { host: 'Neha', country: 'India', bio: 'Always smiling 😊', tierIdx: 4, lv: 12, fans: '430', following: '52', gifted: 500 },
+    'Rohan': { host: 'Rohan', country: 'India', bio: 'PK battle fan ⚔️', tierIdx: 2, lv: 4, fans: '210', following: '39', gifted: 300 }
+  };
 
   function buildWingSvgByStyle(style, gid, glossId, c1) {
     if (style === 'none') return '';
@@ -1762,7 +1839,6 @@
     { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3 }
   ];
 
-  // ENCODED CHAT MODERATION FILTER LIST
   const FILTER_TOKENS = [
     'ZnVjaw==','ZnVja2luZw==','c2hpdA==','Yml0Y2g=','YXNzaG9sZQ==','YmFzdGFyZA==','ZGljaw==','Y29jaw==','cHVzc3k=',
     'Ym9vYnM=','dGl0cw==','bnVkZQ==','bnVkZXM=','bmFrZWQ=','c2V4','cG9ybg==','eHh4','d2hvcmU=','c2x1dA==',
@@ -1772,7 +1848,7 @@
 
   const AUTO_CHAT_MESSAGES = [
     { user: 'Vikram', text: 'Hello! Looking awesome today 🔥' },
-    { user: 'Riya', text: 'Hi everyone! Nice vibes here ❤️' },
+    { user: 'Riya Sharma', text: 'Hi everyone! Nice vibes here ❤️' },
     { user: 'Sultan', text: 'Great stream! Keep it up 👑' },
     { user: 'Alex', text: 'Where are you streaming from?' },
     { user: 'Neha', text: 'Love this energy! 💃✨' },
@@ -1842,7 +1918,7 @@
     targetGift: GIFTS[5], targetQty: 1, targetReceived: 0,
     premiumLocked: false, premiumEntryGift: GIFTS[5], sheetPurpose: 'SEND',
     isHostOwnRoom: true, camOn: true, micOn: true,
-    facingMode: 'user', stream: null, timerInterval: null, viewersCount: 128,
+    facingMode: 'user', stream: null, timerInterval: null, viewersCount: 0,
     pkMyScore: 0, pkRivalScore: 120
   };
 
@@ -1861,7 +1937,6 @@
     state.lifetimeGems += val;
   }
 
-  // FULL DATA PERSISTENCE (SAVES DP, MOMENTS, CHATS, SOCIAL LISTS, FAMILY, STATS)
   function saveStateToStorage() {
     try {
       syncTotalCoins();
@@ -2012,6 +2087,37 @@
   render13TiersCatalog();
   updateProfileUI();
   renderAgencyDashboardUI();
+
+  // DRAGGABLE WISH GIFT STICKER LOGIC (HOST CAN MOVE ANYWHERE ON SCREEN)
+  let wishDrag = { active: false, moved: false, startX: 0, startY: 0, origLeft: 0, origTop: 0 };
+  const wishCardEl = document.getElementById('floatingWishCard');
+  if (wishCardEl) {
+    wishCardEl.addEventListener('pointerdown', e => {
+      if (!state.isHostOwnRoom) return;
+      wishDrag.active = true;
+      wishDrag.moved = false;
+      const rect = wishCardEl.getBoundingClientRect();
+      wishDrag.startX = e.clientX;
+      wishDrag.startY = e.clientY;
+      wishDrag.origLeft = rect.left;
+      wishDrag.origTop = rect.top;
+      wishCardEl.setPointerCapture?.(e.pointerId);
+    });
+    window.addEventListener('pointermove', e => {
+      if (!wishDrag.active) return;
+      const dx = e.clientX - wishDrag.startX;
+      const dy = e.clientY - wishDrag.startY;
+      if (Math.abs(dx) > 5 || Math.abs(dy) > 5) wishDrag.moved = true;
+      const maxL = window.innerWidth - wishCardEl.offsetWidth - 6;
+      const maxT = window.innerHeight - wishCardEl.offsetHeight - 80;
+      const newL = Math.max(6, Math.min(maxL, wishDrag.origLeft + dx));
+      const newT = Math.max(70, Math.min(maxT, wishDrag.origTop + dy));
+      wishCardEl.style.right = 'auto';
+      wishCardEl.style.left = newL + 'px';
+      wishCardEl.style.top = newT + 'px';
+    });
+    window.addEventListener('pointerup', () => { wishDrag.active = false; });
+  }
 
   function loginAsUser(provider) {
     state.isOwner = false;
@@ -2298,7 +2404,7 @@
     state.photoDataUrl = '';
     saveStateToStorage();
     updateProfileUI();
-    showToast('🗑️ Profile photo deleted.');
+    showToast('🗑️ Profile photo removed.');
   }
 
   function renderAvatarElement(id) {
@@ -2350,27 +2456,30 @@
     fansRed.classList.toggle('hidden', state.newFansUnread === 0);
     document.getElementById('perfCardFollowers').textContent = state.newFansUnread;
 
-    if (document.getElementById('subProfName')) {
-      document.getElementById('subProfName').textContent = state.userName;
-      document.getElementById('subProfMeta').textContent = `${cleanCountry} • ${state.gender}`;
-      document.getElementById('subProfBio').textContent = state.bio;
-    }
+    const friends = state.fansList.filter(u => state.followingList.includes(u));
+    document.getElementById('countFans').textContent = state.fansList.length;
+    document.getElementById('countFollowing').textContent = state.followingList.length;
+    document.getElementById('countFriends').textContent = friends.length;
 
     const tier = getUserTierInfo();
     const svgFrameHtml = tier.tierObj ? buildDpSvgRing(tier.tierObj, tier.level) : '';
     document.getElementById('profAvatarFrame').className = 'dp-frame-wrap ' + tier.frame;
     document.getElementById('profAvatarSvgOverlay').innerHTML = svgFrameHtml;
-    if (document.getElementById('subProfAvatarFrame')) {
-      document.getElementById('subProfAvatarFrame').className = 'dp-frame-wrap ' + tier.frame;
-      document.getElementById('subProfAvatarSvgOverlay').innerHTML = svgFrameHtml;
-    }
     document.getElementById('profLevelBadge').innerHTML = tier.badgeHtml;
     document.getElementById('menuUserLevelText').textContent = tier.tierObj ? `Lv.${tier.level} (${tier.tierObj.name}) ›` : 'Lv.0 ›';
 
-    const friends = state.fansList.filter(u => state.followingList.includes(u));
-    document.getElementById('countFans').textContent = state.fansList.length;
-    document.getElementById('countFollowing').textContent = state.followingList.length;
-    document.getElementById('countFriends').textContent = friends.length;
+    if (document.getElementById('subProfName')) {
+      document.getElementById('subProfName').textContent = state.userName;
+      document.getElementById('subProfMeta').textContent = `${cleanCountry} • ${state.gender}`;
+      document.getElementById('subProfBio').textContent = state.bio;
+      document.getElementById('subProfAvatarFrame').className = 'dp-frame-wrap ' + tier.frame;
+      document.getElementById('subProfAvatarSvgOverlay').innerHTML = svgFrameHtml;
+      document.getElementById('subProfLevelBadge').innerHTML = tier.badgeHtml;
+      document.getElementById('subCountFans').textContent = state.fansList.length;
+      document.getElementById('subCountFollowing').textContent = state.followingList.length;
+      document.getElementById('subCountFriends').textContent = friends.length;
+      document.getElementById('subProfGems').textContent = state.lifetimeGems.toLocaleString();
+    }
 
     ['profAvatar','subProfAvatar','setupAvatarPreview','editAvatarPreview','soloCamOffAvatar','preLiveHostDp'].forEach(renderAvatarElement);
     if (state.isHostOwnRoom) {
@@ -2383,8 +2492,46 @@
   }
 
   function openMyProfilePostsScreen() {
-    updateProfileUI(); renderMyMoments();
+    updateProfileUI();
+    switchMyProfileTab('POSTS');
     document.getElementById('myProfilePostsScreen').classList.remove('hidden');
+  }
+
+  function switchMyProfileTab(tab) {
+    activeMyProfileTab = tab;
+    document.getElementById('myProfTabPosts').classList.toggle('active', tab === 'POSTS');
+    document.getElementById('myProfTabVideos').classList.toggle('active', tab === 'VIDEOS');
+    document.getElementById('myProfTabBadges').classList.toggle('active', tab === 'BADGES');
+    const grid = document.getElementById('myMomentsGrid');
+    const badgesBox = document.getElementById('myProfBadgesBox');
+    const actBar = document.getElementById('myProfPostActionBar');
+    if (tab === 'BADGES') {
+      grid.classList.add('hidden');
+      actBar.classList.add('hidden');
+      badgesBox.classList.remove('hidden');
+      const tier = getUserTierInfo();
+      badgesBox.innerHTML = `
+        <div style="background:var(--card);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,0.08);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--gold);">🎖️ Current Tier Badge</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${tier.tierObj ? `Lv.${tier.level} • ${tier.tierObj.name}` : 'Lv.0 • New Member'}</div>
+          </div>
+          <div>${tier.badgeHtml || '<span class="mode-badge">Lv.0</span>'}</div>
+        </div>
+        <div style="background:var(--card);border-radius:16px;padding:14px;border:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;">
+          <div>
+            <div style="font-size:13px;font-weight:800;color:var(--cyan);">👑 VIP Status</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:3px;">${state.totalRechargedCoins >= 32000 ? 'Active VIP Member' : 'Recharge to unlock VIP'}</div>
+          </div>
+          <button type="button" class="icon-pill" style="background:var(--pink);border:none;" onclick="openPrivilegesCenterModal()">View Tiers</button>
+        </div>`;
+    } else {
+      badgesBox.classList.add('hidden');
+      grid.classList.remove('hidden');
+      actBar.classList.remove('hidden');
+      document.getElementById('myProfGridLabel').textContent = tab === 'VIDEOS' ? 'Uploaded Videos' : 'All Posts & Moments';
+      renderMyMoments();
+    }
   }
 
   function openSocialListModal(tab, hostOwnerName = null) {
@@ -2415,7 +2562,7 @@
       const isFollowingBack = state.followingList.map(stripCountryFlags).includes(cleanName);
       return `
         <div style="background:var(--card2);padding:9px 11px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;">
-          <div style="display:flex;align-items:center;gap:9px;">
+          <div style="display:flex;align-items:center;gap:9px;cursor:pointer;" onclick="document.getElementById('socialListModal').classList.add('hidden');openOtherUserProfile('${cleanName}')">
             <div class="avatar-circle" style="width:36px;height:36px;font-size:14px;">${cleanName[0]}</div>
             <div style="font-size:13px;font-weight:700;">${cleanName}</div>
           </div>
@@ -2446,7 +2593,12 @@
   function renderMyMoments() {
     const grid = document.getElementById('myMomentsGrid');
     if (!grid) return;
-    grid.innerHTML = state.myMoments.map(m => `
+    const list = activeMyProfileTab === 'VIDEOS' ? state.myMoments.filter(m => m.type === 'video') : state.myMoments;
+    if (!list.length) {
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:36px 12px;font-size:12.5px;">No ${activeMyProfileTab === 'VIDEOS' ? 'videos' : 'posts'} yet. Tap <strong>+ Post</strong> to upload.</div>`;
+      return;
+    }
+    grid.innerHTML = list.map(m => `
       <div class="moment-tile" onclick="openMomentViewer(${m.id}, true)">
         ${m.type === 'image' ? `<img src="${m.src}" alt="Post" />` : m.type === 'video' ? `<video src="${m.src}" muted></video><span class="moment-badge">▶️ Video</span>` : `<div style="font-size:34px;">${m.icon}</div>`}
         <span class="moment-badge" style="top:auto;bottom:4px;left:4px;right:auto;">❤️ ${m.likes}</span>
@@ -2496,17 +2648,25 @@
     showToast('🗑️ Post deleted');
   }
 
+  function getUserProfileData(name) {
+    const clean = stripCountryFlags(name);
+    const fromRoom = SAMPLE_ROOMS.find(r => r.host === clean);
+    if (fromRoom) return fromRoom;
+    if (USER_DIRECTORY[clean]) return USER_DIRECTORY[clean];
+    return { host: clean, country: 'Global', bio: 'Verified Maja Live Member', tierIdx: 4, lv: 12, fans: '280', following: '45', gifted: 0 };
+  }
+
   function openOtherUserProfile(hostName) {
-    const found = SAMPLE_ROOMS.find(r => r.host === hostName) || { host: hostName, country: 'Global', bio: 'Verified Maja Live Creator', tierIdx: 6, lv: 25 };
+    const found = getUserProfileData(hostName);
     currentViewedHost = found;
-    const tObj = LEVEL_TIERS[found.tierIdx || 6];
+    const tObj = LEVEL_TIERS[found.tierIdx || 4];
     document.getElementById('otherAvatarFrame').className = 'dp-frame-wrap ' + tObj.frame;
-    document.getElementById('otherProfSvgOverlay').innerHTML = buildDpSvgRing(tObj, found.lv || 25);
-    document.getElementById('otherProfBadgeSpan').innerHTML = buildInlineLevelPillSvg(tObj, found.lv || 25);
+    document.getElementById('otherProfSvgOverlay').innerHTML = buildDpSvgRing(tObj, found.lv || 12);
+    document.getElementById('otherProfBadgeSpan').innerHTML = buildInlineLevelPillSvg(tObj, found.lv || 12);
     document.getElementById('otherProfName').textContent = found.host;
-    document.getElementById('otherProfAvatar').textContent = found.host[0];
+    document.getElementById('otherProfAvatar').textContent = (found.host[0] || 'U').toUpperCase();
     document.getElementById('otherProfMeta').textContent = `${stripCountryFlags(found.country || 'Global')} • Online`;
-    document.getElementById('otherProfBio').textContent = found.bio || 'Live host on Maja Live';
+    document.getElementById('otherProfBio').textContent = found.bio || 'Live member on Maja Live';
     const isFollowing = state.followingList.some(x => stripCountryFlags(x) === found.host);
     document.getElementById('otherFollowBtn').textContent = isFollowing ? '✓ Following' : '+ Follow';
     document.getElementById('otherMomentsGrid').innerHTML = ['💃','🎶','✨'].map((ic, idx) => `
@@ -2527,7 +2687,74 @@
     openOtherUserProfile(currentViewedHost.host);
   }
 
-  // 1-ON-1 VIDEO CALL WITH REMOTE VIDEO + LOCAL PIP CAMERA & REAL FLIP
+  // HALF-SCREEN USER MINI PROFILE (FOR JOIN TOAST, CHAT DP, VIEWERS & GIFTERS)
+  function openUserHalfProfile(name) {
+    const clean = stripCountryFlags(name);
+    if (!clean || clean === '🎁 Gift') return;
+    activeHalfProfileUser = clean;
+    const info = getUserProfileData(clean);
+    const tObj = LEVEL_TIERS[info.tierIdx || 4];
+    document.getElementById('halfProfFrame').className = 'dp-frame-wrap ' + tObj.frame;
+    document.getElementById('halfProfSvg').innerHTML = buildDpSvgRing(tObj, info.lv || 12);
+    const av = document.getElementById('halfProfAvatar');
+    if (clean === state.userName && state.photoDataUrl) av.innerHTML = `<img src="${state.photoDataUrl}" alt="DP" />`;
+    else av.textContent = (clean[0] || 'U').toUpperCase();
+    document.getElementById('halfProfName').textContent = clean;
+    document.getElementById('halfProfBadge').innerHTML = buildInlineLevelPillSvg(tObj, info.lv || 12);
+    document.getElementById('halfProfMeta').textContent = `${stripCountryFlags(info.country || 'India')} • Active in Live Room`;
+    document.getElementById('halfProfFans').textContent = info.fans || '420';
+    document.getElementById('halfProfFollowing').textContent = info.following || '65';
+    const contrib = sessionGiftContributors.find(x => x.name === clean);
+    const giftedCoins = contrib ? contrib.coins : (info.gifted || 0);
+    document.getElementById('halfProfGifted').textContent = '🪙 ' + giftedCoins.toLocaleString();
+
+    const isFollowing = state.followingList.some(x => stripCountryFlags(x) === clean);
+    const fBtn = document.getElementById('halfProfFollowBtn');
+    fBtn.textContent = isFollowing ? '✓ Following' : '+ Follow';
+    fBtn.style.background = isFollowing ? 'var(--green)' : '';
+
+    const modRow = document.getElementById('halfProfHostModRow');
+    modRow.classList.toggle('hidden', !(state.isHostOwnRoom && clean !== state.userName));
+    document.getElementById('userHalfProfileModal').classList.remove('hidden');
+  }
+
+  function onEphemeralToastClick() {
+    if (lastEphemeralUser) openUserHalfProfile(lastEphemeralUser);
+  }
+
+  function toggleHalfProfileFollow() {
+    if (!activeHalfProfileUser || activeHalfProfileUser === state.userName) return;
+    const idx = state.followingList.findIndex(x => stripCountryFlags(x) === activeHalfProfileUser);
+    if (idx >= 0) { state.followingList.splice(idx, 1); showToast(`Unfollowed ${activeHalfProfileUser}`); }
+    else { state.followingList.push(activeHalfProfileUser); showToast(`✓ Following ${activeHalfProfileUser}`); }
+    saveStateToStorage(); updateProfileUI(); openUserHalfProfile(activeHalfProfileUser);
+  }
+
+  function openMessageFromHalfProfile() {
+    document.getElementById('userHalfProfileModal').classList.add('hidden');
+    openPrivateChat(activeHalfProfileUser);
+  }
+
+  function openFullProfileFromHalf() {
+    document.getElementById('userHalfProfileModal').classList.add('hidden');
+    openOtherUserProfile(activeHalfProfileUser);
+  }
+
+  function muteUserFromHalfProfile() {
+    if (!mutedRoomUsers.includes(activeHalfProfileUser)) mutedRoomUsers.push(activeHalfProfileUser);
+    document.getElementById('userHalfProfileModal').classList.add('hidden');
+    showToast(`🔇 ${activeHalfProfileUser} muted in live chat`);
+  }
+
+  function kickUserFromHalfProfile() {
+    if (!kickedRoomUsers.includes(activeHalfProfileUser)) kickedRoomUsers.push(activeHalfProfileUser);
+    state.viewersCount = Math.max(0, state.viewersCount - 1);
+    document.getElementById('liveViewersCount').textContent = state.viewersCount;
+    document.getElementById('userHalfProfileModal').classList.add('hidden');
+    showToast(`🚫 ${activeHalfProfileUser} kicked from room`);
+  }
+
+  // 1-ON-1 VIDEO CALL WITH LOCAL PIP CAMERA
   async function attachCallLocalCamera() {
     try {
       const localVid = document.getElementById('callLocalVideo');
@@ -2618,6 +2845,7 @@
     switchLeaderboardTab(tab);
   }
 
+  // FIXED: TOP GIFT SENDERS CARDS NOW OPEN FULL PROFILE ON TAP
   function switchLeaderboardTab(tab) {
     document.getElementById('lbTabHosts').classList.toggle('active', tab === 'HOSTS');
     document.getElementById('lbTabSenders').classList.toggle('active', tab === 'SENDERS');
@@ -2642,7 +2870,7 @@
       ];
       box.innerHTML = senders.map(s => {
         const tObj = LEVEL_TIERS[s.tierIdx];
-        return `<div style="background:var(--card2);padding:13px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><div style="display:flex;align-items:center;gap:20px;"><strong style="color:var(--gold);width:36px;">${s.rank}</strong><div class="dp-frame-wrap ${tObj.frame}" style="margin-left:6px;"><div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${s.name[0]}</div><div class="svg-dp-ring">${buildDpSvgRing(tObj, s.lv)}</div></div><div><strong style="display:block;margin-bottom:2px;">${s.name}</strong>${buildInlineLevelPillSvg(tObj, s.lv)}</div></div><span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 ${s.score}</span></div>`;
+        return `<div style="background:var(--card2);padding:13px 12px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;cursor:pointer;" onclick="document.getElementById('leaderboardModal').classList.add('hidden');openOtherUserProfile('${s.name}')"><div style="display:flex;align-items:center;gap:20px;"><strong style="color:var(--gold);width:36px;">${s.rank}</strong><div class="dp-frame-wrap ${tObj.frame}" style="margin-left:6px;"><div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${s.name[0]}</div><div class="svg-dp-ring">${buildDpSvgRing(tObj, s.lv)}</div></div><div><strong style="display:block;margin-bottom:2px;">${s.name}</strong>${buildInlineLevelPillSvg(tObj, s.lv)}</div></div><span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 ${s.score}</span></div>`;
       }).join('');
     }
   }
@@ -2748,7 +2976,6 @@
     }, 450);
   }
 
-  // --- AGENCY SYSTEM ---
   function openAgencyScreen() {
     renderAgencyDashboardUI();
     document.getElementById('agencyModal').classList.remove('hidden');
@@ -3007,7 +3234,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v5.1.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v5.2.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -3200,7 +3427,6 @@
     document.getElementById('beautySliderNum').textContent = beautyControlValues[selectedBeautyControl];
     ['preLivePreview','soloCameraVideo','pkHostVideo','partyHostVideo'].forEach(id => { const el = document.getElementById(id); if (el) el.style.filter = 'none'; });
   }
-  // ALL 9 BEAUTY & IMAGE QUALITY SLIDERS NOW APPLY VISIBLE EFFECTS
   function applyCameraFilters() {
     const buffBright = (beautyControlValues.Buffing / 100) * 0.14;
     const brightVal = 0.75 + (beautyControlValues.Brightness / 100) * 0.55 + buffBright;
@@ -3266,13 +3492,19 @@
     if (rvEl) rvEl.textContent = state.pkRivalScore.toLocaleString();
   }
 
-  // LIVE AUTO-CHAT, FLOATING HEARTS, VIEWER COUNTER & PK RIVAL SCORE SIMULATION
+  // OWN LIVE VIEWERS START AT 0 AND GROW 1, 2, 3... UP TO 25
   function startLiveSimulations() {
     stopLiveSimulations();
     liveSimInterval = setInterval(() => {
-      const delta = Math.floor(Math.random() * 7) - 2;
-      state.viewersCount = Math.max(12, state.viewersCount + delta);
-      if (state.isHostOwnRoom && delta > 0) state.totalViewers += delta;
+      if (state.isHostOwnRoom) {
+        if (state.viewersCount < 25) {
+          state.viewersCount++;
+          state.totalViewers++;
+        }
+      } else {
+        const delta = Math.floor(Math.random() * 5) - 2;
+        state.viewersCount = Math.max(12, state.viewersCount + delta);
+      }
       const vc = document.getElementById('liveViewersCount');
       if (vc) vc.textContent = state.viewersCount;
 
@@ -3283,7 +3515,9 @@
 
       if (Math.random() < 0.65) {
         const msgObj = AUTO_CHAT_MESSAGES[Math.floor(Math.random() * AUTO_CHAT_MESSAGES.length)];
-        appendChat(msgObj.user, msgObj.text);
+        if (!mutedRoomUsers.includes(msgObj.user) && !kickedRoomUsers.includes(msgObj.user)) {
+          appendChat(msgObj.user, msgObj.text);
+        }
       }
 
       const icons = ['❤️', '💖', '💕', '🔥'];
@@ -3293,7 +3527,7 @@
       h.style.left = (window.innerWidth - 65 + Math.random() * 30) + 'px';
       document.body.appendChild(h);
       setTimeout(() => h.remove(), 1500);
-    }, 3800);
+    }, 3200);
   }
 
   function stopLiveSimulations() {
@@ -3345,8 +3579,9 @@
 
   async function startLiveBroadcast() {
     state.isHostOwnRoom = true; currentRoomObj = null; viewerSoundOn = false;
-    state.camOn = true; state.micOn = true; state.partyVideoSeats = 3; state.viewersCount = 128;
-    state.totalViewers += 128;
+    state.camOn = true; state.micOn = true; state.partyVideoSeats = 3;
+    state.viewersCount = 0; // STARTS FROM 0 AND GROWS 1, 2, 3... TO 25
+    mutedRoomUsers = []; kickedRoomUsers = [];
     state.targetReceived = 0; state.premiumLocked = state.selectedMode === 'VIP';
     state.pkMyScore = 0; state.pkRivalScore = 120;
     sessionTapLikes = 0; sessionEarnedGems = 0; sessionGiftContributors = [];
@@ -3401,6 +3636,7 @@
 
   function announceViewerEntry(viewerName) {
     const cleanName = stripCountryFlags(viewerName);
+    lastEphemeralUser = cleanName;
     const joinPhrase = getModeJoinPhrase(state.selectedMode);
     const initial = (cleanName[0] || 'U').toUpperCase();
     showEphemeralLiveToast(`<span class="toast-dp-circle">${initial}</span><span>${cleanName} ${joinPhrase}</span>`, true);
@@ -3411,12 +3647,12 @@
     if (isHtml) el.innerHTML = content; else el.textContent = content;
     el.classList.remove('hidden');
     clearTimeout(ephemeralHideTimeout);
-    ephemeralHideTimeout = setTimeout(() => el.classList.add('hidden'), 3600);
+    ephemeralHideTimeout = setTimeout(() => el.classList.add('hidden'), 4200);
   }
 
-  // FIXED TAP-TO-HEART: USES CURRENT USER NAME
   function handleLiveTapHeart(e) {
     sessionTapLikes++;
+    lastEphemeralUser = state.userName;
     const initial = (state.userName || 'U')[0].toUpperCase();
     showEphemeralLiveToast(`<span class="toast-dp-circle">${initial}</span><span>❤️ ${state.userName} liked the stream × ${sessionTapLikes}</span>`, true);
     const icons = ['❤️', '💖', '💕', '💗'];
@@ -3433,10 +3669,53 @@
     document.getElementById('incomingCallAlertModal').classList.remove('hidden');
   }
 
+  // EYE ICON HALF-SCREEN SHEET: TOP GIFTERS & ACTIVE VIEWERS
   function openWatchingNowPopup() {
-    const active = [ { name: 'Riya Sharma', tierIdx: 5, lv: 18 }, { name: 'Vikram', tierIdx: 8, lv: 32 }, { name: 'Sultan', tierIdx: 12, lv: 50 } ];
-    document.getElementById('watchingNowRows').innerHTML = active.map(v => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);"><div style="display:flex;align-items:center;gap:9px;"><div class="avatar-circle" style="width:34px;height:34px;font-size:14px;">${v.name[0]}</div><span style="font-size:13px;font-weight:700;">${v.name}</span></div>${buildInlineLevelPillSvg(LEVEL_TIERS[v.tierIdx], v.lv)}</div>`).join('');
+    document.getElementById('watchTabCount').textContent = state.viewersCount;
+    switchWatchingTab('GIFTERS');
     document.getElementById('watchingNowModal').classList.remove('hidden');
+  }
+
+  function switchWatchingTab(tab) {
+    activeWatchingTab = tab;
+    document.getElementById('watchTabGifters').classList.toggle('active', tab === 'GIFTERS');
+    document.getElementById('watchTabViewers').classList.toggle('active', tab === 'VIEWERS');
+    const box = document.getElementById('watchingNowRows');
+    if (tab === 'GIFTERS') {
+      const merged = [...sessionGiftContributors];
+      if (!merged.length) {
+        merged.push({ name: 'Sultan', coins: 5000 }, { name: 'Vikram', coins: 1500 }, { name: 'Riya Sharma', coins: 500 });
+      }
+      merged.sort((a, b) => b.coins - a.coins);
+      box.innerHTML = merged.map((g, i) => {
+        const info = getUserProfileData(g.name);
+        const rankIcon = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,0.07);cursor:pointer;" onclick="openUserHalfProfile('${g.name}')">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="color:var(--gold);width:26px;">${rankIcon}</strong>
+            <div class="avatar-circle" style="width:36px;height:36px;font-size:14px;">${g.name[0]}</div>
+            <div><div style="font-size:13px;font-weight:800;">${g.name}</div>${buildInlineLevelPillSvg(LEVEL_TIERS[info.tierIdx || 4], info.lv || 12)}</div>
+          </div>
+          <span style="font-size:12px;color:var(--gold);font-weight:800;">🪙 ${g.coins.toLocaleString()}</span>
+        </div>`;
+      }).join('');
+    } else {
+      const active = [
+        { name: 'Riya Sharma', tierIdx: 5, lv: 18 },
+        { name: 'Vikram', tierIdx: 8, lv: 32 },
+        { name: 'Sultan', tierIdx: 12, lv: 50 },
+        { name: 'Neha', tierIdx: 4, lv: 12 },
+        { name: 'Rohan', tierIdx: 2, lv: 4 }
+      ].filter(v => !kickedRoomUsers.includes(v.name));
+      box.innerHTML = active.map(v => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 6px;border-bottom:1px solid rgba(255,255,255,0.07);cursor:pointer;" onclick="openUserHalfProfile('${v.name}')">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar-circle" style="width:36px;height:36px;font-size:14px;">${v.name[0]}</div>
+            <span style="font-size:13px;font-weight:700;">${v.name}</span>
+          </div>
+          ${buildInlineLevelPillSvg(LEVEL_TIERS[v.tierIdx], v.lv)}
+        </div>`).join('');
+    }
   }
 
   function openHalfInviteSheet() {
@@ -3475,6 +3754,8 @@
     roomHostGemsDisplay = room.hostGems || 0;
     state.isHostOwnRoom = false; state.camOn = true; state.selectedMode = room.mode;
     state.partyVideoSeats = 3; state.viewersCount = room.viewers;
+    mutedRoomUsers = []; kickedRoomUsers = [];
+    sessionGiftContributors = [];
     state.wishConfirmed = (room.mode === 'SOLO');
     state.targetGift = GIFTS[5]; state.targetQty = 1; state.targetReceived = 0;
     state.premiumLocked = room.mode === 'VIP'; state.premiumEntryGift = GIFTS[5];
@@ -3489,7 +3770,6 @@
     const sndBtn = document.getElementById('viewerSoundBtn');
     if (sndBtn) { sndBtn.classList.remove('hidden'); sndBtn.textContent = '🔇'; }
 
-    // HIDE HOST-ONLY CONTROLS & OWN CALL PILLS IN OTHER ROOMS
     ['hostStartPremiumBtn','partyHostLayoutBtn','hostCtrlMenuBtn','liveBeautyBtn','liveCallActivePill','viewerLiveCallBtn'].forEach(id => document.getElementById(id).classList.add('hidden'));
 
     document.getElementById('liveHostName').textContent = room.host;
@@ -3655,9 +3935,22 @@
     document.getElementById('screenWishCost').textContent = `🪙 ${state.targetGift.coins.toLocaleString()}`;
   }
 
+  // SAFE WISH TAP: DOES NOT SEND IMMEDIATELY; IGNORES DRAG
   function handleWishStickerTap() {
-    if (state.isHostOwnRoom) openGiftSheet('WISH_PICK', '🎯 Select Screen Wish Gift', 'Pin a gift on your live screen');
-    else sendGift(state.targetGift.id);
+    if (wishDrag.moved) { wishDrag.moved = false; return; }
+    if (state.isHostOwnRoom) {
+      openGiftSheet('WISH_PICK', '🎯 Select Screen Wish Gift', 'Pin a gift on your live screen (Drag box to move)');
+    } else {
+      document.getElementById('wishConfirmIcon').textContent = state.targetGift.icon;
+      document.getElementById('wishConfirmTitle').textContent = `Send ${state.targetGift.name}?`;
+      document.getElementById('wishConfirmDesc').textContent = `Send ${state.targetGift.icon} ${state.targetGift.name} (🪙 ${state.targetGift.coins.toLocaleString()} Coins) to fulfill the host's live wish goal.`;
+      document.getElementById('wishConfirmModal').classList.remove('hidden');
+    }
+  }
+
+  function confirmSendWishGift() {
+    document.getElementById('wishConfirmModal').classList.add('hidden');
+    sendGift(state.targetGift.id);
   }
 
   function openPremiumSetupModal() {
@@ -3697,7 +3990,6 @@
       const v = document.getElementById(id);
       if (v) { v.pause(); v.removeAttribute('src'); v.srcObject = null; }
     });
-    // CLEAN UP ALL PARTY VIDEOS
     document.querySelectorAll('#partyGridOverlay video').forEach(v => {
       v.pause(); v.removeAttribute('src'); v.srcObject = null;
     });
@@ -3727,6 +4019,7 @@
     return { text: clean, censored };
   }
 
+  // CLICKABLE DP & NAME IN LIVE CHAT -> OPENS HALF-SCREEN PROFILE
   function appendChat(sender, text, isGift = false) {
     const box = document.getElementById('liveChatArea');
     const div = document.createElement('div');
@@ -3736,7 +4029,13 @@
     const uid = 'tr_' + Date.now() + Math.floor(Math.random() * 999);
     const badgeTag = (sender === state.userName && tier.badgeHtml) ? tier.badgeHtml : '';
     const canTranslate = !isGift;
-    div.innerHTML = `${badgeTag}<strong style="color:#fbbf24;">${sender}:</strong> <span>${text}</span>
+    const safeSender = String(sender).replace(/'/g, "\\'");
+    const dpInner = (sender === state.userName && state.photoDataUrl)
+      ? `<img src="${state.photoDataUrl}" alt="DP" />`
+      : (sender[0] || 'U').toUpperCase();
+    const dpHtml = isGift ? '' : `<span class="chat-dp" onclick="openUserHalfProfile('${safeSender}')">${dpInner}</span>`;
+
+    div.innerHTML = `${dpHtml}${badgeTag}<strong style="color:#fbbf24;cursor:pointer;" onclick="openUserHalfProfile('${safeSender}')">${sender}:</strong> <span>${text}</span>
       ${canTranslate ? `<button type="button" class="trans-btn" onclick="document.getElementById('${uid}').classList.toggle('hidden')">🌐</button>
       <span id="${uid}" class="trans-sub hidden">🌐 ${getTranslatedText(text)}</span>` : ''}`;
     box.appendChild(div); box.scrollTop = box.scrollHeight;
@@ -3751,7 +4050,6 @@
     inp.value = '';
   }
 
-  // FIXED FOLLOW BUTTON: SYNCS WITH state.followingList & STORAGE
   function toggleFollow() {
     const hostName = document.getElementById('liveHostName').textContent;
     const idx = state.followingList.findIndex(x => stripCountryFlags(x) === hostName);
@@ -3767,7 +4065,6 @@
     updateProfileUI();
   }
 
-  // --- BLOCK & REPORT HANDLERS ---
   function blockRoom() {
     const h = document.getElementById('liveHostName').textContent;
     document.getElementById('blockConfirmTitle').textContent = `Block ${h}?`;
@@ -3834,7 +4131,6 @@
     sendGift(id);
   }
 
-  // FIXED SELF-GIFTING LOGIC: VIEWER GIFTS CREDIT THE HOST, NOT THE VIEWER
   function sendGift(id) {
     const g = GIFTS.find(x => x.id === id);
     const spent = spendCoinsFairly(g.coins);
