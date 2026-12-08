@@ -205,7 +205,7 @@
   .icon-pill { background: rgba(0,0,0,0.55); color: #fff; padding: 6px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
   .close-live-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
 
-  /* MINI TOP GIFTER DPS BESIDE EYE ICON (ONLY SHOWN WHEN GIFTS ARE SENT) */
+  /* MINI TOP GIFTER DPS BESIDE EYE ICON */
   .mini-gifters-row { display: inline-flex; align-items: center; gap: 3px; }
   .mini-gifter-dp { width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #373f5e, #0f172a); color: #fff; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; flex-shrink: 0; }
   .mini-gifter-dp img { width: 100%; height: 100%; object-fit: cover; }
@@ -569,7 +569,7 @@
   <div id="callHostsList"></div>
 </div>
 
-<!-- 8. FULL-SCREEN PRE-LIVE SETUP (PK REMOVED FROM PRE-LIVE; STARTS INSIDE LIVE ROOM) -->
+<!-- 8. FULL-SCREEN PRE-LIVE SETUP -->
 <div id="preLiveScreen" class="screen hidden">
   <video id="preLivePreview" class="mirror-cam" autoplay muted playsinline></video>
 
@@ -626,7 +626,7 @@
   </div>
 </div>
 
-<!-- PK SOLO HOSTS HALF-SCREEN BOTTOM SHEET (OPENED FROM INSIDE LIVE ROOM) -->
+<!-- PK SOLO HOSTS HALF-SCREEN BOTTOM SHEET (WITH NAME & ID SEARCH) -->
 <div id="pkSoloHostsModal" class="half-invite-backdrop hidden" style="z-index:162;" onclick="if(event.target===this) this.classList.add('hidden')">
   <div class="half-invite-sheet">
     <div style="width:42px;height:4px;background:#4b5563;border-radius:99px;margin:0 auto 10px;"></div>
@@ -634,7 +634,7 @@
       <h3 style="font-size:16px;font-weight:800;">⚔️ Challenge Solo Host (PK)</h3>
       <button type="button" class="icon-pill" onclick="document.getElementById('pkSoloHostsModal').classList.add('hidden')">✕</button>
     </div>
-    <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">Select an active Solo host to send PK Battle Request:</p>
+    <input id="pkHostSearchInput" type="text" class="input-box" style="margin-bottom:10px;padding:10px 12px;font-size:13px;" placeholder="🔍 Search host by Name or ID (e.g. Sophia or 1001)..." oninput="renderPkSoloHostsList(this.value)" />
     <div id="pkSoloHostsContainer"></div>
     <div id="pkReqWaitBox" class="hidden" style="margin-top:10px;background:rgba(251,191,36,0.16);border:1px solid var(--gold);padding:10px;border-radius:12px;text-align:center;font-size:12px;color:var(--gold);font-weight:700;"></div>
   </div>
@@ -1126,8 +1126,8 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN SOCIAL LIST (FANS / FOLLOWING / FRIENDS) -->
-<div id="socialListModal" class="full-overlay-screen hidden" style="z-index:150;">
+<!-- FULL-SCREEN SOCIAL LIST (FANS / FOLLOWING / FRIENDS) — Z-INDEX 180 SO IT OPENS ABOVE USER PROFILE -->
+<div id="socialListModal" class="full-overlay-screen hidden" style="z-index:180;">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('socialListModal').classList.add('hidden')">← Back</button>
@@ -1146,7 +1146,7 @@
 </div>
 
 <!-- MOMENT VIEWER MODAL -->
-<div id="momentViewerModal" class="center-modal hidden">
+<div id="momentViewerModal" class="center-modal hidden" style="z-index:182;">
   <div class="modal-box">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <span id="momentOwnerLabel" style="font-size:13px;font-weight:800;">Moment</span>
@@ -1163,7 +1163,7 @@
 </div>
 
 <!-- 1-ON-1 COIN VIDEO CALL ACTIVE SCREEN -->
-<div id="coinVideoCallScreen" class="center-modal hidden" style="background:#07080c;z-index:160;">
+<div id="coinVideoCallScreen" class="center-modal hidden" style="background:#07080c;z-index:185;">
   <div class="modal-box" style="border-color:var(--pink);">
     <div style="font-size:11px;color:#34d399;font-weight:800;margin-bottom:6px;">🔒 Encrypted 1-on-1 Private Video Call</div>
     <div style="width:100%;height:220px;border-radius:16px;overflow:hidden;background:#000;margin-bottom:10px;position:relative;border:1.5px solid rgba(255,46,116,0.5);">
@@ -1210,7 +1210,7 @@
 </div>
 
 <!-- PRIVATE 1-ON-1 CHAT MODAL -->
-<div id="privateChatModal" class="center-modal hidden" style="z-index:172;">
+<div id="privateChatModal" class="center-modal hidden" style="z-index:186;">
   <div class="modal-box" style="text-align:left;">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <div>
@@ -1249,7 +1249,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.0.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.1.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1332,7 +1332,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.0</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.1</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1422,10 +1422,8 @@
 
     <div class="top-right-col">
       <div class="top-actions">
-        <!-- TOP GIFTER SMALL DPS BESIDE EYE ICON (ONLY POPULATED WHEN GIFTS ARE SENT) -->
         <div id="topGiftersMiniAvatars" class="mini-gifters-row hidden"></div>
         <div class="icon-pill" onclick="openWatchingNowPopup()">👁 <span id="liveViewersCount">0</span></div>
-        <!-- CLEAN FORWARD / SHARE ICON (NO "INVITE" TEXT) -->
         <button type="button" class="close-live-btn" title="Share / Invite" onclick="openHalfInviteSheet()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 17 20 12 15 7"></polyline><path d="M4 18v-2a4 4 0 0 1 4-4h12"></path></svg>
         </button>
@@ -1463,7 +1461,7 @@
     <div class="wish-cost" id="screenWishCost">🪙 500</div>
   </div>
 
-  <!-- PK BATTLE STAGE WITH WIN/LOSS BADGES & REMATCH BUTTON -->
+  <!-- PK BATTLE STAGE -->
   <div id="pkStageContainer" class="hidden" onclick="event.stopPropagation()">
     <div class="pk-boxes-row">
       <div class="pk-video-box">
@@ -1553,7 +1551,7 @@
   </div>
 </div>
 
-<!-- HALF-SCREEN USER MINI PROFILE SHEET -->
+<!-- HALF-SCREEN USER MINI PROFILE SHEET (ONLY PROFILE BUTTON OPENS FULL PROFILE) -->
 <div id="userHalfProfileModal" class="half-invite-backdrop hidden" style="z-index:168;" onclick="if(event.target===this) this.classList.add('hidden')">
   <div class="half-invite-sheet" style="text-align:center;">
     <div style="width:42px;height:4px;background:#4b5563;border-radius:99px;margin:0 auto 12px;"></div>
@@ -1907,10 +1905,10 @@
   ];
 
   const SAMPLE_ROOMS = [
-    { id: 1, host: 'Sophia', country: 'United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', notice: 'Dance & music live everyday!', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50, videoUrl: SAMPLE_VIDEOS[0], hostGems: 142500 },
-    { id: 2, host: 'Aarav', country: 'India', mode: 'PK', viewers: 1290, target: '1v1 PK Match', notice: '1v1 PK Battle — Support me!', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai', tierIdx: 9, lv: 38, videoUrl: SAMPLE_VIDEOS[1], hostGems: 98200 },
-    { id: 3, host: 'Layla', country: 'UAE', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', notice: 'Chill chat & party room!', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host', tierIdx: 6, lv: 26, videoUrl: SAMPLE_VIDEOS[2], hostGems: 76400 },
-    { id: 4, host: 'Chloe', country: 'United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', notice: 'VIP Lounge — Welcome!', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host', tierIdx: 4, lv: 18, videoUrl: SAMPLE_VIDEOS[3], hostGems: 54100 }
+    { id: 1, hostId: '1001', host: 'Sophia', country: 'United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', notice: 'Dance & music live everyday!', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50, videoUrl: SAMPLE_VIDEOS[0], hostGems: 142500 },
+    { id: 2, hostId: '1002', host: 'Aarav', country: 'India', mode: 'PK', viewers: 1290, target: '1v1 PK Match', notice: '1v1 PK Battle — Support me!', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai', tierIdx: 9, lv: 38, videoUrl: SAMPLE_VIDEOS[1], hostGems: 98200 },
+    { id: 3, hostId: '1003', host: 'Layla', country: 'UAE', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', notice: 'Chill chat & party room!', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host', tierIdx: 6, lv: 26, videoUrl: SAMPLE_VIDEOS[2], hostGems: 76400 },
+    { id: 4, hostId: '1004', host: 'Chloe', country: 'United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', notice: 'VIP Lounge — Welcome!', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host', tierIdx: 4, lv: 18, videoUrl: SAMPLE_VIDEOS[3], hostGems: 54100 }
   ];
 
   const SAMPLE_FAMILIES = [
@@ -2585,19 +2583,22 @@
     }
   }
 
+  let currentSocialOwner = null;
   function openSocialListModal(tab, hostOwnerName = null) {
+    currentSocialOwner = hostOwnerName;
     if (!hostOwnerName && tab === 'FANS') { state.newFansUnread = 0; updateProfileUI(); }
     document.getElementById('socialListModal').classList.remove('hidden');
     switchSocialTab(tab, hostOwnerName);
   }
 
-  function switchSocialTab(tab, hostOwnerName = null) {
+  function switchSocialTab(tab, hostOwnerName = undefined) {
+    if (hostOwnerName === undefined) hostOwnerName = currentSocialOwner;
     ['FANS','FOLLOWING','FRIENDS'].forEach(t => document.getElementById('tabBtn' + t).classList.toggle('active', t === tab));
     const container = document.getElementById('socialListContainer');
     let list = [];
     if (hostOwnerName) {
       document.getElementById('socialModalTitle').textContent = `${hostOwnerName}'s ${tab === 'FANS' ? 'Fans' : tab === 'FOLLOWING' ? 'Following' : 'Friends'}`;
-      list = tab === 'FANS' ? ['Vikram', 'Sultan', 'Rohan', 'Emma'] : tab === 'FOLLOWING' ? ['Aarav', 'Layla'] : ['Aarav'];
+      list = tab === 'FANS' ? ['Vikram', 'Sultan', 'Rohan', 'Riya Sharma'] : tab === 'FOLLOWING' ? ['Aarav', 'Layla'] : ['Aarav'];
     } else {
       document.getElementById('socialModalTitle').textContent = tab === 'FANS' ? 'My Fans (Followers)' : tab === 'FOLLOWING' ? 'My Following' : 'My Friends (Mutual)';
       if (tab === 'FANS') list = state.fansList.map(stripCountryFlags);
@@ -2610,11 +2611,12 @@
     }
     container.innerHTML = list.map(person => {
       const cleanName = stripCountryFlags(person);
+      const safeName = cleanName.replace(/'/g, "\\'");
       const info = getUserProfileData(cleanName);
       const isFollowingBack = state.followingList.map(stripCountryFlags).includes(cleanName);
       return `
         <div style="background:var(--card);padding:12px 14px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,0.07);">
-          <div style="display:flex;align-items:center;gap:11px;cursor:pointer;" onclick="openOtherUserProfile('${cleanName}')">
+          <div style="display:flex;align-items:center;gap:11px;cursor:pointer;" onclick="document.getElementById('socialListModal').classList.add('hidden');openOtherUserProfile('${safeName}')">
             <div class="avatar-circle" style="width:42px;height:42px;font-size:16px;">${cleanName[0]}</div>
             <div>
               <div style="font-size:14px;font-weight:800;">${cleanName}</div>
@@ -2622,9 +2624,9 @@
             </div>
           </div>
           <div style="display:flex;gap:6px;">
-            ${tab === 'FANS' && !hostOwnerName && !isFollowingBack ? `<button type="button" class="icon-pill" style="background:var(--pink);border:none;font-size:11px;" onclick="state.followingList.push('${cleanName}');saveStateToStorage();updateProfileUI();switchSocialTab('FANS');">Follow Back</button>` : ''}
-            <button type="button" class="icon-pill" style="font-size:11px;" onclick="openPrivateChat('${cleanName}')">💬</button>
-            ${tab === 'FRIENDS' ? `<button type="button" class="icon-pill" style="background:var(--pink);border:none;font-size:11px;" onclick="startCoinVideoCall('${cleanName}')">📹 Call</button>` : ''}
+            ${tab === 'FANS' && !hostOwnerName && !isFollowingBack ? `<button type="button" class="icon-pill" style="background:var(--pink);border:none;font-size:11px;" onclick="state.followingList.push('${safeName}');saveStateToStorage();updateProfileUI();switchSocialTab('FANS', null);">Follow Back</button>` : ''}
+            <button type="button" class="icon-pill" style="font-size:11px;" onclick="openPrivateChat('${safeName}')">💬</button>
+            ${tab === 'FRIENDS' ? `<button type="button" class="icon-pill" style="background:var(--pink);border:none;font-size:11px;" onclick="startCoinVideoCall('${safeName}')">📹 Call</button>` : ''}
           </div>
         </div>`;
     }).join('');
@@ -2809,7 +2811,6 @@
     showToast(`🚫 ${activeHalfProfileUser} kicked from room`);
   }
 
-  // UPDATE TOP 3 MINI GIFTER DPS BESIDE EYE ICON (ONLY SHOWN WHEN GIFTS ARE SENT)
   function renderTopGiftersMiniAvatars() {
     const row = document.getElementById('topGiftersMiniAvatars');
     if (!row) return;
@@ -2829,7 +2830,6 @@
     row.classList.remove('hidden');
   }
 
-  // 1-ON-1 VIDEO CALL WITH LOCAL PIP CAMERA
   async function attachCallLocalCamera() {
     try {
       const localVid = document.getElementById('callLocalVideo');
@@ -3305,7 +3305,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.0.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.1.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -3407,19 +3407,36 @@
     document.getElementById('preWishSideBtn').classList.toggle('hidden', mode === 'PARTY');
   }
 
-  // PK CHALLENGE SHEET (OPENED FROM INSIDE LIVE ROOM)
+  // PK CHALLENGE SHEET WITH NAME & ID SEARCH
   function openPkSoloHostsList() {
     document.getElementById('pkReqWaitBox').classList.add('hidden');
-    const soloList = SAMPLE_ROOMS.filter(r => (r.mode === 'SOLO' || r.mode === 'PK') && !state.blockedUsers.includes(r.host));
-    document.getElementById('pkSoloHostsContainer').innerHTML = soloList.map(h => `
+    const searchInp = document.getElementById('pkHostSearchInput');
+    if (searchInp) searchInp.value = '';
+    renderPkSoloHostsList('');
+    document.getElementById('pkSoloHostsModal').classList.remove('hidden');
+  }
+
+  function renderPkSoloHostsList(query = '') {
+    const q = String(query || '').trim().toLowerCase();
+    const container = document.getElementById('pkSoloHostsContainer');
+    const list = SAMPLE_ROOMS.filter(r => !state.blockedUsers.includes(r.host) && (
+      !q || r.host.toLowerCase().includes(q) || String(r.hostId).includes(q)
+    ));
+    if (!list.length) {
+      container.innerHTML = `<p style="color:var(--muted);font-size:12px;text-align:center;padding:18px;">No host found for "${query}".</p>`;
+      return;
+    }
+    container.innerHTML = list.map(h => `
       <div style="background:var(--card2);padding:10px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <div class="avatar-circle" style="width:38px;height:38px;font-size:18px;">${h.emoji}</div>
-          <div><div style="font-size:13px;font-weight:800;">${h.host}</div><div style="font-size:10px;color:var(--muted);">Solo Live • 👁️ ${h.viewers}</div></div>
+          <div>
+            <div style="font-size:13px;font-weight:800;">${h.host} <span style="font-size:10px;color:var(--gold);font-weight:700;">ID: ${h.hostId}</span></div>
+            <div style="font-size:10px;color:var(--muted);">${h.mode} Live • 👁️ ${h.viewers}</div>
+          </div>
         </div>
         <button type="button" class="btn-primary" style="width:auto;padding:7px 12px;font-size:11px;" onclick="sendPkSoloRequest('${h.host}')">⚔️ Invite PK</button>
       </div>`).join('');
-    document.getElementById('pkSoloHostsModal').classList.remove('hidden');
   }
 
   async function sendPkSoloRequest(hostName) {
@@ -3675,7 +3692,6 @@
     else { frameEl.className = 'dp-frame-wrap'; svgEl.innerHTML = ''; }
   }
 
-  // PK TIMER WITH WIN / LOSS BADGES & REMATCH BUTTON
   function startPkCountdownTimer() {
     clearInterval(pkTimerInterval);
     pkTimeLeft = 300;
@@ -3933,7 +3949,6 @@
     await configureLiveStageLayout();
 
     document.getElementById('liveChatArea').innerHTML = '';
-    // SHOW YOUR OWN ENTRY IN THE CHAT AREA WITH YOUR LEVEL BADGE
     appendChat(state.userName, getModeJoinPhrase(room.mode));
     const tier = getUserTierInfo();
     if (tier.entryType !== 'none') previewEntryEffect(tier.entryType, room.mode);
@@ -4158,7 +4173,6 @@
     return { text: clean, censored };
   }
 
-  // EVERYONE'S LEVEL BADGE NOW SHOWS IN LIVE CHAT
   function appendChat(sender, text, isGift = false) {
     const box = document.getElementById('liveChatArea');
     const div = document.createElement('div');
@@ -4312,7 +4326,6 @@
     if (existing) existing.coins += g.coins;
     else sessionGiftContributors.push({ name: state.userName, coins: g.coins });
 
-    // UPDATE MINI TOP GIFTER DPS BESIDE EYE ICON
     renderTopGiftersMiniAvatars();
 
     if (state.wishConfirmed && g.id === state.targetGift.id) { state.targetReceived++; updateWishStickerUI(); }
