@@ -91,13 +91,13 @@
   @keyframes wingFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.8px) scale(1.035); } }
   @keyframes sparklePulse { 0% { opacity: 0.25; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1.25); } }
 
-  /* MY PROFILE COVER BANNER & TABS */
+  /* MY PROFILE COVER BANNER & 4 TABS (POSTS, VIDEOS, BADGES, ABOUT) */
   .myprof-cover-banner { position: relative; height: 150px; background: linear-gradient(135deg, #3b0d38, #1e1b4b 55%, #0f172a); overflow: hidden; flex-shrink: 0; }
   .myprof-cover-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(11,12,16,0.95)); }
   .myprof-top-nav { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 14px; }
   .myprof-header-body { padding: 0 16px 14px; margin-top: -54px; position: relative; z-index: 6; text-align: center; }
-  .myprof-tabs-bar { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid rgba(255,255,255,0.08); background: var(--bg); position: sticky; top: 0; z-index: 10; }
-  .myprof-tab-btn { padding: 12px 6px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer; border-bottom: 2.5px solid transparent; }
+  .myprof-tabs-bar { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid rgba(255,255,255,0.08); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+  .myprof-tab-btn { padding: 12px 4px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; border-bottom: 2.5px solid transparent; white-space: nowrap; }
   .myprof-tab-btn.active { color: #fff; border-bottom-color: var(--pink); }
 
   .top-header { position: sticky; top: 0; z-index: 30; background: rgba(11,12,16,0.96); padding: 12px 14px 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
@@ -194,7 +194,7 @@
   .screen-notice-pill { background: rgba(15,17,26,0.75); border: 1px solid rgba(251,191,36,0.48); color: #fef08a; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: 10px; display: inline-flex; align-items: center; gap: 5px; max-width: 100%; cursor: default; backdrop-filter: blur(6px); }
   .screen-notice-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 165px; }
 
-  .top-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .top-right-col { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; position: relative; }
   .top-actions { display: flex; align-items: center; gap: 5px; position: relative; }
   .top-right-stats { display: flex; align-items: center; gap: 5px; }
   .icon-pill { background: rgba(0,0,0,0.55); color: #fff; padding: 6px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.16); cursor: pointer; }
@@ -209,11 +209,11 @@
   .mini-gifter-dp.rank-2 { border: 1.5px solid #e2e8f0; }
   .mini-gifter-dp.rank-3 { border: 1.5px solid #f97316; }
 
-  .safety-menu-popover { position: absolute; top: 40px; right: 36px; z-index: 40; background: rgba(20,22,34,0.97); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 6px; width: 145px; box-shadow: 0 10px 26px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 5px; }
+  .safety-menu-popover { position: absolute; top: 104px; right: 0; z-index: 40; background: rgba(20,22,34,0.97); border: 1px solid rgba(255,255,255,0.2); border-radius: 14px; padding: 6px; width: 145px; box-shadow: 0 10px 26px rgba(0,0,0,0.8); display: flex; flex-direction: column; gap: 5px; }
   .safety-menu-btn { display: flex; align-items: center; gap: 8px; background: var(--card2); color: #fff; padding: 9px 11px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-align: left; }
   .safety-menu-btn:active { background: rgba(239,68,68,0.28); }
 
-  .live-sub-pills { position: fixed; top: 104px; left: 12px; right: 12px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
+  .live-sub-pills { position: fixed; top: 104px; left: 12px; right: 56px; z-index: 15; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; pointer-events: none; }
   .live-sub-pills > * { pointer-events: auto; }
   .sub-pill { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; color: #fff; }
   .sub-pill-static { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: default; color: #fff; }
@@ -775,7 +775,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN "MY PROFILE" -->
+<!-- FULL-SCREEN "MY PROFILE" WITH ABOUT TAB -->
 <div id="myProfilePostsScreen" class="full-overlay-screen hidden">
   <div class="myprof-cover-banner">
     <div class="myprof-top-nav">
@@ -816,6 +816,7 @@
     <button type="button" id="myProfTabPosts" class="myprof-tab-btn active" onclick="switchMyProfileTab('POSTS')">📸 Posts</button>
     <button type="button" id="myProfTabVideos" class="myprof-tab-btn" onclick="switchMyProfileTab('VIDEOS')">🎬 Videos</button>
     <button type="button" id="myProfTabBadges" class="myprof-tab-btn" onclick="switchMyProfileTab('BADGES')">🏅 Badges</button>
+    <button type="button" id="myProfTabAbout" class="myprof-tab-btn" onclick="switchMyProfileTab('ABOUT')">📝 About</button>
   </div>
 
   <div style="padding:10px 12px 6px;display:flex;justify-content:space-between;align-items:center;" id="myProfPostActionBar">
@@ -824,6 +825,7 @@
   </div>
   <div id="myMomentsGrid" class="moments-grid" style="padding:0 2px 30px;"></div>
   <div id="myProfBadgesBox" class="hidden" style="padding:14px;"></div>
+  <div id="myProfAboutBox" class="hidden" style="padding:14px;"></div>
 </div>
 
 <!-- FULL-SCREEN FAMILIES CENTER -->
@@ -1245,7 +1247,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.2.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.3.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1328,7 +1330,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.2</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.3</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1421,23 +1423,25 @@
         <!-- TOP GIFTER DPS INSIDE THE EYE PILL -->
         <div class="eye-viewers-pill" onclick="openWatchingNowPopup()">
           <div id="topGiftersMiniAvatars" class="mini-gifters-row hidden" onclick="event.stopPropagation()"></div>
-          <span>👁 <span id="liveViewersCount">0</span></span>
+          <span>👁 <span id="liveViewersCount">1</span></span>
         </div>
         <button type="button" class="close-live-btn" title="Share / Invite" onclick="openHalfInviteSheet()">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 17 20 12 15 7"></polyline><path d="M4 18v-2a4 4 0 0 1 4-4h12"></path></svg>
         </button>
-        <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn hidden" title="Safety Options" onclick="toggleSafetyMenu()">🛡️</button>
         <button type="button" class="close-live-btn" onclick="promptCloseLiveRoom()">✕</button>
-
-        <div id="safetyMenuPopover" class="safety-menu-popover hidden" onclick="event.stopPropagation()">
-          <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();blockRoom();">🚫 Block</button>
-          <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();reportRoom();">⚠️ Report</button>
-        </div>
       </div>
 
       <div class="top-right-stats">
         <div class="sub-pill-static" style="color:var(--cyan);">💎 <span id="liveGemsEarned">0</span></div>
         <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
+      </div>
+
+      <!-- REPORT / SAFETY ICON PLACED DIRECTLY BELOW TIMER -->
+      <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn hidden" title="Report / Block" onclick="toggleSafetyMenu()" style="width:28px;height:28px;font-size:13px;">🛡️</button>
+
+      <div id="safetyMenuPopover" class="safety-menu-popover hidden" onclick="event.stopPropagation()">
+        <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();blockRoom();">🚫 Block</button>
+        <button type="button" class="safety-menu-btn" onclick="closeSafetyMenu();reportRoom();">⚠️ Report</button>
       </div>
     </div>
   </div>
@@ -1503,12 +1507,14 @@
     </div>
   </div>
 
+  <!-- PREMIUM VIP ROOM LOCK WITH BACK / LEAVE BUTTON -->
   <div id="viewerPremiumLock" class="premium-lock-overlay hidden" onclick="event.stopPropagation()">
     <div class="modal-box">
       <div style="font-size:46px;margin-bottom:8px;">👑</div>
       <h2 style="font-size:19px;font-weight:800;color:var(--gold);margin-bottom:6px;">Premium VIP Room</h2>
       <p style="color:var(--muted);font-size:13px;margin-bottom:16px;" id="premiumLockDesc">Send Crown (500 Coins) to unlock & watch this live stream.</p>
       <button type="button" class="btn-primary" onclick="unlockPremiumWithGift()">🎁 Send Gift & Unlock</button>
+      <button type="button" class="btn-secondary" style="margin-top:10px;" onclick="endLiveRoom()">← Back / Leave Room</button>
     </div>
   </div>
 
@@ -1544,7 +1550,7 @@
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
       <button id="watchTabGifters" type="button" class="tab-chip active" onclick="switchWatchingTab('GIFTERS')">🎁 Top Gifters</button>
-      <button id="watchTabViewers" type="button" class="tab-chip" onclick="switchWatchingTab('VIEWERS')">👀 Viewers (<span id="watchTabCount">0</span>)</button>
+      <button id="watchTabViewers" type="button" class="tab-chip" onclick="switchWatchingTab('VIEWERS')">👀 Viewers (<span id="watchTabCount">1</span>)</button>
     </div>
     <div id="watchingNowRows"></div>
   </div>
@@ -1903,11 +1909,12 @@
     { user: 'Rohan', text: 'Bhai mast live chal raha hai 👏' }
   ];
 
+  // ALL ROOMS START AT 1 VIEWER AND GRADUALLY GROW UP TO 25
   const SAMPLE_ROOMS = [
-    { id: 1, hostId: '1001', host: 'Sophia', country: 'United States', mode: 'SOLO', viewers: 842, target: '👑 Crown (500)', notice: 'Dance & music live everyday!', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50, videoUrl: SAMPLE_VIDEOS[0], hostGems: 142500 },
-    { id: 2, hostId: '1002', host: 'Aarav', country: 'India', mode: 'PK', viewers: 1290, target: '1v1 PK Match', notice: '1v1 PK Battle — Support me!', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai', tierIdx: 9, lv: 38, videoUrl: SAMPLE_VIDEOS[1], hostGems: 98200 },
-    { id: 3, hostId: '1003', host: 'Layla', country: 'UAE', mode: 'PARTY', viewers: 615, target: '3 Video + Audio', notice: 'Chill chat & party room!', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host', tierIdx: 6, lv: 26, videoUrl: SAMPLE_VIDEOS[2], hostGems: 76400 },
-    { id: 4, hostId: '1004', host: 'Chloe', country: 'United Kingdom', mode: 'VIP', viewers: 430, target: '🏰 Castle (25k)', notice: 'VIP Lounge — Welcome!', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host', tierIdx: 4, lv: 18, videoUrl: SAMPLE_VIDEOS[3], hostGems: 54100 }
+    { id: 1, hostId: '1001', host: 'Sophia', country: 'United States', mode: 'SOLO', viewers: 1, target: '👑 Crown (500)', notice: 'Dance & music live everyday!', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50, videoUrl: SAMPLE_VIDEOS[0], hostGems: 142500 },
+    { id: 2, hostId: '1002', host: 'Aarav', country: 'India', mode: 'PK', viewers: 1, target: '1v1 PK Match', notice: '1v1 PK Battle — Support me!', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai', tierIdx: 9, lv: 38, videoUrl: SAMPLE_VIDEOS[1], hostGems: 98200 },
+    { id: 3, hostId: '1003', host: 'Layla', country: 'UAE', mode: 'PARTY', viewers: 1, target: '3 Video + Audio', notice: 'Chill chat & party room!', bg: 'linear-gradient(135deg,#06b6d4,#3b82f6)', emoji: '🎙️', bio: 'Dubai chill chat & party host', tierIdx: 6, lv: 26, videoUrl: SAMPLE_VIDEOS[2], hostGems: 76400 },
+    { id: 4, hostId: '1004', host: 'Chloe', country: 'United Kingdom', mode: 'VIP', viewers: 1, target: '🏰 Castle (25k)', notice: 'VIP Lounge — Welcome!', bg: 'linear-gradient(135deg,#fbbf24,#b45309)', emoji: '👑', bio: 'London VIP lounge host', tierIdx: 4, lv: 18, videoUrl: SAMPLE_VIDEOS[3], hostGems: 54100 }
   ];
 
   const SAMPLE_FAMILIES = [
@@ -1931,8 +1938,8 @@
 
   let state = {
     userName: 'App Owner', dob: '2000-05-15', gender: 'Male',
-    bio: 'Global Live Host on Maja Live', country: 'India',
-    screenNotice: '',
+    bio: 'Global Live Host on Maja Live', aboutText: 'Welcome to my official Maja Live profile! Follow me for daily live shows, music & PK battles.',
+    country: 'India', screenNotice: '',
     photoDataUrl: '', isOwner: false,
     paidCoins: 0, freeBonusCoins: 0, coins: 0, totalRechargedCoins: 0,
     gems: 0, lifetimeGems: 0, liveSeconds: 0, totalViewers: 0, autoTranslate: true,
@@ -1966,7 +1973,7 @@
     targetGift: GIFTS[5], targetQty: 1, targetReceived: 0,
     premiumLocked: false, premiumEntryGift: GIFTS[5], sheetPurpose: 'SEND',
     isHostOwnRoom: true, camOn: true, micOn: true,
-    facingMode: 'user', stream: null, timerInterval: null, viewersCount: 0,
+    facingMode: 'user', stream: null, timerInterval: null, viewersCount: 1,
     pkMyScore: 0, pkRivalScore: 0
   };
 
@@ -1990,7 +1997,8 @@
       syncTotalCoins();
       const safeMoments = state.myMoments.filter(m => m.type !== 'video' || (m.src && m.src.length < 300000));
       localStorage.setItem('maja_live_wallet_v2', JSON.stringify({
-        userName: state.userName, bio: state.bio, country: stripCountryFlags(state.country),
+        userName: state.userName, bio: state.bio, aboutText: state.aboutText,
+        country: stripCountryFlags(state.country),
         gender: state.gender, screenNotice: state.screenNotice,
         photoDataUrl: state.photoDataUrl,
         paidCoins: state.paidCoins, freeBonusCoins: state.freeBonusCoins,
@@ -2013,6 +2021,7 @@
       const saved = JSON.parse(raw);
       if (saved.userName) state.userName = saved.userName;
       if (saved.bio) state.bio = saved.bio;
+      if (typeof saved.aboutText === 'string') state.aboutText = saved.aboutText;
       if (saved.country) state.country = stripCountryFlags(saved.country) || 'India';
       if (saved.gender) state.gender = saved.gender;
       if (typeof saved.photoDataUrl === 'string') state.photoDataUrl = saved.photoDataUrl;
@@ -2550,12 +2559,19 @@
     document.getElementById('myProfTabPosts').classList.toggle('active', tab === 'POSTS');
     document.getElementById('myProfTabVideos').classList.toggle('active', tab === 'VIDEOS');
     document.getElementById('myProfTabBadges').classList.toggle('active', tab === 'BADGES');
+    document.getElementById('myProfTabAbout').classList.toggle('active', tab === 'ABOUT');
+
     const grid = document.getElementById('myMomentsGrid');
     const badgesBox = document.getElementById('myProfBadgesBox');
+    const aboutBox = document.getElementById('myProfAboutBox');
     const actBar = document.getElementById('myProfPostActionBar');
+
+    grid.classList.add('hidden');
+    actBar.classList.add('hidden');
+    badgesBox.classList.add('hidden');
+    aboutBox.classList.add('hidden');
+
     if (tab === 'BADGES') {
-      grid.classList.add('hidden');
-      actBar.classList.add('hidden');
       badgesBox.classList.remove('hidden');
       const tier = getUserTierInfo();
       badgesBox.innerHTML = `
@@ -2573,13 +2589,30 @@
           </div>
           <button type="button" class="icon-pill" style="background:var(--pink);border:none;" onclick="openPrivilegesCenterModal()">View Tiers</button>
         </div>`;
+    } else if (tab === 'ABOUT') {
+      aboutBox.classList.remove('hidden');
+      const safeAbout = String(state.aboutText || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      aboutBox.innerHTML = `
+        <div style="background:var(--card);border-radius:16px;padding:15px;border:1px solid rgba(255,255,255,0.08);">
+          <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:6px;">📝 About Me</div>
+          <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;">Write about yourself, your live schedule, hobbies, or social links:</p>
+          <textarea id="myAboutTextarea" rows="5" maxlength="300" class="input-box" style="resize:none;line-height:1.5;margin-bottom:10px;" placeholder="Write something about yourself...">${safeAbout}</textarea>
+          <button type="button" class="btn-primary" onclick="saveMyAboutText()">💾 Save About</button>
+        </div>`;
     } else {
-      badgesBox.classList.add('hidden');
       grid.classList.remove('hidden');
       actBar.classList.remove('hidden');
       document.getElementById('myProfGridLabel').textContent = tab === 'VIDEOS' ? 'Uploaded Videos' : 'All Posts & Moments';
       renderMyMoments();
     }
+  }
+
+  function saveMyAboutText() {
+    const ta = document.getElementById('myAboutTextarea');
+    if (!ta) return;
+    state.aboutText = ta.value.trim();
+    saveStateToStorage();
+    showToast('✅ About info saved!');
   }
 
   let currentSocialOwner = null;
@@ -2804,7 +2837,7 @@
 
   function kickUserFromHalfProfile() {
     if (!kickedRoomUsers.includes(activeHalfProfileUser)) kickedRoomUsers.push(activeHalfProfileUser);
-    state.viewersCount = Math.max(0, state.viewersCount - 1);
+    state.viewersCount = Math.max(1, state.viewersCount - 1);
     document.getElementById('liveViewersCount').textContent = state.viewersCount;
     document.getElementById('userHalfProfileModal').classList.add('hidden');
     showToast(`🚫 ${activeHalfProfileUser} kicked from room`);
@@ -3252,7 +3285,7 @@
   function confirmDeleteAccount() {
     document.getElementById('accountSettingsSubModal').classList.add('hidden');
     document.getElementById('settingsModal').classList.add('hidden');
-    state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.lifetimeGems = 0; state.liveSeconds = 0; state.totalViewers = 0; state.agencyGems = 0; state.agencyClaimedTotal = 0; state.agencyJoinedHosts = []; state.blockedUsers = []; state.totalRechargedCoins = 0; state.photoDataUrl = ''; state.myCreatedFamily = null;
+    state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.lifetimeGems = 0; state.liveSeconds = 0; state.totalViewers = 0; state.agencyGems = 0; state.agencyClaimedTotal = 0; state.agencyJoinedHosts = []; state.blockedUsers = []; state.totalRechargedCoins = 0; state.photoDataUrl = ''; state.myCreatedFamily = null; state.aboutText = '';
     withdrawalHistory = []; safetyReportsLog = [];
     localStorage.removeItem('maja_live_wallet_v2');
     updateProfileUI(); renderAgencyDashboardUI(); renderRooms(currentRoomFilter); renderCallHosts();
@@ -3305,7 +3338,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.2.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.3.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -3627,17 +3660,14 @@
     if (rvEl) rvEl.textContent = state.pkRivalScore.toLocaleString();
   }
 
+  // VIEWERS GRADUALLY GROW FROM 1 UP TO 25 EVERYWHERE
   function startLiveSimulations() {
     stopLiveSimulations();
     liveSimInterval = setInterval(() => {
-      if (state.isHostOwnRoom) {
-        if (state.viewersCount < 25) {
-          state.viewersCount++;
-          state.totalViewers++;
-        }
-      } else {
-        const delta = Math.floor(Math.random() * 5) - 2;
-        state.viewersCount = Math.max(12, state.viewersCount + delta);
+      if (state.viewersCount < 25) {
+        state.viewersCount++;
+        if (state.isHostOwnRoom) state.totalViewers++;
+        if (currentRoomObj) currentRoomObj.viewers = state.viewersCount;
       }
       const vc = document.getElementById('liveViewersCount');
       if (vc) vc.textContent = state.viewersCount;
@@ -3732,7 +3762,7 @@
   async function startLiveBroadcast() {
     state.isHostOwnRoom = true; currentRoomObj = null; viewerSoundOn = false;
     state.camOn = true; state.micOn = true; state.partyVideoSeats = 3;
-    state.viewersCount = 0;
+    state.viewersCount = 1;
     mutedRoomUsers = []; kickedRoomUsers = [];
     state.targetReceived = 0; state.premiumLocked = state.selectedMode === 'VIP';
     state.pkMyScore = 0; state.pkRivalScore = 0; pkBattleEnded = false;
@@ -3906,7 +3936,7 @@
     viewerSoundOn = false;
     roomHostGemsDisplay = room.hostGems || 0;
     state.isHostOwnRoom = false; state.camOn = true; state.selectedMode = room.mode;
-    state.partyVideoSeats = 3; state.viewersCount = room.viewers;
+    state.partyVideoSeats = 3; state.viewersCount = Math.min(25, Math.max(1, room.viewers || 1));
     mutedRoomUsers = []; kickedRoomUsers = [];
     sessionGiftContributors = [];
     renderTopGiftersMiniAvatars();
@@ -3935,7 +3965,7 @@
     if (room.notice) { noticeTxt.textContent = room.notice; noticePill.classList.remove('hidden'); }
     else noticePill.classList.add('hidden');
 
-    document.getElementById('liveViewersCount').textContent = room.viewers;
+    document.getElementById('liveViewersCount').textContent = state.viewersCount;
     document.getElementById('liveGemsEarned').textContent = roomHostGemsDisplay.toLocaleString();
     document.getElementById('liveModeSubtitle').textContent = room.mode === 'SOLO' ? 'Public' : `${room.mode} • Live`;
     document.getElementById('pkLeftHostName').textContent = `👑 ${room.host}`;
@@ -4149,6 +4179,7 @@
     });
     saveStateToStorage();
     updateProfileUI();
+    renderRooms(currentRoomFilter);
     document.getElementById('liveRoomScreen').classList.add('hidden');
     document.getElementById('bottomNavBar').classList.remove('hidden');
 
