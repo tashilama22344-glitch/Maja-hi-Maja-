@@ -3754,7 +3754,7 @@
     setTimeout(() => h.remove(), 2150);
   }
 
-  // VIEWERS GRADUALLY GROW FROM 1 UP TO 25 EVERYWHERE
+  // VIEWERS GRADUALLY GROW FROM 1 UP TO 25 EVERYWHERE (NO AUTO HEARTS WITHOUT TAP)
   function startLiveSimulations() {
     stopLiveSimulations();
     liveSimInterval = setInterval(() => {
@@ -3777,8 +3777,6 @@
           appendChat(msgObj.user, msgObj.text);
         }
       }
-
-      spawnFloatingHeart(window.innerWidth - 55 + (Math.random() * 26 - 13));
     }, 3200);
   }
 
