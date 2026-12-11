@@ -187,8 +187,25 @@
 
   #liveRoomScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #1b152c, #090a0f 75%); z-index: 80; overflow: hidden; }
   #soloCameraVideo { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; }
-  .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 145px; background: linear-gradient(to bottom, rgba(0,0,0,0.74), transparent); z-index: 2; pointer-events: none; }
-  .live-gradient-bottom { position: fixed; bottom: 0; left: 0; right: 0; height: 220px; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent); z-index: 2; pointer-events: none; }
+  .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 145px; background: linear-gradient(to bottom, rgba(0,0,0,0.74), transparent); z-index: 2; pointer-events: none; transition: opacity 0.25s ease; }
+  .live-gradient-bottom { position: fixed; bottom: 0; left: 0; right: 0; height: 220px; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent); z-index: 2; pointer-events: none; transition: opacity 0.25s ease; }
+
+  /* SWIPE-TO-CLEAR CLEAN MODE (BIGO/TANGO STYLE) */
+  #liveRoomScreen.clean-mode-ui .live-top-bar,
+  #liveRoomScreen.clean-mode-ui .live-sub-pills,
+  #liveRoomScreen.clean-mode-ui .floating-wish-card,
+  #liveRoomScreen.clean-mode-ui .live-chat-area,
+  #liveRoomScreen.clean-mode-ui .live-bottom-bar,
+  #liveRoomScreen.clean-mode-ui .ephemeral-toast-pill,
+  #liveRoomScreen.clean-mode-ui .live-gradient-top,
+  #liveRoomScreen.clean-mode-ui .live-gradient-bottom {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: translateX(35px);
+  }
+  .live-top-bar, .live-sub-pills, .floating-wish-card, .live-chat-area, .live-bottom-bar, .ephemeral-toast-pill {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
 
   .cam-off-overlay { position: absolute; inset: 0; background: #141724; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; z-index: 2; }
   #soloCamOffState { position: fixed; inset: 0; background: radial-gradient(circle at center, #231938, #0b0c10 75%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; z-index: 1; }
@@ -263,35 +280,51 @@
 
   .premium-lock-overlay { position: fixed; inset: 0; background: rgba(10,11,18,0.92); backdrop-filter: blur(18px); z-index: 45; display: flex; align-items: center; justify-content: center; padding: 20px; }
 
-  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 12px; max-height: 145px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 6px; }
-  .solo-chat-margin { right: 94px; }
-  .chat-msg { background: rgba(0,0,0,0.58); padding: 6px 10px; border-radius: 12px; font-size: 12px; line-height: 1.35; width: fit-content; max-width: 100%; display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
-  .chat-msg.vip-msg { background: linear-gradient(90deg, rgba(251,191,36,0.28), rgba(255,46,116,0.28)); border: 1px solid rgba(251,191,36,0.65); }
+  /* TRANSPARENT LIVE CHAT WITH PROPER LONG-TEXT WRAPPING */
+  .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 56px; max-height: 155px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 5px; }
+  .solo-chat-margin { right: 56px; }
+  .chat-msg {
+    background: transparent;
+    padding: 3px 4px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    width: fit-content;
+    max-width: 100%;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.9);
+  }
+  .chat-msg span { word-break: break-word; overflow-wrap: anywhere; max-width: 100%; }
+  .chat-msg.vip-msg { background: transparent; border: none; }
   .chat-dp { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #ff2e74, #7c3aed); color: #fff; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.45); overflow: hidden; }
   .chat-dp img { width: 100%; height: 100%; object-fit: cover; }
 
   /* REAL-APP STYLE TRANSLATE ICON (A文) */
-  .trans-btn { background: rgba(255,255,255,0.14); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22); border-radius: 7px; padding: 2px 6px; font-size: 10px; font-weight: 800; margin-left: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; line-height: 1; }
-  .trans-btn:active, .trans-btn.active { background: rgba(6,182,212,0.3); border-color: #22d3ee; color: #67e8f9; }
-  .trans-sub { display: block; width: 100%; color: #67e8f9; font-size: 11px; margin-top: 3px; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 2px; }
+  .trans-btn { background: rgba(0,0,0,0.38); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.28); border-radius: 7px; padding: 2px 6px; font-size: 10px; font-weight: 800; margin-left: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; line-height: 1; }
+  .trans-btn:active, .trans-btn.active { background: rgba(6,182,212,0.35); border-color: #22d3ee; color: #67e8f9; }
+  .trans-sub { display: block; width: 100%; color: #67e8f9; font-size: 11px; margin-top: 2px; border-top: 1px dashed rgba(255,255,255,0.22); padding-top: 2px; word-break: break-word; overflow-wrap: anywhere; }
 
-  .ephemeral-toast-pill { position: fixed; bottom: 220px; left: 12px; z-index: 25; background: linear-gradient(90deg, rgba(255,46,116,0.92), rgba(124,58,237,0.92)); padding: 5px 12px 5px 7px; border-radius: 99px; font-size: 11px; font-weight: 800; box-shadow: 0 4px 14px rgba(0,0,0,0.5); display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
-  .toast-dp-circle { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24, #ff2e74); color: #000; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 1.5px solid #fff; }
+  .ephemeral-toast-pill { position: fixed; bottom: 228px; left: 12px; z-index: 25; background: rgba(0,0,0,0.42); border: 1px solid rgba(255,255,255,0.18); padding: 4px 11px 4px 6px; border-radius: 99px; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 7px; cursor: pointer; backdrop-filter: blur(4px); }
+  .toast-dp-circle { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24, #ff2e74); color: #000; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 1.5px solid #fff; }
   .toast-dp-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* FULL BOTTOM-TO-TOP FLOATING HEARTS ON SCREEN TAP (ABOVE LIVE SCREEN) */
-  .tap-heart-particle { position: fixed; bottom: 68px; font-size: 26px; pointer-events: none; z-index: 95; animation: floatHeartUp 2.1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; filter: drop-shadow(0 2px 6px rgba(255,46,116,0.65)); }
-  @keyframes floatHeartUp {
-    0% { transform: translateY(0) scale(0.55) translateX(0); opacity: 0.95; }
-    25% { transform: translateY(-22vh) scale(1.15) translateX(16px); opacity: 1; }
-    55% { transform: translateY(-48vh) scale(1.05) translateX(-16px); opacity: 0.9; }
-    85% { transform: translateY(-74vh) scale(0.95) translateX(12px); opacity: 0.55; }
-    100% { transform: translateY(-88vh) scale(0.8) translateX(-6px); opacity: 0; }
+  /* SMALL RED HEART FLOATING FROM RIGHT SIDE UP TO HALF SCREEN */
+  .tap-heart-particle { position: fixed; bottom: 70px; right: 20px; font-size: 16px; pointer-events: none; z-index: 95; animation: floatHeartHalf 1.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; filter: drop-shadow(0 2px 4px rgba(239,68,68,0.65)); }
+  @keyframes floatHeartHalf {
+    0% { transform: translateY(0) scale(0.65) translateX(0); opacity: 0.95; }
+    35% { transform: translateY(-16vh) scale(1.05) translateX(-10px); opacity: 1; }
+    70% { transform: translateY(-32vh) scale(0.95) translateX(8px); opacity: 0.75; }
+    100% { transform: translateY(-46vh) scale(0.75) translateX(-4px); opacity: 0; }
   }
 
   .live-bottom-bar { position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 15; display: flex; align-items: center; gap: 6px; }
-  .live-chat-input { flex: 1; min-width: 70px; background: rgba(0,0,0,0.58); color: #fff; padding: 10px 12px; border-radius: 99px; font-size: 13px; border: 1px solid rgba(255,255,255,0.18); }
-  .round-ctrl { width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,0.58); color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; flex-shrink: 0; }
+  .live-chat-input { flex: 1; min-width: 70px; background: rgba(0,0,0,0.48); color: #fff; padding: 10px 12px; border-radius: 99px; font-size: 13px; border: 1px solid rgba(255,255,255,0.18); }
+  .round-ctrl { width: 38px; height: 38px; border-radius: 50%; background: rgba(0,0,0,0.52); color: #fff; font-size: 16px; display: flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; flex-shrink: 0; }
   .round-ctrl.off-state { background: rgba(239,68,68,0.88); border-color: #f87171; }
   .gift-trigger-btn { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, #f59e0b, #ff2e74); color: #fff; font-size: 19px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
 
@@ -1266,7 +1299,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.4.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.5.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1349,7 +1382,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.4</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.5</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1407,7 +1440,7 @@
   </div>
 </div>
 
-<!-- 11. LIVE ROOM -->
+<!-- 11. LIVE ROOM (WITH SWIPE TO CLEAR SCREEN) -->
 <div id="liveRoomScreen" class="hidden" onclick="closeHostCtrlMenu();closeSafetyMenu();handleLiveTapHeart(event);">
   <video id="soloCameraVideo" autoplay loop muted playsinline></video>
   <div id="soloCamOffState" class="hidden">
@@ -1715,7 +1748,7 @@
     appName: 'Maja Live'
   };
 
-  // REAL-HUMAN PORTRAIT TEST VIDEOS (Aap inki jagah 'host1.mp4'..'host4.mp4' bhi rakh sakte hain)
+  // REAL-HUMAN PORTRAIT TEST VIDEOS
   const SAMPLE_VIDEOS = [
     'https://assets.mixkit.co/videos/preview/mixkit-woman-dancing-happily-in-a-pink-room-42934-large.mp4',
     'https://assets.mixkit.co/videos/preview/mixkit-man-playing-acoustic-guitar-in-a-room-42915-large.mp4',
@@ -1775,6 +1808,9 @@
   let pkTimeLeft = 300;
   let pkBattleEnded = false;
   let liveSimInterval = null;
+  let liveSwipeStartX = 0;
+  let liveSwipeStartY = 0;
+  let liveDidSwipe = false;
 
   let beautyTabMode = 'beauty';
   let selectedBeautyControl = 'Buffing';
@@ -1928,7 +1964,6 @@
     { user: 'Rohan', text: 'Bhai mast live chal raha hai 👏' }
   ];
 
-  // ALL ROOMS START AT 1 VIEWER AND GRADUALLY GROW UP TO 25
   const SAMPLE_ROOMS = [
     { id: 1, hostId: '1001', host: 'Sophia', country: 'United States', mode: 'SOLO', viewers: 1, target: '👑 Crown (500)', notice: 'Dance & music live everyday!', bg: 'linear-gradient(135deg,#ec4899,#8b5cf6)', emoji: '💃', bio: 'Dance & music live everyday!', tierIdx: 12, lv: 50, videoUrl: SAMPLE_VIDEOS[0], hostGems: 142500 },
     { id: 2, hostId: '1002', host: 'Aarav', country: 'India', mode: 'PK', viewers: 1, target: '1v1 PK Match', notice: '1v1 PK Battle — Support me!', bg: 'linear-gradient(135deg,#f59e0b,#ef4444)', emoji: '🎸', bio: 'Guitarist & singer from Mumbai', tierIdx: 9, lv: 38, videoUrl: SAMPLE_VIDEOS[1], hostGems: 98200 },
@@ -2163,6 +2198,34 @@
   render13TiersCatalog();
   updateProfileUI();
   renderAgencyDashboardUI();
+
+  // SWIPE TO CLEAR SCREEN (RIGHT SWIPE = CLEAN MODE, LEFT SWIPE = SHOW UI)
+  const liveScreenEl = document.getElementById('liveRoomScreen');
+  if (liveScreenEl) {
+    liveScreenEl.addEventListener('touchstart', e => {
+      if (!e.touches || !e.touches.length) return;
+      liveSwipeStartX = e.touches[0].clientX;
+      liveSwipeStartY = e.touches[0].clientY;
+      liveDidSwipe = false;
+    }, { passive: true });
+
+    liveScreenEl.addEventListener('touchend', e => {
+      if (!e.changedTouches || !e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - liveSwipeStartX;
+      const dy = e.changedTouches[0].clientY - liveSwipeStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        liveDidSwipe = true;
+        if (dx > 55) {
+          liveScreenEl.classList.add('clean-mode-ui');
+          closeHostCtrlMenu();
+          closeSafetyMenu();
+        } else if (dx < -55) {
+          liveScreenEl.classList.remove('clean-mode-ui');
+        }
+        setTimeout(() => { liveDidSwipe = false; }, 250);
+      }
+    }, { passive: true });
+  }
 
   // DRAGGABLE WISH GIFT STICKER LOGIC
   let wishDrag = { active: false, moved: false, startX: 0, startY: 0, origLeft: 0, origTop: 0 };
@@ -2862,7 +2925,6 @@
     showToast(`🚫 ${activeHalfProfileUser} kicked from room`);
   }
 
-  // UPDATE TOP 3 MINI GIFTER DPS INSIDE EYE PILL (ONLY SHOWN WHEN GIFTS ARE SENT)
   function renderTopGiftersMiniAvatars() {
     const row = document.getElementById('topGiftersMiniAvatars');
     if (!row) return;
@@ -3001,7 +3063,7 @@
     }
   }
 
-  // AUTHENTIC REAL-APP TRANSLATION ENGINE FOR BOT & USER MESSAGES
+  // AUTHENTIC REAL-APP TRANSLATION ENGINE
   function getTranslatedText(raw) {
     const cleanRaw = String(raw || '').trim();
     const low = cleanRaw.toLowerCase();
@@ -3410,7 +3472,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.4.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.5.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -3742,19 +3804,18 @@
     if (rvEl) rvEl.textContent = state.pkRivalScore.toLocaleString();
   }
 
-  function spawnFloatingHeart(xPos) {
-    const icons = ['❤️', '💖', '💕', '💗', '💜', '🧡'];
+  // SINGLE SMALL RED HEART FROM RIGHT SIDE UP TO HALF SCREEN
+  function spawnFloatingHeart() {
     const h = document.createElement('div');
     h.className = 'tap-heart-particle';
-    h.textContent = icons[Math.floor(Math.random() * icons.length)];
-    const safeX = Math.min(window.innerWidth - 44, Math.max(24, xPos));
-    h.style.left = safeX + 'px';
-    h.style.fontSize = (22 + Math.floor(Math.random() * 10)) + 'px';
+    h.textContent = '❤️';
+    const rightOffset = 14 + Math.floor(Math.random() * 14);
+    h.style.right = rightOffset + 'px';
     document.body.appendChild(h);
-    setTimeout(() => h.remove(), 2150);
+    setTimeout(() => h.remove(), 1750);
   }
 
-  // VIEWERS GRADUALLY GROW FROM 1 UP TO 25 EVERYWHERE (NO AUTO HEARTS WITHOUT TAP)
+  // VIEWERS GRADUALLY GROW FROM 1 UP TO 25 (NO AUTO HEARTS WITHOUT TAP)
   function startLiveSimulations() {
     stopLiveSimulations();
     liveSimInterval = setInterval(() => {
@@ -3859,7 +3920,9 @@
     state.screenNotice = initialTitle;
     saveStateToStorage();
 
-    document.getElementById('liveRoomScreen').classList.remove('hidden');
+    const liveSc = document.getElementById('liveRoomScreen');
+    liveSc.classList.remove('hidden');
+    liveSc.classList.remove('clean-mode-ui');
     document.getElementById('bottomNavBar').classList.add('hidden');
     document.getElementById('viewerPremiumLock').classList.add('hidden');
     closeHostCtrlMenu(); closeSafetyMenu();
@@ -3920,17 +3983,14 @@
     ephemeralHideTimeout = setTimeout(() => el.classList.add('hidden'), 4200);
   }
 
-  // PUBLIC LIVE TAP-TAP -> MULTIPLE BOTTOM-TO-TOP HEARTS
+  // PUBLIC LIVE TAP-TAP -> 1 SMALL RED HEART FROM RIGHT SIDE UP TO HALF SCREEN
   function handleLiveTapHeart(e) {
+    if (liveDidSwipe) return;
     sessionTapLikes++;
     lastEphemeralUser = state.userName;
     const initial = (state.userName || 'U')[0].toUpperCase();
     showEphemeralLiveToast(`<span class="toast-dp-circle">${initial}</span><span>❤️ ${state.userName} liked the stream × ${sessionTapLikes}</span>`, true);
-
-    const baseX = (e && e.clientX) ? e.clientX : (window.innerWidth - 65);
-    spawnFloatingHeart(baseX);
-    setTimeout(() => spawnFloatingHeart(baseX + (Math.random() * 40 - 20)), 110);
-    setTimeout(() => spawnFloatingHeart(baseX + (Math.random() * 44 - 22)), 220);
+    spawnFloatingHeart();
   }
 
   function triggerIncomingCallPopup() {
@@ -4030,7 +4090,9 @@
     state.premiumLocked = room.mode === 'VIP'; state.premiumEntryGift = GIFTS[5];
     state.pkMyScore = 340; state.pkRivalScore = 290; pkBattleEnded = false;
 
-    document.getElementById('liveRoomScreen').classList.remove('hidden');
+    const liveSc = document.getElementById('liveRoomScreen');
+    liveSc.classList.remove('hidden');
+    liveSc.classList.remove('clean-mode-ui');
     document.getElementById('bottomNavBar').classList.add('hidden');
     closeHostCtrlMenu(); closeSafetyMenu();
     document.getElementById('viewerFollowBtn').classList.remove('hidden');
@@ -4265,7 +4327,9 @@
     saveStateToStorage();
     updateProfileUI();
     renderRooms(currentRoomFilter);
-    document.getElementById('liveRoomScreen').classList.add('hidden');
+    const liveSc = document.getElementById('liveRoomScreen');
+    liveSc.classList.add('hidden');
+    liveSc.classList.remove('clean-mode-ui');
     document.getElementById('bottomNavBar').classList.remove('hidden');
 
     if (state.isHostOwnRoom) {
@@ -4308,7 +4372,6 @@
     }
 
     div.className = 'chat-msg' + (isVipSender ? ' vip-msg' : '');
-    if (isGift) div.style.border = '1px solid rgba(251,191,36,0.55)';
     const uid = 'tr_' + Date.now() + Math.floor(Math.random() * 999);
     const canTranslate = !isGift;
     const safeSender = String(sender).replace(/'/g, "\\'");
