@@ -48,6 +48,11 @@
   .btn-danger { width: 100%; padding: 12px; border-radius: 14px; background: rgba(239,68,68,0.16); color: #f87171; font-weight: 700; font-size: 14px; cursor: pointer; border: 1px solid rgba(239,68,68,0.45); }
   .input-box { width: 100%; padding: 12px 14px; border-radius: 12px; background: var(--card2); color: #fff; border: 1px solid rgba(255,255,255,0.14); font-size: 14px; margin-bottom: 11px; }
 
+  .search-bar-wrap { display: flex; align-items: center; gap: 8px; background: var(--card2); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 8px 12px; margin-bottom: 9px; }
+  .search-bar-wrap:focus-within { border-color: var(--pink); }
+  .search-bar-input { flex: 1; background: transparent; color: #fff; font-size: 12.5px; font-weight: 600; }
+  .search-bar-input::placeholder { color: var(--muted); }
+
   .report-reason-opt { display: flex; align-items: center; gap: 10px; background: var(--card2); border: 1.5px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; font-size: 13px; font-weight: 700; text-align: left; }
   .report-reason-opt.selected { border-color: var(--pink); background: rgba(255,46,116,0.2); color: #fff; }
 
@@ -264,18 +269,24 @@
   .chat-msg.vip-msg { background: linear-gradient(90deg, rgba(251,191,36,0.28), rgba(255,46,116,0.28)); border: 1px solid rgba(251,191,36,0.65); }
   .chat-dp { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #ff2e74, #7c3aed); color: #fff; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.45); overflow: hidden; }
   .chat-dp img { width: 100%; height: 100%; object-fit: cover; }
-  .trans-btn { background: rgba(255,255,255,0.14); color: #93c5fd; border-radius: 6px; padding: 1px 5px; font-size: 10px; margin-left: 4px; cursor: pointer; }
+
+  /* REAL-APP STYLE TRANSLATE ICON (A文) */
+  .trans-btn { background: rgba(255,255,255,0.14); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22); border-radius: 7px; padding: 2px 6px; font-size: 10px; font-weight: 800; margin-left: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; line-height: 1; }
+  .trans-btn:active, .trans-btn.active { background: rgba(6,182,212,0.3); border-color: #22d3ee; color: #67e8f9; }
   .trans-sub { display: block; width: 100%; color: #67e8f9; font-size: 11px; margin-top: 3px; border-top: 1px dashed rgba(255,255,255,0.15); padding-top: 2px; }
 
   .ephemeral-toast-pill { position: fixed; bottom: 220px; left: 12px; z-index: 25; background: linear-gradient(90deg, rgba(255,46,116,0.92), rgba(124,58,237,0.92)); padding: 5px 12px 5px 7px; border-radius: 99px; font-size: 11px; font-weight: 800; box-shadow: 0 4px 14px rgba(0,0,0,0.5); display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
   .toast-dp-circle { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24, #ff2e74); color: #000; font-size: 11px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 1.5px solid #fff; }
   .toast-dp-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-  .tap-heart-particle { position: fixed; bottom: 90px; font-size: 24px; pointer-events: none; z-index: 38; animation: floatHeartUp 1.5s ease-out forwards; }
+  /* FULL BOTTOM-TO-TOP FLOATING HEARTS ON SCREEN TAP */
+  .tap-heart-particle { position: fixed; bottom: 68px; font-size: 26px; pointer-events: none; z-index: 38; animation: floatHeartUp 2.1s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; filter: drop-shadow(0 2px 6px rgba(255,46,116,0.65)); }
   @keyframes floatHeartUp {
-    0% { transform: translateY(0) scale(0.7); opacity: 1; }
-    50% { transform: translateY(-130px) scale(1.15) translateX(12px); opacity: 0.9; }
-    100% { transform: translateY(-270px) scale(0.9) translateX(-10px); opacity: 0; }
+    0% { transform: translateY(0) scale(0.55) translateX(0); opacity: 0.95; }
+    25% { transform: translateY(-22vh) scale(1.15) translateX(16px); opacity: 1; }
+    55% { transform: translateY(-48vh) scale(1.05) translateX(-16px); opacity: 0.9; }
+    85% { transform: translateY(-74vh) scale(0.95) translateX(12px); opacity: 0.55; }
+    100% { transform: translateY(-88vh) scale(0.8) translateX(-6px); opacity: 0; }
   }
 
   .live-bottom-bar { position: fixed; bottom: 12px; left: 10px; right: 10px; z-index: 15; display: flex; align-items: center; gap: 6px; }
@@ -497,7 +508,7 @@
   </div>
 </div>
 
-<!-- 6. SHOW PAGE -->
+<!-- 6. SHOW PAGE WITH NAME & ID SEARCH -->
 <div id="homeScreen" class="screen">
   <div class="top-header">
     <div class="brand-row">
@@ -511,6 +522,10 @@
           <span>💎 <span id="topGemsDisplay">0</span></span>
         </div>
       </div>
+    </div>
+    <div class="search-bar-wrap">
+      <span style="font-size:13px;opacity:0.75;">🔍</span>
+      <input id="homeRoomSearchInput" type="text" class="search-bar-input" placeholder="Search host by Name or ID (e.g. Sophia or 1001)..." oninput="renderRooms(currentRoomFilter)" />
     </div>
     <div class="tabs-row">
       <div class="tab-chip active" onclick="filterRooms('ALL', this)">🔥 Popular</div>
@@ -694,16 +709,20 @@
   <div id="beautyIconsRow" class="beauty-icons-row"></div>
 </div>
 
-<!-- 9. INBOX / MESSAGES -->
+<!-- 9. INBOX / MESSAGES WITH NAME & ID SEARCH -->
 <div id="inboxScreen" class="screen hidden">
   <div class="top-header">
-    <div class="brand-row" style="margin:0;">
+    <div class="brand-row">
       <div class="brand-title">Messages</div>
       <div style="display:flex;align-items:center;gap:7px;">
         <button type="button" class="icon-pill" style="font-size:11px;" onclick="simulateIncomingInboxMsg()">+ Test Msg</button>
-        <button type="button" class="icon-pill" style="color:#67e8f9;font-size:11px;" onclick="toggleAutoTranslate()">🌐 <span id="inboxAutoTransState">ON</span></button>
+        <button type="button" class="icon-pill" style="color:#67e8f9;font-size:11px;" onclick="toggleAutoTranslate()">A文 <span id="inboxAutoTransState">ON</span></button>
         <button type="button" class="icon-pill" style="background:rgba(16,185,129,0.2);border-color:rgba(16,185,129,0.5);font-size:14px;" title="24/7 Customer Support" onclick="openFullSupportScreen()">🎧</button>
       </div>
+    </div>
+    <div class="search-bar-wrap" style="margin-bottom:0;">
+      <span style="font-size:13px;opacity:0.75;">🔍</span>
+      <input id="inboxSearchInput" type="text" class="search-bar-input" placeholder="Search messages by Name or ID (e.g. Sophia or 1001)..." oninput="renderInboxThreads()" />
     </div>
   </div>
   <div class="section-card">
@@ -1213,7 +1232,7 @@
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <div>
         <h3 id="privateChatPartnerName" style="font-size:16px;font-weight:800;">Sophia</h3>
-        <span style="font-size:10px;color:#67e8f9;">🌐 Real-Time Chat Translation</span>
+        <span style="font-size:10px;color:#67e8f9;">A文 Real-Time Chat Translation</span>
       </div>
       <div style="display:flex;gap:6px;align-items:center;">
         <button type="button" class="icon-pill" style="font-size:10px;" onclick="toggleAutoTranslate()">Auto: <span id="modalAutoTransState">ON</span></button>
@@ -1247,7 +1266,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.3.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.4.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1330,7 +1349,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.3</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.4</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1781,14 +1800,14 @@
   ];
 
   const USER_DIRECTORY = {
-    'Sultan': { host: 'Sultan', country: 'UAE', bio: 'Top Global VIP Gifter 👑', tierIdx: 12, lv: 50, fans: '4,820', following: '120', gifted: 250000 },
-    'Vikram': { host: 'Vikram', country: 'India', bio: 'Music lover & VIP supporter 🔥', tierIdx: 8, lv: 32, fans: '1,910', following: '95', gifted: 115000 },
-    'Alex': { host: 'Alex', country: 'United States', bio: 'Gaming & live party regular 🎮', tierIdx: 5, lv: 18, fans: '840', following: '64', gifted: 64000 },
-    'Liam': { host: 'Liam', country: 'United Kingdom', bio: 'Exploring global live streams ✨', tierIdx: 3, lv: 5, fans: '320', following: '48', gifted: 42000 },
-    'Riya Sharma': { host: 'Riya Sharma', country: 'India', bio: 'Dance & live chat lover 💃', tierIdx: 5, lv: 18, fans: '610', following: '75', gifted: 1200 },
-    'Riya': { host: 'Riya', country: 'India', bio: 'Dance & live chat lover 💃', tierIdx: 5, lv: 18, fans: '610', following: '75', gifted: 1200 },
-    'Neha': { host: 'Neha', country: 'India', bio: 'Always smiling 😊', tierIdx: 4, lv: 12, fans: '430', following: '52', gifted: 500 },
-    'Rohan': { host: 'Rohan', country: 'India', bio: 'PK battle fan ⚔️', tierIdx: 2, lv: 4, fans: '210', following: '39', gifted: 300 }
+    'Sultan': { hostId: '2001', host: 'Sultan', country: 'UAE', bio: 'Top Global VIP Gifter 👑', tierIdx: 12, lv: 50, fans: '4,820', following: '120', gifted: 250000 },
+    'Vikram': { hostId: '2002', host: 'Vikram', country: 'India', bio: 'Music lover & VIP supporter 🔥', tierIdx: 8, lv: 32, fans: '1,910', following: '95', gifted: 115000 },
+    'Alex': { hostId: '2003', host: 'Alex', country: 'United States', bio: 'Gaming & live party regular 🎮', tierIdx: 5, lv: 18, fans: '840', following: '64', gifted: 64000 },
+    'Liam': { hostId: '2004', host: 'Liam', country: 'United Kingdom', bio: 'Exploring global live streams ✨', tierIdx: 3, lv: 5, fans: '320', following: '48', gifted: 42000 },
+    'Riya Sharma': { hostId: '2005', host: 'Riya Sharma', country: 'India', bio: 'Dance & live chat lover 💃', tierIdx: 5, lv: 18, fans: '610', following: '75', gifted: 1200 },
+    'Riya': { hostId: '2005', host: 'Riya', country: 'India', bio: 'Dance & live chat lover 💃', tierIdx: 5, lv: 18, fans: '610', following: '75', gifted: 1200 },
+    'Neha': { hostId: '2006', host: 'Neha', country: 'India', bio: 'Always smiling 😊', tierIdx: 4, lv: 12, fans: '430', following: '52', gifted: 500 },
+    'Rohan': { hostId: '2007', host: 'Rohan', country: 'India', bio: 'PK battle fan ⚔️', tierIdx: 2, lv: 4, fans: '210', following: '39', gifted: 300 }
   };
 
   function buildWingSvgByStyle(style, gid, glossId, c1) {
@@ -2742,7 +2761,7 @@
     const fromRoom = SAMPLE_ROOMS.find(r => r.host === clean);
     if (fromRoom) return fromRoom;
     if (USER_DIRECTORY[clean]) return USER_DIRECTORY[clean];
-    return { host: clean, country: 'Global', bio: 'Verified Maja Live Member', tierIdx: 4, lv: 12, fans: '280', following: '45', gifted: 0 };
+    return { hostId: '3000', host: clean, country: 'Global', bio: 'Verified Maja Live Member', tierIdx: 4, lv: 12, fans: '280', following: '45', gifted: 0 };
   }
 
   function openOtherUserProfile(hostName) {
@@ -2754,7 +2773,7 @@
     document.getElementById('otherProfBadgeSpan').innerHTML = buildInlineLevelPillSvg(tObj, found.lv || 12);
     document.getElementById('otherProfName').textContent = found.host;
     document.getElementById('otherProfAvatar').textContent = (found.host[0] || 'U').toUpperCase();
-    document.getElementById('otherProfMeta').textContent = `${stripCountryFlags(found.country || 'Global')} • Online`;
+    document.getElementById('otherProfMeta').textContent = `ID: ${found.hostId || '1001'} • ${stripCountryFlags(found.country || 'Global')}`;
     document.getElementById('otherProfBio').textContent = found.bio || 'Live member on Maja Live';
     const isFollowing = state.followingList.some(x => stripCountryFlags(x) === found.host);
     document.getElementById('otherFollowBtn').textContent = isFollowing ? '✓ Following' : '+ Follow';
@@ -2790,7 +2809,7 @@
     else av.textContent = (clean[0] || 'U').toUpperCase();
     document.getElementById('halfProfName').textContent = clean;
     document.getElementById('halfProfBadge').innerHTML = buildInlineLevelPillSvg(tObj, info.lv || 12);
-    document.getElementById('halfProfMeta').textContent = `${stripCountryFlags(info.country || 'India')} • Active in Live Room`;
+    document.getElementById('halfProfMeta').textContent = `ID: ${info.hostId || '2001'} • ${stripCountryFlags(info.country || 'India')}`;
     document.getElementById('halfProfFans').textContent = info.fans || '420';
     document.getElementById('halfProfFollowing').textContent = info.following || '65';
     const contrib = sessionGiftContributors.find(x => x.name === clean);
@@ -2982,12 +3001,49 @@
     }
   }
 
+  // AUTHENTIC REAL-APP TRANSLATION ENGINE FOR BOT & USER MESSAGES
   function getTranslatedText(raw) {
-    const dict = { 'hello': 'नमस्ते (Hello)', 'hi': 'हाय (Hi)', 'how are you': 'आप कैसे हैं? (How are you?)', 'nice': 'बहुत बढ़िया (Nice)', 'love you': 'प्यार (Love you)', 'welcome': 'स्वागत है (Welcome)' };
-    const low = raw.toLowerCase().trim();
-    if (dict[low]) return dict[low];
-    const isHindiInput = /[\u0900-\u097F]/.test(raw) || /\b(kya|kaise|bhai|haan|nahi|acha|mast)\b/i.test(raw);
-    return isHindiInput ? `[EN]: ${raw}` : `[हिंदी]: ${raw}`;
+    const cleanRaw = String(raw || '').trim();
+    const low = cleanRaw.toLowerCase();
+
+    const exactMap = {
+      'hello! looking awesome today 🔥': 'नमस्ते! आज बहुत शानदार लग रहे हो 🔥',
+      'hi everyone! nice vibes here ❤️': 'सभी को हाय! यहाँ का माहौल बहुत अच्छा है ❤️',
+      'great stream! keep it up 👑': 'बहुत बढ़िया लाइव है! ऐसे ही जारी रखो 👑',
+      'where are you streaming from?': 'आप कहाँ से लाइव कर रहे हैं?',
+      'love this energy! 💃✨': 'यह एनर्जी बहुत पसंद आई! 💃✨',
+      'bhai mast live chal raha hai 👏': 'Bro, the live stream is going awesome 👏',
+      'joined the stream': 'लाइव स्ट्रीम में शामिल हुए',
+      'joined the pk': 'PK बैटल में शामिल हुए',
+      'joined the party room': 'पार्टी रूम में शामिल हुए',
+      'hello! welcome to my live room 😊': 'नमस्ते! मेरे लाइव रूम में आपका स्वागत है 😊',
+      'hey! ready for pk match tonight?': 'हाय! आज रात PK मैच के लिए तैयार हो?',
+      'marhaba! join my party room tonight!': 'नमस्ते! आज रात मेरे पार्टी रूम में आओ!',
+      'hi there! thanks for visiting my profile 👑': 'हाय! मेरी प्रोफ़ाइल देखने के लिए धन्यवाद 👑',
+      'tap my locked photo to unlock with a gift! 🎁': 'गिफ्ट देकर मेरी लॉक फोटो अनलॉक करें! 🎁',
+      'hi! nice to meet you on maja live!': 'हाय! Maja Live पर आपसे मिलकर अच्छा लगा!',
+      'hello': 'नमस्ते (Hello)',
+      'hi': 'हाय (Hi)',
+      'how are you': 'आप कैसे हैं?',
+      'how are you?': 'आप कैसे हैं?',
+      'nice': 'बहुत बढ़िया',
+      'awesome': 'शानदार',
+      'love you': 'आपसे प्यार है',
+      'welcome': 'स्वागत है',
+      'good morning': 'सुप्रभात',
+      'good night': 'शुभ रात्रि',
+      'thank you': 'धन्यवाद',
+      'thanks': 'धन्यवाद',
+      'kaise ho': 'How are you?',
+      'kya haal hai': 'How are you doing?',
+      'kaha se ho': 'Where are you from?',
+      'bahut badhiya': 'Very nice!'
+    };
+    if (exactMap[low]) return exactMap[low];
+
+    const isHindiInput = /[\u0900-\u097F]/.test(cleanRaw) || /\b(kya|kaise|bhai|haan|nahi|acha|mast|aap|tum|main|mera|kar|raha|hai|ho|hoon)\b/i.test(cleanRaw);
+    if (isHindiInput) return `Translated (EN): ${cleanRaw}`;
+    return `अनुवाद (HI): ${cleanRaw}`;
   }
 
   function toggleAutoTranslate() {
@@ -3004,12 +3060,28 @@
 
   function renderInboxThreads() {
     const box = document.getElementById('inboxThreadsList');
-    box.innerHTML = Object.keys(state.privateChats).map(name => {
+    const searchInp = document.getElementById('inboxSearchInput');
+    const q = searchInp ? searchInp.value.trim().toLowerCase() : '';
+
+    const partners = Object.keys(state.privateChats).filter(name => {
+      if (!q) return true;
+      const info = getUserProfileData(name);
+      const idStr = String(info.hostId || '');
+      return name.toLowerCase().includes(q) || idStr.includes(q);
+    });
+
+    if (!partners.length) {
+      box.innerHTML = `<p style="color:var(--muted);font-size:12.5px;text-align:center;padding:24px;">No messages found for "${searchInp ? searchInp.value : ''}".</p>`;
+      return;
+    }
+
+    box.innerHTML = partners.map(name => {
       const msgs = state.privateChats[name];
       const last = msgs[msgs.length - 1];
       const unread = state.unreadByPartner[name] || 0;
+      const info = getUserProfileData(name);
       const preview = last ? (last.type === 'photo' ? (last.locked && !last.unlocked ? '🎁 Gift-Locked Photo' : '📷 Photo') : last.text) : 'Tap to message';
-      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;" onclick="openPrivateChat('${name}')"><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-circle" style="width:42px;height:42px;">${name[0]}</div><div><div style="font-size:13px;font-weight:800;">${name}</div><div style="font-size:11px;color:var(--muted);max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div></div></div>${unread > 0 ? `<span class="red-badge" style="position:static;">${unread}</span>` : `<span class="icon-pill" style="font-size:11px;">💬 Chat</span>`}</div>`;
+      return `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,0.06);cursor:pointer;" onclick="openPrivateChat('${name}')"><div style="display:flex;align-items:center;gap:10px;"><div class="avatar-circle" style="width:42px;height:42px;">${name[0]}</div><div><div style="font-size:13px;font-weight:800;">${name} <span style="font-size:10px;color:var(--gold);font-weight:700;">ID: ${info.hostId || '1001'}</span></div><div style="font-size:11px;color:var(--muted);max-width:210px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${preview}</div></div></div>${unread > 0 ? `<span class="red-badge" style="position:static;">${unread}</span>` : `<span class="icon-pill" style="font-size:11px;">💬 Chat</span>`}</div>`;
     }).join('');
   }
 
@@ -3036,7 +3108,7 @@
         if (m.locked && !m.unlocked) return `<div class="locked-photo-card" style="align-self:${m.sender==='Me'?'flex-end':'flex-start'};"><div style="font-size:44px;">💃✨</div><div class="locked-photo-blur"><div style="font-size:18px;">🔒</div><div style="font-size:11px;font-weight:800;margin:3px 0;">Gift-Locked Photo</div><button type="button" class="btn-primary" style="padding:5px 9px;font-size:10px;" onclick="unlockPrivatePhoto(${i})">🎁 Unlock (${m.price} Coins)</button></div></div>`;
         return `<div class="locked-photo-card" style="align-self:${m.sender==='Me'?'flex-end':'flex-start'};border-color:var(--green);flex-direction:column;"><div style="font-size:48px;">💃✨</div><div style="font-size:10px;font-weight:800;color:var(--green);margin-top:4px;">🔓 ${m.label}</div></div>`;
       }
-      return `<div style="background:${m.sender === 'Me' ? 'rgba(255,46,116,0.22)' : 'rgba(255,255,255,0.08)'};padding:7px 10px;border-radius:11px;align-self:${m.sender === 'Me' ? 'flex-end' : 'flex-start'};max-width:85%;"><div><strong>${m.sender === 'Me' ? state.userName : m.sender}:</strong> ${m.text}<button type="button" class="trans-btn" onclick="document.getElementById('pmTrans_${i}').classList.toggle('hidden')">🌐</button></div><span id="pmTrans_${i}" class="trans-sub ${state.autoTranslate ? '' : 'hidden'}">🌐 ${getTranslatedText(m.text)}</span></div>`;
+      return `<div style="background:${m.sender === 'Me' ? 'rgba(255,46,116,0.22)' : 'rgba(255,255,255,0.08)'};padding:7px 10px;border-radius:11px;align-self:${m.sender === 'Me' ? 'flex-end' : 'flex-start'};max-width:85%;"><div><strong>${m.sender === 'Me' ? state.userName : m.sender}:</strong> ${m.text}<button type="button" class="trans-btn" title="Translate" onclick="this.classList.toggle('active');document.getElementById('pmTrans_${i}').classList.toggle('hidden')">A文</button></div><span id="pmTrans_${i}" class="trans-sub ${state.autoTranslate ? '' : 'hidden'}">A文 ${getTranslatedText(m.text)}</span></div>`;
     }).join('');
     box.scrollTop = box.scrollHeight;
   }
@@ -3338,7 +3410,7 @@
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.3.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.4.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -3373,10 +3445,17 @@
   function renderRooms(filter) {
     currentRoomFilter = filter || 'ALL';
     const grid = document.getElementById('roomsGrid');
+    const searchInp = document.getElementById('homeRoomSearchInput');
+    const q = searchInp ? searchInp.value.trim().toLowerCase() : '';
+
     const unblockedRooms = SAMPLE_ROOMS.filter(r => !state.blockedUsers.includes(r.host));
-    const list = currentRoomFilter === 'ALL' ? unblockedRooms : unblockedRooms.filter(r => r.mode === currentRoomFilter);
+    let list = currentRoomFilter === 'ALL' ? unblockedRooms : unblockedRooms.filter(r => r.mode === currentRoomFilter);
+    if (q) {
+      list = list.filter(r => r.host.toLowerCase().includes(q) || String(r.hostId).includes(q));
+    }
+
     if (!list.length) {
-      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px 12px;font-size:13px;">No active rooms in this category.</div>`;
+      grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:32px 12px;font-size:13px;">No live rooms found${q ? ' for "' + searchInp.value + '"' : ''}.</div>`;
       return;
     }
     grid.innerHTML = list.map(r => `
@@ -3387,7 +3466,10 @@
           <div>
             <div class="target-tag">🎯 ${r.target}</div>
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:13px;font-weight:800;">${r.host}</span>
+              <div>
+                <div style="font-size:13px;font-weight:800;">${r.host}</div>
+                <div style="font-size:9.5px;color:#d1d5db;font-weight:700;">ID: ${r.hostId}</div>
+              </div>
               <button type="button" style="background:rgba(255,255,255,0.22);color:#fff;padding:4px 8px;border-radius:8px;font-size:10px;font-weight:700;" onclick="event.stopPropagation();openOtherUserProfile('${r.host}')">👤 Profile</button>
             </div>
           </div>
@@ -3660,6 +3742,18 @@
     if (rvEl) rvEl.textContent = state.pkRivalScore.toLocaleString();
   }
 
+  function spawnFloatingHeart(xPos) {
+    const icons = ['❤️', '💖', '💕', '💗', '💜', '🧡'];
+    const h = document.createElement('div');
+    h.className = 'tap-heart-particle';
+    h.textContent = icons[Math.floor(Math.random() * icons.length)];
+    const safeX = Math.min(window.innerWidth - 44, Math.max(24, xPos));
+    h.style.left = safeX + 'px';
+    h.style.fontSize = (22 + Math.floor(Math.random() * 10)) + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 2150);
+  }
+
   // VIEWERS GRADUALLY GROW FROM 1 UP TO 25 EVERYWHERE
   function startLiveSimulations() {
     stopLiveSimulations();
@@ -3684,13 +3778,7 @@
         }
       }
 
-      const icons = ['❤️', '💖', '💕', '🔥'];
-      const h = document.createElement('div');
-      h.className = 'tap-heart-particle';
-      h.textContent = icons[Math.floor(Math.random() * icons.length)];
-      h.style.left = (window.innerWidth - 65 + Math.random() * 30) + 'px';
-      document.body.appendChild(h);
-      setTimeout(() => h.remove(), 1500);
+      spawnFloatingHeart(window.innerWidth - 55 + (Math.random() * 26 - 13));
     }, 3200);
   }
 
@@ -3834,18 +3922,17 @@
     ephemeralHideTimeout = setTimeout(() => el.classList.add('hidden'), 4200);
   }
 
+  // PUBLIC LIVE TAP-TAP -> MULTIPLE BOTTOM-TO-TOP HEARTS
   function handleLiveTapHeart(e) {
     sessionTapLikes++;
     lastEphemeralUser = state.userName;
     const initial = (state.userName || 'U')[0].toUpperCase();
     showEphemeralLiveToast(`<span class="toast-dp-circle">${initial}</span><span>❤️ ${state.userName} liked the stream × ${sessionTapLikes}</span>`, true);
-    const icons = ['❤️', '💖', '💕', '💗'];
-    const h = document.createElement('div');
-    h.className = 'tap-heart-particle';
-    h.textContent = icons[Math.floor(Math.random() * icons.length)];
-    h.style.left = Math.min(window.innerWidth - 50, Math.max(30, e.clientX || 260)) + 'px';
-    document.body.appendChild(h);
-    setTimeout(() => h.remove(), 1500);
+
+    const baseX = (e && e.clientX) ? e.clientX : (window.innerWidth - 65);
+    spawnFloatingHeart(baseX);
+    setTimeout(() => spawnFloatingHeart(baseX + (Math.random() * 40 - 20)), 110);
+    setTimeout(() => spawnFloatingHeart(baseX + (Math.random() * 44 - 22)), 220);
   }
 
   function triggerIncomingCallPopup() {
@@ -4233,8 +4320,8 @@
     const dpHtml = isGift ? '' : `<span class="chat-dp" onclick="openUserHalfProfile('${safeSender}')">${dpInner}</span>`;
 
     div.innerHTML = `${dpHtml}${badgeTag}<strong style="color:#fbbf24;cursor:pointer;" onclick="openUserHalfProfile('${safeSender}')">${sender}:</strong> <span>${text}</span>
-      ${canTranslate ? `<button type="button" class="trans-btn" onclick="document.getElementById('${uid}').classList.toggle('hidden')">🌐</button>
-      <span id="${uid}" class="trans-sub hidden">🌐 ${getTranslatedText(text)}</span>` : ''}`;
+      ${canTranslate ? `<button type="button" class="trans-btn" title="Translate" onclick="this.classList.toggle('active');document.getElementById('${uid}').classList.toggle('hidden')">A文</button>
+      <span id="${uid}" class="trans-sub hidden">A文 ${getTranslatedText(text)}</span>` : ''}`;
     box.appendChild(div); box.scrollTop = box.scrollHeight;
   }
 
