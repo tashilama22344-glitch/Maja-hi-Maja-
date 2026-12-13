@@ -32,13 +32,21 @@
   .legal-doc-container { padding: 16px 16px 40px; max-width: 680px; margin: 0 auto; width: 100%; }
   .legal-hero-card { background: linear-gradient(135deg, rgba(255,46,116,0.15), rgba(124,58,237,0.18)); border: 1px solid rgba(255,255,255,0.12); border-radius: 18px; padding: 16px; margin-bottom: 16px; }
   .legal-sec-card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 15px; margin-bottom: 12px; }
-  .legal-sec-title { font-size: 15px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
-  .legal-sec-text { font-size: 13px; color: #d1d5db; line-height: 1.72; white-space: pre-line; }
+  .legal-sec-title { font-size: 14.5px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
+  .legal-sec-text { font-size: 12.5px; color: #d1d5db; line-height: 1.72; white-space: pre-line; }
 
   .payout-chart-row { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
   .payout-money-txt { font-size: 17px; font-weight: 900; color: #fff; min-width: 96px; }
   .payout-swap-icon { font-size: 16px; color: var(--muted); font-weight: 700; }
   .payout-diamond-pill { background: var(--card2); border: 1px solid rgba(6,182,212,0.38); border-radius: 99px; padding: 6px 13px; font-size: 13px; font-weight: 800; color: var(--cyan); display: inline-flex; align-items: center; gap: 5px; }
+
+  /* MONEY TRANSFER & KYC CARDS */
+  .mt-balance-hero { background: linear-gradient(135deg, #1b1635, #12182b 60%, #0f172a); border: 1px solid rgba(6,182,212,0.4); border-radius: 20px; padding: 18px 16px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
+  .mt-prog-track { height: 11px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin: 8px 0 6px; }
+  .mt-prog-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); border-radius: 99px; transition: width 0.35s ease; }
+  .method-list-card { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
+  .method-list-card:active { border-color: var(--pink); background: rgba(255,46,116,0.12); }
+  .kyc-upload-box { border: 1.5px dashed rgba(251,191,36,0.5); background: rgba(251,191,36,0.06); border-radius: 14px; padding: 14px; text-align: center; cursor: pointer; margin-bottom: 12px; }
 
   #splashScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #2a1038, #0b0c10 70%); z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
   .logo-orb { width: 92px; height: 92px; border-radius: 28px; background: linear-gradient(135deg, var(--pink), var(--purple)); display: flex; align-items: center; justify-content: center; font-size: 42px; box-shadow: 0 10px 35px rgba(255,46,116,0.5); margin-bottom: 16px; }
@@ -61,7 +69,6 @@
   .calc-pill-prefix { font-size: 16px; font-weight: 900; color: #fff; flex-shrink: 0; }
   .calc-pill-input { width: 100%; background: transparent; color: #fff; font-size: 15px; font-weight: 800; }
 
-  /* CLEAN DP WITHOUT INNER GLASS REFLECTION; SHINE ONLY ON OUTER 3D FRAME */
   .dp-frame-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex-shrink: 0; }
   .avatar-circle { border-radius: 50%; background: radial-gradient(circle at 30% 25%, #373f5e, #090b12); display: flex; align-items: center; justify-content: center; font-weight: 900; overflow: hidden; flex-shrink: 0; position: relative; z-index: 2; box-shadow: inset 0 2px 6px rgba(255,255,255,0.28), inset 0 -4px 8px rgba(0,0,0,0.85); }
   .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
@@ -96,7 +103,6 @@
   @keyframes wingFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-1.8px) scale(1.035); } }
   @keyframes sparklePulse { 0% { opacity: 0.25; transform: scale(0.75); } 100% { opacity: 1; transform: scale(1.25); } }
 
-  /* MY PROFILE COVER BANNER & 4 TABS (POSTS, VIDEOS, BADGES, ABOUT) */
   .myprof-cover-banner { position: relative; height: 150px; background: linear-gradient(135deg, #3b0d38, #1e1b4b 55%, #0f172a); overflow: hidden; flex-shrink: 0; }
   .myprof-cover-banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.35), rgba(11,12,16,0.95)); }
   .myprof-top-nav { position: relative; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 14px; }
@@ -190,7 +196,6 @@
   .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 145px; background: linear-gradient(to bottom, rgba(0,0,0,0.74), transparent); z-index: 2; pointer-events: none; transition: opacity 0.25s ease; }
   .live-gradient-bottom { position: fixed; bottom: 0; left: 0; right: 0; height: 220px; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent); z-index: 2; pointer-events: none; transition: opacity 0.25s ease; }
 
-  /* SWIPE-TO-CLEAR CLEAN MODE (BIGO/TANGO STYLE) */
   #liveRoomScreen.clean-mode-ui .live-top-bar,
   #liveRoomScreen.clean-mode-ui .live-sub-pills,
   #liveRoomScreen.clean-mode-ui .floating-wish-card,
@@ -223,7 +228,6 @@
   .eye-viewers-pill { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.58); color: #fff; padding: 4px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; border: 1px solid rgba(255,255,255,0.18); cursor: pointer; min-height: 32px; }
   .close-live-btn { width: 32px; height: 32px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 15px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
 
-  /* MINI TOP GIFTER DPS INSIDE EYE PILL */
   .mini-gifters-row { display: inline-flex; align-items: center; gap: 3px; }
   .mini-gifter-dp { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #373f5e, #0f172a); color: #fff; font-size: 9.5px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; overflow: hidden; flex-shrink: 0; }
   .mini-gifter-dp img { width: 100%; height: 100%; object-fit: cover; }
@@ -240,7 +244,6 @@
   .sub-pill { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: pointer; color: #fff; }
   .sub-pill-static { background: rgba(0,0,0,0.55); padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; border: 1px solid rgba(255,255,255,0.14); cursor: default; color: #fff; }
 
-  /* DRAGGABLE WISH CARD */
   .floating-wish-card { position: fixed; right: 12px; top: 155px; z-index: 18; width: 78px; background: rgba(15,17,26,0.78); border: 1.5px solid rgba(251,191,36,0.78); border-radius: 16px; padding: 6px 4px; text-align: center; cursor: grab; touch-action: none; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
   .floating-wish-card:active { cursor: grabbing; }
   .wish-tag { background: linear-gradient(90deg, var(--gold), #f59e0b); color: #000; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 99px; display: inline-block; }
@@ -280,7 +283,6 @@
 
   .premium-lock-overlay { position: fixed; inset: 0; background: rgba(10,11,18,0.92); backdrop-filter: blur(18px); z-index: 45; display: flex; align-items: center; justify-content: center; padding: 20px; }
 
-  /* TRANSPARENT LIVE CHAT WITH PROPER LONG-TEXT WRAPPING */
   .live-chat-area { position: fixed; bottom: 68px; left: 12px; right: 56px; max-height: 155px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 5px; }
   .solo-chat-margin { right: 56px; }
   .chat-msg {
@@ -304,7 +306,6 @@
   .chat-dp { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #ff2e74, #7c3aed); color: #fff; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; border: 1px solid rgba(255,255,255,0.45); overflow: hidden; }
   .chat-dp img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* REAL-APP STYLE TRANSLATE ICON (A文) */
   .trans-btn { background: rgba(0,0,0,0.38); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.28); border-radius: 7px; padding: 2px 6px; font-size: 10px; font-weight: 800; margin-left: 4px; cursor: pointer; display: inline-flex; align-items: center; gap: 2px; vertical-align: middle; line-height: 1; }
   .trans-btn:active, .trans-btn.active { background: rgba(6,182,212,0.35); border-color: #22d3ee; color: #67e8f9; }
   .trans-sub { display: block; width: 100%; color: #67e8f9; font-size: 11px; margin-top: 2px; border-top: 1px dashed rgba(255,255,255,0.22); padding-top: 2px; word-break: break-word; overflow-wrap: anywhere; }
@@ -313,7 +314,6 @@
   .toast-dp-circle { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24, #ff2e74); color: #000; font-size: 10px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 1.5px solid #fff; }
   .toast-dp-circle img { width: 100%; height: 100%; object-fit: cover; }
 
-  /* SMALL RED HEART FLOATING FROM RIGHT SIDE UP TO HALF SCREEN */
   .tap-heart-particle { position: fixed; bottom: 70px; right: 20px; font-size: 16px; pointer-events: none; z-index: 95; animation: floatHeartHalf 1.7s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; filter: drop-shadow(0 2px 4px rgba(239,68,68,0.65)); }
   @keyframes floatHeartHalf {
     0% { transform: translateY(0) scale(0.65) translateX(0); opacity: 0.95; }
@@ -458,6 +458,7 @@
 
 <input id="globalPhotoFileInput" type="file" accept="image/*" class="hidden" onchange="openDpCropper(event)" />
 <input id="momentMediaInput" type="file" accept="image/*,video/*" class="hidden" onchange="handleMomentSelected(event)" />
+<input id="kycIdFileInput" type="file" accept="image/*" class="hidden" onchange="handleKycPhotoSelected(event)" />
 
 <!-- DP CIRCLE CROPPER MODAL -->
 <div id="dpCropperModal" class="center-modal hidden">
@@ -670,7 +671,7 @@
   </div>
 </div>
 
-<!-- PK SOLO HOSTS HALF-SCREEN BOTTOM SHEET (WITH NAME & ID SEARCH) -->
+<!-- PK SOLO HOSTS HALF-SCREEN BOTTOM SHEET -->
 <div id="pkSoloHostsModal" class="half-invite-backdrop hidden" style="z-index:162;" onclick="if(event.target===this) this.classList.add('hidden')">
   <div class="half-invite-sheet">
     <div style="width:42px;height:4px;background:#4b5563;border-radius:99px;margin:0 auto 10px;"></div>
@@ -1149,30 +1150,195 @@
   </div>
 </div>
 
-<!-- MONEY TRANSFER MODAL -->
-<div id="moneyTransferModal" class="center-modal hidden">
-  <div class="modal-box" style="text-align:left;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <h3 style="font-size:16px;font-weight:800;">🏦 Money Transfer (Withdraw)</h3>
-      <button type="button" class="icon-pill" onclick="document.getElementById('moneyTransferModal').classList.add('hidden')">✕</button>
+<!-- FULL-SCREEN MONEY TRANSFER PAGE (REAL APP STYLE) -->
+<div id="moneyTransferModal" class="full-overlay-screen hidden" style="z-index:150;">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('moneyTransferModal').classList.add('hidden')">← Back</button>
+      <div class="brand-title">🏦 Money Transfer</div>
+      <div class="curr-switch">
+        <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
+        <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
+      </div>
     </div>
-    <div style="background:var(--card2);padding:10px;border-radius:12px;margin-bottom:10px;font-size:12px;">
-      Withdrawable Balance: <strong style="color:var(--cyan);">💎 <span id="withdrawModalGems">0</span> Diamonds (<span id="withdrawModalMoney">₹0</span>)</strong><br/>
-      <span style="color:var(--muted);font-size:11px;">Lifetime Earned: 💎 <span id="withdrawModalLifetimeGems">0</span> • Min Withdrawal: <strong>3,000 💎</strong></span>
+  </div>
+  <div style="padding:14px 14px 36px;">
+    <!-- CURRENT BALANCE + LONG DIAMOND PROGRESS BAR -->
+    <div class="mt-balance-hero">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <span style="font-size:12px;color:#cbd5e1;font-weight:700;">Current Withdrawable Balance</span>
+        <span style="font-size:10.5px;background:rgba(16,185,129,0.2);color:#34d399;padding:3px 8px;border-radius:99px;font-weight:800;">150 💎 = ₹93 ($1)</span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <div style="font-size:28px;font-weight:900;color:var(--cyan);">💎 <span id="withdrawModalGems">0</span></div>
+        <div style="font-size:22px;font-weight:900;color:#34d399;" id="withdrawModalMoney">₹0</div>
+      </div>
+      <div style="font-size:11px;color:var(--muted);margin-top:4px;">
+        Lifetime Earned: <strong style="color:#fff;">💎 <span id="withdrawModalLifetimeGems">0</span></strong>
+      </div>
+
+      <!-- LONG PROGRESS LINE THAT GROWS WITH DIAMONDS -->
+      <div style="margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:800;">
+          <span style="color:var(--gold);" id="mtGoalStatusLabel">Minimum Withdrawal Goal (3,000 💎)</span>
+          <span style="color:#fff;" id="mtGoalPctLabel">0%</span>
+        </div>
+        <div class="mt-prog-track"><div id="mtGoalProgressBar" class="mt-prog-fill" style="width:0%;"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted);">
+          <span>0 💎</span>
+          <span id="mtRemainingToGoalTxt">3,000 💎 needed to unlock</span>
+          <span>3,000 💎</span>
+        </div>
+      </div>
     </div>
-    <select id="payoutMethodSelect" class="input-box">
-      <option value="India Bank (IMPS / NEFT / UPI)">India Bank (IMPS / NEFT / UPI)</option>
-      <option value="Global Bank (IBAN / SWIFT)">Global Bank (IBAN / SWIFT)</option>
-      <option value="PayPal / USDT International">PayPal / USDT International</option>
-    </select>
-    <input id="withdrawAmountInput" type="number" min="3000" class="input-box" placeholder="Enter 💎 Diamonds to Withdraw (Min 3,000)" />
-    <input id="bankAccountInput" type="text" class="input-box" placeholder="Account Number / IBAN / PayPal / USDT" />
-    <input id="bankCodeInput" type="text" class="input-box" placeholder="IFSC / SWIFT / Routing Code" />
-    <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw 💎 Diamonds</button>
-    <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
-      <div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:6px;">📜 Withdrawal History</div>
-      <div id="withdrawalHistoryBox" style="max-height:110px;overflow-y:auto;font-size:11px;color:var(--muted);">No withdrawals submitted yet.</div>
+
+    <!-- SAVED PAYOUT METHOD / ADD WITHDRAWAL METHOD -->
+    <div id="savedMethodCard" class="section-card hidden" style="margin:0 0 12px;border-color:rgba(16,185,129,0.45);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <div style="font-size:10.5px;color:#34d399;font-weight:900;">✓ KYC VERIFIED PAYOUT METHOD</div>
+          <div style="font-size:14px;font-weight:800;margin-top:3px;" id="savedMethodTitle">India Bank Transfer</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:2px;" id="savedMethodSub">A/C •••• 1234 • Verified</div>
+        </div>
+        <button type="button" class="icon-pill" style="font-size:11px;" onclick="openWithdrawalMethodListScreen()">Change</button>
+      </div>
     </div>
+
+    <button id="addWithdrawMethodBtn" type="button" class="btn-secondary" style="margin-bottom:14px;border:1.5px dashed rgba(255,46,116,0.65);background:rgba(255,46,116,0.1);color:#fff;font-weight:800;" onclick="openWithdrawalMethodListScreen()">
+      + Add Withdrawal Method
+    </button>
+
+    <!-- WITHDRAW INPUT + REMAINING BALANCE PREVIEW -->
+    <div style="background:var(--card);border-radius:18px;padding:15px;border:1px solid rgba(255,255,255,0.08);margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:13px;font-weight:800;">Withdraw Diamonds</span>
+        <button type="button" class="icon-pill" style="font-size:10.5px;padding:4px 9px;color:var(--gold);" onclick="fillMaxWithdrawGems()">Max</button>
+      </div>
+      <input id="withdrawAmountInput" type="number" min="3000" class="input-box" placeholder="Enter 💎 Diamonds (Min 3,000)" oninput="updateWithdrawLivePreview()" />
+      <div style="background:var(--card2);border-radius:12px;padding:11px 12px;margin-bottom:12px;font-size:12px;display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;">
+          <span style="color:var(--muted);">You Will Receive:</span>
+          <strong style="color:#34d399;" id="wdPreviewReceiveMoney">₹0</strong>
+        </div>
+        <div style="display:flex;justify-content:space-between;border-top:1px dashed rgba(255,255,255,0.12);padding-top:6px;">
+          <span style="color:var(--muted);">Remaining After Withdraw:</span>
+          <strong style="color:var(--cyan);" id="wdPreviewRemaining">💎 0 (₹0)</strong>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw 💎 Diamonds Now</button>
+    </div>
+
+    <!-- WITHDRAWAL HISTORY -->
+    <div style="background:var(--card);border-radius:18px;padding:15px;border:1px solid rgba(255,255,255,0.08);">
+      <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:10px;">📜 Withdrawal History</div>
+      <div id="withdrawalHistoryBox" style="font-size:11.5px;color:var(--muted);">No withdrawals submitted yet.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: SELECT WITHDRAWAL METHOD LIST -->
+<div id="withdrawalMethodListScreen" class="full-overlay-screen hidden" style="z-index:155;">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('withdrawalMethodListScreen').classList.add('hidden')">← Back</button>
+      <div class="brand-title">Select Payout Method</div>
+      <span style="width:48px;"></span>
+    </div>
+  </div>
+  <div style="padding:14px;">
+    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Choose your preferred bank or wallet. KYC verification is required to activate payouts:</p>
+    <div class="method-list-card" onclick="openKycVerificationScreen('India Bank Transfer (IMPS / NEFT)', '🏦', true)">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:24px;">🏦</span><div><div style="font-size:14px;font-weight:800;">India Bank Transfer</div><div style="font-size:11px;color:var(--muted);">IMPS / NEFT • 1-2 Business Days</div></div></div>
+      <span style="color:var(--pink);font-weight:800;">Select ›</span>
+    </div>
+    <div class="method-list-card" onclick="openKycVerificationScreen('UPI Transfer (GPay / PhonePe / Paytm)', '📱', false)">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:24px;">📱</span><div><div style="font-size:14px;font-weight:800;">UPI Instant Transfer</div><div style="font-size:11px;color:var(--muted);">Google Pay, PhonePe, Paytm • Fast</div></div></div>
+      <span style="color:var(--pink);font-weight:800;">Select ›</span>
+    </div>
+    <div class="method-list-card" onclick="openKycVerificationScreen('PayPal (Global USD)', '🅿️', false)">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:24px;">🅿️</span><div><div style="font-size:14px;font-weight:800;">PayPal International</div><div style="font-size:11px;color:var(--muted);">Global USD Payouts</div></div></div>
+      <span style="color:var(--pink);font-weight:800;">Select ›</span>
+    </div>
+    <div class="method-list-card" onclick="openKycVerificationScreen('Payoneer Global', '💳', false)">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:24px;">💳</span><div><div style="font-size:14px;font-weight:800;">Payoneer</div><div style="font-size:11px;color:var(--muted);">Creator & Agency Payouts</div></div></div>
+      <span style="color:var(--pink);font-weight:800;">Select ›</span>
+    </div>
+    <div class="method-list-card" onclick="openKycVerificationScreen('USDT (TRC20 Wallet)', '🪙', false)">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:24px;">🪙</span><div><div style="font-size:14px;font-weight:800;">USDT (TRC20)</div><div style="font-size:11px;color:var(--muted);">Crypto Wallet • Low Fee</div></div></div>
+      <span style="color:var(--pink);font-weight:800;">Select ›</span>
+    </div>
+    <div class="method-list-card" onclick="openKycVerificationScreen('Global Bank Wire (SWIFT / IBAN)', '🌐', true)">
+      <div style="display:flex;align-items:center;gap:12px;"><span style="font-size:24px;">🌐</span><div><div style="font-size:14px;font-weight:800;">Global Bank Wire</div><div style="font-size:11px;color:var(--muted);">SWIFT / IBAN • International</div></div></div>
+      <span style="color:var(--pink);font-weight:800;">Select ›</span>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: KYC & ACCOUNT VERIFICATION PAGE -->
+<div id="kycVerificationScreen" class="full-overlay-screen hidden" style="z-index:160;">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('kycVerificationScreen').classList.add('hidden')">← Back</button>
+      <div class="brand-title">🛡️ KYC Verification</div>
+      <span style="font-size:11px;color:var(--gold);font-weight:800;">Secure</span>
+    </div>
+  </div>
+  <div style="padding:14px 14px 36px;">
+    <div style="background:rgba(6,182,212,0.14);border:1px solid rgba(6,182,212,0.38);border-radius:14px;padding:12px;margin-bottom:14px;">
+      <div style="font-size:11px;color:var(--cyan);font-weight:800;">SELECTED PAYOUT METHOD</div>
+      <div style="font-size:15px;font-weight:900;margin-top:3px;" id="kycSelectedMethodLabel">🏦 India Bank Transfer</div>
+    </div>
+
+    <div style="background:var(--card);border-radius:18px;padding:15px;border:1px solid rgba(255,255,255,0.08);">
+      <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:10px;">1. Identity Details (KYC)</div>
+      <label style="font-size:11px;color:var(--muted);font-weight:700;">Full Legal Name (As per Government ID)</label>
+      <input id="kycFullNameInput" type="text" class="input-box" placeholder="Enter Full Name" />
+
+      <label style="font-size:11px;color:var(--muted);font-weight:700;">Government ID Type</label>
+      <select id="kycIdTypeSelect" class="input-box">
+        <option value="Aadhaar Card">Aadhaar Card (India)</option>
+        <option value="PAN Card">PAN Card (India)</option>
+        <option value="Passport">International Passport</option>
+        <option value="Driving License">Driving License</option>
+      </select>
+
+      <label style="font-size:11px;color:var(--muted);font-weight:700;">ID Document Number</label>
+      <input id="kycIdNumberInput" type="text" class="input-box" placeholder="Enter ID Number" />
+
+      <label style="font-size:11px;color:var(--muted);font-weight:700;">Upload Government ID Front Photo</label>
+      <div class="kyc-upload-box" onclick="document.getElementById('kycIdFileInput').click()">
+        <div style="font-size:26px;margin-bottom:4px;" id="kycPhotoIcon">🪪</div>
+        <div style="font-size:12px;font-weight:800;color:var(--gold);" id="kycPhotoStatusText">Tap to Upload ID Photo</div>
+        <div style="font-size:10px;color:var(--muted);margin-top:2px;">Clear photo required for identity verification</div>
+      </div>
+
+      <div style="font-size:13px;font-weight:800;color:var(--gold);margin:14px 0 8px;">2. Account / Payout Details</div>
+      <label style="font-size:11px;color:var(--muted);font-weight:700;" id="kycAccountLabel">Account Number / UPI ID / Email / Wallet</label>
+      <input id="kycAccountInput" type="text" class="input-box" placeholder="Enter Account Number / UPI ID / Wallet" />
+
+      <div id="kycCodeWrapper">
+        <label style="font-size:11px;color:var(--muted);font-weight:700;">IFSC / SWIFT / Routing Code</label>
+        <input id="kycCodeInput" type="text" class="input-box" placeholder="Enter IFSC / SWIFT Code" />
+      </div>
+
+      <button type="button" class="btn-primary" style="margin-top:6px;" onclick="submitKycAndSaveMethod()">✓ Verify KYC & Save Method</button>
+    </div>
+  </div>
+</div>
+
+<!-- WITHDRAWAL SUCCESS RECEIPT MODAL (SHOWS REMAINING DIAMONDS & MONEY) -->
+<div id="withdrawSuccessModal" class="center-modal hidden" style="z-index:180;">
+  <div class="modal-box" style="border-color:var(--green);">
+    <div style="font-size:48px;margin-bottom:6px;">✅</div>
+    <h2 style="font-size:19px;font-weight:900;color:#34d399;margin-bottom:4px;">Withdrawal Submitted!</h2>
+    <p style="font-size:11.5px;color:var(--muted);margin-bottom:14px;" id="wdReceiptRef">Ref: #WD-10294</p>
+    <div style="background:var(--card2);border-radius:14px;padding:12px;text-align:left;font-size:12.5px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Withdrawn:</span><strong style="color:#fff;" id="wdReceiptAmt">💎 3,000 (₹1,860)</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Payout Method:</span><strong style="color:var(--gold);max-width:58%;text-align:right;" id="wdReceiptMethod">India Bank</strong></div>
+      <div style="border-top:1px dashed rgba(255,255,255,0.16);padding-top:8px;display:flex;justify-content:space-between;"><span style="color:#cbd5e1;font-weight:700;">Remaining Diamonds:</span><strong style="color:var(--cyan);" id="wdReceiptRemGems">💎 0</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:#cbd5e1;font-weight:700;">Remaining Money:</span><strong style="color:#34d399;" id="wdReceiptRemMoney">₹0</strong></div>
+    </div>
+    <button type="button" class="btn-primary" onclick="document.getElementById('withdrawSuccessModal').classList.add('hidden')">Done</button>
   </div>
 </div>
 
@@ -1299,7 +1465,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.5.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.6.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1382,7 +1548,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.5</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.6</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1472,7 +1638,6 @@
 
     <div class="top-right-col">
       <div class="top-actions">
-        <!-- TOP GIFTER DPS INSIDE THE EYE PILL -->
         <div class="eye-viewers-pill" onclick="openWatchingNowPopup()">
           <div id="topGiftersMiniAvatars" class="mini-gifters-row hidden" onclick="event.stopPropagation()"></div>
           <span>👁 <span id="liveViewersCount">1</span></span>
@@ -1488,7 +1653,6 @@
         <div class="sub-pill">⏱ <span id="liveTimerText">00:00</span></div>
       </div>
 
-      <!-- REPORT / SAFETY ICON PLACED DIRECTLY BELOW TIMER -->
       <button id="safetyMenuTriggerBtn" type="button" class="close-live-btn hidden" title="Report / Block" onclick="toggleSafetyMenu()" style="width:28px;height:28px;font-size:13px;">🛡️</button>
 
       <div id="safetyMenuPopover" class="safety-menu-popover hidden" onclick="event.stopPropagation()">
@@ -1498,7 +1662,6 @@
     </div>
   </div>
 
-  <!-- HOST CONTROLS PILLS INSIDE LIVE ROOM -->
   <div class="live-sub-pills" onclick="event.stopPropagation()">
     <div class="sub-pill hidden" id="premiumEntryBadge" style="color:var(--gold);border-color:rgba(251,191,36,0.5);"></div>
     <button id="hostStartPremiumBtn" type="button" class="sub-pill" style="color:var(--gold);border-color:rgba(251,191,36,0.5);" onclick="openPremiumSetupModal()">👑 Start Premium</button>
@@ -1508,7 +1671,6 @@
     <button id="liveCallActivePill" type="button" class="sub-pill hidden" style="color:var(--gold);" onclick="triggerIncomingCallPopup()">📞 Call ON (<span id="liveCallRateTxt">100</span>/m)</button>
   </div>
 
-  <!-- DRAGGABLE WISH CARD -->
   <div id="floatingWishCard" class="floating-wish-card hidden" onclick="event.stopPropagation();handleWishStickerTap()">
     <div class="wish-tag">WISH</div>
     <div class="wish-icon" id="screenWishIcon">👑</div>
@@ -1516,7 +1678,6 @@
     <div class="wish-cost" id="screenWishCost">🪙 500</div>
   </div>
 
-  <!-- PK BATTLE STAGE -->
   <div id="pkStageContainer" class="hidden" onclick="event.stopPropagation()">
     <div class="pk-boxes-row">
       <div class="pk-video-box">
@@ -1559,7 +1720,6 @@
     </div>
   </div>
 
-  <!-- PREMIUM VIP ROOM LOCK WITH BACK / LEAVE BUTTON -->
   <div id="viewerPremiumLock" class="premium-lock-overlay hidden" onclick="event.stopPropagation()">
     <div class="modal-box">
       <div style="font-size:46px;margin-bottom:8px;">👑</div>
@@ -1786,6 +1946,8 @@
   let sessionEarnedGems = 0;
   let sessionGiftContributors = [];
   let withdrawalHistory = [];
+  let savedPayoutMethod = null;
+  let pendingKycMethod = { name: 'India Bank Transfer (IMPS / NEFT)', icon: '🏦', needsCode: true, photoUploaded: false };
   let safetyReportsLog = [];
   let selectedReportReason = 'Inappropriate / Adult Content';
   let currentRoomFilter = 'ALL';
@@ -2063,7 +2225,7 @@
         myMoments: safeMoments, privateChats: state.privateChats,
         agencyGems: state.agencyGems, agencyClaimedTotal: state.agencyClaimedTotal,
         agencyJoinedHosts: state.agencyJoinedHosts,
-        blockedUsers: state.blockedUsers, safetyReportsLog, withdrawalHistory
+        blockedUsers: state.blockedUsers, safetyReportsLog, withdrawalHistory, savedPayoutMethod
       }));
     } catch (e) {}
   }
@@ -2101,6 +2263,7 @@
       if (Array.isArray(saved.blockedUsers)) state.blockedUsers = saved.blockedUsers;
       if (Array.isArray(saved.safetyReportsLog)) safetyReportsLog = saved.safetyReportsLog;
       if (Array.isArray(saved.withdrawalHistory)) withdrawalHistory = saved.withdrawalHistory;
+      if (saved.savedPayoutMethod) savedPayoutMethod = saved.savedPayoutMethod;
       syncTotalCoins();
     } catch (e) {}
   }
@@ -2158,6 +2321,7 @@
     renderPayoutChartRows();
     updateProfileUI();
     renderAgencyDashboardUI();
+    refreshMoneyTransferUI();
   }
 
   function openFullPayoutChartScreen() {
@@ -2858,7 +3022,6 @@
     openOtherUserProfile(currentViewedHost.host);
   }
 
-  // HALF-SCREEN USER MINI PROFILE
   function openUserHalfProfile(name) {
     const clean = stripCountryFlags(name);
     if (!clean || clean === '🎁 Gift') return;
@@ -3063,7 +3226,6 @@
     }
   }
 
-  // AUTHENTIC REAL-APP TRANSLATION ENGINE
   function getTranslatedText(raw) {
     const cleanRaw = String(raw || '').trim();
     const low = cleanRaw.toLowerCase();
@@ -3374,15 +3536,179 @@
     document.getElementById('calcMoneyBox').value = globalCurrency === 'INR' ? Math.round(usdVal * USD_RATE) : usdVal.toFixed(2);
   }
 
+  // ==================== FULL-SCREEN MONEY TRANSFER + KYC FLOW ====================
   function openMoneyTransferModal() {
-    syncTotalCoins();
-    document.getElementById('withdrawModalGems').textContent = state.gems.toLocaleString();
-    document.getElementById('withdrawModalMoney').textContent = formatGemMoney(state.gems);
-    const ltEl = document.getElementById('withdrawModalLifetimeGems');
-    if (ltEl) ltEl.textContent = state.lifetimeGems.toLocaleString();
-    document.getElementById('withdrawAmountInput').value = state.gems >= MIN_WITHDRAW_GEMS ? state.gems : '';
-    renderWithdrawalHistory();
+    refreshMoneyTransferUI();
     document.getElementById('moneyTransferModal').classList.remove('hidden');
+  }
+
+  function refreshMoneyTransferUI() {
+    syncTotalCoins();
+    const gemsEl = document.getElementById('withdrawModalGems');
+    const moneyEl = document.getElementById('withdrawModalMoney');
+    const ltEl = document.getElementById('withdrawModalLifetimeGems');
+    if (gemsEl) gemsEl.textContent = state.gems.toLocaleString();
+    if (moneyEl) moneyEl.textContent = formatGemMoney(state.gems);
+    if (ltEl) ltEl.textContent = state.lifetimeGems.toLocaleString();
+
+    const pct = Math.min(100, Math.round((state.gems / MIN_WITHDRAW_GEMS) * 100));
+    const bar = document.getElementById('mtGoalProgressBar');
+    const pctEl = document.getElementById('mtGoalPctLabel');
+    const statusEl = document.getElementById('mtGoalStatusLabel');
+    const remGoalEl = document.getElementById('mtRemainingToGoalTxt');
+    if (bar) bar.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (state.gems >= MIN_WITHDRAW_GEMS) {
+      if (statusEl) { statusEl.textContent = '✅ Ready to Withdraw!'; statusEl.style.color = '#34d399'; }
+      if (remGoalEl) remGoalEl.textContent = 'Target Reached';
+    } else {
+      if (statusEl) { statusEl.textContent = 'Minimum Withdrawal Goal (3,000 💎)'; statusEl.style.color = 'var(--gold)'; }
+      if (remGoalEl) remGoalEl.textContent = `${(MIN_WITHDRAW_GEMS - state.gems).toLocaleString()} 💎 more needed`;
+    }
+
+    const savedCard = document.getElementById('savedMethodCard');
+    const addBtn = document.getElementById('addWithdrawMethodBtn');
+    if (savedPayoutMethod) {
+      savedCard.classList.remove('hidden');
+      addBtn.classList.add('hidden');
+      document.getElementById('savedMethodTitle').textContent = `${savedPayoutMethod.icon} ${savedPayoutMethod.method}`;
+      const maskedAcc = savedPayoutMethod.account.length > 4 ? '•••• ' + savedPayoutMethod.account.slice(-4) : savedPayoutMethod.account;
+      document.getElementById('savedMethodSub').textContent = `${savedPayoutMethod.fullName} • ${maskedAcc} (${savedPayoutMethod.idType} Verified)`;
+    } else {
+      savedCard.classList.add('hidden');
+      addBtn.classList.remove('hidden');
+    }
+
+    updateWithdrawLivePreview();
+    renderWithdrawalHistory();
+  }
+
+  function fillMaxWithdrawGems() {
+    document.getElementById('withdrawAmountInput').value = state.gems;
+    updateWithdrawLivePreview();
+  }
+
+  function updateWithdrawLivePreview() {
+    const inp = document.getElementById('withdrawAmountInput');
+    const amt = Math.max(0, parseInt(inp ? inp.value : 0, 10) || 0);
+    const recvEl = document.getElementById('wdPreviewReceiveMoney');
+    const remEl = document.getElementById('wdPreviewRemaining');
+    if (recvEl) recvEl.textContent = formatGemMoney(amt);
+    const remGems = Math.max(0, state.gems - amt);
+    if (remEl) {
+      if (amt > state.gems) {
+        remEl.textContent = '⚠️ Exceeds balance';
+        remEl.style.color = '#f87171';
+      } else {
+        remEl.textContent = `💎 ${remGems.toLocaleString()} (${formatGemMoney(remGems)})`;
+        remEl.style.color = 'var(--cyan)';
+      }
+    }
+  }
+
+  function openWithdrawalMethodListScreen() {
+    document.getElementById('withdrawalMethodListScreen').classList.remove('hidden');
+  }
+
+  function openKycVerificationScreen(methodName, icon, needsCode) {
+    pendingKycMethod = { name: methodName, icon, needsCode, photoUploaded: false };
+    document.getElementById('kycSelectedMethodLabel').textContent = `${icon} ${methodName}`;
+    document.getElementById('kycFullNameInput').value = savedPayoutMethod ? savedPayoutMethod.fullName : state.userName;
+    document.getElementById('kycIdNumberInput').value = savedPayoutMethod ? savedPayoutMethod.idNumber : '';
+    document.getElementById('kycAccountInput').value = savedPayoutMethod ? savedPayoutMethod.account : '';
+    document.getElementById('kycCodeInput').value = savedPayoutMethod ? (savedPayoutMethod.code || '') : '';
+    document.getElementById('kycCodeWrapper').classList.toggle('hidden', !needsCode);
+    document.getElementById('kycPhotoIcon').textContent = '🪪';
+    document.getElementById('kycPhotoStatusText').textContent = 'Tap to Upload ID Photo';
+    document.getElementById('kycPhotoStatusText').style.color = 'var(--gold)';
+    document.getElementById('kycVerificationScreen').classList.remove('hidden');
+  }
+
+  function handleKycPhotoSelected(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    pendingKycMethod.photoUploaded = true;
+    document.getElementById('kycPhotoIcon').textContent = '✅';
+    document.getElementById('kycPhotoStatusText').textContent = `ID Uploaded: ${file.name}`;
+    document.getElementById('kycPhotoStatusText').style.color = '#34d399';
+    e.target.value = '';
+  }
+
+  function submitKycAndSaveMethod() {
+    const fullName = document.getElementById('kycFullNameInput').value.trim();
+    const idType = document.getElementById('kycIdTypeSelect').value;
+    const idNumber = document.getElementById('kycIdNumberInput').value.trim();
+    const account = document.getElementById('kycAccountInput').value.trim();
+    const code = document.getElementById('kycCodeInput').value.trim();
+
+    if (!fullName) { showToast('⚠️ Please enter your Full Legal Name.'); return; }
+    if (!idNumber || idNumber.length < 4) { showToast('⚠️ Please enter a valid Government ID Number.'); return; }
+    if (!account) { showToast('⚠️ Please enter Account Number / UPI ID / Wallet.'); return; }
+    if (pendingKycMethod.needsCode && !code) { showToast('⚠️ Please enter IFSC / SWIFT Code.'); return; }
+
+    savedPayoutMethod = {
+      method: pendingKycMethod.name,
+      icon: pendingKycMethod.icon,
+      fullName, idType, idNumber, account, code,
+      verifiedAt: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })
+    };
+    saveStateToStorage();
+    document.getElementById('kycVerificationScreen').classList.add('hidden');
+    document.getElementById('withdrawalMethodListScreen').classList.add('hidden');
+    refreshMoneyTransferUI();
+    showToast('✅ KYC Verified & Payout Method Saved!');
+  }
+
+  function renderWithdrawalHistory() {
+    const box = document.getElementById('withdrawalHistoryBox');
+    if (!box) return;
+    if (!withdrawalHistory.length) { box.innerHTML = 'No withdrawals submitted yet.'; return; }
+    box.innerHTML = withdrawalHistory.map(w => `
+      <div style="background:var(--card2);padding:10px 11px;border-radius:12px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.06);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong style="color:#fff;font-size:12.5px;">💎 ${w.gems.toLocaleString()} (${w.money})</strong>
+          <span style="background:rgba(251,191,36,0.2);color:var(--gold);padding:2px 8px;border-radius:6px;font-size:10px;font-weight:800;">${w.status}</span>
+        </div>
+        <div style="font-size:10.5px;color:var(--muted);margin-top:3px;">${w.method} • ${w.date}</div>
+        ${typeof w.remainingGems === 'number' ? `<div style="font-size:10.5px;color:var(--cyan);margin-top:3px;font-weight:700;">Remaining Balance: 💎 ${w.remainingGems.toLocaleString()} (${w.remainingMoney})</div>` : ''}
+      </div>`).join('');
+  }
+
+  function requestWithdrawal() {
+    syncTotalCoins();
+    if (!savedPayoutMethod) {
+      showToast('⚠️ Please add a Withdrawal Method & complete KYC first.');
+      openWithdrawalMethodListScreen();
+      return;
+    }
+    const amt = parseInt(document.getElementById('withdrawAmountInput').value, 10);
+    if (!amt || amt < MIN_WITHDRAW_GEMS) { showToast('⚠️ Minimum withdrawal is 3,000 💎 Diamonds.'); return; }
+    if (amt > state.gems) { showToast(`⚠️ Insufficient balance: 💎 ${state.gems.toLocaleString()} available.`); return; }
+
+    state.gems -= amt;
+    const remGems = state.gems;
+    const remMoney = formatGemMoney(remGems);
+    const withdrawnMoney = formatGemMoney(amt);
+    const refId = '#WD-' + Math.floor(10000 + Math.random() * 90000);
+
+    withdrawalHistory.unshift({
+      refId, gems: amt, money: withdrawnMoney,
+      method: `${savedPayoutMethod.icon} ${savedPayoutMethod.method}`,
+      remainingGems: remGems, remainingMoney: remMoney,
+      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
+      status: '⏳ Processing'
+    });
+    saveStateToStorage();
+    updateProfileUI();
+    document.getElementById('withdrawAmountInput').value = '';
+    refreshMoneyTransferUI();
+
+    document.getElementById('wdReceiptRef').textContent = `Reference: ${refId}`;
+    document.getElementById('wdReceiptAmt').textContent = `💎 ${amt.toLocaleString()} (${withdrawnMoney})`;
+    document.getElementById('wdReceiptMethod').textContent = `${savedPayoutMethod.icon} ${savedPayoutMethod.method}`;
+    document.getElementById('wdReceiptRemGems').textContent = `💎 ${remGems.toLocaleString()}`;
+    document.getElementById('wdReceiptRemMoney').textContent = remMoney;
+    document.getElementById('withdrawSuccessModal').classList.remove('hidden');
   }
 
   function openPrivilegesCenterModal() {
@@ -3420,7 +3746,7 @@
     document.getElementById('accountSettingsSubModal').classList.add('hidden');
     document.getElementById('settingsModal').classList.add('hidden');
     state.paidCoins = 0; state.freeBonusCoins = 0; state.coins = 0; state.gems = 0; state.lifetimeGems = 0; state.liveSeconds = 0; state.totalViewers = 0; state.agencyGems = 0; state.agencyClaimedTotal = 0; state.agencyJoinedHosts = []; state.blockedUsers = []; state.totalRechargedCoins = 0; state.photoDataUrl = ''; state.myCreatedFamily = null; state.aboutText = '';
-    withdrawalHistory = []; safetyReportsLog = [];
+    withdrawalHistory = []; safetyReportsLog = []; savedPayoutMethod = null;
     localStorage.removeItem('maja_live_wallet_v2');
     updateProfileUI(); renderAgencyDashboardUI(); renderRooms(currentRoomFilter); renderCallHosts();
     document.getElementById('loginModal').classList.remove('hidden');
@@ -3453,26 +3779,37 @@
     showToast('✓ Report resolved');
   }
 
+  // ==================== FULL-LENGTH REAL-APP PRIVACY POLICY & TERMS OF SERVICE ====================
   function openFullLegalPage(docType) {
     const hdr = document.getElementById('legalFullHeaderTitle');
     const body = document.getElementById('legalFullContentBody');
     const isPrivacy = docType === 'PRIVACY';
     hdr.textContent = isPrivacy ? '🔒 Privacy Policy' : '📜 Terms of Service';
     const sections = isPrivacy ? [
-      { title: '1. Scope & Data Protection', text: 'Maja Live protects your account profile, media permissions, and virtual transaction logs across India and global jurisdictions.' },
-      { title: '2. Camera, Mic & Storage', text: 'Camera and microphone access are used strictly during active Live Broadcasts, Party Seats, and 1-on-1 Video Calls.' },
-      { title: '3. User Controls & Deletion', text: 'You may block or report users anytime and permanently delete your account via Settings → Account Settings.' }
+      { title: '1. Introduction & Global Scope', text: 'Welcome to Maja Live. We respect your privacy and are committed to protecting your personal data in accordance with applicable global privacy laws, including the Digital Personal Data Protection (DPDP) Act in India, GDPR in the EU/UK, and CCPA in the United States. This Privacy Policy explains how we collect, use, store, and safeguard your information when you use our live streaming, party room, PK battle, messaging, and creator payout services.' },
+      { title: '2. Information We Collect', text: '• Account & Profile Data: Display name, date of birth (for 18+ age verification), gender, country/region, bio, profile picture, and uploaded moments/videos.\n• Live Audio & Video Streams: Real-time camera and microphone streams transmitted strictly during active Solo Live, PK Battles, Party Rooms, and 1-on-1 Private Video Calls.\n• Financial & KYC Information: Government-issued ID type, ID number, legal name, and bank/UPI/PayPal/Payoneer/USDT payout details submitted during KYC verification for Diamond withdrawals.\n• Usage & Device Data: App interactions, gift history, chat logs, block/report records, and device identifiers used to prevent fraud and duplicate bonus abuse.' },
+      { title: '3. Camera, Microphone & Storage Permissions', text: 'Maja Live requests Camera and Microphone access solely to enable live broadcasting, voice seats, and 1-on-1 video calls. Photo and media storage access is used only when you choose to upload a profile picture, post a moment, or submit a KYC verification document. You may revoke device permissions anytime from your browser or phone settings.' },
+      { title: '4. How We Use Your Data', text: '• To operate live video rooms, real-time chat translation, virtual gifting, and host leaderboards.\n• To verify creator identity (KYC), process Diamond-to-cash withdrawals, and prevent money laundering or fraudulent chargebacks.\n• To enforce 18+ community safety, automated profanity filtering, and review user-submitted safety reports.\n• To provide 24/7 customer support and resolve account or transaction tickets.' },
+      { title: '5. Data Sharing & Third-Party Partners', text: 'We do not sell your personal data to third parties. We only share necessary data with trusted infrastructure providers (such as real-time video/audio streaming SDKs and verified banking/payment processors) strictly to deliver app functionality, process payouts, or comply with lawful government requests.' },
+      { title: '6. Data Retention & Security', text: 'We use industry-standard encryption and secure storage practices to protect your account and financial records. KYC and payout transaction logs are retained only as long as required for financial compliance, anti-fraud audits, and tax regulations.' },
+      { title: '7. Children’s Privacy (Strict 18+ Policy)', text: 'Maja Live is strictly intended for adults aged 18 years and older. We do not knowingly collect personal information from minors. Any account found to belong to an individual under 18 will be permanently suspended and its data erased.' },
+      { title: '8. Your Rights & Account Deletion', text: 'You have full control over your account. You can edit your profile, manage blocked accounts, or permanently delete your account and local data anytime by going to Settings → Account Settings → Delete Account Permanently. For privacy inquiries, contact our 24/7 Support Team inside the app.' }
     ] : [
-      { title: '1. 18+ Eligibility & Community Safety', text: 'You must be 18+ to use Maja Live. Violations of community safety standards result in immediate account action.' },
-      { title: '2. Virtual Coins & Diamond Payouts', text: 'Standard Coin rate is 1 Coin = ₹1 INR ($1 = 93 Coins). Global Diamond payout rate is 150 Diamonds = $1.00 (₹93). Minimum withdrawal is 3,000 Diamonds.' },
-      { title: '3. Agency Partner Program', text: 'Recruited hosts qualify at 4,500 Diamonds. Agencies with 4+ qualified hosts can claim commissions starting at 3,500 Diamonds.' }
+      { title: '1. Acceptance of Terms & 18+ Eligibility', text: 'By accessing or using Maja Live, you confirm that you are at least 18 years of age and legally capable of entering into a binding agreement. If you do not agree to these Terms of Service, you must immediately discontinue use of the platform.' },
+      { title: '2. Account Responsibility & Security', text: 'You are solely responsible for maintaining the confidentiality of your login credentials, Owner/Admin access, and all activity occurring under your account. Creating multiple accounts to abuse welcome demo coins, agency targets, or evade bans is strictly prohibited.' },
+      { title: '3. Community Guidelines & Zero-Tolerance Safety', text: 'Maja Live enforces a strict zero-tolerance policy against:\n• Nudity, sexually explicit content, or adult solicitation in public or party rooms.\n• Harassment, hate speech, threats, bullying, or abusive language.\n• Scams, fake gift promises, phishing links, or off-platform financial fraud.\n• Underage streaming or impersonation of other hosts or staff.\nViolations result in immediate room termination, diamond forfeiture, or permanent account bans.' },
+      { title: '4. Virtual Coins & Non-Refundable Purchases', text: 'Virtual Coins purchased on Maja Live (standard rate: 1 Coin = ₹1 INR / $1 = 93 Coins) are licensed digital items for sending virtual gifts, unlocking VIP tiers, and making 1-on-1 calls. All Coin purchases are final and non-refundable except where required by applicable law. Welcome bonus coins are free demo coins for trial use only and do not generate withdrawable cash.' },
+      { title: '5. Creator Diamonds, Payouts & KYC Verification', text: 'Verified Paid Coin gifts earned by hosts convert into withdrawable Diamonds at the platform payout share. Global Diamond conversion rate is 150 Diamonds = $1.00 USD (₹93 INR). The minimum withdrawal threshold is 3,000 Diamonds. Before initiating any payout, hosts must add a valid withdrawal method and complete mandatory KYC identity verification. Payout processing typically takes 1–3 business days depending on your selected bank or wallet.' },
+      { title: '6. Agency Partner Program Rules', text: 'Agency partners earn a 14% commission on qualified hosts who reach at least 4,500 Diamonds. To unlock Agency Wallet claims to Money Transfer, an agency must maintain at least 4 qualified livestreamers and reach a minimum claimable balance of 3,500 Diamonds. Artificial self-gifting or wash-trading voids agency commissions.' },
+      { title: '7. Intellectual Property & User Content', text: 'You retain ownership of the photos, videos, and live broadcasts you create, but grant Maja Live a worldwide, royalty-free license to host, display, and stream your content within the platform. You must not stream copyrighted movies, music, or third-party content without authorization.' },
+      { title: '8. Account Suspension, Termination & Governing Law', text: 'Maja Live reserves the right to suspend, restrict, or permanently terminate accounts that violate these Terms or engage in fraudulent activity. These Terms are governed by applicable laws of India and international digital commerce standards. Continued use of the app after updates constitutes acceptance of the revised Terms.' }
     ];
-    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
+    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 6.6</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
     document.getElementById('fullLegalDocumentScreen').scrollTop = 0;
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.5.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.6.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -3584,7 +3921,6 @@
     document.getElementById('preWishSideBtn').classList.toggle('hidden', mode === 'PARTY');
   }
 
-  // PK CHALLENGE SHEET WITH NAME & ID SEARCH
   function openPkSoloHostsList() {
     document.getElementById('pkReqWaitBox').classList.add('hidden');
     const searchInp = document.getElementById('pkHostSearchInput');
@@ -3804,7 +4140,6 @@
     if (rvEl) rvEl.textContent = state.pkRivalScore.toLocaleString();
   }
 
-  // SINGLE SMALL RED HEART FROM RIGHT SIDE UP TO HALF SCREEN
   function spawnFloatingHeart() {
     const h = document.createElement('div');
     h.className = 'tap-heart-particle';
@@ -3815,7 +4150,6 @@
     setTimeout(() => h.remove(), 1750);
   }
 
-  // VIEWERS GRADUALLY GROW FROM 1 UP TO 25 (NO AUTO HEARTS WITHOUT TAP)
   function startLiveSimulations() {
     stopLiveSimulations();
     liveSimInterval = setInterval(() => {
@@ -3983,7 +4317,6 @@
     ephemeralHideTimeout = setTimeout(() => el.classList.add('hidden'), 4200);
   }
 
-  // PUBLIC LIVE TAP-TAP -> 1 SMALL RED HEART FROM RIGHT SIDE UP TO HALF SCREEN
   function handleLiveTapHeart(e) {
     if (liveDidSwipe) return;
     sessionTapLikes++;
@@ -4541,36 +4874,6 @@
     document.getElementById('agencyCodeInput').value = '';
     saveStateToStorage(); updateProfileUI(); renderAgencyDashboardUI();
     showToast(`✅ ${c} added to your Agency!`);
-  }
-
-  function renderWithdrawalHistory() {
-    const box = document.getElementById('withdrawalHistoryBox');
-    if (!box) return;
-    if (!withdrawalHistory.length) { box.innerHTML = 'No withdrawals submitted yet.'; return; }
-    box.innerHTML = withdrawalHistory.map(w => `<div style="background:var(--card2);padding:7px 9px;border-radius:9px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;"><div><strong style="color:#fff;">💎 ${w.gems.toLocaleString()} Diamonds (${w.money})</strong><div style="font-size:10px;color:var(--muted);">${w.method} • ${w.date}</div></div><span style="background:rgba(251,191,36,0.2);color:var(--gold);padding:2px 7px;border-radius:6px;font-weight:800;">${w.status}</span></div>`).join('');
-  }
-
-  function requestWithdrawal() {
-    syncTotalCoins();
-    const amt = parseInt(document.getElementById('withdrawAmountInput').value, 10);
-    const acc = document.getElementById('bankAccountInput').value.trim();
-    const method = document.getElementById('payoutMethodSelect').value;
-    if (!amt || amt < MIN_WITHDRAW_GEMS) { showToast('⚠️ Minimum withdrawal is 3,000 💎 Diamonds.'); return; }
-    if (amt > state.gems) { showToast(`⚠️ Insufficient balance: 💎 ${state.gems.toLocaleString()} available.`); return; }
-    if (!acc) { showToast('⚠️ Please enter Bank Account / UPI / PayPal details.'); return; }
-
-    state.gems -= amt;
-    withdrawalHistory.unshift({
-      gems: amt, money: formatGemMoney(amt), method,
-      date: new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }),
-      status: '⏳ Pending'
-    });
-    saveStateToStorage(); updateProfileUI();
-    document.getElementById('withdrawModalGems').textContent = state.gems.toLocaleString();
-    document.getElementById('withdrawModalMoney').textContent = formatGemMoney(state.gems);
-    document.getElementById('withdrawAmountInput').value = '';
-    renderWithdrawalHistory();
-    showToast(`✅ Withdrawal of 💎 ${amt.toLocaleString()} submitted!`);
   }
 </script>
 </body>
