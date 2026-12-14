@@ -1233,7 +1233,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN CASH OUT PAGE (FIXED PROGRESSIVE SLABS + AUTO LOCK/UNLOCK) -->
+<!-- FULL-SCREEN CASH OUT PAGE (CLEAN SELECT AMOUNT) -->
 <div id="cashOutScreen" class="full-overlay-screen hidden" style="z-index:152;">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -1258,17 +1258,13 @@
     </div>
 
     <div style="background:var(--card);border-radius:18px;padding:15px;border:1px solid rgba(255,255,255,0.08);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-        <span style="font-size:13.5px;font-weight:800;">Select Cash Out Slab</span>
-        <span style="font-size:10.5px;color:var(--gold);font-weight:700;">Auto Lock / Unlock</span>
-      </div>
-      <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Only exact unlocked slabs can be claimed. Claimed slabs upgrade automatically.</div>
+      <div style="font-size:14px;font-weight:800;margin-bottom:10px;">Select Amount</div>
 
       <div id="mtSlabGridContainer" class="wd-slab-grid"></div>
 
       <div style="background:var(--card2);border-radius:12px;padding:11px 12px;margin-bottom:12px;font-size:12px;display:flex;flex-direction:column;gap:6px;">
         <div style="display:flex;justify-content:space-between;">
-          <span style="color:var(--muted);">Selected Slab:</span>
+          <span style="color:var(--muted);">Selected Amount:</span>
           <strong style="color:var(--gold);" id="wdPreviewSelectedSlab">None</strong>
         </div>
         <div style="display:flex;justify-content:space-between;">
@@ -1280,7 +1276,7 @@
           <strong style="color:var(--cyan);" id="wdPreviewRemaining">💎 0 ($0.00)</strong>
         </div>
       </div>
-      <button id="mtWithdrawSubmitBtn" type="button" class="btn-primary" onclick="requestWithdrawal()">Cash Out Selected Slab</button>
+      <button id="mtWithdrawSubmitBtn" type="button" class="btn-primary" onclick="requestWithdrawal()">Cash Out</button>
     </div>
   </div>
 </div>
@@ -1514,7 +1510,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.8.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.9.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1597,7 +1593,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.8</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.9</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1946,7 +1942,7 @@
   const USD_RATE = 93;
   const DIAMONDS_PER_USD = 150;
   const WITHDRAW_SLABS = [3000, 6000, 9000, 15000, 30000, 60000, 120000, 300000];
-  const MAX_REPEATABLE_SLAB = WITHDRAW_SLABS[WITHDRAW_SLABS.length - 1];
+  const STARTER_SLAB = 3000;
 
   const AGENCY_PER_HOST_TARGET = 4500;
   const AGENCY_MIN_QUALIFIED_HOSTS = 4;
@@ -2245,9 +2241,9 @@
     pkMyScore: 0, pkRivalScore: 0
   };
 
+  // STARTER-ONLY UPGRADE: 3,000 REMOVED AFTER FIRST CLAIM; 6,000 TO 300,000 ALWAYS OPEN
   function getActiveSlabs() {
-    const active = WITHDRAW_SLABS.filter(s => s === MAX_REPEATABLE_SLAB || !claimedSlabs.includes(s));
-    return active.length ? active : [MAX_REPEATABLE_SLAB];
+    return WITHDRAW_SLABS.filter(s => !(s === STARTER_SLAB && claimedSlabs.includes(STARTER_SLAB)));
   }
 
   function syncTotalCoins() {
@@ -3431,7 +3427,7 @@
     let reply = 'Thank you for contacting Maja Live Support. Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' logged.';
     const low = msg.toLowerCase();
     if (low.includes('coin') || low.includes('recharge') || low.includes('bonus')) reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable diamonds (150 💎 = $1.00 = ₹93).';
-    else if (low.includes('withdraw') || low.includes('diamond') || low.includes('money')) reply = 'Cash Out works in fixed progressive slabs starting at 3,000 💎 → 6,000 💎 → 9,000 💎 (150 💎 = $1.00 / ₹93).';
+    else if (low.includes('withdraw') || low.includes('diamond') || low.includes('money')) reply = 'First Cash Out starts at 3,000 💎 ($20). After that, slabs from 6,000 💎 ($40) to 3,00,000 💎 ($2,000) remain open.';
     setTimeout(() => {
       box.innerHTML += `<div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;"><strong style="color:#34d399;">Support Team:</strong> ${reply}</div>`;
       box.scrollTop = box.scrollHeight;
@@ -3614,7 +3610,7 @@
   function selectWithdrawSlab(slab) {
     syncTotalCoins();
     if (state.gems < slab) {
-      showToast(`🔒 Need 💎 ${slab.toLocaleString()} Diamonds to unlock this slab.`);
+      showToast(`🔒 Need 💎 ${slab.toLocaleString()} Diamonds to unlock this amount.`);
       return;
     }
     selectedWithdrawSlab = slab;
@@ -3655,7 +3651,7 @@
       if (statusEl) { statusEl.textContent = `✅ Ready for Cash Out (${nextGoal.toLocaleString()} 💎+)`; statusEl.style.color = '#34d399'; }
       if (remGoalEl) remGoalEl.textContent = 'Target Reached';
     } else {
-      if (statusEl) { statusEl.textContent = `Next Slab Goal (${nextGoal.toLocaleString()} 💎)`; statusEl.style.color = 'var(--gold)'; }
+      if (statusEl) { statusEl.textContent = `Minimum Goal (${nextGoal.toLocaleString()} 💎)`; statusEl.style.color = 'var(--gold)'; }
       if (remGoalEl) remGoalEl.textContent = `${(nextGoal - state.gems).toLocaleString()} 💎 more needed`;
     }
 
@@ -3788,7 +3784,7 @@
     }
     const activeSlabs = getActiveSlabs();
     if (!selectedWithdrawSlab || !activeSlabs.includes(selectedWithdrawSlab)) {
-      showToast(`🔒 Reach 💎 ${activeSlabs[0].toLocaleString()} Diamonds to unlock your next slab.`);
+      showToast(`🔒 Reach 💎 ${activeSlabs[0].toLocaleString()} Diamonds to Cash Out.`);
       return;
     }
     if (state.gems < selectedWithdrawSlab) {
@@ -3798,8 +3794,10 @@
 
     const amt = selectedWithdrawSlab;
     state.gems -= amt;
-    if (amt < MAX_REPEATABLE_SLAB && !claimedSlabs.includes(amt)) {
-      claimedSlabs.push(amt);
+
+    // ONLY REMOVE 3,000 STARTER SLAB AFTER FIRST CLAIM; 6,000+ STAY OPEN FOREVER
+    if (amt === STARTER_SLAB && !claimedSlabs.includes(STARTER_SLAB)) {
+      claimedSlabs.push(STARTER_SLAB);
     }
 
     const remGems = state.gems;
@@ -3917,17 +3915,17 @@
       { title: '2. Account Responsibility & Security', text: 'You are solely responsible for maintaining the confidentiality of your login credentials, Owner/Admin access, and all activity occurring under your account. Creating multiple accounts to abuse welcome demo coins, agency targets, or evade bans is strictly prohibited.' },
       { title: '3. Community Guidelines & Zero-Tolerance Safety', text: 'Maja Live enforces a strict zero-tolerance policy against:\n• Nudity, sexually explicit content, or adult solicitation in public or party rooms.\n• Harassment, hate speech, threats, bullying, or abusive language.\n• Scams, fake gift promises, phishing links, or off-platform financial fraud.\n• Underage streaming or impersonation of other hosts or staff.\nViolations result in immediate room termination, diamond forfeiture, or permanent account bans.' },
       { title: '4. Virtual Coins & Non-Refundable Purchases', text: 'Virtual Coins purchased on Maja Live (standard rate: 1 Coin = ₹1 INR / $1 = 93 Coins) are licensed digital items for sending virtual gifts, unlocking VIP tiers, and making 1-on-1 calls. All Coin purchases are final and non-refundable except where required by applicable law. Welcome bonus coins are free demo coins for trial use only and do not generate withdrawable cash.' },
-      { title: '5. Creator Diamonds, Progressive Slabs & KYC', text: 'Verified Paid Coin gifts earned by hosts convert into withdrawable Diamonds at the platform payout share. Global Diamond conversion rate is 150 Diamonds = $1.00 USD (₹93 INR). Cash Out operates on fixed progressive slabs (3,000 → 6,000 → 9,000 → 15,000 → 30,000 → 60,000 → 1,20,000 → 3,00,000 Diamonds). Before initiating any payout, hosts must add a valid withdrawal method and complete mandatory KYC identity verification. Payout processing typically takes 1–3 business days depending on your selected bank or wallet.' },
+      { title: '5. Creator Diamonds, Cash Out Slabs & KYC', text: 'Verified Paid Coin gifts earned by hosts convert into withdrawable Diamonds at the platform payout share. Global Diamond conversion rate is 150 Diamonds = $1.00 USD (₹93 INR). First-time Cash Out starts at 3,000 Diamonds ($20); after the starter claim, fixed slabs from 6,000 Diamonds ($40) up to 3,00,000 Diamonds ($2,000) remain open. Before initiating any payout, hosts must add a valid withdrawal method and complete mandatory KYC identity verification. Payout processing typically takes 1–3 business days depending on your selected bank or wallet.' },
       { title: '6. Agency Partner Program Rules', text: 'Agency partners earn a 14% commission on qualified hosts who reach at least 4,500 Diamonds. To unlock Agency Wallet claims to Money Transfer, an agency must maintain at least 4 qualified livestreamers and reach a minimum claimable balance of 3,500 Diamonds. Artificial self-gifting or wash-trading voids agency commissions.' },
       { title: '7. Intellectual Property & User Content', text: 'You retain ownership of the photos, videos, and live broadcasts you create, but grant Maja Live a worldwide, royalty-free license to host, display, and stream your content within the platform. You must not stream copyrighted movies, music, or third-party content without authorization.' },
       { title: '8. Account Suspension, Termination & Governing Law', text: 'Maja Live reserves the right to suspend, restrict, or permanently terminate accounts that violate these Terms or engage in fraudulent activity. These Terms are governed by applicable laws of India and international digital commerce standards. Continued use of the app after updates constitutes acceptance of the revised Terms.' }
     ];
-    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 6.8</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
+    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 6.9</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
     document.getElementById('fullLegalDocumentScreen').scrollTop = 0;
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.8.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.9.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
