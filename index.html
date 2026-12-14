@@ -36,16 +36,13 @@
   .legal-sec-title { font-size: 14.5px; font-weight: 800; color: var(--gold); margin-bottom: 8px; }
   .legal-sec-text { font-size: 12.5px; color: #d1d5db; line-height: 1.72; white-space: pre-line; }
 
-  .payout-chart-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 13px 14px; margin-bottom: 10px; }
-  .payout-chart-row.unlocked { border-color: rgba(16,185,129,0.45); background: linear-gradient(135deg, rgba(16,185,129,0.08), var(--card)); }
-  .payout-chart-row.locked { opacity: 0.62; }
-  .payout-money-txt { font-size: 16px; font-weight: 900; color: #fff; }
-  .payout-diamond-pill { background: var(--card2); border: 1px solid rgba(6,182,212,0.38); border-radius: 99px; padding: 4px 10px; font-size: 12px; font-weight: 800; color: var(--cyan); display: inline-flex; align-items: center; gap: 4px; margin-top: 3px; }
-  .payout-claim-btn { padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; flex-shrink: 0; }
-  .payout-claim-btn.ready { background: linear-gradient(135deg, var(--pink), #ff5e62); color: #fff; }
-  .payout-claim-btn.locked { background: var(--card2); color: var(--muted); border: 1px solid rgba(255,255,255,0.1); cursor: not-allowed; }
+  /* CLEAN READ-ONLY PAYOUT CHART ROW */
+  .payout-chart-row { display: flex; align-items: center; justify-content: space-between; background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
+  .payout-money-txt { font-size: 17px; font-weight: 900; color: #fff; min-width: 96px; }
+  .payout-swap-icon { font-size: 16px; color: var(--muted); font-weight: 700; }
+  .payout-diamond-pill { background: var(--card2); border: 1px solid rgba(6,182,212,0.38); border-radius: 99px; padding: 6px 13px; font-size: 13px; font-weight: 800; color: var(--cyan); display: inline-flex; align-items: center; gap: 5px; }
 
-  /* MONEY TRANSFER, FIXED SLAB GRID & KYC CARDS */
+  /* MONEY TRANSFER, FULL-SCREEN CASH OUT SLABS & KYC CARDS */
   .mt-balance-hero { background: linear-gradient(135deg, #1b1635, #12182b 60%, #0f172a); border: 1px solid rgba(6,182,212,0.4); border-radius: 20px; padding: 18px 16px; margin-bottom: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.45); }
   .mt-prog-track { height: 11px; background: rgba(255,255,255,0.1); border-radius: 99px; overflow: hidden; margin: 8px 0 6px; }
   .mt-prog-fill { height: 100%; background: linear-gradient(90deg, var(--cyan), var(--green)); border-radius: 99px; transition: width 0.35s ease; }
@@ -543,8 +540,8 @@
       <div style="font-size:10px;color:var(--muted);margin-top:4px;" id="walletSplitNote">Paid Coins: 0 • Free Demo Coins: 0</div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-      <span style="font-size:13px;font-weight:800;" id="coinStoreCurrencyHeader">Global Coin Packs (₹ INR)</span>
-      <span style="font-size:11px;color:var(--muted);">1 Coin = ₹1 | $1 = 93 Coins</span>
+      <span style="font-size:13px;font-weight:800;" id="coinStoreCurrencyHeader">Global Coin Packs ($ USD)</span>
+      <span style="font-size:11px;color:var(--muted);">$1 = 93 Coins | 1 Coin = ₹1</span>
     </div>
     <div class="tango-grid" id="expandedStoreGrid"></div>
     <div style="background:var(--card);padding:14px;border-radius:16px;margin-top:12px;border:1px solid rgba(255,255,255,0.08);">
@@ -1036,7 +1033,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN AGENCY DASHBOARD (USD $ FIRST, INR ₹ SECOND) -->
+<!-- FULL-SCREEN AGENCY DASHBOARD (DEFAULT USD $) -->
 <div id="agencyModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -1044,8 +1041,8 @@
       <div class="brand-title">Maja Partner Hub</div>
       <div style="display:flex;align-items:center;gap:6px;">
         <div class="curr-switch">
-          <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
-          <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
+          <button type="button" class="curr-opt active" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
+          <button type="button" class="curr-opt" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
         </div>
         <button type="button" class="icon-pill" onclick="document.getElementById('agencyRulesTransparentModal').classList.remove('hidden')">❓ Rules</button>
       </div>
@@ -1056,7 +1053,7 @@
       <div style="background:var(--card);padding:14px;border-radius:16px;text-align:center;border:1px solid rgba(255,255,255,0.08);">
         <div style="font-size:11px;color:var(--muted);">Claimable Agency Wallet</div>
         <div style="font-size:20px;font-weight:900;color:var(--cyan);margin-top:4px;">💎 <span id="agencyEarnGems">0</span></div>
-        <div style="font-size:11px;color:var(--muted);" id="agencyEarnMoney">₹0</div>
+        <div style="font-size:11px;color:var(--muted);" id="agencyEarnMoney">$0.00</div>
       </div>
       <div style="background:var(--card);padding:14px;border-radius:16px;text-align:center;border:1px solid rgba(255,255,255,0.08);">
         <div style="font-size:11px;color:var(--muted);">Qualified Hosts (4,500+ 💎)</div>
@@ -1096,15 +1093,15 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN EARNINGS & STATISTICS (USD $ FIRST, INR ₹ SECOND) -->
+<!-- FULL-SCREEN EARNINGS & STATISTICS (DEFAULT USD $) -->
 <div id="earningsTargetsModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="handleStatsBackNav()">← Back</button>
       <div class="brand-title" id="statsTopTitle">Earnings & Statistics</div>
       <div class="curr-switch">
-        <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
-        <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
+        <button type="button" class="curr-opt active" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
+        <button type="button" class="curr-opt" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
       </div>
     </div>
   </div>
@@ -1112,22 +1109,22 @@
     <div id="liveStatsDateHeader" style="font-size:14px;font-weight:800;">05 December Saturday</div>
     <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">Earnings and stats are calculated based on the (UTC+0) time zone.</div>
     <div class="prof-menu-list" style="margin:0 0 14px;">
-      <div class="prof-menu-item" onclick="openStatDetailPage('Earnings')"><div><div style="font-size:12px;color:var(--muted);">Total Earned Diamonds</div><div style="font-size:15px;font-weight:800;margin-top:3px;">💎 <span id="perfCardGems">0</span> • <span id="perfCardMoney">₹0</span></div></div><span>›</span></div>
+      <div class="prof-menu-item" onclick="openStatDetailPage('Earnings')"><div><div style="font-size:12px;color:var(--muted);">Total Earned Diamonds</div><div style="font-size:15px;font-weight:800;margin-top:3px;">💎 <span id="perfCardGems">0</span> • <span id="perfCardMoney">$0.00</span></div></div><span>›</span></div>
       <div class="prof-menu-item" onclick="openStatDetailPage('Stream Duration')"><div><div style="font-size:12px;color:var(--muted);">Stream Duration</div><div style="font-size:15px;font-weight:800;margin-top:3px;" id="perfCardDuration">🕒 0h 0m</div></div><span>›</span></div>
       <div class="prof-menu-item" onclick="openStatDetailPage('Total Viewers')"><div><div style="font-size:12px;color:var(--muted);">Total Viewers</div><div style="font-size:15px;font-weight:800;margin-top:3px;">👁️ <span id="perfCardViewers">0</span></div></div><span>›</span></div>
       <div class="prof-menu-item" onclick="openStatDetailPage('New Followers')"><div><div style="font-size:12px;color:var(--muted);">New Followers</div><div style="font-size:15px;font-weight:800;margin-top:3px;">👤+ <span id="perfCardFollowers">0</span></div></div><span>›</span></div>
     </div>
     <div style="background:var(--card);padding:14px;border-radius:16px;border:1px solid rgba(255,255,255,0.08);margin-bottom:14px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px;">
-        <span style="font-size:11px;color:var(--cyan);font-weight:700;" id="calcCurrLabel">Currency: ₹ INR (150 💎 = ₹93)</span>
+        <span style="font-size:11px;color:var(--cyan);font-weight:700;" id="calcCurrLabel">Currency: $ USD (150 💎 = $1)</span>
         <span style="font-size:13px;font-weight:800;color:#fff;">Diamond Calculator</span>
       </div>
       <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;">
-        <div class="calc-pill-box"><span class="calc-pill-prefix" id="calcMoneySymbol">₹</span><input id="calcMoneyBox" type="number" class="calc-pill-input" placeholder="0" oninput="calcFromMoneyInput()" /></div>
+        <div class="calc-pill-box"><span class="calc-pill-prefix" id="calcMoneySymbol">$</span><input id="calcMoneyBox" type="number" class="calc-pill-input" placeholder="0" oninput="calcFromMoneyInput()" /></div>
         <span style="font-size:16px;font-weight:800;color:var(--muted);">≈</span>
         <div class="calc-pill-box"><span class="calc-pill-prefix" style="color:var(--cyan);">💎</span><input id="calcGemBox" type="number" class="calc-pill-input" placeholder="0" oninput="calcFromGemInput()" /></div>
       </div>
-      <div style="font-size:11px;color:var(--gold);text-align:center;margin-top:10px;">Global Payout Rate: 150 💎 = $1.00 (₹93) • 3,000 💎 = ₹1,860 ($20)</div>
+      <div style="font-size:11px;color:var(--gold);text-align:center;margin-top:10px;">Global Payout Rate: 150 💎 = $1.00 (₹93) • 3,000 💎 = $20.00 (₹1,860)</div>
     </div>
     <button type="button" class="btn-primary" onclick="openFullPayoutChartScreen()">VIEW PAYOUT CHART</button>
   </div>
@@ -1147,34 +1144,33 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN PAYOUT CHART SCREEN (PROGRESSIVE SLABS + DIRECT CLAIM + USD FIRST) -->
+<!-- FULL-SCREEN PAYOUT CHART SCREEN (CLEAN READ-ONLY RATE LIST, DEFAULT USD $) -->
 <div id="fullPayoutChartScreen" class="full-overlay-screen hidden" style="z-index:160;">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullPayoutChartScreen').classList.add('hidden')">← Payout Chart</button>
       <div class="brand-title">Payout Chart</div>
       <div class="curr-switch">
-        <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
-        <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
+        <button type="button" class="curr-opt active" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
+        <button type="button" class="curr-opt" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
       </div>
     </div>
   </div>
   <div style="padding:14px 14px 30px;max-width:520px;margin:0 auto;width:100%;">
-    <div style="font-size:11px;color:var(--gold);text-align:center;margin-bottom:4px;font-weight:700;">Global Conversion Rate: 150 💎 = $1.00 USD (₹93 INR)</div>
-    <div style="font-size:10.5px;color:var(--muted);text-align:center;margin-bottom:12px;">Tap <strong>Claim</strong> on any unlocked slab to withdraw in Money Transfer.</div>
+    <div style="font-size:11px;color:var(--gold);text-align:center;margin-bottom:12px;font-weight:700;">Global Conversion Rate: 150 💎 = $1.00 USD (₹93 INR)</div>
     <div id="payoutChartRowsContainer"></div>
   </div>
 </div>
 
-<!-- FULL-SCREEN MONEY TRANSFER PAGE (PROGRESSIVE FIXED SLABS, NO MANUAL INPUT, USD FIRST) -->
+<!-- FULL-SCREEN MONEY TRANSFER PAGE (CLEAN LOOK + CASH OUT BUTTON + DEFAULT USD $) -->
 <div id="moneyTransferModal" class="full-overlay-screen hidden" style="z-index:150;">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('moneyTransferModal').classList.add('hidden')">← Back</button>
       <div class="brand-title">🏦 Money Transfer</div>
       <div class="curr-switch">
-        <button type="button" class="curr-opt" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
-        <button type="button" class="curr-opt active" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
+        <button type="button" class="curr-opt active" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
+        <button type="button" class="curr-opt" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
       </div>
     </div>
   </div>
@@ -1187,7 +1183,7 @@
       </div>
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;">
         <div style="font-size:28px;font-weight:900;color:var(--cyan);">💎 <span id="withdrawModalGems">0</span></div>
-        <div style="font-size:22px;font-weight:900;color:#34d399;" id="withdrawModalMoney">₹0</div>
+        <div style="font-size:22px;font-weight:900;color:#34d399;" id="withdrawModalMoney">$0.00</div>
       </div>
       <div style="font-size:11px;color:var(--muted);margin-top:4px;">
         Lifetime Earned: <strong style="color:#fff;">💎 <span id="withdrawModalLifetimeGems">0</span></strong>
@@ -1220,14 +1216,50 @@
       </div>
     </div>
 
-    <button id="addWithdrawMethodBtn" type="button" class="btn-secondary" style="margin-bottom:14px;border:1.5px dashed rgba(255,46,116,0.65);background:rgba(255,46,116,0.1);color:#fff;font-weight:800;" onclick="openWithdrawalMethodListScreen()">
+    <button id="addWithdrawMethodBtn" type="button" class="btn-secondary" style="margin-bottom:12px;border:1.5px dashed rgba(255,46,116,0.65);background:rgba(255,46,116,0.1);color:#fff;font-weight:800;" onclick="openWithdrawalMethodListScreen()">
       + Add Withdrawal Method
     </button>
 
-    <!-- FIXED WITHDRAWAL SLABS (AUTO LOCK/UNLOCK, NO MANUAL TYPING) -->
-    <div style="background:var(--card);border-radius:18px;padding:15px;border:1px solid rgba(255,255,255,0.08);margin-bottom:14px;">
+    <!-- MAIN CASH OUT BUTTON -> OPENS FULL-SCREEN CASH OUT PAGE -->
+    <button type="button" class="btn-primary" style="margin-bottom:14px;padding:15px;font-size:16px;font-weight:900;box-shadow:0 6px 20px rgba(255,46,116,0.4);" onclick="openCashOutScreen()">
+      💸 Cash Out
+    </button>
+
+    <!-- WITHDRAWAL HISTORY -->
+    <div style="background:var(--card);border-radius:18px;padding:15px;border:1px solid rgba(255,255,255,0.08);">
+      <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:10px;">📜 Withdrawal History</div>
+      <div id="withdrawalHistoryBox" style="font-size:11.5px;color:var(--muted);">No withdrawals submitted yet.</div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL-SCREEN CASH OUT PAGE (FIXED PROGRESSIVE SLABS + AUTO LOCK/UNLOCK) -->
+<div id="cashOutScreen" class="full-overlay-screen hidden" style="z-index:152;">
+  <div class="top-header">
+    <div class="brand-row" style="margin:0;">
+      <button type="button" class="icon-pill" onclick="document.getElementById('cashOutScreen').classList.add('hidden')">← Back</button>
+      <div class="brand-title">💸 Cash Out</div>
+      <div class="curr-switch">
+        <button type="button" class="curr-opt active" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
+        <button type="button" class="curr-opt" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
+      </div>
+    </div>
+  </div>
+  <div style="padding:14px 14px 36px;">
+    <div style="background:linear-gradient(135deg,#1b1635,#12182b);border:1px solid rgba(6,182,212,0.35);border-radius:16px;padding:13px 15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:700;">Available Balance</div>
+        <div style="font-size:20px;font-weight:900;color:var(--cyan);margin-top:2px;">💎 <span id="cashOutGemsBal">0</span></div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:11px;color:var(--muted);font-weight:700;">Cash Value</div>
+        <div style="font-size:19px;font-weight:900;color:#34d399;margin-top:2px;" id="cashOutMoneyBal">$0.00</div>
+      </div>
+    </div>
+
+    <div style="background:var(--card);border-radius:18px;padding:15px;border:1px solid rgba(255,255,255,0.08);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-        <span style="font-size:13.5px;font-weight:800;">Select Withdrawal Slab</span>
+        <span style="font-size:13.5px;font-weight:800;">Select Cash Out Slab</span>
         <span style="font-size:10.5px;color:var(--gold);font-weight:700;">Auto Lock / Unlock</span>
       </div>
       <div style="font-size:11px;color:var(--muted);margin-bottom:8px;">Only exact unlocked slabs can be claimed. Claimed slabs upgrade automatically.</div>
@@ -1241,20 +1273,14 @@
         </div>
         <div style="display:flex;justify-content:space-between;">
           <span style="color:var(--muted);">You Will Receive:</span>
-          <strong style="color:#34d399;" id="wdPreviewReceiveMoney">₹0</strong>
+          <strong style="color:#34d399;" id="wdPreviewReceiveMoney">$0.00</strong>
         </div>
         <div style="display:flex;justify-content:space-between;border-top:1px dashed rgba(255,255,255,0.12);padding-top:6px;">
-          <span style="color:var(--muted);">Remaining After Withdraw:</span>
-          <strong style="color:var(--cyan);" id="wdPreviewRemaining">💎 0 (₹0)</strong>
+          <span style="color:var(--muted);">Remaining After Cash Out:</span>
+          <strong style="color:var(--cyan);" id="wdPreviewRemaining">💎 0 ($0.00)</strong>
         </div>
       </div>
-      <button id="mtWithdrawSubmitBtn" type="button" class="btn-primary" onclick="requestWithdrawal()">Withdraw Selected Slab</button>
-    </div>
-
-    <!-- WITHDRAWAL HISTORY -->
-    <div style="background:var(--card);border-radius:18px;padding:15px;border:1px solid rgba(255,255,255,0.08);">
-      <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:10px;">📜 Withdrawal History</div>
-      <div id="withdrawalHistoryBox" style="font-size:11.5px;color:var(--muted);">No withdrawals submitted yet.</div>
+      <button id="mtWithdrawSubmitBtn" type="button" class="btn-primary" onclick="requestWithdrawal()">Cash Out Selected Slab</button>
     </div>
   </div>
 </div>
@@ -1353,13 +1379,13 @@
 <div id="withdrawSuccessModal" class="center-modal hidden" style="z-index:180;">
   <div class="modal-box" style="border-color:var(--green);">
     <div style="font-size:48px;margin-bottom:6px;">✅</div>
-    <h2 style="font-size:19px;font-weight:900;color:#34d399;margin-bottom:4px;">Withdrawal Submitted!</h2>
+    <h2 style="font-size:19px;font-weight:900;color:#34d399;margin-bottom:4px;">Cash Out Submitted!</h2>
     <p style="font-size:11.5px;color:var(--muted);margin-bottom:14px;" id="wdReceiptRef">Ref: #WD-10294</p>
     <div style="background:var(--card2);border-radius:14px;padding:12px;text-align:left;font-size:12.5px;display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-      <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Withdrawn:</span><strong style="color:#fff;" id="wdReceiptAmt">💎 3,000 (₹1,860)</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Cashed Out:</span><strong style="color:#fff;" id="wdReceiptAmt">💎 3,000 ($20.00)</strong></div>
       <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Payout Method:</span><strong style="color:var(--gold);max-width:58%;text-align:right;" id="wdReceiptMethod">India Bank</strong></div>
       <div style="border-top:1px dashed rgba(255,255,255,0.16);padding-top:8px;display:flex;justify-content:space-between;"><span style="color:#cbd5e1;font-weight:700;">Remaining Diamonds:</span><strong style="color:var(--cyan);" id="wdReceiptRemGems">💎 0</strong></div>
-      <div style="display:flex;justify-content:space-between;"><span style="color:#cbd5e1;font-weight:700;">Remaining Money:</span><strong style="color:#34d399;" id="wdReceiptRemMoney">₹0</strong></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:#cbd5e1;font-weight:700;">Remaining Money:</span><strong style="color:#34d399;" id="wdReceiptRemMoney">$0.00</strong></div>
     </div>
     <button type="button" class="btn-primary" onclick="document.getElementById('withdrawSuccessModal').classList.add('hidden')">Done</button>
   </div>
@@ -1488,7 +1514,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.7.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.8.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1571,7 +1597,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.7</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.8</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1963,7 +1989,7 @@
     }
   }
 
-  let globalCurrency = 'INR';
+  let globalCurrency = 'USD';
   let preLiveCallEnabled = false;
   let preLiveCallRate = 100;
   let sessionTapLikes = 0;
@@ -2361,31 +2387,16 @@
     document.getElementById('fullPayoutChartScreen').classList.remove('hidden');
   }
 
-  // PAYOUT CHART SYNCED WITH PROGRESSIVE SLABS + DIRECT CLAIM TO MONEY TRANSFER
+  // CLEAN READ-ONLY PAYOUT CHART (RATE LIST ONLY — NO LOCKS, NO CLAIM BUTTONS)
   function renderPayoutChartRows() {
     const box = document.getElementById('payoutChartRowsContainer');
     if (!box) return;
-    syncTotalCoins();
-    const activeSlabs = getActiveSlabs();
-    box.innerHTML = activeSlabs.map(d => {
-      const unlocked = state.gems >= d;
-      return `
-        <div class="payout-chart-row ${unlocked ? 'unlocked' : 'locked'}">
-          <div>
-            <div class="payout-money-txt">${formatGemMoney(d)}</div>
-            <span class="payout-diamond-pill">💎 ${d.toLocaleString()}</span>
-          </div>
-          ${unlocked
-            ? `<button type="button" class="payout-claim-btn ready" onclick="claimSlabFromPayoutChart(${d})">Claim ›</button>`
-            : `<button type="button" class="payout-claim-btn locked" onclick="showToast('🔒 Need 💎 ${d.toLocaleString()} Diamonds to unlock this slab.')">🔒 Locked</button>`}
-        </div>`;
-    }).join('');
-  }
-
-  function claimSlabFromPayoutChart(slab) {
-    document.getElementById('fullPayoutChartScreen').classList.add('hidden');
-    document.getElementById('earningsTargetsModal').classList.add('hidden');
-    openMoneyTransferModal(slab);
+    box.innerHTML = WITHDRAW_SLABS.map(d => `
+      <div class="payout-chart-row">
+        <span class="payout-money-txt">${formatGemMoney(d)}</span>
+        <span class="payout-swap-icon">⇄</span>
+        <span class="payout-diamond-pill">💎 ${d.toLocaleString()}</span>
+      </div>`).join('');
   }
 
   setTimeout(() => {
@@ -2404,11 +2415,8 @@
   renderMyMoments();
   renderInboxThreads();
   renderFamiliesList();
-  renderExpandedCoinPacks();
-  renderPayoutChartRows();
   render13TiersCatalog();
-  updateProfileUI();
-  renderAgencyDashboardUI();
+  setGlobalCurrency('USD');
 
   // SWIPE TO CLEAR SCREEN (RIGHT SWIPE = CLEAN MODE, LEFT SWIPE = SHOW UI)
   const liveScreenEl = document.getElementById('liveRoomScreen');
@@ -3423,7 +3431,7 @@
     let reply = 'Thank you for contacting Maja Live Support. Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' logged.';
     const low = msg.toLowerCase();
     if (low.includes('coin') || low.includes('recharge') || low.includes('bonus')) reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable diamonds (150 💎 = $1.00 = ₹93).';
-    else if (low.includes('withdraw') || low.includes('diamond') || low.includes('money')) reply = 'Withdrawals work in fixed progressive slabs starting at 3,000 💎 → 6,000 💎 → 9,000 💎 (150 💎 = $1.00 / ₹93).';
+    else if (low.includes('withdraw') || low.includes('diamond') || low.includes('money')) reply = 'Cash Out works in fixed progressive slabs starting at 3,000 💎 → 6,000 💎 → 9,000 💎 (150 💎 = $1.00 / ₹93).';
     setTimeout(() => {
       box.innerHTML += `<div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;"><strong style="color:#34d399;">Support Team:</strong> ${reply}</div>`;
       box.scrollTop = box.scrollHeight;
@@ -3587,18 +3595,20 @@
     document.getElementById('calcMoneyBox').value = globalCurrency === 'INR' ? Math.round(usdVal * USD_RATE) : usdVal.toFixed(2);
   }
 
-  // ==================== FULL-SCREEN MONEY TRANSFER + PROGRESSIVE SLABS + KYC ====================
-  function openMoneyTransferModal(preselectSlab = null) {
-    syncTotalCoins();
-    const activeSlabs = getActiveSlabs();
-    if (preselectSlab && activeSlabs.includes(preselectSlab) && state.gems >= preselectSlab) {
-      selectedWithdrawSlab = preselectSlab;
-    } else if (!selectedWithdrawSlab || !activeSlabs.includes(selectedWithdrawSlab) || state.gems < selectedWithdrawSlab) {
-      const firstUnlocked = activeSlabs.find(s => state.gems >= s);
-      selectedWithdrawSlab = firstUnlocked || null;
-    }
+  // ==================== FULL-SCREEN MONEY TRANSFER + CASH OUT + KYC ====================
+  function openMoneyTransferModal() {
     refreshMoneyTransferUI();
     document.getElementById('moneyTransferModal').classList.remove('hidden');
+  }
+
+  function openCashOutScreen() {
+    syncTotalCoins();
+    const activeSlabs = getActiveSlabs();
+    if (!selectedWithdrawSlab || !activeSlabs.includes(selectedWithdrawSlab) || state.gems < selectedWithdrawSlab) {
+      selectedWithdrawSlab = activeSlabs.find(s => state.gems >= s) || null;
+    }
+    refreshMoneyTransferUI();
+    document.getElementById('cashOutScreen').classList.remove('hidden');
   }
 
   function selectWithdrawSlab(slab) {
@@ -3627,6 +3637,11 @@
     if (moneyEl) moneyEl.textContent = formatGemMoney(state.gems);
     if (ltEl) ltEl.textContent = state.lifetimeGems.toLocaleString();
 
+    const coGems = document.getElementById('cashOutGemsBal');
+    const coMoney = document.getElementById('cashOutMoneyBal');
+    if (coGems) coGems.textContent = state.gems.toLocaleString();
+    if (coMoney) coMoney.textContent = formatGemMoney(state.gems);
+
     const pct = Math.min(100, Math.round((state.gems / nextGoal) * 100));
     const bar = document.getElementById('mtGoalProgressBar');
     const pctEl = document.getElementById('mtGoalPctLabel');
@@ -3637,8 +3652,8 @@
     if (pctEl) pctEl.textContent = pct + '%';
     if (maxLbl) maxLbl.textContent = `${nextGoal.toLocaleString()} 💎`;
     if (state.gems >= nextGoal) {
-      if (statusEl) { statusEl.textContent = `✅ Slab Unlocked (${nextGoal.toLocaleString()} 💎+)`; statusEl.style.color = '#34d399'; }
-      if (remGoalEl) remGoalEl.textContent = 'Ready to Claim';
+      if (statusEl) { statusEl.textContent = `✅ Ready for Cash Out (${nextGoal.toLocaleString()} 💎+)`; statusEl.style.color = '#34d399'; }
+      if (remGoalEl) remGoalEl.textContent = 'Target Reached';
     } else {
       if (statusEl) { statusEl.textContent = `Next Slab Goal (${nextGoal.toLocaleString()} 💎)`; statusEl.style.color = 'var(--gold)'; }
       if (remGoalEl) remGoalEl.textContent = `${(nextGoal - state.gems).toLocaleString()} 💎 more needed`;
@@ -3685,16 +3700,15 @@
       if (selEl) selEl.textContent = `💎 ${selectedWithdrawSlab.toLocaleString()}`;
       if (recvEl) recvEl.textContent = formatGemMoney(selectedWithdrawSlab);
       if (remEl) { remEl.textContent = `💎 ${remGems.toLocaleString()} (${formatGemMoney(remGems)})`; remEl.style.color = 'var(--cyan)'; }
-      if (submitBtn) submitBtn.textContent = `Withdraw 💎 ${selectedWithdrawSlab.toLocaleString()} (${formatGemMoney(selectedWithdrawSlab)})`;
+      if (submitBtn) submitBtn.textContent = `Cash Out 💎 ${selectedWithdrawSlab.toLocaleString()} (${formatGemMoney(selectedWithdrawSlab)})`;
     } else {
       if (selEl) selEl.textContent = 'Locked';
       if (recvEl) recvEl.textContent = formatGemMoney(0);
       if (remEl) { remEl.textContent = `💎 ${state.gems.toLocaleString()} (${formatGemMoney(state.gems)})`; remEl.style.color = 'var(--muted)'; }
-      if (submitBtn) submitBtn.textContent = `🔒 Need ${nextGoal.toLocaleString()} 💎 to Withdraw`;
+      if (submitBtn) submitBtn.textContent = `🔒 Need ${nextGoal.toLocaleString()} 💎 to Cash Out`;
     }
 
     renderWithdrawalHistory();
-    renderPayoutChartRows();
   }
 
   function openWithdrawalMethodListScreen() {
@@ -3805,6 +3819,7 @@
     saveStateToStorage();
     updateProfileUI();
     refreshMoneyTransferUI();
+    document.getElementById('cashOutScreen').classList.add('hidden');
 
     document.getElementById('wdReceiptRef').textContent = `Reference: ${refId}`;
     document.getElementById('wdReceiptAmt').textContent = `💎 ${amt.toLocaleString()} (${withdrawnMoney})`;
@@ -3902,17 +3917,17 @@
       { title: '2. Account Responsibility & Security', text: 'You are solely responsible for maintaining the confidentiality of your login credentials, Owner/Admin access, and all activity occurring under your account. Creating multiple accounts to abuse welcome demo coins, agency targets, or evade bans is strictly prohibited.' },
       { title: '3. Community Guidelines & Zero-Tolerance Safety', text: 'Maja Live enforces a strict zero-tolerance policy against:\n• Nudity, sexually explicit content, or adult solicitation in public or party rooms.\n• Harassment, hate speech, threats, bullying, or abusive language.\n• Scams, fake gift promises, phishing links, or off-platform financial fraud.\n• Underage streaming or impersonation of other hosts or staff.\nViolations result in immediate room termination, diamond forfeiture, or permanent account bans.' },
       { title: '4. Virtual Coins & Non-Refundable Purchases', text: 'Virtual Coins purchased on Maja Live (standard rate: 1 Coin = ₹1 INR / $1 = 93 Coins) are licensed digital items for sending virtual gifts, unlocking VIP tiers, and making 1-on-1 calls. All Coin purchases are final and non-refundable except where required by applicable law. Welcome bonus coins are free demo coins for trial use only and do not generate withdrawable cash.' },
-      { title: '5. Creator Diamonds, Progressive Slabs & KYC', text: 'Verified Paid Coin gifts earned by hosts convert into withdrawable Diamonds at the platform payout share. Global Diamond conversion rate is 150 Diamonds = $1.00 USD (₹93 INR). Withdrawals operate on fixed progressive slabs (3,000 → 6,000 → 9,000 → 15,000 → 30,000 → 60,000 → 1,20,000 → 3,00,000 Diamonds). Before initiating any payout, hosts must add a valid withdrawal method and complete mandatory KYC identity verification. Payout processing typically takes 1–3 business days depending on your selected bank or wallet.' },
+      { title: '5. Creator Diamonds, Progressive Slabs & KYC', text: 'Verified Paid Coin gifts earned by hosts convert into withdrawable Diamonds at the platform payout share. Global Diamond conversion rate is 150 Diamonds = $1.00 USD (₹93 INR). Cash Out operates on fixed progressive slabs (3,000 → 6,000 → 9,000 → 15,000 → 30,000 → 60,000 → 1,20,000 → 3,00,000 Diamonds). Before initiating any payout, hosts must add a valid withdrawal method and complete mandatory KYC identity verification. Payout processing typically takes 1–3 business days depending on your selected bank or wallet.' },
       { title: '6. Agency Partner Program Rules', text: 'Agency partners earn a 14% commission on qualified hosts who reach at least 4,500 Diamonds. To unlock Agency Wallet claims to Money Transfer, an agency must maintain at least 4 qualified livestreamers and reach a minimum claimable balance of 3,500 Diamonds. Artificial self-gifting or wash-trading voids agency commissions.' },
       { title: '7. Intellectual Property & User Content', text: 'You retain ownership of the photos, videos, and live broadcasts you create, but grant Maja Live a worldwide, royalty-free license to host, display, and stream your content within the platform. You must not stream copyrighted movies, music, or third-party content without authorization.' },
       { title: '8. Account Suspension, Termination & Governing Law', text: 'Maja Live reserves the right to suspend, restrict, or permanently terminate accounts that violate these Terms or engage in fraudulent activity. These Terms are governed by applicable laws of India and international digital commerce standards. Continued use of the app after updates constitutes acceptance of the revised Terms.' }
     ];
-    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 6.7</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
+    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 6.8</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
     document.getElementById('fullLegalDocumentScreen').scrollTop = 0;
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.7.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.8.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
