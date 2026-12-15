@@ -204,6 +204,13 @@
   .beauty-item.active .beauty-circle { border-color: var(--pink); background: rgba(255,46,116,0.2); }
 
   #liveRoomScreen { position: fixed; inset: 0; background: radial-gradient(circle at top, #1b152c, #090a0f 75%); z-index: 80; overflow: hidden; }
+  #liveRoomScreen.screen-shake { animation: screenShakeAnim 0.45s cubic-bezier(.36,.07,.19,.97) both; }
+  @keyframes screenShakeAnim {
+    10%, 90% { transform: translate3d(-2px, 0, 0); }
+    20%, 80% { transform: translate3d(3px, -2px, 0); }
+    30%, 50%, 70% { transform: translate3d(-4px, 2px, 0); }
+    40%, 60% { transform: translate3d(4px, 0, 0); }
+  }
   #soloCameraVideo { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 1; }
   .live-gradient-top { position: fixed; top: 0; left: 0; right: 0; height: 145px; background: linear-gradient(to bottom, rgba(0,0,0,0.74), transparent); z-index: 2; pointer-events: none; transition: opacity 0.25s ease; }
   .live-gradient-bottom { position: fixed; bottom: 0; left: 0; right: 0; height: 220px; background: linear-gradient(to top, rgba(0,0,0,0.82), transparent); z-index: 2; pointer-events: none; transition: opacity 0.25s ease; }
@@ -351,22 +358,58 @@
   .entry-royal { background: linear-gradient(90deg, #a855f7, #fbbf24, #ff2e74); color: #000; font-size: 14px; padding: 13px; border: 2px solid #fff; }
   @keyframes slideBanner { 0% { transform: translateX(110%); opacity: 0; } 15% { transform: translateX(0); opacity: 1; } 85% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-110%); opacity: 0; } }
 
-  /* PRO BIG-APP GIFT ANIMATIONS */
-  #giftAnimStage { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
-  .gift-stage-glow { position: fixed; inset: 0; background: radial-gradient(circle at center, rgba(251,191,36,0.32), rgba(255,46,116,0.18) 45%, transparent 75%); animation: giftGlowPulse 1.4s ease-in-out infinite; }
-  @keyframes giftGlowPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
-  .gift-banner-slide { position: fixed; top: 138px; left: 12px; right: 12px; background: linear-gradient(90deg, rgba(255,46,116,0.95), rgba(124,58,237,0.95), rgba(251,191,36,0.95)); color: #fff; font-weight: 900; font-size: 13px; padding: 10px 14px; border-radius: 16px; text-align: center; border: 1.5px solid rgba(255,255,255,0.6); box-shadow: 0 10px 28px rgba(0,0,0,0.65); animation: slideBanner 3.6s ease forwards; }
-  .vip-banner { position: fixed; top: 138px; left: 12px; right: 12px; background: linear-gradient(90deg, rgba(251,191,36,0.96), rgba(255,46,116,0.96)); color: #000; font-weight: 900; font-size: 13px; padding: 10px 14px; border-radius: 16px; text-align: center; border: 2px solid #fff; box-shadow: 0 10px 30px rgba(255,46,116,0.6); }
-  .center-luxury-anim { position: fixed; top: 43%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 52; }
-  .center-luxury-icon { font-size: 112px; animation: popLuxury 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); filter: drop-shadow(0 0 28px rgba(251,191,36,0.9)); }
-  @keyframes popLuxury { 0% { transform: scale(0.2) rotate(-12deg); opacity: 0; } 65% { transform: scale(1.2) rotate(5deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
-  .floating-particle { position: fixed; bottom: 80px; font-size: 32px; animation: floatUp 2.4s ease-out forwards; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
-  @keyframes floatUp { 0% { transform: translateY(0) scale(0.7); opacity: 1; } 100% { transform: translateY(-420px) scale(1.25); opacity: 0; } }
+  /* BIG-APP 3D GIFT CANVAS + COMBO BANNER + SHOCKWAVE ENGINE */
+  #giftFxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 51; }
+  #giftAnimStage { position: fixed; inset: 0; pointer-events: none; z-index: 52; overflow: hidden; perspective: 900px; }
+  #giftComboStage { position: fixed; bottom: 245px; left: 12px; z-index: 53; pointer-events: none; display: flex; flex-direction: column; gap: 8px; }
+  .gift-combo-card {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: linear-gradient(90deg, rgba(255,46,116,0.92), rgba(124,58,237,0.88), rgba(15,17,26,0.4));
+    border: 1.5px solid rgba(251,191,36,0.75); border-radius: 99px;
+    padding: 5px 14px 5px 6px; box-shadow: 0 6px 20px rgba(255,46,116,0.5);
+    animation: comboSlideIn 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  }
+  @keyframes comboSlideIn { from { transform: translateX(-110%) scale(0.85); opacity: 0; } to { transform: translateX(0) scale(1); opacity: 1; } }
+  .gift-combo-x { font-size: 20px; font-weight: 900; font-style: italic; color: #fde047; text-shadow: 0 2px 6px rgba(0,0,0,0.9), 0 0 10px rgba(251,191,36,0.85); animation: comboPop 0.25s ease; }
+  @keyframes comboPop { 0% { transform: scale(1.65); } 100% { transform: scale(1); } }
 
+  .gift-stage-glow { position: fixed; inset: 0; background: radial-gradient(circle at center, rgba(251,191,36,0.38), rgba(255,46,116,0.22) 45%, rgba(0,0,0,0.35) 85%); animation: giftGlowPulse 1.2s ease-in-out infinite; }
+  @keyframes giftGlowPulse { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
+  .gift-shockwave { position: fixed; top: 44%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 4px solid rgba(251,191,36,0.95); box-shadow: 0 0 30px rgba(255,46,116,0.9), inset 0 0 20px rgba(251,191,36,0.8); animation: shockwaveExpand 1.3s ease-out infinite; }
+  @keyframes shockwaveExpand { 0% { transform: scale(0.5); opacity: 1; } 100% { transform: scale(6.5); opacity: 0; } }
+  .gift-3d-stage { position: fixed; top: 43%; left: 50%; transform: translate(-50%, -50%); text-align: center; transform-style: preserve-3d; }
+  .gift-3d-hero { font-size: 132px; display: inline-block; filter: drop-shadow(0 18px 28px rgba(0,0,0,0.85)) drop-shadow(0 0 32px rgba(251,191,36,0.95)); animation: fly3dStage 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+  @keyframes fly3dStage {
+    0% { transform: translateZ(-500px) translateX(-180px) rotateY(-38deg) scale(0.25); opacity: 0; }
+    22% { transform: translateZ(70px) translateX(0) rotateY(14deg) scale(1.18); opacity: 1; }
+    50% { transform: translateZ(40px) translateX(0) rotateY(-10deg) scale(1.06); opacity: 1; }
+    82% { transform: translateZ(80px) translateX(0) rotateY(8deg) scale(1.12); opacity: 1; }
+    100% { transform: translateZ(260px) translateX(180px) rotateY(32deg) scale(0.5); opacity: 0; }
+  }
+  .vip-banner { position: fixed; top: 138px; left: 12px; right: 12px; background: linear-gradient(90deg, rgba(251,191,36,0.96), rgba(255,46,116,0.96)); color: #000; font-weight: 900; font-size: 13px; padding: 10px 14px; border-radius: 16px; text-align: center; border: 2px solid #fff; box-shadow: 0 10px 30px rgba(255,46,116,0.6); }
+
+  /* COMPACT 4-COLUMN REAL-APP GIFT DRAWER */
   .bottom-sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 18px 16px 24px; z-index: 150; border-top: 1px solid rgba(255,255,255,0.14); max-height: 74vh; overflow-y: auto; }
-  .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0; }
-  .store-card { background: var(--card2); border-radius: 14px; padding: 10px 6px; text-align: center; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease; }
-  .store-card:active { transform: scale(0.95); border-color: var(--pink); background: rgba(255,46,116,0.16); }
+  .gift-drawer-pro {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    background: rgba(16, 18, 28, 0.96); backdrop-filter: blur(16px);
+    border-top-left-radius: 22px; border-top-right-radius: 22px;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    display: flex; flex-direction: column; height: 47vh; max-height: 390px; min-height: 300px;
+    box-shadow: 0 -10px 35px rgba(0,0,0,0.75);
+  }
+  .gift-drawer-header { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 6px; border-bottom: 1px solid rgba(255,255,255,0.07); gap: 6px; flex-shrink: 0; }
+  .gift-cat-tabs { display: flex; gap: 6px; overflow-x: auto; flex: 1; }
+  .gift-cat-btn { padding: 5px 11px; border-radius: 99px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+  .gift-cat-btn.active { background: rgba(255,46,116,0.22); color: #fff; border: 1px solid var(--pink); }
+  .gift-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 10px 10px 12px; overflow-y: auto; flex: 1; align-content: start; }
+  .gift-tile-4 { background: rgba(255,255,255,0.04); border: 1.5px solid transparent; border-radius: 13px; padding: 8px 4px; text-align: center; cursor: pointer; transition: all 0.15s ease; }
+  .gift-tile-4.selected { border-color: var(--pink); background: rgba(255,46,116,0.18); box-shadow: 0 0 12px rgba(255,46,116,0.35); transform: scale(1.03); }
+  .gift-footer-bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px 12px; background: #0e1018; border-top: 1px solid rgba(255,255,255,0.09); flex-shrink: 0; gap: 8px; }
+  .gift-bal-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--card2); border: 1px solid rgba(251,191,36,0.35); padding: 7px 11px; border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--gold); cursor: pointer; }
+  .gift-send-wrap { display: inline-flex; align-items: center; background: linear-gradient(135deg, var(--pink), #ff5e62); border-radius: 99px; padding: 2px; box-shadow: 0 4px 14px rgba(255,46,116,0.45); }
+  .gift-qty-select { background: rgba(0,0,0,0.35); color: #fff; font-size: 12px; font-weight: 800; padding: 6px 8px; border-radius: 99px; cursor: pointer; }
+  .gift-send-btn { background: transparent; color: #fff; font-size: 13px; font-weight: 900; padding: 6px 16px; cursor: pointer; }
 
   .half-invite-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 155; display: flex; align-items: flex-end; }
   .half-invite-sheet { width: 100%; max-height: 60vh; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; border-top: 1px solid rgba(255,255,255,0.16); padding: 14px 16px 22px; overflow-y: auto; animation: slideUpSheet 0.22s ease-out; }
@@ -526,7 +569,7 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN COIN STORE (USD $ | INR ₹ TOGGLE, NO CUSTOM BOX, NO DEMO TEXT) -->
+<!-- FULL-SCREEN COIN STORE (USD $ | INR ₹ TOGGLE, 110+ PACKS, NO CUSTOM BOX) -->
 <div id="coinStoreModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
@@ -1514,7 +1557,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v7.0.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v7.1.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1597,7 +1640,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v7.0</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v7.1</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1655,7 +1698,7 @@
   </div>
 </div>
 
-<!-- 11. LIVE ROOM (WITH SWIPE TO CLEAR SCREEN) -->
+<!-- 11. LIVE ROOM (WITH SWIPE TO CLEAR SCREEN + 3D GIFT CANVAS + COMBO STAGE) -->
 <div id="liveRoomScreen" class="hidden" onclick="closeHostCtrlMenu();closeSafetyMenu();handleLiveTapHeart(event);">
   <video id="soloCameraVideo" autoplay loop muted playsinline></video>
   <div id="soloCamOffState" class="hidden">
@@ -1781,7 +1824,9 @@
 
   <div id="ephemeralLiveToast" class="ephemeral-toast-pill hidden" onclick="event.stopPropagation();onEphemeralToastClick();"></div>
   <div id="entryBannerStage"></div>
+  <canvas id="giftFxCanvas"></canvas>
   <div id="giftAnimStage"></div>
+  <div id="giftComboStage"></div>
   <div id="liveChatArea" class="live-chat-area" onclick="event.stopPropagation()"></div>
 
   <div id="hostCtrlMenu" class="host-ctrl-menu hidden" onclick="event.stopPropagation()">
@@ -1917,19 +1962,36 @@
   </div>
 </div>
 
-<!-- 12. GIFT STORE SHEET (CLEAN HEADER, 24+ GIFTS) -->
-<div id="giftStoreSheet" class="bottom-sheet hidden">
-  <div style="display:flex;justify-content:space-between;align-items:center;">
-    <div>
-      <h3 style="font-size:16px;font-weight:800;" id="giftSheetTitle">🎁 Send Live Gift</h3>
-      <p style="font-size:12px;color:var(--gold);font-weight:800;margin-top:2px;" id="giftSheetSub">Balance: 🪙 0 Coins</p>
+<!-- 12. COMPACT 4-COLUMN REAL-APP GIFT DRAWER -->
+<div id="giftStoreSheet" class="gift-drawer-pro hidden" onclick="event.stopPropagation()">
+  <div class="gift-drawer-header">
+    <div id="giftCatTabsRow" class="gift-cat-tabs">
+      <button type="button" class="gift-cat-btn active" data-gcat="POPULAR" onclick="switchGiftCategory('POPULAR', this)">🔥 Popular</button>
+      <button type="button" class="gift-cat-btn" data-gcat="LUXURY" onclick="switchGiftCategory('LUXURY', this)">💎 Luxury</button>
+      <button type="button" class="gift-cat-btn" data-gcat="VIP" onclick="switchGiftCategory('VIP', this)">👑 VIP</button>
+      <button type="button" class="gift-cat-btn" data-gcat="PARTY" onclick="switchGiftCategory('PARTY', this)">🎉 Party</button>
     </div>
-    <div style="display:flex;gap:6px;">
-      <button type="button" class="icon-pill" style="background:var(--pink);" onclick="closeGiftStore();openCoinStoreModal();">+ Recharge</button>
-      <button type="button" class="icon-pill" onclick="closeGiftStore()">✕</button>
+    <div id="giftPickerTitleBar" class="hidden" style="font-size:13px;font-weight:800;color:var(--gold);flex:1;">Select Gift</div>
+    <button type="button" class="icon-pill" style="padding:4px 9px;" onclick="closeGiftStore()">✕</button>
+  </div>
+
+  <div id="giftStoreGrid" class="gift-grid-4"></div>
+
+  <div id="giftDrawerFooter" class="gift-footer-bar">
+    <button type="button" class="gift-bal-btn" onclick="closeGiftStore();openCoinStoreModal();">
+      <span>🪙 <span id="giftFooterCoins">0</span></span>
+      <span style="color:var(--pink);font-weight:900;">Recharge ›</span>
+    </button>
+    <div class="gift-send-wrap">
+      <select id="giftQtySelect" class="gift-qty-select">
+        <option value="1">x1</option>
+        <option value="10">x10</option>
+        <option value="66">x66</option>
+        <option value="99">x99</option>
+      </select>
+      <button id="giftSendActionBtn" type="button" class="gift-send-btn" onclick="sendSelectedGift()">Send</button>
     </div>
   </div>
-  <div id="giftStoreGrid" class="store-grid"></div>
 </div>
 
 <!-- BOTTOM NAV -->
@@ -1966,7 +2028,7 @@
     'https://assets.mixkit.co/videos/preview/mixkit-girl-smiling-and-waving-at-the-camera-42902-large.mp4'
   ];
 
-  // WEB AUDIO API GIFTING SOUND EFFECTS
+  // UPGRADED LAYERED GIFTING SOUND ENGINE (WEB AUDIO API)
   let giftAudioCtx = null;
   function playGiftSound(tier) {
     try {
@@ -1987,20 +2049,87 @@
         osc.connect(gain);
         gain.connect(giftAudioCtx.destination);
         osc.start(now + start);
-        osc.stop(now + start + dur + 0.03);
+        osc.stop(now + start + dur + 0.04);
       };
 
       if (tier === 1) {
-        playTone(660, 0, 0.14, 'sine', 0.14);
-        playTone(990, 0.08, 0.22, 'triangle', 0.15);
+        playTone(720, 0, 0.12, 'sine', 0.15);
+        playTone(1080, 0.07, 0.2, 'triangle', 0.16);
       } else if (tier === 2) {
-        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, i * 0.07, 0.28, 'triangle', 0.16));
+        playTone(220, 0, 0.28, 'sine', 0.14);
+        [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => playTone(f, i * 0.06, 0.28, 'triangle', 0.16));
       } else {
-        [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => playTone(f, i * 0.08, 0.42, 'triangle', 0.18));
-        playTone(261.63, 0, 0.55, 'sine', 0.14);
-        playTone(1046.5, 0.48, 0.65, 'sine', 0.16);
+        // Bass drop + Royal Fanfare
+        playTone(110, 0, 0.65, 'sine', 0.22);
+        playTone(164.81, 0.12, 0.55, 'triangle', 0.16);
+        [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98, 2093].forEach((f, i) => playTone(f, i * 0.075, 0.45, 'triangle', 0.17));
+        playTone(1046.5, 0.55, 0.75, 'sine', 0.18);
       }
     } catch (e) {}
+  }
+
+  // FULL-SCREEN HTML5 CANVAS FIREWORKS & SPARKLE ENGINE
+  let fxParticles = [];
+  let fxAnimFrameId = null;
+  function launchGiftCanvasFx(tier) {
+    const canvas = document.getElementById('giftFxCanvas');
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const ctx = canvas.getContext('2d');
+    const colors = tier === 3
+      ? ['#fbbf24', '#ff2e74', '#a855f7', '#38bdf8', '#fde047', '#ffffff']
+      : (tier === 2 ? ['#fbbf24', '#ff2e74', '#38bdf8', '#ffffff'] : ['#ff2e74', '#fbbf24', '#f472b6']);
+
+    const burstCount = tier === 3 ? 5 : (tier === 2 ? 3 : 1);
+    const perBurst = tier === 3 ? 42 : (tier === 2 ? 28 : 18);
+
+    for (let b = 0; b < burstCount; b++) {
+      const cx = canvas.width * (0.2 + Math.random() * 0.6);
+      const cy = canvas.height * (0.22 + Math.random() * 0.36);
+      for (let i = 0; i < perBurst; i++) {
+        const angle = (Math.PI * 2 * i) / perBurst + (Math.random() * 0.25);
+        const speed = (tier === 3 ? 3.5 : 2.4) + Math.random() * 5.2;
+        fxParticles.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.2,
+          size: 2.2 + Math.random() * 3.8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          decay: 0.012 + Math.random() * 0.014
+        });
+      }
+    }
+
+    if (fxAnimFrameId) cancelAnimationFrame(fxAnimFrameId);
+    const renderLoop = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = fxParticles.length - 1; i >= 0; i--) {
+        const p = fxParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.08;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) { fxParticles.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+      if (fxParticles.length > 0) {
+        fxAnimFrameId = requestAnimationFrame(renderLoop);
+      } else {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        fxAnimFrameId = null;
+      }
+    };
+    renderLoop();
   }
 
   // CUSTOM DARK-MODE BOTTOM TOAST
@@ -2062,6 +2191,10 @@
   let liveSwipeStartX = 0;
   let liveSwipeStartY = 0;
   let liveDidSwipe = false;
+
+  let activeGiftCategory = 'POPULAR';
+  let selectedGiftId = 'rose';
+  let comboHideTimer = null;
 
   let beautyTabMode = 'beauty';
   let selectedBeautyControl = 'Buffing';
@@ -2184,32 +2317,36 @@
     return `<span class="svg-inline-badge" title="${tierObj.name}"><svg width="64" height="20" viewBox="0 0 80 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${tierObj.c1}"/><stop offset="55%" stop-color="${tierObj.c2}"/><stop offset="100%" stop-color="${tierObj.c3}"/></linearGradient></defs>${wingPath}<rect x="11" y="3.5" width="58" height="17" rx="8.5" fill="#121420" stroke="url(#${gid})" stroke-width="1.7"/><text x="40" y="15" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900" font-family="sans-serif">${iconMark} Lv.${levelNum}</text></svg></span>`;
   }
 
-  // 24 GIFTS STARTING FROM 10 COINS (REAL BIG-APP CATALOG)
+  // 24 CATEGORIZED GIFTS STARTING FROM 10 COINS (POPULAR / LUXURY / VIP / PARTY)
   const GIFTS = [
-    { id: 'rose', icon: '🌹', name: 'Rose', coins: 10, tier: 1 },
-    { id: 'coffee', icon: '☕', name: 'Coffee', coins: 20, tier: 1 },
-    { id: 'lollipop', icon: '🍭', name: 'Lollipop', coins: 30, tier: 1 },
-    { id: 'heart', icon: '❤️', name: 'Love Heart', coins: 50, tier: 1 },
-    { id: 'kiss', icon: '💋', name: 'Sweet Kiss', coins: 80, tier: 1 },
-    { id: 'bouquet', icon: '💐', name: 'Bouquet', coins: 100, tier: 1 },
-    { id: 'choco', icon: '🍫', name: 'Chocolate', coins: 150, tier: 1 },
-    { id: 'teddy', icon: '🧸', name: 'Teddy Bear', coins: 200, tier: 2 },
-    { id: 'perfume', icon: '🧴', name: 'Perfume', coins: 250, tier: 2 },
-    { id: 'ring', icon: '💍', name: 'Diamond Ring', coins: 300, tier: 2 },
-    { id: 'fireworks', icon: '🎆', name: 'Fireworks', coins: 400, tier: 2 },
-    { id: 'crown', icon: '👑', name: 'Royal Crown', coins: 500, tier: 2 },
-    { id: 'champagne', icon: '🍾', name: 'Champagne', coins: 750, tier: 2 },
-    { id: 'bike', icon: '🏍️', name: 'Superbike', coins: 1000, tier: 3 },
-    { id: 'watch', icon: '⌚', name: 'Luxury Watch', coins: 1500, tier: 3 },
-    { id: 'car', icon: '🏎️', name: 'Sports Car', coins: 2500, tier: 3 },
-    { id: 'heli', icon: '🚁', name: 'Helicopter', coins: 5000, tier: 3 },
-    { id: 'jet', icon: '🛩️', name: 'Private Jet', coins: 8000, tier: 3 },
-    { id: 'yacht', icon: '🛳️', name: 'Luxury Yacht', coins: 10000, tier: 3 },
-    { id: 'lion', icon: '🦁', name: 'Golden Lion', coins: 15000, tier: 3 },
-    { id: 'castle', icon: '🏰', name: 'Royal Castle', coins: 25000, tier: 3 },
-    { id: 'planet', icon: '🪐', name: 'Galaxy Planet', coins: 35000, tier: 3 },
-    { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3 },
-    { id: 'universe', icon: '🌌', name: 'Universe King', coins: 100000, tier: 3 }
+    { id: 'rose', icon: '🌹', name: 'Rose', coins: 10, tier: 1, cat: 'POPULAR' },
+    { id: 'coffee', icon: '☕', name: 'Coffee', coins: 20, tier: 1, cat: 'POPULAR' },
+    { id: 'lollipop', icon: '🍭', name: 'Lollipop', coins: 30, tier: 1, cat: 'POPULAR' },
+    { id: 'heart', icon: '❤️', name: 'Love Heart', coins: 50, tier: 1, cat: 'POPULAR' },
+    { id: 'kiss', icon: '💋', name: 'Sweet Kiss', coins: 80, tier: 1, cat: 'POPULAR' },
+    { id: 'bouquet', icon: '💐', name: 'Bouquet', coins: 100, tier: 1, cat: 'POPULAR' },
+    { id: 'choco', icon: '🍫', name: 'Chocolate', coins: 150, tier: 1, cat: 'POPULAR' },
+    { id: 'teddy', icon: '🧸', name: 'Teddy Bear', coins: 200, tier: 2, cat: 'POPULAR' },
+
+    { id: 'perfume', icon: '🧴', name: 'Perfume', coins: 250, tier: 2, cat: 'PARTY' },
+    { id: 'ring', icon: '💍', name: 'Diamond Ring', coins: 300, tier: 2, cat: 'PARTY' },
+    { id: 'fireworks', icon: '🎆', name: 'Fireworks', coins: 400, tier: 2, cat: 'PARTY' },
+    { id: 'crown', icon: '👑', name: 'Royal Crown', coins: 500, tier: 2, cat: 'PARTY' },
+    { id: 'champagne', icon: '🍾', name: 'Champagne', coins: 750, tier: 2, cat: 'PARTY' },
+    { id: 'mic', icon: '🎤', name: 'Gold Mic', coins: 900, tier: 2, cat: 'PARTY' },
+
+    { id: 'bike', icon: '🏍️', name: 'Superbike', coins: 1000, tier: 3, cat: 'LUXURY' },
+    { id: 'watch', icon: '⌚', name: 'Luxury Watch', coins: 1500, tier: 3, cat: 'LUXURY' },
+    { id: 'car', icon: '🏎️', name: 'Sports Car', coins: 2500, tier: 3, cat: 'LUXURY' },
+    { id: 'heli', icon: '🚁', name: 'Helicopter', coins: 5000, tier: 3, cat: 'LUXURY' },
+    { id: 'jet', icon: '🛩️', name: 'Private Jet', coins: 8000, tier: 3, cat: 'LUXURY' },
+    { id: 'yacht', icon: '🛳️', name: 'Luxury Yacht', coins: 10000, tier: 3, cat: 'LUXURY' },
+
+    { id: 'lion', icon: '🦁', name: 'Golden Lion', coins: 15000, tier: 3, cat: 'VIP' },
+    { id: 'castle', icon: '🏰', name: 'Royal Castle', coins: 25000, tier: 3, cat: 'VIP' },
+    { id: 'planet', icon: '🪐', name: 'Galaxy Planet', coins: 35000, tier: 3, cat: 'VIP' },
+    { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3, cat: 'VIP' },
+    { id: 'universe', icon: '🌌', name: 'Universe King', coins: 100000, tier: 3, cat: 'VIP' }
   ];
 
   const FILTER_TOKENS = [
@@ -2295,7 +2432,6 @@
     pkMyScore: 0, pkRivalScore: 0
   };
 
-  // STARTER-ONLY UPGRADE: 3,000 REMOVED AFTER FIRST CLAIM; 6,000 TO 300,000 ALWAYS OPEN
   function getActiveSlabs() {
     return WITHDRAW_SLABS.filter(s => !(s === STARTER_SLAB && claimedSlabs.includes(STARTER_SLAB)));
   }
@@ -2437,7 +2573,6 @@
     document.getElementById('fullPayoutChartScreen').classList.remove('hidden');
   }
 
-  // CLEAN READ-ONLY PAYOUT CHART (RATE LIST ONLY)
   function renderPayoutChartRows() {
     const box = document.getElementById('payoutChartRowsContainer');
     if (!box) return;
@@ -2641,7 +2776,6 @@
       </div>`).join('');
   }
 
-  // REAL-APP COIN PACKS STARTING FROM 110 COINS (NO CUSTOM INPUT)
   function renderExpandedCoinPacks() {
     const packs = [
       { coins: 110, tag: 'Starter', icon: '🪙', hot: false },
@@ -2832,6 +2966,9 @@
     document.getElementById('previewCountryBadge').textContent = cleanCountry;
     const preTitleName = document.getElementById('preLiveHostTitleName');
     if (preTitleName) preTitleName.textContent = state.userName;
+
+    const gfCoins = document.getElementById('giftFooterCoins');
+    if (gfCoins) gfCoins.textContent = state.coins.toLocaleString();
 
     const minActive = getActiveSlabs()[0];
     const minHint = document.getElementById('menuMinWithdrawHint');
@@ -3946,7 +4083,7 @@
     showToast('✓ Report resolved');
   }
 
-  // ==================== FULL-LENGTH REAL-APP PRIVACY POLICY & TERMS OF SERVICE ====================
+  // ==================== FULL-LENGTH PRIVACY POLICY & TERMS OF SERVICE ====================
   function openFullLegalPage(docType) {
     const hdr = document.getElementById('legalFullHeaderTitle');
     const body = document.getElementById('legalFullContentBody');
@@ -3971,12 +4108,12 @@
       { title: '7. Intellectual Property & User Content', text: 'You retain ownership of the photos, videos, and live broadcasts you create, but grant Maja Live a worldwide, royalty-free license to host, display, and stream your content within the platform. You must not stream copyrighted movies, music, or third-party content without authorization.' },
       { title: '8. Account Suspension, Termination & Governing Law', text: 'Maja Live reserves the right to suspend, restrict, or permanently terminate accounts that violate these Terms or engage in fraudulent activity. These Terms are governed by applicable laws of India and international digital commerce standards. Continued use of the app after updates constitutes acceptance of the revised Terms.' }
     ];
-    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 7.0</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
+    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 7.1</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
     document.getElementById('fullLegalDocumentScreen').scrollTop = 0;
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v7.0.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v7.1.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -4770,7 +4907,7 @@
   function handleWishStickerTap() {
     if (wishDrag.moved) { wishDrag.moved = false; return; }
     if (state.isHostOwnRoom) {
-      openGiftSheet('WISH_PICK', '🎯 Select Screen Wish Gift', 'Pin a gift on your live screen (Drag box to move)');
+      openGiftSheet('WISH_PICK', '🎯 Select Screen Wish Gift');
     } else {
       document.getElementById('wishConfirmIcon').textContent = state.targetGift.icon;
       document.getElementById('wishConfirmTitle').textContent = `Send ${state.targetGift.name}?`;
@@ -4781,12 +4918,12 @@
 
   function confirmSendWishGift() {
     document.getElementById('wishConfirmModal').classList.add('hidden');
-    sendGift(state.targetGift.id);
+    sendGift(state.targetGift.id, 1);
   }
 
   function openPremiumSetupModal() {
     if (state.premiumLocked) { state.premiumLocked = false; updatePremiumBadgeUI(); return; }
-    openGiftSheet('PREMIUM_PICK', '👑 Set Premium Entry Gift', 'Viewers send this gift to unlock');
+    openGiftSheet('PREMIUM_PICK', '👑 Set Premium Entry Gift');
   }
 
   function updatePremiumBadgeUI() {
@@ -4798,7 +4935,7 @@
 
   function unlockPremiumWithGift() {
     if (state.coins < state.premiumEntryGift.coins) { openCoinStoreModal(); return; }
-    sendGift(state.premiumEntryGift.id);
+    sendGift(state.premiumEntryGift.id, 1);
     document.getElementById('viewerPremiumLock').classList.add('hidden');
   }
 
@@ -4816,7 +4953,7 @@
   function endLiveRoom() {
     clearInterval(state.timerInterval); clearInterval(pkTimerInterval);
     stopLiveSimulations();
-    stopCameraStream(); closeHostCtrlMenu(); closeSafetyMenu();
+    stopCameraStream(); closeHostCtrlMenu(); closeSafetyMenu(); closeGiftStore();
     ['soloCameraVideo','pkHostVideo','pkRivalVideo'].forEach(id => {
       const v = document.getElementById(id);
       if (v) { v.pause(); v.removeAttribute('src'); v.srcObject = null; }
@@ -4954,35 +5091,86 @@
     showToast(`⚠️ Report Submitted (${ticketId}) for ${h}`);
   }
 
-  // CLEAN GIFT STORE HEADER (NO DEMO TEXT)
+  // ==================== COMPACT 4-COLUMN REAL-APP GIFT DRAWER ====================
   function openGiftStore() {
     syncTotalCoins();
-    openGiftSheet('SEND', '🎁 Send Live Gift', `Balance: 🪙 ${state.coins.toLocaleString()} Coins`);
+    openGiftSheet('SEND', '');
   }
 
-  function openGiftSheet(purpose, title, sub) {
+  function openGiftSheet(purpose, pickerTitle = '') {
     state.sheetPurpose = purpose;
-    document.getElementById('giftSheetTitle').textContent = title;
-    document.getElementById('giftSheetSub').textContent = sub;
-    document.getElementById('giftStoreGrid').innerHTML = GIFTS.map(g => `<div class="store-card" onclick="handleGiftSheetClick('${g.id}')"><div style="font-size:28px;">${g.icon}</div><div style="font-size:12px;font-weight:700;margin:2px 0;">${g.name}</div><div style="font-size:11px;color:var(--gold);font-weight:700;">🪙 ${g.coins.toLocaleString()}</div></div>`).join('');
+    const isSendMode = purpose === 'SEND';
+    document.getElementById('giftCatTabsRow').classList.toggle('hidden', !isSendMode);
+    const ptBar = document.getElementById('giftPickerTitleBar');
+    ptBar.textContent = pickerTitle || 'Select Gift';
+    ptBar.classList.toggle('hidden', isSendMode);
+    document.getElementById('giftDrawerFooter').classList.toggle('hidden', !isSendMode);
+    document.getElementById('giftFooterCoins').textContent = state.coins.toLocaleString();
+    document.getElementById('giftQtySelect').value = '1';
+
+    renderGiftGrid4();
     document.getElementById('giftStoreSheet').classList.remove('hidden');
+  }
+
+  function switchGiftCategory(cat, btnEl) {
+    activeGiftCategory = cat;
+    document.querySelectorAll('.gift-cat-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    const firstInCat = GIFTS.find(g => g.cat === cat);
+    if (firstInCat) selectedGiftId = firstInCat.id;
+    renderGiftGrid4();
+  }
+
+  function renderGiftGrid4() {
+    const list = state.sheetPurpose === 'SEND'
+      ? GIFTS.filter(g => g.cat === activeGiftCategory)
+      : GIFTS;
+
+    if (state.sheetPurpose === 'SEND' && !list.some(g => g.id === selectedGiftId) && list.length) {
+      selectedGiftId = list[0].id;
+    }
+
+    document.getElementById('giftStoreGrid').innerHTML = list.map(g => {
+      const isSel = state.sheetPurpose === 'SEND' && g.id === selectedGiftId;
+      return `
+        <div class="gift-tile-4 ${isSel ? 'selected' : ''}" onclick="handleGiftSheetClick('${g.id}')">
+          <div style="font-size:26px;line-height:1.15;">${g.icon}</div>
+          <div style="font-size:10px;font-weight:700;color:#e5e7eb;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.name}</div>
+          <div style="font-size:10px;color:var(--gold);font-weight:800;margin-top:1px;">🪙 ${g.coins.toLocaleString()}</div>
+        </div>`;
+    }).join('');
   }
 
   function closeGiftStore() { document.getElementById('giftStoreSheet').classList.add('hidden'); }
 
   function handleGiftSheetClick(id) {
     const g = GIFTS.find(x => x.id === id);
-    if (state.sheetPurpose === 'WISH_PICK') { state.targetGift = g; state.wishConfirmed = true; state.targetReceived = 0; updateWishStickerUI(); configureLiveStageLayout(); closeGiftStore(); return; }
-    if (state.sheetPurpose === 'PREMIUM_PICK') { state.premiumEntryGift = g; state.premiumLocked = true; updatePremiumBadgeUI(); closeGiftStore(); return; }
-    sendGift(id);
+    if (!g) return;
+    if (state.sheetPurpose === 'WISH_PICK') {
+      state.targetGift = g; state.wishConfirmed = true; state.targetReceived = 0;
+      updateWishStickerUI(); configureLiveStageLayout(); closeGiftStore(); return;
+    }
+    if (state.sheetPurpose === 'PREMIUM_PICK') {
+      state.premiumEntryGift = g; state.premiumLocked = true;
+      updatePremiumBadgeUI(); closeGiftStore(); return;
+    }
+    selectedGiftId = id;
+    renderGiftGrid4();
   }
 
-  function sendGift(id) {
+  function sendSelectedGift() {
+    const qty = Math.max(1, parseInt(document.getElementById('giftQtySelect').value, 10) || 1);
+    sendGift(selectedGiftId, qty);
+  }
+
+  function sendGift(id, qty = 1) {
     const g = GIFTS.find(x => x.id === id);
-    const spent = spendCoinsFairly(g.coins);
+    if (!g) return;
+    const totalCost = g.coins * qty;
+    const spent = spendCoinsFairly(totalCost);
     if (!spent.ok) {
       closeGiftStore();
-      showToast('🪙 Not enough Coins! Opening Coin Store...');
+      showToast(`🪙 Need ${totalCost.toLocaleString()} Coins! Opening Store...`);
       openCoinStoreModal();
       return;
     }
@@ -5003,71 +5191,75 @@
     updateProfileUI();
 
     const existing = sessionGiftContributors.find(x => x.name === state.userName);
-    if (existing) existing.coins += g.coins;
-    else sessionGiftContributors.push({ name: state.userName, coins: g.coins });
+    if (existing) existing.coins += totalCost;
+    else sessionGiftContributors.push({ name: state.userName, coins: totalCost });
 
     renderTopGiftersMiniAvatars();
 
-    if (state.wishConfirmed && g.id === state.targetGift.id) { state.targetReceived++; updateWishStickerUI(); }
+    if (state.wishConfirmed && g.id === state.targetGift.id) { state.targetReceived += qty; updateWishStickerUI(); }
     if (state.selectedMode === 'PK' && !pkBattleEnded) {
-      state.pkMyScore += g.coins;
+      state.pkMyScore += totalCost;
       updatePkProgressBarUI();
     }
 
-    appendChat('🎁 Gift', `${state.userName} sent ${g.icon} ${g.name} (🪙 ${g.coins.toLocaleString()})!`, true);
-    closeGiftStore();
+    appendChat('🎁 Gift', `${state.userName} sent ${g.icon} ${g.name} ×${qty} (🪙 ${totalCost.toLocaleString()})!`, true);
+    if (g.tier >= 2) closeGiftStore();
     playGiftSound(g.tier);
-    playGiftAnimation(g);
+    showGiftComboBanner(g, qty);
+    playGiftAnimation(g, qty);
   }
 
-  // PRO BIG-APP GIFT ANIMATION
-  function playGiftAnimation(g) {
+  function showGiftComboBanner(g, qty) {
+    const box = document.getElementById('giftComboStage');
+    if (!box) return;
+    const dpInner = state.photoDataUrl
+      ? `<img src="${state.photoDataUrl}" alt="DP" />`
+      : (state.userName[0] || 'U').toUpperCase();
+    box.innerHTML = `
+      <div class="gift-combo-card">
+        <div class="avatar-circle" style="width:34px;height:34px;font-size:13px;border:1.5px solid #fbbf24;">${dpInner}</div>
+        <div style="text-align:left;line-height:1.15;">
+          <div style="font-size:11.5px;font-weight:900;color:#fff;">${state.userName}</div>
+          <div style="font-size:10px;color:#fde047;font-weight:700;">Sent ${g.name}</div>
+        </div>
+        <div style="font-size:28px;margin-left:2px;">${g.icon}</div>
+        <div class="gift-combo-x">×${qty}</div>
+      </div>`;
+    clearTimeout(comboHideTimer);
+    comboHideTimer = setTimeout(() => { box.innerHTML = ''; }, 3400);
+  }
+
+  // 3D-STYLE CINEMATIC GIFT ANIMATION + CANVAS FIREWORKS + SCREEN SHAKE
+  function playGiftAnimation(g, qty = 1) {
     const st = document.getElementById('giftAnimStage');
     st.innerHTML = '';
-    if (g.tier === 1) {
-      st.innerHTML = `<div class="gift-banner-slide">${g.icon} ${state.userName} sent ${g.name} (🪙 ${g.coins.toLocaleString()})!</div>`;
-      for (let i = 0; i < 16; i++) {
-        const p = document.createElement('div');
-        p.className = 'floating-particle';
-        p.textContent = i % 3 === 0 ? '✨' : g.icon;
-        p.style.left = (8 + Math.random() * 84) + '%';
-        p.style.animationDelay = (i * 0.08) + 's';
-        st.appendChild(p);
+    launchGiftCanvasFx(g.tier);
+
+    if (g.tier === 3) {
+      const liveSc = document.getElementById('liveRoomScreen');
+      if (liveSc) {
+        liveSc.classList.remove('screen-shake');
+        void liveSc.offsetWidth;
+        liveSc.classList.add('screen-shake');
       }
+      st.innerHTML = `
+        <div class="gift-stage-glow"></div>
+        <div class="gift-shockwave"></div>
+        <div class="vip-banner">👑 MEGA GIFT: ${state.userName} sent ${g.icon} ${g.name} ×${qty} (🪙 ${(g.coins * qty).toLocaleString()})!</div>
+        <div class="gift-3d-stage">
+          <div class="gift-3d-hero">${g.icon}</div>
+          <div style="font-size:17px;font-weight:900;color:#fde047;text-shadow:0 2px 12px #000;margin-top:4px;">🎆 ${g.name.toUpperCase()} ×${qty} 🎆</div>
+        </div>`;
+      setTimeout(() => { st.innerHTML = ''; }, 3200);
     } else if (g.tier === 2) {
       st.innerHTML = `
         <div class="gift-stage-glow"></div>
-        <div class="gift-banner-slide">✨ ${state.userName} sent ${g.icon} ${g.name} (🪙 ${g.coins.toLocaleString()})! ✨</div>
-        <div class="center-luxury-anim">
-          <div class="center-luxury-icon">${g.icon}</div>
-          <div style="background:rgba(0,0,0,0.82);padding:7px 16px;border-radius:99px;font-weight:900;color:var(--gold);margin-top:8px;border:1px solid var(--gold);">✨ ${g.name} × 1 ✨</div>
+        <div class="gift-3d-stage">
+          <div class="gift-3d-hero" style="font-size:108px;">${g.icon}</div>
+          <div style="background:rgba(0,0,0,0.82);padding:6px 16px;border-radius:99px;font-weight:900;color:var(--gold);border:1px solid var(--gold);display:inline-block;">✨ ${g.name} ×${qty} ✨</div>
         </div>`;
-      for (let i = 0; i < 12; i++) {
-        const p = document.createElement('div');
-        p.className = 'floating-particle';
-        p.textContent = i % 2 === 0 ? '✨' : g.icon;
-        p.style.left = (10 + Math.random() * 80) + '%';
-        p.style.animationDelay = (i * 0.1) + 's';
-        st.appendChild(p);
-      }
-    } else {
-      st.innerHTML = `
-        <div class="gift-stage-glow"></div>
-        <div class="vip-banner">👑 MEGA GIFT: ${state.userName} sent ${g.icon} ${g.name} (🪙 ${g.coins.toLocaleString()})!</div>
-        <div class="center-luxury-anim">
-          <div class="center-luxury-icon" style="font-size:132px;">${g.icon}</div>
-          <div style="font-size:18px;font-weight:900;color:var(--gold);text-shadow:0 2px 10px #000;">🎆 ROYAL LUXURY CELEBRATION 🎆</div>
-        </div>`;
-      for (let i = 0; i < 20; i++) {
-        const p = document.createElement('div');
-        p.className = 'floating-particle';
-        p.textContent = ['✨','🎆','👑', g.icon][i % 4];
-        p.style.left = (6 + Math.random() * 88) + '%';
-        p.style.animationDelay = (i * 0.11) + 's';
-        st.appendChild(p);
-      }
+      setTimeout(() => { st.innerHTML = ''; }, 2800);
     }
-    setTimeout(() => { st.innerHTML = ''; }, g.tier === 3 ? 4400 : 2800);
   }
 
   function copyInvite() { navigator.clipboard?.writeText('MAJA-8829'); showToast('📋 Joining Code MAJA-8829 copied!'); }
