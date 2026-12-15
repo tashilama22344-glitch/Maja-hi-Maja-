@@ -351,17 +351,22 @@
   .entry-royal { background: linear-gradient(90deg, #a855f7, #fbbf24, #ff2e74); color: #000; font-size: 14px; padding: 13px; border: 2px solid #fff; }
   @keyframes slideBanner { 0% { transform: translateX(110%); opacity: 0; } 15% { transform: translateX(0); opacity: 1; } 85% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-110%); opacity: 0; } }
 
+  /* PRO BIG-APP GIFT ANIMATIONS */
   #giftAnimStage { position: fixed; inset: 0; pointer-events: none; z-index: 50; overflow: hidden; }
-  .vip-banner { position: fixed; top: 138px; left: 12px; right: 12px; background: linear-gradient(90deg, rgba(251,191,36,0.95), rgba(255,46,116,0.95)); color: #000; font-weight: 800; font-size: 13px; padding: 10px 14px; border-radius: 14px; text-align: center; }
-  .center-luxury-anim { position: fixed; top: 42%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
-  .center-luxury-icon { font-size: 104px; animation: popLuxury 0.6s ease; }
-  @keyframes popLuxury { 0% { transform: scale(0.3); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
-  .floating-particle { position: fixed; bottom: 80px; font-size: 30px; animation: floatUp 2.3s ease-out forwards; }
-  @keyframes floatUp { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-380px); opacity: 0; } }
+  .gift-stage-glow { position: fixed; inset: 0; background: radial-gradient(circle at center, rgba(251,191,36,0.32), rgba(255,46,116,0.18) 45%, transparent 75%); animation: giftGlowPulse 1.4s ease-in-out infinite; }
+  @keyframes giftGlowPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+  .gift-banner-slide { position: fixed; top: 138px; left: 12px; right: 12px; background: linear-gradient(90deg, rgba(255,46,116,0.95), rgba(124,58,237,0.95), rgba(251,191,36,0.95)); color: #fff; font-weight: 900; font-size: 13px; padding: 10px 14px; border-radius: 16px; text-align: center; border: 1.5px solid rgba(255,255,255,0.6); box-shadow: 0 10px 28px rgba(0,0,0,0.65); animation: slideBanner 3.6s ease forwards; }
+  .vip-banner { position: fixed; top: 138px; left: 12px; right: 12px; background: linear-gradient(90deg, rgba(251,191,36,0.96), rgba(255,46,116,0.96)); color: #000; font-weight: 900; font-size: 13px; padding: 10px 14px; border-radius: 16px; text-align: center; border: 2px solid #fff; box-shadow: 0 10px 30px rgba(255,46,116,0.6); }
+  .center-luxury-anim { position: fixed; top: 43%; left: 50%; transform: translate(-50%, -50%); text-align: center; z-index: 52; }
+  .center-luxury-icon { font-size: 112px; animation: popLuxury 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275); filter: drop-shadow(0 0 28px rgba(251,191,36,0.9)); }
+  @keyframes popLuxury { 0% { transform: scale(0.2) rotate(-12deg); opacity: 0; } 65% { transform: scale(1.2) rotate(5deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  .floating-particle { position: fixed; bottom: 80px; font-size: 32px; animation: floatUp 2.4s ease-out forwards; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
+  @keyframes floatUp { 0% { transform: translateY(0) scale(0.7); opacity: 1; } 100% { transform: translateY(-420px) scale(1.25); opacity: 0; } }
 
-  .bottom-sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 18px 16px 24px; z-index: 150; border-top: 1px solid rgba(255,255,255,0.14); max-height: 72vh; overflow-y: auto; }
-  .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 12px 0; }
-  .store-card { background: var(--card2); border-radius: 14px; padding: 10px 6px; text-align: center; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; }
+  .bottom-sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 18px 16px 24px; z-index: 150; border-top: 1px solid rgba(255,255,255,0.14); max-height: 74vh; overflow-y: auto; }
+  .store-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 12px 0; }
+  .store-card { background: var(--card2); border-radius: 14px; padding: 10px 6px; text-align: center; border: 1px solid rgba(255,255,255,0.08); cursor: pointer; transition: transform 0.12s ease, border-color 0.15s ease; }
+  .store-card:active { transform: scale(0.95); border-color: var(--pink); background: rgba(255,46,116,0.16); }
 
   .half-invite-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 155; display: flex; align-items: flex-end; }
   .half-invite-sheet { width: 100%; max-height: 60vh; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; border-top: 1px solid rgba(255,255,255,0.16); padding: 14px 16px 22px; overflow-y: auto; animation: slideUpSheet 0.22s ease-out; }
@@ -495,7 +500,7 @@
   <div class="modal-box">
     <div style="font-size:48px;margin-bottom:8px;">🎁</div>
     <h2 style="font-size:20px;font-weight:800;color:var(--gold);margin-bottom:6px;">First Login Welcome Gift!</h2>
-    <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Claim your one-time trial reward of <strong style="color:#fff;">+30 Free Demo Coins</strong> for this device (trial/demo only, no real payout).</p>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:16px;">Claim your one-time welcome reward of <strong style="color:#fff;">+30 Free Coins</strong> to start sending gifts on Maja Live.</p>
     <button type="button" class="btn-primary" onclick="claimWelcomeBonusWithProcessing()">Claim +30 Free Coins</button>
   </div>
 </div>
@@ -521,36 +526,35 @@
   </div>
 </div>
 
-<!-- FULL-SCREEN COIN STORE -->
+<!-- FULL-SCREEN COIN STORE (USD $ | INR ₹ TOGGLE, NO CUSTOM BOX, NO DEMO TEXT) -->
 <div id="coinStoreModal" class="full-overlay-screen hidden">
   <div class="top-header">
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('coinStoreModal').classList.add('hidden')">← Back</button>
       <div class="brand-title">🪙 Purchase Coins</div>
-      <span class="wallet-pill" style="padding:4px 9px;">🪙 <span id="storeModalCoins">0</span></span>
+      <div class="curr-switch">
+        <button type="button" class="curr-opt active" data-curr-btn="USD" onclick="setGlobalCurrency('USD')">USD $</button>
+        <button type="button" class="curr-opt" data-curr-btn="INR" onclick="setGlobalCurrency('INR')">INR ₹</button>
+      </div>
     </div>
   </div>
   <div style="padding:14px;">
-    <div style="background:var(--card2);padding:12px;border-radius:14px;margin-bottom:14px;border:1px solid rgba(251,191,36,0.3);">
+    <div style="background:linear-gradient(135deg,#1b1635,#12182b);padding:14px;border-radius:16px;margin-bottom:14px;border:1px solid rgba(251,191,36,0.35);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <span style="font-size:12px;color:var(--muted);font-weight:700;">My Coin Balance</span>
+        <span style="font-size:18px;font-weight:900;color:var(--gold);">🪙 <span id="storeModalCoins">0</span></span>
+      </div>
       <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;">
         <span id="vipProgressLabel" style="color:var(--gold);">👑 Recharge to unlock Level & VIP</span>
         <span id="vipProgressPct">0%</span>
       </div>
       <div class="progress-track"><div id="vipProgressBar" class="progress-fill" style="width:0%;"></div></div>
-      <div style="font-size:10px;color:var(--muted);margin-top:4px;" id="walletSplitNote">Paid Coins: 0 • Free Demo Coins: 0</div>
     </div>
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
       <span style="font-size:13px;font-weight:800;" id="coinStoreCurrencyHeader">Global Coin Packs ($ USD)</span>
-      <span style="font-size:11px;color:var(--muted);">$1 = 93 Coins | 1 Coin = ₹1</span>
+      <span style="font-size:11px;color:var(--muted);">Instant Credit</span>
     </div>
     <div class="tango-grid" id="expandedStoreGrid"></div>
-    <div style="background:var(--card);padding:14px;border-radius:16px;margin-top:12px;border:1px solid rgba(255,255,255,0.08);">
-      <div style="font-size:13px;font-weight:800;margin-bottom:8px;">Custom Coin Top-Up (Min 50 Coins)</div>
-      <div style="display:flex;gap:8px;">
-        <input id="customCoinsTopupInput" type="number" min="50" class="input-box" style="margin:0;" placeholder="Enter Coins (Min 50)" />
-        <button type="button" class="btn-primary" style="width:auto;padding:0 18px;" onclick="buyCustomCoinsAmount()">Buy</button>
-      </div>
-    </div>
   </div>
 </div>
 
@@ -1417,7 +1421,7 @@
     <p id="momentCaptionText" style="font-size:13px;color:#e5e7eb;margin-bottom:10px;"></p>
     <div style="display:flex;gap:8px;justify-content:center;">
       <button type="button" class="icon-pill" onclick="likeCurrentMoment()">❤️ <span id="momentLikesCount">12</span></button>
-      <button type="button" class="icon-pill" onclick="sendGiftOnMoment()">🎁 Send Rose (🪙1)</button>
+      <button type="button" class="icon-pill" onclick="sendGiftOnMoment()">🎁 Send Rose (🪙10)</button>
       <button id="deleteMomentBtn" type="button" class="icon-pill" style="background:rgba(239,68,68,0.7);" onclick="deleteCurrentMoment()">🗑️ Delete</button>
     </div>
   </div>
@@ -1510,7 +1514,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v6.9.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v7.0.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1593,7 +1597,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v6.9</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v7.0</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1913,12 +1917,12 @@
   </div>
 </div>
 
-<!-- 12. GIFT STORE SHEET -->
+<!-- 12. GIFT STORE SHEET (CLEAN HEADER, 24+ GIFTS) -->
 <div id="giftStoreSheet" class="bottom-sheet hidden">
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <div>
       <h3 style="font-size:16px;font-weight:800;" id="giftSheetTitle">🎁 Send Live Gift</h3>
-      <p style="font-size:11px;color:var(--gold);" id="giftSheetSub">Balance: 🪙 0 Coins</p>
+      <p style="font-size:12px;color:var(--gold);font-weight:800;margin-top:2px;" id="giftSheetSub">Balance: 🪙 0 Coins</p>
     </div>
     <div style="display:flex;gap:6px;">
       <button type="button" class="icon-pill" style="background:var(--pink);" onclick="closeGiftStore();openCoinStoreModal();">+ Recharge</button>
@@ -1961,6 +1965,43 @@
     'https://assets.mixkit.co/videos/preview/mixkit-young-woman-talking-on-a-video-call-42887-large.mp4',
     'https://assets.mixkit.co/videos/preview/mixkit-girl-smiling-and-waving-at-the-camera-42902-large.mp4'
   ];
+
+  // WEB AUDIO API GIFTING SOUND EFFECTS
+  let giftAudioCtx = null;
+  function playGiftSound(tier) {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      if (!giftAudioCtx) giftAudioCtx = new AudioCtx();
+      if (giftAudioCtx.state === 'suspended') giftAudioCtx.resume();
+      const now = giftAudioCtx.currentTime;
+
+      const playTone = (freq, start, dur, type = 'sine', vol = 0.16) => {
+        const osc = giftAudioCtx.createOscillator();
+        const gain = giftAudioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(giftAudioCtx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.03);
+      };
+
+      if (tier === 1) {
+        playTone(660, 0, 0.14, 'sine', 0.14);
+        playTone(990, 0.08, 0.22, 'triangle', 0.15);
+      } else if (tier === 2) {
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => playTone(f, i * 0.07, 0.28, 'triangle', 0.16));
+      } else {
+        [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98].forEach((f, i) => playTone(f, i * 0.08, 0.42, 'triangle', 0.18));
+        playTone(261.63, 0, 0.55, 'sine', 0.14);
+        playTone(1046.5, 0.48, 0.65, 'sine', 0.16);
+      }
+    } catch (e) {}
+  }
 
   // CUSTOM DARK-MODE BOTTOM TOAST
   let appToastTimer = null;
@@ -2143,19 +2184,32 @@
     return `<span class="svg-inline-badge" title="${tierObj.name}"><svg width="64" height="20" viewBox="0 0 80 24" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="${gid}" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="${tierObj.c1}"/><stop offset="55%" stop-color="${tierObj.c2}"/><stop offset="100%" stop-color="${tierObj.c3}"/></linearGradient></defs>${wingPath}<rect x="11" y="3.5" width="58" height="17" rx="8.5" fill="#121420" stroke="url(#${gid})" stroke-width="1.7"/><text x="40" y="15" text-anchor="middle" fill="#fff" font-size="9.5" font-weight="900" font-family="sans-serif">${iconMark} Lv.${levelNum}</text></svg></span>`;
   }
 
+  // 24 GIFTS STARTING FROM 10 COINS (REAL BIG-APP CATALOG)
   const GIFTS = [
-    { id: 'rose', icon: '🌹', name: 'Rose', coins: 1, tier: 1 },
-    { id: 'coffee', icon: '☕', name: 'Coffee', coins: 10, tier: 1 },
-    { id: 'heart', icon: '❤️', name: 'Heart', coins: 50, tier: 1 },
-    { id: 'bouquet', icon: '💐', name: 'Bouquet', coins: 100, tier: 2 },
+    { id: 'rose', icon: '🌹', name: 'Rose', coins: 10, tier: 1 },
+    { id: 'coffee', icon: '☕', name: 'Coffee', coins: 20, tier: 1 },
+    { id: 'lollipop', icon: '🍭', name: 'Lollipop', coins: 30, tier: 1 },
+    { id: 'heart', icon: '❤️', name: 'Love Heart', coins: 50, tier: 1 },
+    { id: 'kiss', icon: '💋', name: 'Sweet Kiss', coins: 80, tier: 1 },
+    { id: 'bouquet', icon: '💐', name: 'Bouquet', coins: 100, tier: 1 },
+    { id: 'choco', icon: '🍫', name: 'Chocolate', coins: 150, tier: 1 },
+    { id: 'teddy', icon: '🧸', name: 'Teddy Bear', coins: 200, tier: 2 },
+    { id: 'perfume', icon: '🧴', name: 'Perfume', coins: 250, tier: 2 },
     { id: 'ring', icon: '💍', name: 'Diamond Ring', coins: 300, tier: 2 },
-    { id: 'crown', icon: '👑', name: 'Crown', coins: 500, tier: 2 },
+    { id: 'fireworks', icon: '🎆', name: 'Fireworks', coins: 400, tier: 2 },
+    { id: 'crown', icon: '👑', name: 'Royal Crown', coins: 500, tier: 2 },
+    { id: 'champagne', icon: '🍾', name: 'Champagne', coins: 750, tier: 2 },
     { id: 'bike', icon: '🏍️', name: 'Superbike', coins: 1000, tier: 3 },
+    { id: 'watch', icon: '⌚', name: 'Luxury Watch', coins: 1500, tier: 3 },
     { id: 'car', icon: '🏎️', name: 'Sports Car', coins: 2500, tier: 3 },
     { id: 'heli', icon: '🚁', name: 'Helicopter', coins: 5000, tier: 3 },
+    { id: 'jet', icon: '🛩️', name: 'Private Jet', coins: 8000, tier: 3 },
     { id: 'yacht', icon: '🛳️', name: 'Luxury Yacht', coins: 10000, tier: 3 },
+    { id: 'lion', icon: '🦁', name: 'Golden Lion', coins: 15000, tier: 3 },
     { id: 'castle', icon: '🏰', name: 'Royal Castle', coins: 25000, tier: 3 },
-    { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3 }
+    { id: 'planet', icon: '🪐', name: 'Galaxy Planet', coins: 35000, tier: 3 },
+    { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3 },
+    { id: 'universe', icon: '🌌', name: 'Universe King', coins: 100000, tier: 3 }
   ];
 
   const FILTER_TOKENS = [
@@ -2233,9 +2287,9 @@
       { id: 3, occupied: false, name: 'Audio 3', icon: '🎤' },
       { id: 4, occupied: false, name: 'Audio 4', icon: '🎤' }
     ],
-    wishConfirmed: false, pendingWishGift: GIFTS[5],
-    targetGift: GIFTS[5], targetQty: 1, targetReceived: 0,
-    premiumLocked: false, premiumEntryGift: GIFTS[5], sheetPurpose: 'SEND',
+    wishConfirmed: false, pendingWishGift: GIFTS[11],
+    targetGift: GIFTS[11], targetQty: 1, targetReceived: 0,
+    premiumLocked: false, premiumEntryGift: GIFTS[11], sheetPurpose: 'SEND',
     isHostOwnRoom: true, camOn: true, micOn: true,
     facingMode: 'user', stream: null, timerInterval: null, viewersCount: 1,
     pkMyScore: 0, pkRivalScore: 0
@@ -2383,7 +2437,7 @@
     document.getElementById('fullPayoutChartScreen').classList.remove('hidden');
   }
 
-  // CLEAN READ-ONLY PAYOUT CHART (RATE LIST ONLY — NO LOCKS, NO CLAIM BUTTONS)
+  // CLEAN READ-ONLY PAYOUT CHART (RATE LIST ONLY)
   function renderPayoutChartRows() {
     const box = document.getElementById('payoutChartRowsContainer');
     if (!box) return;
@@ -2414,7 +2468,7 @@
   render13TiersCatalog();
   setGlobalCurrency('USD');
 
-  // SWIPE TO CLEAR SCREEN (RIGHT SWIPE = CLEAN MODE, LEFT SWIPE = SHOW UI)
+  // SWIPE TO CLEAR SCREEN
   const liveScreenEl = document.getElementById('liveRoomScreen');
   if (liveScreenEl) {
     liveScreenEl.addEventListener('touchstart', e => {
@@ -2587,14 +2641,18 @@
       </div>`).join('');
   }
 
+  // REAL-APP COIN PACKS STARTING FROM 110 COINS (NO CUSTOM INPUT)
   function renderExpandedCoinPacks() {
     const packs = [
-      { coins: 100, tag: 'Starter', icon: '🪙', hot: false },
-      { coins: 500, tag: '★ Popular', icon: '💰', hot: true },
-      { coins: 1500, tag: '🔥 Hot', icon: '🏆', hot: false },
-      { coins: 5000, tag: '👑 VIP', icon: '👑', hot: true },
-      { coins: 15000, tag: '💎 Whale', icon: '💎', hot: false },
-      { coins: 50000, tag: '🚀 Royal King', icon: '🚀', hot: false }
+      { coins: 110, tag: 'Starter', icon: '🪙', hot: false },
+      { coins: 550, tag: '★ Popular', icon: '💰', hot: true },
+      { coins: 1650, tag: '🔥 Hot', icon: '🏆', hot: false },
+      { coins: 5500, tag: '👑 VIP', icon: '👑', hot: true },
+      { coins: 16500, tag: '💎 Whale', icon: '💎', hot: false },
+      { coins: 55000, tag: '🚀 Royal', icon: '🚀', hot: false },
+      { coins: 110000, tag: '⚡ Legend', icon: '⚡', hot: false },
+      { coins: 250000, tag: '🏆 Emperor', icon: '🦁', hot: false },
+      { coins: 500000, tag: '🌟 Supreme', icon: '🌌', hot: true }
     ];
     const hdr = document.getElementById('coinStoreCurrencyHeader');
     if (hdr) hdr.textContent = `Global Coin Packs (${globalCurrency === 'INR' ? '₹ INR' : '$ USD'})`;
@@ -2613,8 +2671,6 @@
     syncTotalCoins();
     renderExpandedCoinPacks();
     document.getElementById('storeModalCoins').textContent = state.coins.toLocaleString();
-    const splitEl = document.getElementById('walletSplitNote');
-    if (splitEl) splitEl.textContent = `Paid Coins: ${state.paidCoins.toLocaleString()} • Free Demo Coins: ${state.freeBonusCoins.toLocaleString()}`;
     const pct = Math.min(100, Math.round((state.totalRechargedCoins / 32000) * 100));
     document.getElementById('vipProgressPct').textContent = pct + '%';
     document.getElementById('vipProgressBar').style.width = pct + '%';
@@ -2631,18 +2687,12 @@
     updateProfileUI();
     document.getElementById('storeModalCoins').textContent = state.coins.toLocaleString();
     const newTier = getUserTierInfo();
-    showToast(`✅ +${coinsAdded.toLocaleString()} Paid Coins added (${formatCoinPrice(coinsAdded)})`);
+    playGiftSound(1);
+    showToast(`✅ +${coinsAdded.toLocaleString()} Coins added (${formatCoinPrice(coinsAdded)})`);
     if (newTier.level > prevTier) {
       setTimeout(() => showToast(`🎉 LEVEL UP! Now Lv.${newTier.level} (${newTier.tierObj.name})`), 1500);
     }
     openCoinStoreModal();
-  }
-
-  function buyCustomCoinsAmount() {
-    const val = parseInt(document.getElementById('customCoinsTopupInput').value, 10);
-    if (!val || val < 50) { showToast('⚠️ Minimum custom top-up is 50 Coins.'); return; }
-    document.getElementById('customCoinsTopupInput').value = '';
-    buyCoinPack(val);
   }
 
   function openFamiliesScreen() {
@@ -3023,10 +3073,11 @@
   }
 
   function sendGiftOnMoment() {
-    const spent = spendCoinsFairly(1);
+    const spent = spendCoinsFairly(10);
     if (!spent.ok) { openCoinStoreModal(); return; }
+    playGiftSound(1);
     updateProfileUI();
-    showToast('🌹 Sent 1 Rose gift on this post!');
+    showToast('🌹 Sent Rose gift (10 Coins) on this post!');
   }
 
   function deleteCurrentMoment() {
@@ -3397,6 +3448,7 @@
     const spent = spendCoinsFairly(m.price);
     if (!spent.ok) { showToast('🪙 Insufficient Coins!'); openCoinStoreModal(); return; }
     m.unlocked = true;
+    playGiftSound(1);
     saveStateToStorage(); updateProfileUI(); renderPrivateChatMessages();
     showToast('🔓 Photo unlocked!');
   }
@@ -3426,7 +3478,7 @@
     inp.value = '';
     let reply = 'Thank you for contacting Maja Live Support. Ticket #MJ' + Math.floor(1000 + Math.random() * 9000) + ' logged.';
     const low = msg.toLowerCase();
-    if (low.includes('coin') || low.includes('recharge') || low.includes('bonus')) reply = 'Welcome bonus is 30 free demo coins (trial only). Paid coins generate withdrawable diamonds (150 💎 = $1.00 = ₹93).';
+    if (low.includes('coin') || low.includes('recharge') || low.includes('bonus')) reply = 'Coin packs start from 110 Coins. Paid coins generate withdrawable diamonds (150 💎 = $1.00 = ₹93).';
     else if (low.includes('withdraw') || low.includes('diamond') || low.includes('money')) reply = 'First Cash Out starts at 3,000 💎 ($20). After that, slabs from 6,000 💎 ($40) to 3,00,000 💎 ($2,000) remain open.';
     setTimeout(() => {
       box.innerHTML += `<div style="background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.35);padding:11px 13px;border-radius:14px;max-width:88%;"><strong style="color:#34d399;">Support Team:</strong> ${reply}</div>`;
@@ -3795,7 +3847,6 @@
     const amt = selectedWithdrawSlab;
     state.gems -= amt;
 
-    // ONLY REMOVE 3,000 STARTER SLAB AFTER FIRST CLAIM; 6,000+ STAY OPEN FOREVER
     if (amt === STARTER_SLAB && !claimedSlabs.includes(STARTER_SLAB)) {
       claimedSlabs.push(STARTER_SLAB);
     }
@@ -3912,20 +3963,20 @@
       { title: '8. Your Rights & Account Deletion', text: 'You have full control over your account. You can edit your profile, manage blocked accounts, or permanently delete your account and local data anytime by going to Settings → Account Settings → Delete Account Permanently. For privacy inquiries, contact our 24/7 Support Team inside the app.' }
     ] : [
       { title: '1. Acceptance of Terms & 18+ Eligibility', text: 'By accessing or using Maja Live, you confirm that you are at least 18 years of age and legally capable of entering into a binding agreement. If you do not agree to these Terms of Service, you must immediately discontinue use of the platform.' },
-      { title: '2. Account Responsibility & Security', text: 'You are solely responsible for maintaining the confidentiality of your login credentials, Owner/Admin access, and all activity occurring under your account. Creating multiple accounts to abuse welcome demo coins, agency targets, or evade bans is strictly prohibited.' },
+      { title: '2. Account Responsibility & Security', text: 'You are solely responsible for maintaining the confidentiality of your login credentials, Owner/Admin access, and all activity occurring under your account. Creating multiple accounts to abuse welcome coins, agency targets, or evade bans is strictly prohibited.' },
       { title: '3. Community Guidelines & Zero-Tolerance Safety', text: 'Maja Live enforces a strict zero-tolerance policy against:\n• Nudity, sexually explicit content, or adult solicitation in public or party rooms.\n• Harassment, hate speech, threats, bullying, or abusive language.\n• Scams, fake gift promises, phishing links, or off-platform financial fraud.\n• Underage streaming or impersonation of other hosts or staff.\nViolations result in immediate room termination, diamond forfeiture, or permanent account bans.' },
-      { title: '4. Virtual Coins & Non-Refundable Purchases', text: 'Virtual Coins purchased on Maja Live (standard rate: 1 Coin = ₹1 INR / $1 = 93 Coins) are licensed digital items for sending virtual gifts, unlocking VIP tiers, and making 1-on-1 calls. All Coin purchases are final and non-refundable except where required by applicable law. Welcome bonus coins are free demo coins for trial use only and do not generate withdrawable cash.' },
+      { title: '4. Virtual Coins & Non-Refundable Purchases', text: 'Virtual Coins purchased on Maja Live (starting from 110 Coins) are licensed digital items for sending virtual gifts, unlocking VIP tiers, and making 1-on-1 calls. All Coin purchases are final and non-refundable except where required by applicable law.' },
       { title: '5. Creator Diamonds, Cash Out Slabs & KYC', text: 'Verified Paid Coin gifts earned by hosts convert into withdrawable Diamonds at the platform payout share. Global Diamond conversion rate is 150 Diamonds = $1.00 USD (₹93 INR). First-time Cash Out starts at 3,000 Diamonds ($20); after the starter claim, fixed slabs from 6,000 Diamonds ($40) up to 3,00,000 Diamonds ($2,000) remain open. Before initiating any payout, hosts must add a valid withdrawal method and complete mandatory KYC identity verification. Payout processing typically takes 1–3 business days depending on your selected bank or wallet.' },
       { title: '6. Agency Partner Program Rules', text: 'Agency partners earn a 14% commission on qualified hosts who reach at least 4,500 Diamonds. To unlock Agency Wallet claims to Money Transfer, an agency must maintain at least 4 qualified livestreamers and reach a minimum claimable balance of 3,500 Diamonds. Artificial self-gifting or wash-trading voids agency commissions.' },
       { title: '7. Intellectual Property & User Content', text: 'You retain ownership of the photos, videos, and live broadcasts you create, but grant Maja Live a worldwide, royalty-free license to host, display, and stream your content within the platform. You must not stream copyrighted movies, music, or third-party content without authorization.' },
       { title: '8. Account Suspension, Termination & Governing Law', text: 'Maja Live reserves the right to suspend, restrict, or permanently terminate accounts that violate these Terms or engage in fraudulent activity. These Terms are governed by applicable laws of India and international digital commerce standards. Continued use of the app after updates constitutes acceptance of the revised Terms.' }
     ];
-    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 6.9</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
+    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 7.0</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
     document.getElementById('fullLegalDocumentScreen').scrollTop = 0;
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v6.9.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v7.0.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -4535,8 +4586,8 @@
     sessionGiftContributors = [];
     renderTopGiftersMiniAvatars();
     state.wishConfirmed = (room.mode === 'SOLO');
-    state.targetGift = GIFTS[5]; state.targetQty = 1; state.targetReceived = 0;
-    state.premiumLocked = room.mode === 'VIP'; state.premiumEntryGift = GIFTS[5];
+    state.targetGift = GIFTS[11]; state.targetQty = 1; state.targetReceived = 0;
+    state.premiumLocked = room.mode === 'VIP'; state.premiumEntryGift = GIFTS[11];
     state.pkMyScore = 340; state.pkRivalScore = 290; pkBattleEnded = false;
 
     const liveSc = document.getElementById('liveRoomScreen');
@@ -4903,9 +4954,10 @@
     showToast(`⚠️ Report Submitted (${ticketId}) for ${h}`);
   }
 
+  // CLEAN GIFT STORE HEADER (NO DEMO TEXT)
   function openGiftStore() {
     syncTotalCoins();
-    openGiftSheet('SEND', '🎁 Send Live Gift', `Paid: ${state.paidCoins} • Free Demo: ${state.freeBonusCoins} (Total 🪙 ${state.coins.toLocaleString()})`);
+    openGiftSheet('SEND', '🎁 Send Live Gift', `Balance: 🪙 ${state.coins.toLocaleString()} Coins`);
   }
 
   function openGiftSheet(purpose, title, sub) {
@@ -4962,24 +5014,60 @@
       updatePkProgressBarUI();
     }
 
-    const gemLabel = withdrawableGemsEarned > 0 ? `+${withdrawableGemsEarned} 💎 to Host` : `Free Demo Gift`;
-    appendChat('🎁 Gift', `${state.userName} sent ${g.icon} ${g.name} (${g.coins.toLocaleString()} Coins → ${gemLabel})!`, true);
-    closeGiftStore(); playGiftAnimation(g);
+    appendChat('🎁 Gift', `${state.userName} sent ${g.icon} ${g.name} (🪙 ${g.coins.toLocaleString()})!`, true);
+    closeGiftStore();
+    playGiftSound(g.tier);
+    playGiftAnimation(g);
   }
 
+  // PRO BIG-APP GIFT ANIMATION
   function playGiftAnimation(g) {
-    const st = document.getElementById('giftAnimStage'); st.innerHTML = '';
+    const st = document.getElementById('giftAnimStage');
+    st.innerHTML = '';
     if (g.tier === 1) {
-      for (let i = 0; i < 14; i++) {
-        const p = document.createElement('div'); p.className = 'floating-particle'; p.textContent = g.icon;
-        p.style.left = (10 + Math.random() * 80) + '%'; p.style.animationDelay = (i * 0.09) + 's'; st.appendChild(p);
+      st.innerHTML = `<div class="gift-banner-slide">${g.icon} ${state.userName} sent ${g.name} (🪙 ${g.coins.toLocaleString()})!</div>`;
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'floating-particle';
+        p.textContent = i % 3 === 0 ? '✨' : g.icon;
+        p.style.left = (8 + Math.random() * 84) + '%';
+        p.style.animationDelay = (i * 0.08) + 's';
+        st.appendChild(p);
       }
     } else if (g.tier === 2) {
-      st.innerHTML = `<div class="center-luxury-anim"><div class="center-luxury-icon">${g.icon}</div><div style="background:rgba(0,0,0,0.8);padding:7px 16px;border-radius:99px;font-weight:800;color:var(--gold);margin-top:6px;">✨ ${state.userName} sent ${g.name}! ✨</div></div>`;
+      st.innerHTML = `
+        <div class="gift-stage-glow"></div>
+        <div class="gift-banner-slide">✨ ${state.userName} sent ${g.icon} ${g.name} (🪙 ${g.coins.toLocaleString()})! ✨</div>
+        <div class="center-luxury-anim">
+          <div class="center-luxury-icon">${g.icon}</div>
+          <div style="background:rgba(0,0,0,0.82);padding:7px 16px;border-radius:99px;font-weight:900;color:var(--gold);margin-top:8px;border:1px solid var(--gold);">✨ ${g.name} × 1 ✨</div>
+        </div>`;
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'floating-particle';
+        p.textContent = i % 2 === 0 ? '✨' : g.icon;
+        p.style.left = (10 + Math.random() * 80) + '%';
+        p.style.animationDelay = (i * 0.1) + 's';
+        st.appendChild(p);
+      }
     } else {
-      st.innerHTML = `<div class="vip-banner">👑 MEGA GIFT: ${state.userName} sent ${g.icon} ${g.name} (${g.coins.toLocaleString()} Coins)!</div><div class="center-luxury-anim"><div class="center-luxury-icon" style="font-size:128px;">${g.icon}</div><div style="font-size:18px;font-weight:900;color:var(--gold);">🎆 ROYAL LUXURY CELEBRATION 🎆</div></div>`;
+      st.innerHTML = `
+        <div class="gift-stage-glow"></div>
+        <div class="vip-banner">👑 MEGA GIFT: ${state.userName} sent ${g.icon} ${g.name} (🪙 ${g.coins.toLocaleString()})!</div>
+        <div class="center-luxury-anim">
+          <div class="center-luxury-icon" style="font-size:132px;">${g.icon}</div>
+          <div style="font-size:18px;font-weight:900;color:var(--gold);text-shadow:0 2px 10px #000;">🎆 ROYAL LUXURY CELEBRATION 🎆</div>
+        </div>`;
+      for (let i = 0; i < 20; i++) {
+        const p = document.createElement('div');
+        p.className = 'floating-particle';
+        p.textContent = ['✨','🎆','👑', g.icon][i % 4];
+        p.style.left = (6 + Math.random() * 88) + '%';
+        p.style.animationDelay = (i * 0.11) + 's';
+        st.appendChild(p);
+      }
     }
-    setTimeout(() => { st.innerHTML = ''; }, g.tier === 3 ? 4200 : 2600);
+    setTimeout(() => { st.innerHTML = ''; }, g.tier === 3 ? 4400 : 2800);
   }
 
   function copyInvite() { navigator.clipboard?.writeText('MAJA-8829'); showToast('📋 Joining Code MAJA-8829 copied!'); }
