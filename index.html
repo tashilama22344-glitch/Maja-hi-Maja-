@@ -263,8 +263,8 @@
   .floating-wish-card { position: fixed; right: 12px; top: 155px; z-index: 18; width: 78px; background: rgba(15,17,26,0.78); border: 1.5px solid rgba(251,191,36,0.78); border-radius: 16px; padding: 6px 4px; text-align: center; cursor: grab; touch-action: none; box-shadow: 0 6px 18px rgba(0,0,0,0.5); }
   .floating-wish-card:active { cursor: grabbing; }
   .wish-tag { background: linear-gradient(90deg, var(--gold), #f59e0b); color: #000; font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 99px; display: inline-block; }
-  .wish-icon { width: 44px; height: 44px; margin: 3px auto; display: flex; align-items: center; justify-content: center; }
-  .wish-icon img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.7)); }
+  .wish-icon { width: 46px; height: 46px; margin: 3px auto; display: flex; align-items: center; justify-content: center; }
+  .wish-icon canvas { width: 46px; height: 46px; filter: drop-shadow(0 3px 6px rgba(0,0,0,0.75)); }
   .wish-prog { font-size: 10px; font-weight: 800; }
   .wish-cost { font-size: 9px; color: var(--gold); font-weight: 700; }
 
@@ -345,9 +345,10 @@
   .entry-royal { background: linear-gradient(90deg, #a855f7, #fbbf24, #ff2e74); color: #000; font-size: 14px; padding: 13px; border: 2px solid #fff; }
   @keyframes slideBanner { 0% { transform: translateX(110%); opacity: 0; } 15% { transform: translateX(0); opacity: 1; } 85% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(-110%); opacity: 0; } }
 
-  /* 3-ZONE ZERO-OVERLAP REALISTIC 3D TRANSPARENT GIFT ENGINE */
+  /* 3-ZONE ZERO-OVERLAP 3D STUDIO CANVAS GIFT ENGINE */
   #giftFxCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 152; }
-  #giftAnimStage { position: fixed; inset: 0; pointer-events: none; z-index: 153; overflow: hidden; perspective: 950px; }
+  #giftStageCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 153; }
+  #giftAnimStage { position: fixed; inset: 0; pointer-events: none; z-index: 154; overflow: hidden; }
 
   /* ZONE 1: TOP SLIM BANNER */
   .vip-banner {
@@ -359,32 +360,8 @@
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 
-  /* ZONE 2: CENTER REALISTIC 3D GIFT CUTOUT (ZERO SQUARE BOX, ZERO BORDER) */
-  .gift-3d-stage { position: fixed; top: 38%; left: 50%; transform: translate(-50%, -50%); text-align: center; transform-style: preserve-3d; transition: top 0.2s ease; }
-  #liveRoomScreen.drawer-open .gift-3d-stage { top: 26%; }
-
-  .gift-3d-cutout-lg { width: 185px; height: 185px; margin: 0 auto; filter: drop-shadow(0 18px 28px rgba(0,0,0,0.88)) drop-shadow(0 0 30px rgba(251,191,36,0.9)); animation: fly3dStage 2.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-  .gift-3d-cutout-md { width: 150px; height: 150px; margin: 0 auto; filter: drop-shadow(0 15px 24px rgba(0,0,0,0.85)) drop-shadow(0 0 24px rgba(255,46,116,0.85)); animation: bloom3dPop 2.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-  .gift-3d-cutout-sm { width: 122px; height: 122px; margin: 0 auto; filter: drop-shadow(0 12px 20px rgba(0,0,0,0.82)) drop-shadow(0 0 20px rgba(255,46,116,0.8)); animation: bloom3dPop 1.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
-  .gift-3d-cutout-lg img, .gift-3d-cutout-md img, .gift-3d-cutout-sm img { width: 100%; height: 100%; object-fit: contain; background: transparent; }
-
-  @keyframes fly3dStage {
-    0% { transform: translateZ(-450px) translateX(-160px) rotateY(-34deg) scale(0.28); opacity: 0; }
-    20% { transform: translateZ(60px) translateX(0) rotateY(12deg) scale(1.1); opacity: 1; }
-    55% { transform: translateZ(35px) translateX(0) rotateY(-8deg) scale(1.03); opacity: 1; }
-    84% { transform: translateZ(65px) translateX(0) rotateY(6deg) scale(1.06); opacity: 1; }
-    100% { transform: translateZ(220px) translateX(160px) rotateY(28deg) scale(0.5); opacity: 0; }
-  }
-  @keyframes bloom3dPop {
-    0% { transform: scale(0.2) rotate(-10deg) translateY(35px); opacity: 0; }
-    22% { transform: scale(1.12) rotate(4deg) translateY(0); opacity: 1; }
-    55% { transform: scale(1.0) rotate(-3deg) translateY(-4px); opacity: 1; }
-    82% { transform: scale(1.05) rotate(2deg) translateY(-6px); opacity: 1; }
-    100% { transform: scale(0.75) translateY(-30px); opacity: 0; }
-  }
-
   /* ZONE 3: BOTTOM-LEFT COMBO CARD */
-  #giftComboStage { position: fixed; bottom: 232px; left: 12px; z-index: 154; pointer-events: none; display: flex; flex-direction: column; gap: 8px; transition: bottom 0.2s ease; }
+  #giftComboStage { position: fixed; bottom: 232px; left: 12px; z-index: 155; pointer-events: none; display: flex; flex-direction: column; gap: 8px; transition: bottom 0.2s ease; }
   #liveRoomScreen.drawer-open #giftComboStage { bottom: calc(47vh + 10px); }
 
   .gift-combo-card {
@@ -395,14 +372,9 @@
     animation: comboSlideIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
   }
   @keyframes comboSlideIn { from { transform: translateX(-110%) scale(0.85); opacity: 0; } to { transform: translateX(0) scale(1); opacity: 1; } }
-  .gift-combo-img { width: 36px; height: 36px; flex-shrink: 0; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.7)); }
+  .gift-combo-canvas { width: 38px; height: 38px; flex-shrink: 0; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.75)); }
   .gift-combo-x { font-size: 19px; font-weight: 900; font-style: italic; color: #fde047; text-shadow: 0 2px 6px rgba(0,0,0,0.9); animation: comboPop 0.25s ease; }
   @keyframes comboPop { 0% { transform: scale(1.65); } 100% { transform: scale(1); } }
-
-  .gift-stage-glow { position: fixed; inset: 0; background: radial-gradient(circle at 50% 38%, rgba(251,191,36,0.28), rgba(255,46,116,0.16) 45%, transparent 78%); animation: giftGlowPulse 1.2s ease-in-out infinite; }
-  @keyframes giftGlowPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
-  .gift-shockwave { position: fixed; top: 38%; left: 50%; width: 60px; height: 60px; margin: -30px 0 0 -30px; border-radius: 50%; border: 3px solid rgba(251,191,36,0.85); box-shadow: 0 0 24px rgba(255,46,116,0.8); animation: shockwaveExpand 1.3s ease-out infinite; }
-  @keyframes shockwaveExpand { 0% { transform: scale(0.5); opacity: 0.95; } 100% { transform: scale(5.8); opacity: 0; } }
 
   /* COMPACT 4-COLUMN REAL-APP GIFT DRAWER */
   .bottom-sheet { position: fixed; left: 0; right: 0; bottom: 0; background: #141622; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 18px 16px 24px; z-index: 150; border-top: 1px solid rgba(255,255,255,0.14); max-height: 74vh; overflow-y: auto; }
@@ -419,10 +391,10 @@
   .gift-cat-btn { padding: 5px 11px; border-radius: 99px; background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; white-space: nowrap; cursor: pointer; }
   .gift-cat-btn.active { background: rgba(255,46,116,0.22); color: #fff; border: 1px solid var(--pink); }
   .gift-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding: 10px 10px 12px; overflow-y: auto; flex: 1; align-content: start; }
-  .gift-tile-4 { background: rgba(255,255,255,0.03); border: 1.5px solid transparent; border-radius: 13px; padding: 7px 4px; text-align: center; cursor: pointer; transition: all 0.15s ease; }
+  .gift-tile-4 { background: rgba(255,255,255,0.03); border: 1.5px solid transparent; border-radius: 13px; padding: 6px 4px; text-align: center; cursor: pointer; transition: all 0.15s ease; }
   .gift-tile-4.selected { border-color: var(--pink); background: rgba(255,46,116,0.16); box-shadow: 0 0 12px rgba(255,46,116,0.3); transform: scale(1.03); }
-  .gift-3d-tile { width: 48px; height: 48px; margin: 0 auto 3px; display: flex; align-items: center; justify-content: center; }
-  .gift-3d-tile img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.7)); }
+  .gift-3d-tile { width: 52px; height: 52px; margin: 0 auto 2px; display: flex; align-items: center; justify-content: center; }
+  .gift-3d-tile canvas { width: 52px; height: 52px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.75)); }
   .gift-footer-bar { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px 12px; background: #0e1018; border-top: 1px solid rgba(255,255,255,0.09); flex-shrink: 0; gap: 8px; }
   .gift-bal-btn { display: inline-flex; align-items: center; gap: 6px; background: var(--card2); border: 1px solid rgba(251,191,36,0.35); padding: 7px 11px; border-radius: 99px; font-size: 12px; font-weight: 800; color: var(--gold); cursor: pointer; }
   .gift-send-wrap { display: inline-flex; align-items: center; background: linear-gradient(135deg, var(--pink), #ff5e62); border-radius: 99px; padding: 2px; box-shadow: 0 4px 14px rgba(255,46,116,0.45); }
@@ -1550,7 +1522,7 @@
     <div id="ownerSafetyReportsRow" class="settings-row hidden" onclick="openAdminSafetyReportsModal()"><span style="color:var(--gold);">📋 Safety Reports (Admin)</span><span style="color:var(--gold);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('PRIVACY')"><span>🔒 Privacy Policy</span><span style="color:var(--muted);">›</span></div>
     <div class="settings-row" onclick="openFullLegalPage('TERMS')"><span>📜 Terms of Service</span><span style="color:var(--muted);">›</span></div>
-    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v8.5.0</span></div>
+    <div class="settings-row" onclick="checkForAppUpdates()"><span>🔄 Check for Updates</span><span style="font-size:11px;color:var(--green);">v9.0.0</span></div>
     <div class="settings-row" style="color:#f87171;" onclick="logoutUser()"><span>🚪 Logout</span><span>›</span></div>
   </div>
 </div>
@@ -1633,7 +1605,7 @@
     <div class="brand-row" style="margin:0;">
       <button type="button" class="icon-pill" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">← Back</button>
       <div class="brand-title" id="legalFullHeaderTitle">Privacy Policy</div>
-      <span style="font-size:11px;color:var(--muted);font-weight:700;">v8.5</span>
+      <span style="font-size:11px;color:var(--muted);font-weight:700;">v9.0</span>
     </div>
   </div>
   <div class="legal-doc-container" id="legalFullContentBody"></div>
@@ -1818,6 +1790,7 @@
   <div id="ephemeralLiveToast" class="ephemeral-toast-pill hidden" onclick="event.stopPropagation();onEphemeralToastClick();"></div>
   <div id="entryBannerStage"></div>
   <canvas id="giftFxCanvas"></canvas>
+  <canvas id="giftStageCanvas"></canvas>
   <div id="giftAnimStage"></div>
   <div id="giftComboStage"></div>
   <div id="liveChatArea" class="live-chat-area" onclick="event.stopPropagation()"></div>
@@ -2020,42 +1993,969 @@
     'https://assets.mixkit.co/videos/preview/mixkit-girl-smiling-and-waving-at-the-camera-42902-large.mp4'
   ];
 
-  // REALISTIC 3D TRANSPARENT-BACKGROUND PNG ASSETS (NO SQUARE BOXES, NO CARTOON FLAT SHAPES)
-  const G3D_CDN = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets';
+  // 25 GIFTS STARTING FROM 10 COINS (POPULAR / LUXURY / VIP / PARTY)
   const GIFTS = [
-    { id: 'rose', icon: '🌹', name: 'Red Rose', coins: 10, tier: 1, cat: 'POPULAR', img: `${G3D_CDN}/Rose/3D/rose_3d.png` },
-    { id: 'coffee', icon: '☕', name: 'Hot Coffee', coins: 20, tier: 1, cat: 'POPULAR', img: `${G3D_CDN}/Hot%20beverage/3D/hot_beverage_3d.png` },
-    { id: 'lollipop', icon: '🍭', name: 'Sweet Candy', coins: 30, tier: 1, cat: 'POPULAR', img: `${G3D_CDN}/Lollipop/3D/lollipop_3d.png` },
-    { id: 'heart', icon: '❤️', name: 'Love Heart', coins: 50, tier: 1, cat: 'POPULAR', img: `${G3D_CDN}/Red%20heart/3D/red_heart_3d.png` },
-    { id: 'kiss', icon: '💋', name: 'Sweet Kiss', coins: 80, tier: 1, cat: 'POPULAR', img: `${G3D_CDN}/Kiss%20mark/3D/kiss_mark_3d.png` },
-    { id: 'bouquet', icon: '💐', name: 'Bouquet', coins: 100, tier: 1, cat: 'POPULAR', img: `${G3D_CDN}/Bouquet/3D/bouquet_3d.png` },
-    { id: 'choco', icon: '🍫', name: 'Chocolate', coins: 150, tier: 1, cat: 'POPULAR', img: `${G3D_CDN}/Chocolate%20bar/3D/chocolate_bar_3d.png` },
-    { id: 'teddy', icon: '🧸', name: 'Teddy Bear', coins: 200, tier: 2, cat: 'POPULAR', img: `${G3D_CDN}/Teddy%20bear/3D/teddy_bear_3d.png` },
+    { id: 'rose', icon: '🌹', name: 'Red Rose', coins: 10, tier: 1, cat: 'POPULAR' },
+    { id: 'coffee', icon: '☕', name: 'Hot Coffee', coins: 20, tier: 1, cat: 'POPULAR' },
+    { id: 'lollipop', icon: '🍭', name: 'Sweet Candy', coins: 30, tier: 1, cat: 'POPULAR' },
+    { id: 'heart', icon: '❤️', name: 'Love Heart', coins: 50, tier: 1, cat: 'POPULAR' },
+    { id: 'kiss', icon: '💋', name: 'Sweet Kiss', coins: 80, tier: 1, cat: 'POPULAR' },
+    { id: 'bouquet', icon: '💐', name: 'Bouquet', coins: 100, tier: 1, cat: 'POPULAR' },
+    { id: 'choco', icon: '🍫', name: 'Chocolate', coins: 150, tier: 1, cat: 'POPULAR' },
+    { id: 'teddy', icon: '🧸', name: 'Teddy Bear', coins: 200, tier: 2, cat: 'POPULAR' },
 
-    { id: 'perfume', icon: '🧴', name: 'Perfume', coins: 250, tier: 2, cat: 'PARTY', img: `${G3D_CDN}/Lotion%20bottle/3D/lotion_bottle_3d.png` },
-    { id: 'ring', icon: '💍', name: 'Diamond Ring', coins: 300, tier: 2, cat: 'PARTY', img: `${G3D_CDN}/Ring/3D/ring_3d.png` },
-    { id: 'fireworks', icon: '🎆', name: 'Fireworks', coins: 400, tier: 2, cat: 'PARTY', img: `${G3D_CDN}/Fireworks/3D/fireworks_3d.png` },
-    { id: 'crown', icon: '👑', name: 'Royal Crown', coins: 500, tier: 2, cat: 'PARTY', img: `${G3D_CDN}/Crown/3D/crown_3d.png` },
-    { id: 'champagne', icon: '🍾', name: 'Champagne', coins: 750, tier: 2, cat: 'PARTY', img: `${G3D_CDN}/Bottle%20with%20popping%20cork/3D/bottle_with_popping_cork_3d.png` },
-    { id: 'mic', icon: '🎤', name: 'Gold Mic', coins: 900, tier: 2, cat: 'PARTY', img: `${G3D_CDN}/Microphone/3D/microphone_3d.png` },
+    { id: 'perfume', icon: '🧴', name: 'Perfume', coins: 250, tier: 2, cat: 'PARTY' },
+    { id: 'ring', icon: '💍', name: 'Diamond Ring', coins: 300, tier: 2, cat: 'PARTY' },
+    { id: 'fireworks', icon: '🎆', name: 'Fireworks', coins: 400, tier: 2, cat: 'PARTY' },
+    { id: 'crown', icon: '👑', name: 'Royal Crown', coins: 500, tier: 2, cat: 'PARTY' },
+    { id: 'champagne', icon: '🍾', name: 'Champagne', coins: 750, tier: 2, cat: 'PARTY' },
+    { id: 'mic', icon: '🎤', name: 'Gold Mic', coins: 900, tier: 2, cat: 'PARTY' },
 
-    { id: 'bike', icon: '🏍️', name: 'Superbike', coins: 1000, tier: 3, cat: 'LUXURY', img: `${G3D_CDN}/Motorcycle/3D/motorcycle_3d.png` },
-    { id: 'watch', icon: '⌚', name: 'Luxury Watch', coins: 1500, tier: 3, cat: 'LUXURY', img: `${G3D_CDN}/Watch/3D/watch_3d.png` },
-    { id: 'car', icon: '🏎️', name: 'Sports Car', coins: 2500, tier: 3, cat: 'LUXURY', img: `${G3D_CDN}/Racing%20car/3D/racing_car_3d.png` },
-    { id: 'heli', icon: '🚁', name: 'Helicopter', coins: 5000, tier: 3, cat: 'LUXURY', img: `${G3D_CDN}/Helicopter/3D/helicopter_3d.png` },
-    { id: 'jet', icon: '🛩️', name: 'Private Jet', coins: 8000, tier: 3, cat: 'LUXURY', img: `${G3D_CDN}/Airplane/3D/airplane_3d.png` },
-    { id: 'yacht', icon: '🛳️', name: 'Luxury Yacht', coins: 10000, tier: 3, cat: 'LUXURY', img: `${G3D_CDN}/Ship/3D/ship_3d.png` },
+    { id: 'bike', icon: '🏍️', name: 'Superbike', coins: 1000, tier: 3, cat: 'LUXURY' },
+    { id: 'watch', icon: '⌚', name: 'Luxury Watch', coins: 1500, tier: 3, cat: 'LUXURY' },
+    { id: 'car', icon: '🏎️', name: 'Sports Car', coins: 2500, tier: 3, cat: 'LUXURY' },
+    { id: 'heli', icon: '🚁', name: 'Helicopter', coins: 5000, tier: 3, cat: 'LUXURY' },
+    { id: 'jet', icon: '🛩️', name: 'Private Jet', coins: 8000, tier: 3, cat: 'LUXURY' },
+    { id: 'yacht', icon: '🛳️', name: 'Luxury Yacht', coins: 10000, tier: 3, cat: 'LUXURY' },
 
-    { id: 'lion', icon: '🦁', name: 'Golden Lion', coins: 15000, tier: 3, cat: 'VIP', img: `${G3D_CDN}/Lion/3D/lion_3d.png` },
-    { id: 'castle', icon: '🏰', name: 'Royal Castle', coins: 25000, tier: 3, cat: 'VIP', img: `${G3D_CDN}/Castle/3D/castle_3d.png` },
-    { id: 'planet', icon: '🪐', name: 'Galaxy Planet', coins: 35000, tier: 3, cat: 'VIP', img: `${G3D_CDN}/Ringed%20planet/3D/ringed_planet_3d.png` },
-    { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3, cat: 'VIP', img: `${G3D_CDN}/Dragon/3D/dragon_3d.png` },
-    { id: 'universe', icon: '🌌', name: 'Universe King', coins: 100000, tier: 3, cat: 'VIP', img: `${G3D_CDN}/Milky%20way/3D/milky_way_3d.png` }
+    { id: 'lion', icon: '🦁', name: 'Golden Lion', coins: 15000, tier: 3, cat: 'VIP' },
+    { id: 'castle', icon: '🏰', name: 'Royal Castle', coins: 25000, tier: 3, cat: 'VIP' },
+    { id: 'planet', icon: '🪐', name: 'Galaxy Planet', coins: 35000, tier: 3, cat: 'VIP' },
+    { id: 'dragon', icon: '🐉', name: 'Golden Dragon', coins: 50000, tier: 3, cat: 'VIP' },
+    { id: 'universe', icon: '🌌', name: 'Universe King', coins: 100000, tier: 3, cat: 'VIP' }
   ];
 
-  function getGiftImgHtml(g, cls = '', fallbackSize = '34px') {
-    if (!g) return '';
-    return `<img src="${g.img}" class="${cls}" alt="${g.name}" loading="eager" onerror="this.outerHTML='<span style=font-size:${fallbackSize};line-height:1>${g.icon}</span>'" />`;
+  // ==================== HIGH-DPI 3D STUDIO LIGHTING & SHADING ENGINE ====================
+  function getGiftCanvasHtml(id, cls = '') {
+    return `<canvas class="${cls}" data-gift-id="${id}"></canvas>`;
+  }
+
+  function paintGiftCanvases(rootEl = document) {
+    if (!rootEl) return;
+    const dpr = Math.min(3, window.devicePixelRatio || 2);
+    rootEl.querySelectorAll('canvas[data-gift-id]').forEach(cv => {
+      const id = cv.getAttribute('data-gift-id');
+      const cssW = cv.clientWidth || parseInt(cv.getAttribute('width'), 10) || 56;
+      const cssH = cv.clientHeight || parseInt(cv.getAttribute('height'), 10) || 56;
+      cv.width = Math.round(cssW * dpr);
+      cv.height = Math.round(cssH * dpr);
+      const ctx = cv.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      draw3DGiftArt(ctx, id, cssW, cssH, 0.35);
+      ctx.restore();
+    });
+  }
+
+  function draw3DGiftArt(ctx, id, w, h, t = 0) {
+    const s = Math.min(w, h) / 100;
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(s, s);
+    ctx.translate(-50, -50);
+
+    const drawGemStar = (gx, gy, gr, col = '#ffffff') => {
+      ctx.save();
+      ctx.translate(gx, gy);
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, gr);
+      grad.addColorStop(0, col);
+      grad.addColorStop(0.4, 'rgba(255,255,255,0.75)');
+      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, gr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(-gr, 0); ctx.lineTo(gr, 0);
+      ctx.moveTo(0, -gr); ctx.lineTo(0, gr);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    const draw3DRose = (cx, cy, sc, rot = 0) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(rot);
+      ctx.scale(sc, sc);
+
+      // Stem with 3D cylindrical shading
+      const stemGrad = ctx.createLinearGradient(-4, 10, 4, 10);
+      stemGrad.addColorStop(0, '#052e16');
+      stemGrad.addColorStop(0.45, '#22c55e');
+      stemGrad.addColorStop(1, '#14532d');
+      ctx.strokeStyle = stemGrad;
+      ctx.lineWidth = 4.2;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, 8);
+      ctx.quadraticCurveTo(-3, 28, -5, 48);
+      ctx.stroke();
+
+      // Thorns
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath(); ctx.moveTo(-2, 22); ctx.lineTo(-7, 20); ctx.lineTo(-2, 25); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(-3, 35); ctx.lineTo(2, 33); ctx.lineTo(-4, 38); ctx.fill();
+
+      // Veined 3D Leaves
+      const drawLeaf = (lx, ly, ang, flip) => {
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(ang);
+        ctx.scale(flip, 1);
+        const lg = ctx.createLinearGradient(0, -6, 22, 8);
+        lg.addColorStop(0, '#166534');
+        lg.addColorStop(0.5, '#4ade80');
+        lg.addColorStop(1, '#064e3b');
+        ctx.fillStyle = lg;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(8, -10, 20, -8, 25, 0);
+        ctx.bezierCurveTo(18, 9, 7, 8, 0, 0);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(220,252,231,0.55)';
+        ctx.lineWidth = 0.8;
+        ctx.beginPath(); ctx.moveTo(2, 0); ctx.lineTo(21, 0); ctx.stroke();
+        ctx.restore();
+      };
+      drawLeaf(-2, 26, -0.35, -1);
+      drawLeaf(-1, 20, -0.25, 1);
+
+      // Calyx sepals under bloom
+      ctx.fillStyle = '#15803d';
+      ctx.beginPath();
+      ctx.moveTo(-12, 8); ctx.quadraticCurveTo(0, 14, 12, 8); ctx.lineTo(0, 16); ctx.closePath();
+      ctx.fill();
+
+      // Outer velvet crimson petals (deep shadows + rim light)
+      const petalsOuter = [
+        { x: -16, y: -4, rx: 14, ry: 16, rot: -0.45, c1: '#ff4d6d', c2: '#9f1239', c3: '#4c0519' },
+        { x: 16, y: -4, rx: 14, ry: 16, rot: 0.45, c1: '#fb7185', c2: '#be123c', c3: '#4c0519' },
+        { x: 0, y: 2, rx: 18, ry: 15, rot: 0, c1: '#f43f5e', c2: '#881337', c3: '#3b0712' }
+      ];
+      petalsOuter.forEach(p => {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        const pg = ctx.createRadialGradient(-p.rx * 0.3, -p.ry * 0.4, 1, 0, 0, p.rx * 1.25);
+        pg.addColorStop(0, p.c1);
+        pg.addColorStop(0.55, p.c2);
+        pg.addColorStop(1, p.c3);
+        ctx.fillStyle = pg;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,205,210,0.42)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      // Middle cupped petals
+      const midGrad = ctx.createRadialGradient(-5, -14, 2, 0, -6, 20);
+      midGrad.addColorStop(0, '#fda4af');
+      midGrad.addColorStop(0.35, '#e11d48');
+      midGrad.addColorStop(0.8, '#881337');
+      midGrad.addColorStop(1, '#3b0712');
+      ctx.fillStyle = midGrad;
+      ctx.beginPath();
+      ctx.moveTo(-16, -8);
+      ctx.bezierCurveTo(-18, -24, 18, -24, 16, -8);
+      ctx.bezierCurveTo(16, 6, -16, 6, -16, -8);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,228,230,0.5)';
+      ctx.lineWidth = 0.9;
+      ctx.stroke();
+
+      // Inner spiral bud core
+      const coreGrad = ctx.createRadialGradient(-3, -15, 1, 0, -11, 12);
+      coreGrad.addColorStop(0, '#ffe4e6');
+      coreGrad.addColorStop(0.3, '#f43f5e');
+      coreGrad.addColorStop(0.75, '#4c0519');
+      coreGrad.addColorStop(1, '#1f0208');
+      ctx.fillStyle = coreGrad;
+      ctx.beginPath();
+      ctx.ellipse(0, -11, 10.5, 8.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Spiral fold lines
+      ctx.strokeStyle = '#3b0712';
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.arc(0, -11, 6, 0.2, Math.PI * 1.45);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,228,230,0.65)';
+      ctx.lineWidth = 0.9;
+      ctx.beginPath();
+      ctx.arc(0, -11.5, 6.2, Math.PI * 1.1, Math.PI * 1.85);
+      ctx.stroke();
+
+      // Realistic water dewdrop with specular highlight
+      const dewG = ctx.createRadialGradient(8.5, -5.5, 0.3, 9, -5, 2.6);
+      dewG.addColorStop(0, '#ffffff');
+      dewG.addColorStop(0.5, 'rgba(255,255,255,0.45)');
+      dewG.addColorStop(1, 'rgba(136,19,55,0.75)');
+      ctx.fillStyle = dewG;
+      ctx.beginPath();
+      ctx.arc(9, -5, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    };
+
+    switch (id) {
+      case 'rose': {
+        draw3DRose(52, 48, 1.04, 0.08);
+        drawGemStar(32, 24, 5.5, '#fff1f2');
+        break;
+      }
+
+      case 'coffee': {
+        // Saucer shadow + 3D porcelain rim
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath(); ctx.ellipse(50, 84, 34, 7, 0, 0, Math.PI * 2); ctx.fill();
+        const sauG = ctx.createLinearGradient(16, 76, 84, 84);
+        sauG.addColorStop(0, '#94a3b8'); sauG.addColorStop(0.4, '#ffffff'); sauG.addColorStop(1, '#475569');
+        ctx.fillStyle = sauG;
+        ctx.beginPath(); ctx.ellipse(50, 80, 33, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Handle
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 5.5;
+        ctx.beginPath(); ctx.arc(71, 56, 11, -Math.PI * 0.45, Math.PI * 0.45); ctx.stroke();
+
+        // 3D Cup body
+        const cupG = ctx.createLinearGradient(26, 40, 74, 76);
+        cupG.addColorStop(0, '#cbd5e1'); cupG.addColorStop(0.32, '#ffffff'); cupG.addColorStop(0.75, '#e2e8f0'); cupG.addColorStop(1, '#64748b');
+        ctx.fillStyle = cupG;
+        ctx.beginPath();
+        ctx.moveTo(27, 42); ctx.lineTo(73, 42);
+        ctx.bezierCurveTo(72, 74, 62, 79, 50, 79);
+        ctx.bezierCurveTo(38, 79, 28, 74, 27, 42);
+        ctx.fill();
+
+        // Rich crema coffee surface + latte heart
+        ctx.fillStyle = '#3e1f0d';
+        ctx.beginPath(); ctx.ellipse(50, 42, 23, 6.5, 0, 0, Math.PI * 2); ctx.fill();
+        const cremaG = ctx.createRadialGradient(46, 41, 2, 50, 42, 20);
+        cremaG.addColorStop(0, '#d97706'); cremaG.addColorStop(0.6, '#78350f'); cremaG.addColorStop(1, '#290d04');
+        ctx.fillStyle = cremaG;
+        ctx.beginPath(); ctx.ellipse(50, 42, 20.5, 5.2, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef3c7';
+        ctx.beginPath(); ctx.ellipse(50, 42, 6, 2.2, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Translucent rising steam
+        ctx.strokeStyle = 'rgba(255,255,255,0.48)'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        [40, 50, 60].forEach((sx, i) => {
+          ctx.beginPath();
+          ctx.moveTo(sx, 31);
+          ctx.bezierCurveTo(sx - 5, 24, sx + 5, 18, sx - 1, 11 - i * 1.5);
+          ctx.stroke();
+        });
+        break;
+      }
+
+      case 'lollipop': {
+        const stickG = ctx.createLinearGradient(47, 50, 53, 50);
+        stickG.addColorStop(0, '#94a3b8'); stickG.addColorStop(0.5, '#ffffff'); stickG.addColorStop(1, '#64748b');
+        ctx.fillStyle = stickG;
+        ctx.fillRect(47.5, 54, 5, 38);
+
+        const candyG = ctx.createRadialGradient(40, 26, 3, 50, 36, 27);
+        candyG.addColorStop(0, '#fbcfe8'); candyG.addColorStop(0.45, '#ec4899'); candyG.addColorStop(0.85, '#9d174d'); candyG.addColorStop(1, '#500724');
+        ctx.fillStyle = candyG;
+        ctx.beginPath(); ctx.arc(50, 36, 25, 0, Math.PI * 2); ctx.fill();
+
+        ctx.strokeStyle = 'rgba(255,255,255,0.88)'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let a = 0; a < Math.PI * 5.2; a += 0.15) {
+          const r = a * 1.35;
+          const x = 50 + Math.cos(a) * r;
+          const y = 36 + Math.sin(a) * r;
+          if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+
+        // Glassy candy gloss arc
+        ctx.strokeStyle = 'rgba(255,255,255,0.65)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.arc(50, 36, 20, Math.PI * 1.15, Math.PI * 1.65); ctx.stroke();
+        break;
+      }
+
+      case 'heart': {
+        const hg = ctx.createRadialGradient(34, 28, 3, 50, 48, 46);
+        hg.addColorStop(0, '#fecdd3');
+        hg.addColorStop(0.28, '#ff2e74');
+        hg.addColorStop(0.72, '#be123c');
+        hg.addColorStop(1, '#4c0519');
+        ctx.fillStyle = hg;
+        ctx.beginPath();
+        ctx.moveTo(50, 86);
+        ctx.bezierCurveTo(16, 64, 8, 44, 10, 30);
+        ctx.bezierCurveTo(12, 16, 26, 11, 38, 15);
+        ctx.bezierCurveTo(44, 17, 48, 21, 50, 25);
+        ctx.bezierCurveTo(52, 21, 56, 17, 62, 15);
+        ctx.bezierCurveTo(74, 11, 88, 16, 90, 30);
+        ctx.bezierCurveTo(92, 44, 84, 64, 50, 86);
+        ctx.fill();
+
+        // 3D Glossy specular highlight
+        ctx.save();
+        ctx.translate(29, 27); ctx.rotate(-0.55);
+        const specG = ctx.createRadialGradient(0, 0, 1, 0, 0, 11);
+        specG.addColorStop(0, 'rgba(255,255,255,0.92)');
+        specG.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = specG;
+        ctx.beginPath(); ctx.ellipse(0, 0, 10, 5, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        break;
+      }
+
+      case 'kiss': {
+        const upG = ctx.createLinearGradient(50, 30, 50, 52);
+        upG.addColorStop(0, '#fb7185'); upG.addColorStop(0.5, '#e11d48'); upG.addColorStop(1, '#881337');
+        ctx.fillStyle = upG;
+        ctx.beginPath();
+        ctx.moveTo(10, 50);
+        ctx.bezierCurveTo(22, 31, 38, 30, 50, 39);
+        ctx.bezierCurveTo(62, 30, 78, 31, 90, 50);
+        ctx.bezierCurveTo(72, 47, 60, 50, 50, 48);
+        ctx.bezierCurveTo(40, 50, 28, 47, 10, 50);
+        ctx.fill();
+
+        const loG = ctx.createLinearGradient(50, 48, 50, 74);
+        loG.addColorStop(0, '#9f1239'); loG.addColorStop(0.45, '#f43f5e'); loG.addColorStop(1, '#4c0519');
+        ctx.fillStyle = loG;
+        ctx.beginPath();
+        ctx.moveTo(10, 50);
+        ctx.bezierCurveTo(26, 76, 74, 76, 90, 50);
+        ctx.bezierCurveTo(70, 53, 60, 51, 50, 51);
+        ctx.bezierCurveTo(40, 51, 30, 53, 10, 50);
+        ctx.fill();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.beginPath(); ctx.ellipse(42, 60, 12, 2.6, -0.06, 0, Math.PI * 2); ctx.fill();
+        break;
+      }
+
+      case 'bouquet': {
+        // Silk wrap cone with folds
+        const wrapG = ctx.createLinearGradient(22, 45, 78, 92);
+        wrapG.addColorStop(0, '#fbcfe8'); wrapG.addColorStop(0.45, '#ec4899'); wrapG.addColorStop(1, '#831843');
+        ctx.fillStyle = wrapG;
+        ctx.beginPath();
+        ctx.moveTo(20, 44); ctx.lineTo(80, 44); ctx.lineTo(57, 92); ctx.lineTo(43, 92);
+        ctx.closePath(); ctx.fill();
+
+        // Gold satin ribbon bow
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.ellipse(43, 67, 7, 4, -0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(57, 67, 7, 4, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.fillRect(43, 65, 14, 4.5);
+
+        // 5 detailed 3D roses in bouquet
+        draw3DRose(34, 34, 0.44, -0.35);
+        draw3DRose(66, 34, 0.44, 0.35);
+        draw3DRose(50, 26, 0.48, 0);
+        draw3DRose(40, 43, 0.42, -0.18);
+        draw3DRose(60, 43, 0.42, 0.18);
+        break;
+      }
+
+      case 'choco': {
+        ctx.save();
+        ctx.translate(50, 50); ctx.rotate(-0.12); ctx.translate(-50, -50);
+        // Dark cocoa bar
+        const chocG = ctx.createLinearGradient(22, 12, 78, 65);
+        chocG.addColorStop(0, '#92400e'); chocG.addColorStop(0.5, '#5c2408'); chocG.addColorStop(1, '#290d04');
+        ctx.fillStyle = chocG;
+        ctx.beginPath(); ctx.roundRect(24, 12, 52, 58, 5); ctx.fill();
+
+        // Beveled 3D chocolate squares
+        [[28,16],[52,16],[28,33],[52,33]].forEach(([bx, by]) => {
+          ctx.fillStyle = '#78350f';
+          ctx.fillRect(bx, by, 20, 14);
+          ctx.strokeStyle = 'rgba(253,230,138,0.35)'; ctx.lineWidth = 1;
+          ctx.strokeRect(bx + 0.5, by + 0.5, 19, 13);
+        });
+
+        // Gold foil tear edge
+        const foilG = ctx.createLinearGradient(21, 46, 79, 56);
+        foilG.addColorStop(0, '#fef08a'); foilG.addColorStop(0.5, '#f59e0b'); foilG.addColorStop(1, '#b45309');
+        ctx.fillStyle = foilG;
+        ctx.beginPath(); ctx.moveTo(21, 50); ctx.lineTo(38, 46); ctx.lineTo(52, 51); ctx.lineTo(66, 45); ctx.lineTo(79, 49); ctx.lineTo(79, 58); ctx.lineTo(21, 58); ctx.closePath(); ctx.fill();
+
+        // Crimson luxury wrapper
+        const redW = ctx.createLinearGradient(21, 53, 79, 90);
+        redW.addColorStop(0, '#fb7185'); redW.addColorStop(0.4, '#e11d48'); redW.addColorStop(1, '#881337');
+        ctx.fillStyle = redW;
+        ctx.beginPath(); ctx.roundRect(21, 53, 58, 36, 4); ctx.fill();
+        ctx.restore();
+        break;
+      }
+
+      case 'teddy': {
+        const furG = (x, y, r) => {
+          const g = ctx.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r);
+          g.addColorStop(0, '#fcd34d'); g.addColorStop(0.55, '#b45309'); g.addColorStop(1, '#451a03');
+          return g;
+        };
+        // Ears
+        ctx.fillStyle = furG(28, 22, 11); ctx.beginPath(); ctx.arc(28, 22, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = furG(72, 22, 11); ctx.beginPath(); ctx.arc(72, 22, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fde68a';
+        ctx.beginPath(); ctx.arc(28, 22, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(72, 22, 5, 0, Math.PI * 2); ctx.fill();
+
+        // Body & Paws
+        ctx.fillStyle = furG(50, 68, 24); ctx.beginPath(); ctx.ellipse(50, 68, 23, 21, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.ellipse(50, 69, 13, 12, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = furG(26, 62, 9); ctx.beginPath(); ctx.ellipse(26, 62, 7, 11, 0.35, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = furG(74, 62, 9); ctx.beginPath(); ctx.ellipse(74, 62, 7, 11, -0.35, 0, Math.PI * 2); ctx.fill();
+
+        // Head & Snout
+        ctx.fillStyle = furG(50, 35, 21); ctx.beginPath(); ctx.arc(50, 35, 20, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.ellipse(50, 41, 9.5, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Glossy eyes & nose
+        ctx.fillStyle = '#090b12';
+        ctx.beginPath(); ctx.arc(42.5, 31.5, 2.7, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(57.5, 31.5, 2.7, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fff';
+        ctx.beginPath(); ctx.arc(41.7, 30.6, 0.9, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(56.7, 30.6, 0.9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#451a03'; ctx.beginPath(); ctx.ellipse(50, 38.5, 3.6, 2.4, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Crimson satin bow tie
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath(); ctx.moveTo(50, 54); ctx.lineTo(39, 49); ctx.lineTo(41, 59); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(50, 54); ctx.lineTo(61, 49); ctx.lineTo(59, 59); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(50, 54, 2.5, 0, Math.PI * 2); ctx.fill();
+        break;
+      }
+
+      case 'perfume': {
+        // Faceted crystal stopper
+        const capG = ctx.createLinearGradient(39, 10, 61, 24);
+        capG.addColorStop(0, '#ffffff'); capG.addColorStop(0.5, '#fbcfe8'); capG.addColorStop(1, '#db2777');
+        ctx.fillStyle = capG;
+        ctx.beginPath(); ctx.moveTo(42, 10); ctx.lineTo(58, 10); ctx.lineTo(62, 17); ctx.lineTo(56, 24); ctx.lineTo(44, 24); ctx.lineTo(38, 17); ctx.closePath(); ctx.fill();
+
+        // Gold metallic atomizer collar
+        const neckG = ctx.createLinearGradient(43, 24, 57, 32);
+        neckG.addColorStop(0, '#fef08a'); neckG.addColorStop(0.5, '#d97706'); neckG.addColorStop(1, '#78350f');
+        ctx.fillStyle = neckG; ctx.fillRect(43, 24, 14, 8);
+
+        // Thick glass flacon with rose-gold liquid refraction
+        const btlG = ctx.createLinearGradient(23, 32, 77, 88);
+        btlG.addColorStop(0, 'rgba(255,255,255,0.9)');
+        btlG.addColorStop(0.25, '#f472b6');
+        btlG.addColorStop(0.7, '#be185d');
+        btlG.addColorStop(1, '#500724');
+        ctx.fillStyle = btlG;
+        ctx.beginPath(); ctx.roundRect(24, 32, 52, 56, 12); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.75)'; ctx.lineWidth = 1.6; ctx.stroke();
+
+        // Inner liquid glass rim
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        ctx.fillRect(28, 36, 7, 48);
+
+        // Gold-framed label
+        ctx.fillStyle = 'rgba(255,251,235,0.92)';
+        ctx.beginPath(); ctx.roundRect(35, 45, 30, 28, 4); ctx.fill();
+        ctx.strokeStyle = '#d97706'; ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.fillStyle = '#9d174d'; ctx.font = '900 8.5px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('LUXE', 50, 62);
+        drawGemStar(66, 38, 6, '#ffffff');
+        break;
+      }
+
+      case 'ring': {
+        // 3D Platinum/Gold metallic band
+        const bandG = ctx.createLinearGradient(22, 38, 78, 86);
+        bandG.addColorStop(0, '#fef9c3'); bandG.addColorStop(0.35, '#f59e0b'); bandG.addColorStop(0.7, '#fde047'); bandG.addColorStop(1, '#78350f');
+        ctx.strokeStyle = bandG; ctx.lineWidth = 7.5;
+        ctx.beginPath(); ctx.arc(50, 62, 24, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255,255,255,0.7)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.arc(50, 62, 26.5, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+
+        // Brilliant-cut faceted solitaire diamond
+        const dTop = ctx.createLinearGradient(30, 16, 70, 42);
+        dTop.addColorStop(0, '#ffffff'); dTop.addColorStop(0.45, '#bae6fd'); dTop.addColorStop(1, '#0284c7');
+        ctx.fillStyle = dTop;
+        ctx.beginPath(); ctx.moveTo(36, 18); ctx.lineTo(64, 18); ctx.lineTo(73, 29); ctx.lineTo(50, 44); ctx.lineTo(27, 29); ctx.closePath(); ctx.fill();
+
+        // Internal diamond facets
+        ctx.fillStyle = 'rgba(255,255,255,0.78)';
+        ctx.beginPath(); ctx.moveTo(42, 18); ctx.lineTo(58, 18); ctx.lineTo(50, 44); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#e0f2fe'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(27, 29); ctx.lineTo(73, 29); ctx.stroke();
+        drawGemStar(35, 19, 8, '#ffffff');
+        drawGemStar(66, 26, 5.5, '#bae6fd');
+        break;
+      }
+
+      case 'fireworks': {
+        const rays = [
+          { a: 0, l: 38, c: '#ff2e74' }, { a: 0.52, l: 34, c: '#fbbf24' }, { a: 1.05, l: 40, c: '#38bdf8' },
+          { a: 1.57, l: 36, c: '#a855f7' }, { a: 2.09, l: 39, c: '#34d399' }, { a: 2.62, l: 35, c: '#f43f5e' },
+          { a: 3.14, l: 38, c: '#fde047' }, { a: 3.66, l: 35, c: '#38bdf8' }, { a: 4.19, l: 40, c: '#ff2e74' },
+          { a: 4.71, l: 37, c: '#fbbf24' }, { a: 5.24, l: 34, c: '#c084fc' }, { a: 5.76, l: 38, c: '#34d399' }
+        ];
+        rays.forEach(r => {
+          const ex = 50 + Math.cos(r.a) * r.l;
+          const ey = 48 + Math.sin(r.a) * r.l;
+          const lg = ctx.createLinearGradient(50, 48, ex, ey);
+          lg.addColorStop(0, '#ffffff'); lg.addColorStop(0.5, r.c); lg.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.strokeStyle = lg; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(50, 48); ctx.quadraticCurveTo(50 + Math.cos(r.a + 0.15) * (r.l * 0.55), 48 + Math.sin(r.a + 0.15) * (r.l * 0.55), ex, ey); ctx.stroke();
+          drawGemStar(ex, ey, 4.5, r.c);
+        });
+        drawGemStar(50, 48, 12, '#ffffff');
+        break;
+      }
+
+      case 'crown': {
+        // Royal crimson velvet cushion inside crown
+        ctx.fillStyle = '#7f1d1d';
+        ctx.beginPath(); ctx.ellipse(50, 44, 24, 15, 0, Math.PI, Math.PI * 2); ctx.fill();
+
+        // 24k Gold metallic crown body
+        const crG = ctx.createLinearGradient(12, 20, 88, 82);
+        crG.addColorStop(0, '#fef9c3'); crG.addColorStop(0.3, '#fbbf24'); crG.addColorStop(0.65, '#d97706'); crG.addColorStop(1, '#78350f');
+        ctx.fillStyle = crG;
+        ctx.beginPath();
+        ctx.moveTo(17, 72); ctx.lineTo(11, 32); ctx.lineTo(33, 50); ctx.lineTo(50, 20); ctx.lineTo(67, 50); ctx.lineTo(89, 32); ctx.lineTo(83, 72);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 1.4; ctx.stroke();
+
+        // Beveled base band
+        ctx.fillStyle = crG;
+        ctx.beginPath(); ctx.roundRect(16, 69, 68, 12, 5); ctx.fill();
+        ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
+
+        // Crown spire pearls
+        [[11,29,4],[50,17,5],[89,29,4]].forEach(([px, py, pr]) => {
+          const pg = ctx.createRadialGradient(px - 1, py - 1, 0.5, px, py, pr);
+          pg.addColorStop(0, '#ffffff'); pg.addColorStop(1, '#f59e0b');
+          ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Center faceted ruby & side sapphires
+        ctx.fillStyle = '#e11d48';
+        ctx.beginPath(); ctx.moveTo(50, 47); ctx.lineTo(56, 56); ctx.lineTo(50, 65); ctx.lineTo(44, 56); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#fecdd3'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath(); ctx.arc(31, 59, 3.6, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(69, 59, 3.6, 0, Math.PI * 2); ctx.fill();
+        drawGemStar(50, 17, 8, '#ffffff');
+        break;
+      }
+
+      case 'champagne': {
+        ctx.save();
+        ctx.translate(42, 60); ctx.rotate(0.38); ctx.translate(-42, -60);
+        const botG = ctx.createLinearGradient(32, 26, 52, 86);
+        botG.addColorStop(0, '#4ade80'); botG.addColorStop(0.45, '#15803d'); botG.addColorStop(1, '#052e16');
+        ctx.fillStyle = botG;
+        ctx.beginPath(); ctx.roundRect(33, 44, 18, 42, 4); ctx.fill();
+        ctx.fillRect(38, 25, 8, 22);
+        ctx.fillStyle = '#fbbf24'; ctx.fillRect(37.5, 23, 9, 6);
+        ctx.fillStyle = '#fef3c7'; ctx.fillRect(35, 55, 14, 15);
+        ctx.restore();
+
+        // Crystal flute glass with golden bubbly
+        const glG = ctx.createLinearGradient(60, 42, 78, 66);
+        glG.addColorStop(0, '#fef08a'); glG.addColorStop(1, '#d97706');
+        ctx.fillStyle = glG;
+        ctx.beginPath(); ctx.moveTo(61, 44); ctx.lineTo(77, 44); ctx.lineTo(73, 66); ctx.lineTo(65, 66); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 1.4; ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(69, 66); ctx.lineTo(69, 85); ctx.moveTo(61, 85); ctx.lineTo(77, 85); ctx.stroke();
+
+        // Golden fizz spray
+        [[56,22,3],[64,15,3.5],[73,20,2.8],[60,29,2.2],[76,30,2.5]].forEach(([bx, by, br]) => drawGemStar(bx, by, br * 1.8, '#fde047'));
+        break;
+      }
+
+      case 'mic': {
+        // Gold mesh capsule
+        const micG = ctx.createLinearGradient(34, 12, 66, 54);
+        micG.addColorStop(0, '#fef9c3'); micG.addColorStop(0.4, '#f59e0b'); micG.addColorStop(1, '#78350f');
+        ctx.fillStyle = micG;
+        ctx.beginPath(); ctx.roundRect(35, 12, 30, 42, 15); ctx.fill();
+        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 1.5;
+        for (let y = 20; y <= 46; y += 5) { ctx.beginPath(); ctx.moveTo(36, y); ctx.lineTo(64, y); ctx.stroke(); }
+        ctx.fillStyle = '#fef08a'; ctx.fillRect(34, 31, 32, 4);
+
+        // Chrome U-mount & stand
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.arc(50, 40, 21, 0.1, Math.PI - 0.1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(50, 61); ctx.lineTo(50, 84); ctx.stroke();
+        ctx.fillStyle = micG; ctx.beginPath(); ctx.roundRect(33, 82, 34, 6, 3); ctx.fill();
+        drawGemStar(42, 18, 6, '#ffffff');
+        break;
+      }
+
+      case 'bike': {
+        // Ground shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.beginPath(); ctx.ellipse(50, 84, 40, 5, 0, 0, Math.PI * 2); ctx.fill();
+        // Tires & alloy wheels
+        [23, 78].forEach(wx => {
+          ctx.fillStyle = '#090b12'; ctx.beginPath(); ctx.arc(wx, 69, 15, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#475569'; ctx.lineWidth = 3; ctx.stroke();
+          ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(wx, 69, 8, 0, Math.PI * 2); ctx.stroke();
+        });
+        // Exhaust & engine
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.moveTo(46, 66); ctx.lineTo(14, 60); ctx.stroke();
+        // Metallic red racing fairing
+        const bkG = ctx.createLinearGradient(22, 34, 82, 60);
+        bkG.addColorStop(0, '#ff4d6d'); bkG.addColorStop(0.5, '#e11d48'); bkG.addColorStop(1, '#7f1d1d');
+        ctx.fillStyle = bkG;
+        ctx.beginPath();
+        ctx.moveTo(20, 44); ctx.lineTo(38, 46); ctx.lineTo(52, 37); ctx.lineTo(74, 42); ctx.lineTo(82, 54); ctx.lineTo(56, 62); ctx.lineTo(36, 56);
+        ctx.closePath(); ctx.fill();
+        // Tinted visor & LED headlight
+        ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.moveTo(62, 37); ctx.lineTo(73, 33); ctx.lineTo(76, 42); ctx.closePath(); ctx.fill();
+        drawGemStar(83, 49, 7, '#bae6fd');
+        break;
+      }
+
+      case 'watch': {
+        // Crocodile leather/steel strap
+        const stG = ctx.createLinearGradient(36, 8, 64, 92);
+        stG.addColorStop(0, '#1e293b'); stG.addColorStop(0.5, '#334155'); stG.addColorStop(1, '#0f172a');
+        ctx.fillStyle = stG; ctx.beginPath(); ctx.roundRect(37, 8, 26, 84, 5); ctx.fill();
+
+        // Gold bezel
+        const bzG = ctx.createLinearGradient(24, 24, 76, 76);
+        bzG.addColorStop(0, '#fef9c3'); bzG.addColorStop(0.45, '#f59e0b'); bzG.addColorStop(1, '#78350f');
+        ctx.fillStyle = bzG; ctx.beginPath(); ctx.arc(50, 50, 26, 0, Math.PI * 2); ctx.fill();
+
+        // Deep sapphire dial
+        const dlG = ctx.createRadialGradient(44, 44, 2, 50, 50, 20);
+        dlG.addColorStop(0, '#1e3a8a'); dlG.addColorStop(1, '#020617');
+        ctx.fillStyle = dlG; ctx.beginPath(); ctx.arc(50, 50, 20, 0, Math.PI * 2); ctx.fill();
+
+        // Gold hour markers & hands
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(50, 50); ctx.lineTo(50, 36); ctx.moveTo(50, 50); ctx.lineTo(61, 50); ctx.stroke();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(50, 50, 2.2, 0, Math.PI * 2); ctx.fill();
+        drawGemStar(35, 34, 6, '#ffffff');
+        break;
+      }
+
+      case 'car': {
+        // Ground shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.beginPath(); ctx.ellipse(50, 76, 44, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Sculpted metallic crimson supercar body
+        const carG = ctx.createLinearGradient(12, 32, 88, 68);
+        carG.addColorStop(0, '#ff758f'); carG.addColorStop(0.35, '#e11d48'); carG.addColorStop(0.75, '#9f1239'); carG.addColorStop(1, '#4c0519');
+        ctx.fillStyle = carG;
+        ctx.beginPath();
+        ctx.moveTo(8, 63); ctx.lineTo(13, 50); ctx.lineTo(31, 35); ctx.lineTo(64, 34); ctx.lineTo(84, 47); ctx.lineTo(93, 58); ctx.lineTo(90, 65); ctx.lineTo(10, 65);
+        ctx.closePath(); ctx.fill();
+
+        // Aerodynamic cabin glass with sky reflection
+        const winG = ctx.createLinearGradient(32, 36, 70, 48);
+        winG.addColorStop(0, '#38bdf8'); winG.addColorStop(0.4, '#0f172a'); winG.addColorStop(1, '#020617');
+        ctx.fillStyle = winG;
+        ctx.beginPath(); ctx.moveTo(33, 37); ctx.lineTo(62, 37); ctx.lineTo(74, 47); ctx.lineTo(26, 47); ctx.closePath(); ctx.fill();
+
+        // Side air intake & chrome trim
+        ctx.fillStyle = '#1f0208';
+        ctx.beginPath(); ctx.moveTo(46, 52); ctx.lineTo(62, 49); ctx.lineTo(60, 58); ctx.lineTo(44, 58); ctx.closePath(); ctx.fill();
+
+        // Alloy wheels with gold brake calipers
+        [25, 75].forEach(wx => {
+          ctx.fillStyle = '#090b12'; ctx.beginPath(); ctx.arc(wx, 65, 11.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2.8; ctx.stroke();
+          ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(wx, 65, 4.5, 0, Math.PI * 2); ctx.fill();
+        });
+
+        // Glowing LED Xenon Headlight beam
+        drawGemStar(88, 53, 9, '#fef08a');
+        break;
+      }
+
+      case 'heli': {
+        // Spinning rotor blur disc
+        const rotG = ctx.createLinearGradient(10, 22, 90, 22);
+        rotG.addColorStop(0, 'rgba(255,255,255,0.1)'); rotG.addColorStop(0.5, 'rgba(251,191,36,0.9)'); rotG.addColorStop(1, 'rgba(255,255,255,0.1)');
+        ctx.fillStyle = rotG; ctx.fillRect(10, 20, 80, 3.5);
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(48, 22, 4, 11);
+
+        // Fuselage
+        const hlG = ctx.createLinearGradient(14, 32, 84, 66);
+        hlG.addColorStop(0, '#7dd3fc'); hlG.addColorStop(0.45, '#0284c7'); hlG.addColorStop(1, '#172554');
+        ctx.fillStyle = hlG;
+        ctx.beginPath();
+        ctx.moveTo(32, 33); ctx.lineTo(64, 33); ctx.bezierCurveTo(78, 33, 84, 44, 84, 54);
+        ctx.bezierCurveTo(84, 62, 76, 66, 64, 66); ctx.lineTo(34, 66); ctx.lineTo(10, 52); ctx.lineTo(10, 42); ctx.lineTo(32, 47);
+        ctx.closePath(); ctx.fill();
+
+        // Cockpit glass
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath(); ctx.moveTo(56, 37); ctx.lineTo(66, 37); ctx.bezierCurveTo(75, 37, 80, 44, 80, 52); ctx.lineTo(56, 52); ctx.closePath(); ctx.fill();
+
+        // Landing skids
+        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(34, 75); ctx.lineTo(74, 75); ctx.moveTo(44, 66); ctx.lineTo(44, 75); ctx.moveTo(64, 66); ctx.lineTo(64, 75); ctx.stroke();
+        break;
+      }
+
+      case 'jet': {
+        // Swept back wing
+        ctx.fillStyle = '#d97706';
+        ctx.beginPath(); ctx.moveTo(46, 45); ctx.lineTo(22, 28); ctx.lineTo(32, 28); ctx.lineTo(58, 45); ctx.closePath(); ctx.fill();
+
+        // Metallic pearl-white fuselage
+        const jtG = ctx.createLinearGradient(12, 34, 92, 58);
+        jtG.addColorStop(0, '#ffffff'); jtG.addColorStop(0.55, '#e2e8f0'); jtG.addColorStop(1, '#64748b');
+        ctx.fillStyle = jtG;
+        ctx.beginPath();
+        ctx.moveTo(12, 50); ctx.lineTo(20, 30); ctx.lineTo(29, 43); ctx.lineTo(76, 41);
+        ctx.bezierCurveTo(87, 41, 93, 46, 93, 50); ctx.bezierCurveTo(93, 54, 86, 57, 74, 57); ctx.lineTo(20, 57);
+        ctx.closePath(); ctx.fill();
+
+        // Gold luxury stripe & foreground wing
+        ctx.fillStyle = '#f59e0b'; ctx.fillRect(24, 50, 62, 2.5);
+        ctx.beginPath(); ctx.moveTo(46, 52); ctx.lineTo(20, 74); ctx.lineTo(32, 74); ctx.lineTo(60, 53); ctx.closePath(); ctx.fill();
+
+        // Cockpit & cabin windows
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath(); ctx.moveTo(76, 43); ctx.lineTo(85, 46); ctx.lineTo(76, 48); ctx.closePath(); ctx.fill();
+        [44, 52, 60, 68].forEach(wx => { ctx.beginPath(); ctx.arc(wx, 47, 1.8, 0, Math.PI * 2); ctx.fill(); });
+        break;
+      }
+
+      case 'yacht': {
+        // Upper decks
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath(); ctx.moveTo(28, 44); ctx.lineTo(64, 44); ctx.lineTo(72, 56); ctx.lineTo(24, 56); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath(); ctx.moveTo(36, 35); ctx.lineTo(56, 35); ctx.lineTo(62, 44); ctx.lineTo(32, 44); ctx.closePath(); ctx.fill();
+
+        // Sleek hull
+        const ytG = ctx.createLinearGradient(10, 56, 90, 78);
+        ytG.addColorStop(0, '#ffffff'); ytG.addColorStop(0.6, '#cbd5e1'); ytG.addColorStop(1, '#475569');
+        ctx.fillStyle = ytG;
+        ctx.beginPath(); ctx.moveTo(8, 56); ctx.lineTo(92, 56); ctx.lineTo(78, 76); ctx.lineTo(18, 76); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(13, 64); ctx.lineTo(86, 64); ctx.stroke();
+
+        // Ocean waves
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3.5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(8, 80); ctx.quadraticCurveTo(28, 74, 50, 80); ctx.quadraticCurveTo(72, 86, 92, 80); ctx.stroke();
+        break;
+      }
+
+      case 'lion': {
+        // Golden mane
+        const mnG = ctx.createRadialGradient(50, 52, 10, 50, 52, 38);
+        mnG.addColorStop(0, '#fbbf24'); mnG.addColorStop(0.55, '#b45309'); mnG.addColorStop(1, '#451a03');
+        ctx.fillStyle = mnG;
+        ctx.beginPath();
+        for (let i = 0; i < 16; i++) {
+          const a = (Math.PI * 2 * i) / 16;
+          const r = i % 2 === 0 ? 37 : 31;
+          const x = 50 + Math.cos(a) * r;
+          const y = 53 + Math.sin(a) * r;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.closePath(); ctx.fill();
+
+        // Regal face
+        const fcG = ctx.createRadialGradient(45, 46, 3, 50, 53, 22);
+        fcG.addColorStop(0, '#fef08a'); fcG.addColorStop(0.6, '#f59e0b'); fcG.addColorStop(1, '#92400e');
+        ctx.fillStyle = fcG; ctx.beginPath(); ctx.arc(50, 53, 20, 0, Math.PI * 2); ctx.fill();
+
+        // Crown on lion
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.moveTo(37, 25); ctx.lineTo(35, 14); ctx.lineTo(43, 20); ctx.lineTo(50, 11); ctx.lineTo(57, 20); ctx.lineTo(65, 14); ctx.lineTo(63, 25); ctx.closePath(); ctx.fill();
+
+        // Fierce eyes & muzzle
+        ctx.fillStyle = '#090b12';
+        ctx.beginPath(); ctx.arc(42, 49, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(58, 49, 2.8, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef3c7'; ctx.beginPath(); ctx.ellipse(50, 60, 8, 6, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#78350f'; ctx.beginPath(); ctx.moveTo(46, 56); ctx.lineTo(54, 56); ctx.lineTo(50, 61); ctx.closePath(); ctx.fill();
+        break;
+      }
+
+      case 'castle': {
+        const walG = ctx.createLinearGradient(16, 20, 84, 88);
+        walG.addColorStop(0, '#f3e8ff'); walG.addColorStop(0.5, '#a855f7'); walG.addColorStop(1, '#3b0764');
+        ctx.fillStyle = walG;
+        ctx.fillRect(18, 42, 14, 46); ctx.fillRect(68, 42, 14, 46); ctx.fillRect(32, 32, 36, 56);
+
+        // Turret roofs
+        ctx.fillStyle = '#ff2e74';
+        ctx.beginPath(); ctx.moveTo(15, 42); ctx.lineTo(25, 22); ctx.lineTo(35, 42); ctx.closePath(); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(65, 42); ctx.lineTo(75, 22); ctx.lineTo(85, 42); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath(); ctx.moveTo(29, 32); ctx.lineTo(50, 10); ctx.lineTo(71, 32); ctx.closePath(); ctx.fill();
+
+        // Grand arched gate
+        ctx.fillStyle = '#090b12';
+        ctx.beginPath(); ctx.moveTo(42, 88); ctx.lineTo(42, 68); ctx.arc(50, 68, 8, Math.PI, 0); ctx.lineTo(58, 88); ctx.closePath(); ctx.fill();
+        drawGemStar(50, 10, 7, '#fef08a');
+        break;
+      }
+
+      case 'planet': {
+        const plG = ctx.createRadialGradient(38, 36, 3, 50, 50, 26);
+        plG.addColorStop(0, '#e879f9'); plG.addColorStop(0.45, '#6366f1'); plG.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = plG; ctx.beginPath(); ctx.arc(50, 50, 23, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save(); ctx.translate(50, 50); ctx.rotate(-0.38);
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 4.5;
+        ctx.beginPath(); ctx.ellipse(0, 0, 42, 11, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(0, 0, 36, 8.5, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        drawGemStar(20, 24, 6, '#ffffff');
+        drawGemStar(82, 30, 5, '#fde047');
+        break;
+      }
+
+      case 'dragon': {
+        const dgG = ctx.createLinearGradient(16, 12, 86, 86);
+        dgG.addColorStop(0, '#fef08a'); dgG.addColorStop(0.45, '#f59e0b'); dgG.addColorStop(1, '#b91c1c');
+        ctx.strokeStyle = dgG; ctx.lineWidth = 11.5; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(22, 74);
+        ctx.bezierCurveTo(10, 54, 28, 32, 48, 35);
+        ctx.bezierCurveTo(68, 38, 74, 22, 62, 15);
+        ctx.bezierCurveTo(50, 9, 40, 20, 46, 30);
+        ctx.bezierCurveTo(54, 46, 84, 46, 78, 68);
+        ctx.bezierCurveTo(73, 84, 44, 88, 28, 80);
+        ctx.stroke();
+
+        // Dragon head, horns & fire breath
+        ctx.fillStyle = '#dc2626';
+        ctx.beginPath(); ctx.moveTo(60, 14); ctx.lineTo(78, 9); ctx.lineTo(73, 22); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(67, 14, 2.2, 0, Math.PI * 2); ctx.fill();
+        const flG = ctx.createLinearGradient(76, 14, 95, 18);
+        flG.addColorStop(0, '#fef08a'); flG.addColorStop(0.5, '#ff2e74'); flG.addColorStop(1, 'rgba(255,46,116,0)');
+        ctx.fillStyle = flG;
+        ctx.beginPath(); ctx.moveTo(76, 13); ctx.lineTo(95, 10); ctx.lineTo(88, 17); ctx.lineTo(95, 22); ctx.lineTo(76, 19); ctx.closePath(); ctx.fill();
+        break;
+      }
+
+      default: { // 'universe'
+        const uvG = ctx.createRadialGradient(50, 50, 2, 50, 50, 44);
+        uvG.addColorStop(0, '#fef9c3'); uvG.addColorStop(0.35, '#ff2e74'); uvG.addColorStop(0.7, '#7c3aed'); uvG.addColorStop(1, 'rgba(9,11,18,0)');
+        ctx.fillStyle = uvG; ctx.beginPath(); ctx.arc(50, 50, 43, 0, Math.PI * 2); ctx.fill();
+
+        ctx.save(); ctx.translate(50, 50); ctx.rotate(0.45);
+        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.8; ctx.beginPath(); ctx.ellipse(0, 0, 38, 13, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.rotate(-0.9);
+        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.8; ctx.beginPath(); ctx.ellipse(0, 0, 38, 13, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+        drawGemStar(50, 50, 18, '#ffffff');
+        break;
+      }
+    }
+
+    ctx.restore();
+  }
+
+  // CENTER-STAGE ANIMATED 3D GIFT RENDERER ON #giftStageCanvas (ZERO SQUARE BOX)
+  let stage3DAnimId = null;
+  function playCenterStage3DGift(giftObj, qty = 1) {
+    const cv = document.getElementById('giftStageCanvas');
+    if (!cv || !giftObj) return;
+    if (stage3DAnimId) cancelAnimationFrame(stage3DAnimId);
+
+    const dpr = Math.min(3, window.devicePixelRatio || 2);
+    const W = window.innerWidth;
+    const H = window.innerHeight;
+    cv.width = Math.round(W * dpr);
+    cv.height = Math.round(H * dpr);
+    const ctx = cv.getContext('2d');
+
+    const dur = giftObj.tier === 3 ? 2900 : (giftObj.tier === 2 ? 2350 : 1850);
+    const baseSize = giftObj.tier === 3 ? 195 : (giftObj.tier === 2 ? 160 : 132);
+    const startTime = performance.now();
+
+    const frame = (now) => {
+      const elapsed = now - startTime;
+      const p = Math.min(1, elapsed / dur);
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, W, H);
+
+      const drawerOpen = document.getElementById('liveRoomScreen')?.classList.contains('drawer-open');
+      const cy = H * (drawerOpen ? 0.26 : 0.38);
+      const cx = W * 0.5;
+
+      // Smooth 3D entrance, hover, and exit curve
+      let scale = 1, alpha = 1, offsetX = 0, rot = 0;
+      if (p < 0.18) {
+        const k = p / 0.18;
+        scale = 0.2 + 0.92 * (1 - Math.pow(1 - k, 3));
+        alpha = k;
+        if (giftObj.tier === 3) offsetX = -110 * (1 - k);
+      } else if (p > 0.82) {
+        const k = (p - 0.82) / 0.18;
+        scale = 1.04 - 0.35 * k;
+        alpha = 1 - k;
+        if (giftObj.tier === 3) offsetX = 110 * k;
+      } else {
+        const mid = (p - 0.18) / 0.64;
+        scale = 1.04 + Math.sin(mid * Math.PI * 2) * 0.04;
+        rot = Math.sin(mid * Math.PI * 2) * 0.06;
+      }
+
+      ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+
+      // Rotating volumetric studio spotlight rays behind gift (no box!)
+      const glowR = baseSize * (giftObj.tier === 3 ? 1.15 : 0.88);
+      const bgGlow = ctx.createRadialGradient(cx + offsetX, cy, 6, cx + offsetX, cy, glowR);
+      bgGlow.addColorStop(0, giftObj.tier === 3 ? 'rgba(251,191,36,0.45)' : 'rgba(255,46,116,0.38)');
+      bgGlow.addColorStop(0.55, 'rgba(124,58,237,0.16)');
+      bgGlow.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = bgGlow;
+      ctx.beginPath();
+      ctx.arc(cx + offsetX, cy, glowR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Shockwave ring for Tier 2 & 3
+      if (giftObj.tier >= 2) {
+        const waveP = (elapsed % 1200) / 1200;
+        ctx.save();
+        ctx.strokeStyle = `rgba(251,191,36,${(1 - waveP) * 0.65})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(cx + offsetX, cy, 24 + waveP * (baseSize * 0.95), 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw the high-DPI 3D gift centered with shadow
+      const sz = baseSize * scale;
+      ctx.save();
+      ctx.translate(cx + offsetX, cy);
+      ctx.rotate(rot);
+      ctx.shadowColor = 'rgba(0,0,0,0.85)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 12;
+      ctx.translate(-sz / 2, -sz / 2);
+      draw3DGiftArt(ctx, giftObj.id, sz, sz, p);
+      ctx.restore();
+
+      ctx.restore();
+
+      if (p < 1) {
+        stage3DAnimId = requestAnimationFrame(frame);
+      } else {
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        stage3DAnimId = null;
+      }
+    };
+    stage3DAnimId = requestAnimationFrame(frame);
   }
 
   // LAYERED GIFTING SOUND ENGINE
@@ -4033,12 +4933,12 @@
       { title: '2. Virtual Coins & Creator Diamonds', text: 'Coin packs start from 110 Coins. Global Diamond conversion rate is 150 💎 = $1.00 USD (₹93 INR). First Cash Out starts at 3,000 💎 ($20), then 6,000 💎 ($40) to 3,00,000 💎 ($2,000) remain open. KYC verification is mandatory before payouts.' },
       { title: '3. Agency Partner Rules', text: 'Agencies earn 14% commission on qualified hosts (4,500+ 💎 each) with at least 4 qualified hosts and a 3,500 💎 minimum claim balance.' }
     ];
-    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 8.5</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
+    body.innerHTML = `<div class="legal-hero-card"><div style="font-size:11px;font-weight:900;color:var(--gold);">MAJA LIVE OFFICIAL LEGAL DOCUMENT</div><h2 style="font-size:21px;font-weight:900;margin:4px 0 6px;">${isPrivacy ? 'Privacy Policy' : 'Terms of Service'}</h2><p style="font-size:12px;color:var(--muted);">Effective Date: December 2026 • Version 9.0</p></div>${sections.map(sec => `<div class="legal-sec-card"><div class="legal-sec-title">${sec.title}</div><div class="legal-sec-text">${sec.text}</div></div>`).join('')}<button type="button" class="btn-primary" style="margin-top:8px;" onclick="document.getElementById('fullLegalDocumentScreen').classList.add('hidden')">I Have Read & Understood</button>`;
     document.getElementById('fullLegalDocumentScreen').scrollTop = 0;
     document.getElementById('fullLegalDocumentScreen').classList.remove('hidden');
   }
 
-  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v8.5.0)'); }
+  function checkForAppUpdates() { showToast('✅ Maja Live is up to date! (v9.0.0)'); }
   function logoutUser() { document.getElementById('settingsModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('hidden'); }
 
   function openEditProfileModal() {
@@ -4236,14 +5136,20 @@
     document.getElementById('preLiveCallModal').classList.add('hidden');
   }
 
-  function openPreLiveWishPicker() { renderPreLiveTargets(); document.getElementById('preLiveWishModal').classList.remove('hidden'); }
+  function openPreLiveWishPicker() {
+    document.getElementById('preLiveWishModal').classList.remove('hidden');
+    renderPreLiveTargets();
+  }
   function renderPreLiveTargets() {
-    document.getElementById('preLiveTargetGrid').innerHTML = GIFTS.map(g => `
+    const grid = document.getElementById('preLiveTargetGrid');
+    if (!grid) return;
+    grid.innerHTML = GIFTS.map(g => `
       <div class="gift-pick ${g.id === state.pendingWishGift.id ? 'active' : ''}" onclick="pickPreLiveTarget('${g.id}', this)">
-        <div class="gift-3d-tile">${getGiftImgHtml(g, '', '24px')}</div>
+        <div class="gift-3d-tile">${getGiftCanvasHtml(g.id)}</div>
         <div style="font-size:10.5px;font-weight:700;">${g.name}</div>
         <div style="font-size:10px;color:var(--gold);">🪙 ${g.coins.toLocaleString()}</div>
       </div>`).join('');
+    paintGiftCanvases(grid);
   }
   function pickPreLiveTarget(id, el) {
     state.pendingWishGift = GIFTS.find(g => g.id === id);
@@ -4495,8 +5401,9 @@
     document.getElementById('liveModeSubtitle').textContent = state.premiumLocked ? 'Premium' : (state.selectedMode === 'SOLO' ? 'Public' : `${state.selectedMode} • Public`);
     document.getElementById('pkLeftHostName').textContent = `👑 ${state.userName}`;
 
-    updateCameraButtonUI(); updateMicButtonUI(); updatePremiumBadgeUI(); updateWishStickerUI(); updatePkProgressBarUI();
+    updateCameraButtonUI(); updateMicButtonUI(); updatePremiumBadgeUI(); updatePkProgressBarUI();
     await configureLiveStageLayout();
+    updateWishStickerUI();
 
     document.getElementById('liveChatArea').innerHTML = '';
     document.getElementById('entryBannerStage').innerHTML = '';
@@ -4634,8 +5541,9 @@
       document.getElementById('viewerPremiumLock').classList.remove('hidden');
     } else document.getElementById('viewerPremiumLock').classList.add('hidden');
 
-    updatePremiumBadgeUI(); updateWishStickerUI(); updatePkProgressBarUI();
+    updatePremiumBadgeUI(); updatePkProgressBarUI();
     await configureLiveStageLayout();
+    updateWishStickerUI();
 
     document.getElementById('liveChatArea').innerHTML = '';
     appendChat(state.userName, getModeJoinPhrase(room.mode));
@@ -4688,6 +5596,7 @@
       if (state.wishConfirmed) {
         document.getElementById('floatingWishCard').classList.remove('hidden');
         document.getElementById('liveChatArea').classList.add('solo-chat-margin');
+        updateWishStickerUI();
       }
       if (state.isHostOwnRoom) {
         if (state.camOn) { document.getElementById('soloCameraVideo').classList.remove('hidden'); await attachCameraToElement('soloCameraVideo'); }
@@ -4750,7 +5659,10 @@
 
   function updateWishStickerUI() {
     const iconBox = document.getElementById('screenWishIcon');
-    if (iconBox) iconBox.innerHTML = getGiftImgHtml(state.targetGift, '', '28px');
+    if (iconBox) {
+      iconBox.innerHTML = getGiftCanvasHtml(state.targetGift.id);
+      paintGiftCanvases(iconBox);
+    }
     document.getElementById('screenWishProg').textContent = `${state.targetReceived} / ${state.targetQty}`;
     document.getElementById('screenWishCost').textContent = `🪙 ${state.targetGift.coins.toLocaleString()}`;
   }
@@ -4760,10 +5672,12 @@
     if (state.isHostOwnRoom) {
       openGiftSheet('WISH_PICK', '🎯 Select Screen Wish Gift');
     } else {
-      document.getElementById('wishConfirmIcon').innerHTML = getGiftImgHtml(state.targetGift, '', '48px');
+      const wcIcon = document.getElementById('wishConfirmIcon');
+      wcIcon.innerHTML = getGiftCanvasHtml(state.targetGift.id);
       document.getElementById('wishConfirmTitle').textContent = `Send ${state.targetGift.name}?`;
       document.getElementById('wishConfirmDesc').textContent = `Send ${state.targetGift.name} (🪙 ${state.targetGift.coins.toLocaleString()} Coins) to fulfill the host's live wish goal.`;
       document.getElementById('wishConfirmModal').classList.remove('hidden');
+      paintGiftCanvases(wcIcon);
     }
   }
 
@@ -4803,6 +5717,9 @@
 
   function endLiveRoom() {
     clearInterval(state.timerInterval); clearInterval(pkTimerInterval);
+    if (stage3DAnimId) { cancelAnimationFrame(stage3DAnimId); stage3DAnimId = null; }
+    const scv = document.getElementById('giftStageCanvas');
+    if (scv) scv.getContext('2d')?.clearRect(0, 0, scv.width, scv.height);
     stopLiveSimulations(); stopCameraStream(); closeHostCtrlMenu(); closeSafetyMenu(); closeGiftStore();
     ['soloCameraVideo','pkHostVideo','pkRivalVideo'].forEach(id => {
       const v = document.getElementById(id);
@@ -4918,7 +5835,7 @@
     showToast(`⚠️ Report Submitted (${ticketId}) for ${h}`);
   }
 
-  // ==================== COMPACT 4-COLUMN REALISTIC 3D GIFT DRAWER ====================
+  // ==================== COMPACT 4-COLUMN 3D STUDIO GIFT DRAWER ====================
   function openGiftStore() { syncTotalCoins(); openGiftSheet('SEND', ''); }
 
   function openGiftSheet(purpose, pickerTitle = '') {
@@ -4931,10 +5848,10 @@
     document.getElementById('giftDrawerFooter').classList.toggle('hidden', !isSendMode);
     document.getElementById('giftFooterCoins').textContent = state.coins.toLocaleString();
     document.getElementById('giftQtySelect').value = '1';
-    renderGiftGrid4();
     document.getElementById('giftStoreSheet').classList.remove('hidden');
     const liveSc = document.getElementById('liveRoomScreen');
     if (liveSc) liveSc.classList.add('drawer-open');
+    renderGiftGrid4();
   }
 
   function switchGiftCategory(cat, btnEl) {
@@ -4947,17 +5864,20 @@
   }
 
   function renderGiftGrid4() {
+    const grid = document.getElementById('giftStoreGrid');
+    if (!grid) return;
     const list = state.sheetPurpose === 'SEND' ? GIFTS.filter(g => g.cat === activeGiftCategory) : GIFTS;
     if (state.sheetPurpose === 'SEND' && !list.some(g => g.id === selectedGiftId) && list.length) selectedGiftId = list[0].id;
-    document.getElementById('giftStoreGrid').innerHTML = list.map(g => {
+    grid.innerHTML = list.map(g => {
       const isSel = state.sheetPurpose === 'SEND' && g.id === selectedGiftId;
       return `
         <div class="gift-tile-4 ${isSel ? 'selected' : ''}" onclick="handleGiftSheetClick('${g.id}')">
-          <div class="gift-3d-tile">${getGiftImgHtml(g, '', '28px')}</div>
+          <div class="gift-3d-tile">${getGiftCanvasHtml(g.id)}</div>
           <div style="font-size:10px;font-weight:700;color:#e5e7eb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${g.name}</div>
           <div style="font-size:10px;color:var(--gold);font-weight:800;margin-top:1px;">🪙 ${g.coins.toLocaleString()}</div>
         </div>`;
     }).join('');
+    paintGiftCanvases(grid);
   }
 
   function closeGiftStore() {
@@ -5037,43 +5957,26 @@
           <div style="font-size:11px;font-weight:900;color:#fff;">${state.userName}</div>
           <div style="font-size:9.5px;color:#fde047;font-weight:700;">Sent ${g.name}</div>
         </div>
-        ${getGiftImgHtml(g, 'gift-combo-img', '26px')}
+        ${getGiftCanvasHtml(g.id, 'gift-combo-canvas')}
         <div class="gift-combo-x">×${qty}</div>
       </div>`;
+    paintGiftCanvases(box);
     clearTimeout(comboHideTimer);
     comboHideTimer = setTimeout(() => { box.innerHTML = ''; }, 3400);
   }
 
-  // ZONE 1 & 2: REALISTIC 3D TRANSPARENT GIFT ANIMATION + CANVAS FIREWORKS
+  // ZONE 1 & 2: HIGH-DPI 3D STUDIO CANVAS GIFT ANIMATION + FIREWORKS (ZERO SQUARE BOX)
   function playGiftAnimation(g, qty = 1) {
     const st = document.getElementById('giftAnimStage');
     st.innerHTML = '';
     launchGiftCanvasFx(g.tier);
+    playCenterStage3DGift(g, qty);
 
     if (g.tier === 3) {
       const liveSc = document.getElementById('liveRoomScreen');
       if (liveSc) { liveSc.classList.remove('screen-shake'); void liveSc.offsetWidth; liveSc.classList.add('screen-shake'); }
-      st.innerHTML = `
-        <div class="gift-stage-glow"></div>
-        <div class="gift-shockwave"></div>
-        <div class="vip-banner">👑 ${state.userName} sent ${g.name} ×${qty} (🪙 ${(g.coins * qty).toLocaleString()})</div>
-        <div class="gift-3d-stage">
-          <div class="gift-3d-cutout-lg">${getGiftImgHtml(g, '', '120px')}</div>
-        </div>`;
+      st.innerHTML = `<div class="vip-banner">👑 ${state.userName} sent ${g.name} ×${qty} (🪙 ${(g.coins * qty).toLocaleString()})</div>`;
       setTimeout(() => { st.innerHTML = ''; }, 3000);
-    } else if (g.tier === 2) {
-      st.innerHTML = `
-        <div class="gift-stage-glow"></div>
-        <div class="gift-3d-stage">
-          <div class="gift-3d-cutout-md">${getGiftImgHtml(g, '', '96px')}</div>
-        </div>`;
-      setTimeout(() => { st.innerHTML = ''; }, 2500);
-    } else {
-      st.innerHTML = `
-        <div class="gift-3d-stage">
-          <div class="gift-3d-cutout-sm">${getGiftImgHtml(g, '', '80px')}</div>
-        </div>`;
-      setTimeout(() => { st.innerHTML = ''; }, 2000);
     }
   }
 
@@ -5086,6 +5989,8 @@
     saveStateToStorage(); updateProfileUI(); renderAgencyDashboardUI();
     showToast(`✅ ${c} added to your Agency!`);
   }
+
+  paintGiftCanvases(document);
 </script>
 </body>
 </html>
